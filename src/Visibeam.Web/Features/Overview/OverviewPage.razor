@@ -6,7 +6,7 @@
 <PageTitle>@(Context?.Site.Name ?? Text["Overview"])</PageTitle>
 @if (Context is { } context && Address is { } address)
 {
-    <SiteFrame Context="context" Address="address" Section="SiteSection.Overview" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Overview" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" ExportHref="@address.On(Paths.ExportAll(Slug, SiteId)).Url" OnAudiencesChanged="ReloadContextAsync">
         <OverviewView Data="State!.Data!" State="State!" Address="address" Context="context" OnNotesChanged="RefreshAsync" />
     </SiteFrame>
 }

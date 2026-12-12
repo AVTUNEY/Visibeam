@@ -27,7 +27,6 @@ files; run it after every change and after merging. Each feature has its own fil
 3. `<Name>Loader` runs the queries through `ReportRunner.TryAsync`, one tenant session each; a part that fails is null and shown as failed.
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
-
 6. `SeriesCharts` and `SeriesEvidence` draw a series with its comparison, `ReportPager` the pages of a table.
 
 **Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
@@ -41,6 +40,13 @@ under the starting circuit, which then shows the first page again at the new add
 
 **State handed to the circuit.** The prerendered data travels back in the first message of the circuit. `LimitedStateSerializer` leaves out data that
 is too large for it; the page then loads it again.
+
+**Tables.** `TableChoices` keeps search, sorting and page in the address; `BreakdownTable` shows any `BreakdownResult`. Full lists live at
+`lists/{kind}` and are reached from the overview and the command palette.
+
+**Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
+range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
+through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.
 
 **Icons of sites.** `IconStore` asks the domain of a site for `/favicon.ico`, then for the icons its home page names. `GuardedConnections` resolves
 the host itself, refuses it if any address is private, loopback, link-local, metadata or otherwise reserved, and connects to exactly the checked

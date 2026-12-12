@@ -59,6 +59,8 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
         { } value => $"{(value < 0 ? "−" : "+")}{Percent(Math.Abs(value), Math.Abs(value) < 0.1 ? 1 : 0)}",
     };
 
+    public string Difference(long value) => value == 0 ? Number(0) : $"{(value < 0 ? "−" : "+")}{Number(Math.Abs(value))}";
+
     public string Points(double? difference) => difference is { } value
         ? Math.Abs(value) < SmallestChange ? $"0 {units.Points}" : $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
         : "";

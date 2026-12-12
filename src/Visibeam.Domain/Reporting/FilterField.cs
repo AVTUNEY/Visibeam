@@ -26,4 +26,5 @@ public enum FilterField
     ExitPage,
     Channel,
     Event,
+    ReferrerBrand,
 }

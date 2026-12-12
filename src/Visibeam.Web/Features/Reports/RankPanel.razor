@@ -15,6 +15,10 @@
                 }
             </Header>
         </VbRankList>
+        @if (AllHref is not null && rows.Count > 0)
+        {
+            <a class="all" href="@AllHref" aria-label="@Text["ShowAllOf", ListName]">@Text["ShowWholeList"]</a>
+        }
     }
     else
     {
@@ -38,6 +42,9 @@
 
     [Parameter]
     public IReadOnlyList<MenuItem> Choices { get; set; } = [];
+
+    [Parameter]
+    public string? AllHref { get; set; }
 
     [Parameter, EditorRequired]
     public IReadOnlyList<RankItem>? Rows { get; set; }

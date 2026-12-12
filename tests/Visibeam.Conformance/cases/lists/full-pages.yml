@@ -1,0 +1,20 @@
+description: Full lists of values that belong to the page view. Bounces and time follow from the events of each value, as in the overview filtered by it.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /a }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, full.pages] }
+deviations:
+  - id: D41
+    facts: ["day/full.pages[/a].bounces", "day/full.pages[/b].seconds"]
+expected:
+  day/full.pages[/a].visitors: "2"
+  day/full.pages[/a].bounces: "2"
+  day/full.pages[/b].views: "2"
+  day/full.pages[/b].bounces: "0"
+  day/full.pages[/b].seconds: "180"

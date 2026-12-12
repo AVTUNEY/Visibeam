@@ -1,0 +1,25 @@
+description: Headline numbers by combinations of fields. A page view without a value keeps its row, and a custom event extends the visit it belongs to.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: chrome-android }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, title: Alpha, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /b, title: Beta }
+  - { at: 2026-03-10T10:10:00Z, visitor: ada, url: /b, title: Beta, name: buy }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /a, title: Alpha }
+  - { at: 2026-03-10T11:05:00Z, visitor: bob, url: /a, title: Alpha }
+  - { at: 2026-03-10T12:00:00Z, visitor: eve, url: /b, title: Beta, referrer: "https://partner.example/" }
+reports:
+  - { name: browser-country, days: 2026-03-10..2026-03-10, show: [headline], breakdown: [Browser, Country] }
+  - { name: page-referrer, days: 2026-03-10..2026-03-10, show: [headline], breakdown: [Path, Title, Referrer] }
+  - { name: four, days: 2026-03-10..2026-03-10, show: [headline], breakdown: [Path, Device, OperatingSystem, Country], filters: [{ field: Path, values: [/b] }] }
+expected:
+  browser-country/breakdown[Chrome, GB].views: "2"
+  browser-country/breakdown[Chrome, GB].bounces: "0"
+  browser-country/breakdown[Chrome, GB].seconds: "600"
+  browser-country/breakdown[Firefox, US].seconds: "300"
+  page-referrer/breakdown[/a, Alpha, google.com].bounces: "1"
+  page-referrer/breakdown[/a, Alpha, ].views: "2"
+  page-referrer/breakdown[/b, Beta, ].seconds: "480"
+  page-referrer/breakdown[/b, Beta, partner.example].visits: "1"

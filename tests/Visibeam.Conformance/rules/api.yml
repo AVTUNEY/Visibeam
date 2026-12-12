@@ -13,6 +13,10 @@ lists:
   Countries: country
   Regions: region
   Cities: city
+  Hostnames: hostname
+  Tags: tag
+  Queries: query
+  ReferrerBrands: domain
 filters:
   Path: path
   Title: title

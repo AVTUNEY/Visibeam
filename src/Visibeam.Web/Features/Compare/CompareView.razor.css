@@ -1,0 +1,15 @@
+.periods { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); padding-bottom: var(--s5); font-size: var(--size-4); }
+
+.then { color: var(--ink-3); }
+
+.choices { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.changes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s5) 0 var(--s7); border-top: 1px solid var(--ink); }
+
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s5); }
+
+.field { flex: 0 1 260px; min-width: 200px; }
+
+@media (width >= 720px) {
+  .tools ::deep .pager { margin-left: auto; }
+}

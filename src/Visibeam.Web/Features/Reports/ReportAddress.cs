@@ -95,6 +95,12 @@ public sealed record ReportAddress
         ? this
         : this with { Filters = Filters with { Fields = [.. Filters.Fields, filter] } };
 
+    public ReportAddress Narrow(FilterField field, string value, string? country)
+    {
+        var narrowed = With(new(field, FilterOperator.Is, [value]));
+        return field == FilterField.City && country is not null ? narrowed.With(new(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
+    }
+
     public ReportAddress Without(ReportFilter filter) =>
         this with { Filters = Filters with { Fields = [.. Filters.Fields.Where(existing => !ReferenceEquals(existing, filter))] } };
 

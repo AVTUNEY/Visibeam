@@ -16,6 +16,10 @@ public sealed record ReportRequest(
     IReadOnlyList<ListKind> Lists,
     EventRequest? Events)
 {
+    public IReadOnlyList<ListKind> FullLists { get; init; } = [];
+
+    public IReadOnlyList<FilterField> Breakdown { get; init; } = [];
+
     public bool WantsTrend { get; init; }
 
     public bool AsSegment { get; init; }

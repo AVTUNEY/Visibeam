@@ -9,6 +9,7 @@ internal sealed class ChartScript(IJSRuntime script, string factory) : IAsyncDis
 
     private IJSObjectReference? _module;
     private IJSObjectReference? _chart;
+    private bool _isClosed;
 
     public async Task DrawAsync(ElementReference element, object model)
     {
@@ -18,6 +19,10 @@ internal sealed class ChartScript(IJSRuntime script, string factory) : IAsyncDis
             if (_chart is null)
             {
                 _chart = await _module.InvokeAsync<IJSObjectReference>(factory, element, model);
+                if (_isClosed)
+                {
+                    await DisposeAsync();
+                }
             }
             else
             {
@@ -32,6 +37,7 @@ internal sealed class ChartScript(IJSRuntime script, string factory) : IAsyncDis
 
     public async ValueTask DisposeAsync()
     {
+        _isClosed = true;
         try
         {
             if (_chart is not null)

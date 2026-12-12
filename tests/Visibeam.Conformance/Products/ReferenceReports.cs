@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Sites;
@@ -67,6 +68,23 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
             row.TryGetProperty("country", out var country) ? country.GetString() : null)),
     ];
 
+    public IReadOnlyList<BreakdownRow> FullRows(ListKind kind, JsonElement rows) =>
+    [
+        .. rows.EnumerateArray().Select(row => new BreakdownRow(
+            new([names.For(kind).ToOurs(row.GetProperty("name").GetString()!)], row.TryGetProperty("country", out var country) ? country.GetString() : null),
+            Headline(row))),
+    ];
+
+    public string Fields(IReadOnlyList<FilterField> fields) =>
+        $"fields={Uri.EscapeDataString(JsonSerializer.Serialize(fields.Select(field => api.Filters[field])))}";
+
+    public IReadOnlyList<BreakdownRow> Breakdown(IReadOnlyList<FilterField> fields, JsonElement rows) =>
+    [
+        .. rows.EnumerateArray().Select(row => new BreakdownRow(
+            new([.. fields.Select(field => names.For(field).ToOurs(row.GetProperty(api.Filters[field]).GetString() ?? ""))], null),
+            Numbers(row, "views"))),
+    ];
+
     public IReadOnlyList<SeriesBucket> Series(JsonElement answer, BucketUnit unit)
     {
         var views = Counts(answer.GetProperty("pageviews"), unit);
@@ -74,10 +92,12 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
         return [.. views.Keys.Union(visitors.Keys).Select(label => new SeriesBucket(label, visitors.GetValueOrDefault(label), views.GetValueOrDefault(label)))];
     }
 
-    public static HeadlineResult Headline(JsonElement numbers) => new(
+    public static HeadlineResult Headline(JsonElement numbers) => Numbers(numbers, "pageviews");
+
+    private static HeadlineResult Numbers(JsonElement numbers, string views) => new(
         Number(numbers.GetProperty("visitors")),
         Number(numbers.GetProperty("visits")),
-        Number(numbers.GetProperty("pageviews")),
+        Number(numbers.GetProperty(views)),
         Number(numbers.GetProperty("bounces")),
         Number(numbers.GetProperty("totaltime")));
 

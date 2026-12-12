@@ -16,9 +16,11 @@ public sealed class ScenarioBuilder
     private const string Weekly = "weekly";
     private const string Realtime = "realtime";
     private const string EventReports = "events";
+    private const string FullPrefix = "full.";
 
     private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports];
-    private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
+    private static readonly ListKind[] _allLists = [.. Enum.GetValues<ListKind>().Where(static kind => kind != ListKind.ReferrerBrands)];
+    private static readonly string[] _fullLists = [.. Enum.GetValues<ListKind>().Select(FullName)];
 
     private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
     private readonly TrafficPools _pools = YamlFile.Load<TrafficPools>("fixtures", "traffic.yml");
@@ -74,7 +76,7 @@ public sealed class ScenarioBuilder
 
     private static ReportRequest Report(CaseReport report, CaseClock clock, DateTimeOffset now)
     {
-        var unknown = report.Show.Except([.. _sections, .. _allLists.Select(ListNames.Of)], StringComparer.Ordinal).ToArray();
+        var unknown = report.Show.Except([.. _sections, .. _allLists.Select(ListNames.Of), .. _fullLists], StringComparer.Ordinal).ToArray();
         if (unknown.Length > 0)
         {
             throw new FormatException($"Report '{report.Name}' asks for unknown sections: {string.Join(", ", unknown)}.");
@@ -93,6 +95,8 @@ public sealed class ScenarioBuilder
             Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))],
             report.Show.Contains(EventReports) ? new(report.Event, [.. report.Properties.Select(Property)]) : null)
         {
+            FullLists = [.. Enum.GetValues<ListKind>().Where(kind => report.Show.Contains(FullName(kind)))],
+            Breakdown = report.Breakdown,
             WantsTrend = report.Show.Contains(Trend),
             AsSegment = report.Segment,
             Cohort = report.Cohort is { } cohort ? Cohort(cohort, report.Zone, now) : null,
@@ -108,6 +112,8 @@ public sealed class ScenarioBuilder
         var separator = code.IndexOf('.', StringComparison.Ordinal);
         return new(code[(separator + 1)..], Enum.Parse<PropertyKind>(code[..separator], ignoreCase: true));
     }
+
+    private static string FullName(ListKind kind) => FullPrefix + ListNames.Of(kind);
 
     private static CohortFilter Cohort(CaseCohort cohort, string zone, DateTimeOffset now) => new(
         Days(cohort.Days, zone, now),

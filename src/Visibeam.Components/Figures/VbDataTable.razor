@@ -1,0 +1,68 @@
+<div class="scroll" role="region" tabindex="0" aria-label="@Caption">
+    <table class="data">
+        <caption class="hidden-text">@Caption</caption>
+        <thead>
+            <tr>
+                @foreach (var column in Columns)
+                {
+                    <th scope="col" class="@(column.IsNumber ? "number" : null)" aria-sort="@SortName(column.Sort)">
+                        @if (column.SortHref is null)
+                        {
+                            @column.Text
+                        }
+                        else
+                        {
+                            <a href="@column.SortHref">@column.Text@if (column.Sort != TableSort.None)
+                            {
+                                <VbIcon Name="@(column.Sort == TableSort.Ascending ? IconName.Up : IconName.Down)" Size="12" />
+                            }</a>
+                        }
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Rows)
+            {
+                <tr style="--fraction: @row.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
+                    @for (var index = 0; index < row.Cells.Count; index++)
+                    {
+                        var cell = row.Cells[index];
+                        if (index == 0)
+                        {
+                            <th scope="row"><VbTableEntry Cell="cell" /></th>
+                        }
+                        else if (Columns[index].IsNumber)
+                        {
+                            <td class="number"><VbTableEntry Cell="cell" IsNumber="true" /></td>
+                        }
+                        else
+                        {
+                            <td><VbTableEntry Cell="cell" /></td>
+                        }
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (Rows.Count == 0)
+{
+    <p class="none">@EmptyText</p>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<TableColumn> Columns { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<TableRow> Rows { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string EmptyText { get; set; }
+
+    private static string? SortName(TableSort sort) => sort == TableSort.None ? null : sort.ToString().ToLowerInvariant();
+}

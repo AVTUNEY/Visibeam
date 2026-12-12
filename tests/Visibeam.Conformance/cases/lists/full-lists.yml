@@ -1,0 +1,32 @@
+description: Full lists with all headline numbers per value, for values that belong to the visitor or the visit.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows, screen: 1920x1080, language: en-GB }
+  bob: { ip: 216.160.83.56, agent: firefox-mac, screen: 2560x1440, language: en-US }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/a?x=1", tag: sale, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /b, name: buy }
+  - { at: 2026-03-10T14:00:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: "/a?x=1", host: www.shop.example }
+  - { at: 2026-03-10T11:05:00Z, visitor: bob, url: /c, tag: sale }
+reports:
+  - name: day
+    days: 2026-03-10..2026-03-10
+    show: [headline, hostnames, tags, queries, full.browsers, full.operatingSystems, full.devices, full.screens, full.languages, full.countries, full.regions, full.cities, full.channels]
+  - name: page-b
+    days: 2026-03-10..2026-03-10
+    show: [headline, full.browsers, full.countries]
+    filters: [{ field: Path, values: [/b] }]
+expected:
+  day/queries[x=1]: "2"
+  day/tags[sale]: "2"
+  day/hostnames[www.shop.example]: "1"
+  day/full.browsers[Chrome].visitors: "1"
+  day/full.browsers[Chrome].visits: "2"
+  day/full.browsers[Chrome].views: "3"
+  day/full.browsers[Chrome].bounces: "1"
+  day/full.browsers[Chrome].seconds: "300"
+  day/full.channels[OrganicSearch].visits: "1"
+  day/full.channels[Direct].visits: "2"
+  day/full.languages[en].visitors: "2"
+  page-b/full.browsers[Chrome].seconds: "180"

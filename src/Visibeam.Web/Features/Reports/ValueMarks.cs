@@ -10,16 +10,10 @@ public static class ValueMarks
 {
     public static Mark? Of(ReportFilter filter) => filter.Values.Count == 1 ? Of(filter.Field, filter.Values[0]) : null;
 
-    public static Mark? Of(ListKind kind, ListRow row) => kind is ListKind.Regions or ListKind.Cities ? Mark.Flag(row.Country) : kind switch
-    {
-        ListKind.Countries => Of(FilterField.Country, row.Value),
-        ListKind.Browsers => Of(FilterField.Browser, row.Value),
-        ListKind.OperatingSystems => Of(FilterField.OperatingSystem, row.Value),
-        ListKind.Devices => Of(FilterField.Device, row.Value),
-        ListKind.Referrers => Of(FilterField.Referrer, row.Value),
-        ListKind.Channels => Of(FilterField.Channel, row.Value),
-        _ => null,
-    };
+    public static Mark? Of(ListKind kind, ListRow row) => Of(ListFields.Of(kind), row.Value, row.Country);
+
+    public static Mark? Of(FilterField field, string value, string? country) =>
+        field is FilterField.Region or FilterField.City ? Mark.Flag(country) : Of(field, value);
 
     public static Mark? Of(FilterField field, string value) => field switch
     {
@@ -28,6 +22,7 @@ public static class ValueMarks
         FilterField.OperatingSystem => Mark.OperatingSystem(value),
         FilterField.Device => Mark.Device(value),
         FilterField.Referrer => Mark.Referrer(value),
+        FilterField.ReferrerBrand => Mark.Referrer(ReferrerBrands.DomainOf(value)),
         FilterField.Channel when short.TryParse(value, CultureInfo.InvariantCulture, out var number) => Mark.Channel((Channel)number),
         _ => null,
     };

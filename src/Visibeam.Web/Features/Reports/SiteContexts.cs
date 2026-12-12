@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.Localization;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Sites;
+using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Resources;
 
@@ -11,11 +12,12 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
 {
     public async Task<SiteContext?> OpenAsync(string slug, Guid siteId, string zoneId, CancellationToken cancellationToken)
     {
-        if (await workspaces.FindAsync(slug, cancellationToken) is not { } access)
-        {
-            return null;
-        }
+        var access = await workspaces.FindAsync(slug, cancellationToken);
+        return access is null ? null : await OpenAsync(access, siteId, zoneId, cancellationToken);
+    }
 
+    public async Task<SiteContext?> OpenAsync(WorkspaceAccess access, Guid siteId, string zoneId, CancellationToken cancellationToken)
+    {
         var all = await sites.ListAsync(access, cancellationToken);
         if (all.FirstOrDefault(site => site.Id == siteId) is not { } site)
         {

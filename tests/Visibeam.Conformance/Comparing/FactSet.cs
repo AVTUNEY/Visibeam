@@ -1,4 +1,5 @@
 using System.Globalization;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Conformance.Products;
@@ -38,22 +39,16 @@ public sealed class FactSet
             AddRows($"{report}/{ListNames.Of(kind)}", rows);
         }
 
-        if (answer.Trend is { } trend)
+        foreach (var (kind, rows) in answer.FullLists)
         {
-            _facts.Add($"{report}/trend.visitors", Text(trend.Visitors));
-            _facts.Add($"{report}/trend.halves", string.Join(' ', trend.HalfDays));
+            AddNumbers($"{report}/full.{ListNames.Of(kind)}", rows);
         }
 
+        AddNumbers($"{report}/breakdown", answer.Breakdown);
+        AddSite(report, answer);
         foreach (var (name, value) in answer.Events?.Values ?? new Dictionary<string, string>())
         {
             _facts.Add($"{report}/{name}", value);
-        }
-
-        if (answer.Activity is { } activity)
-        {
-            _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));
-            _facts.Add($"{report}/activity.last", Text(activity.LastEventAt));
-            _facts.Add($"{report}/activity.active", Text(activity.ActiveVisitors));
         }
 
         foreach (var (name, value) in SessionFacts.Of(answer))
@@ -62,11 +57,35 @@ public sealed class FactSet
         }
     }
 
+    private void AddSite(string report, ReportAnswer answer)
+    {
+        if (answer.Trend is { } trend)
+        {
+            _facts.Add($"{report}/trend.visitors", Text(trend.Visitors));
+            _facts.Add($"{report}/trend.halves", string.Join(' ', trend.HalfDays));
+        }
+
+        if (answer.Activity is { } activity)
+        {
+            _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));
+            _facts.Add($"{report}/activity.last", Text(activity.LastEventAt));
+            _facts.Add($"{report}/activity.active", Text(activity.ActiveVisitors));
+        }
+    }
+
     private void AddRows(string list, IReadOnlyList<ListRow> rows)
     {
         foreach (var row in rows)
         {
             _facts.Add($"{list}[{(row.Country is null ? row.Value : $"{row.Value}, {row.Country}")}]", Text(row.Visitors));
+        }
+    }
+
+    private void AddNumbers(string table, IReadOnlyList<BreakdownRow> rows)
+    {
+        foreach (var row in rows)
+        {
+            AddNumbers($"{table}[{string.Join(", ", row.Key.Country is { } country ? [.. row.Key.Values, country] : row.Key.Values)}]", row.Numbers);
         }
     }
 

@@ -1,0 +1,22 @@
+@page "/w/{Slug}/{SiteId:guid}/breakdown"
+@attribute [Authorize]
+@inherits ReportPage<BreakdownData>
+@inject BreakdownLoader Loader
+
+<PageTitle>@(Context is { } named ? $"{Text["Breakdown"]}, {named.Site.Name}" : Text["Breakdown"])</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    var fields = BreakdownFields.Of(address);
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Breakdown" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" ExportHref="@((address with { Path = Paths.ExportBreakdown(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
+        <section class="breakdown" aria-labelledby="breakdown-title">
+            <h2 id="breakdown-title">@Text["QuestionBreakdown"]</h2>
+            <FieldPicker Address="address" Fields="fields" />
+            <BreakdownTable Data="State!.Data!" KeepsEmpty="true" Caption="@Text["Breakdown"]" Address="address" Context="context" />
+        </section>
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<BreakdownData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        Loader.LoadAsync(request, new(request.Address, BreakdownFields.Of(request.Address), keepsEmpty: true), cancellationToken);
+}

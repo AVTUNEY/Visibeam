@@ -1,0 +1,44 @@
+@page "/w/{Slug}/{SiteId:guid}/lists/{Kind}"
+@attribute [Authorize]
+@inherits ReportPage<BreakdownData>
+@using Visibeam.Web.Features.Breakdown
+@inject BreakdownLoader Loader
+
+<PageTitle>@(Context is { } named && Current is { } shown ? $"{Text[shown.ToString()]}, {named.Site.Name}" : Text["Overview"])</PageTitle>
+@if (Context is { } context && Address is { } address && Current is { } kind)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Overview" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" ExportHref="@((address with { Path = Paths.ExportList(Slug, SiteId, kind) }).Url)" OnAudiencesChanged="ReloadContextAsync">
+        <section class="list" aria-labelledby="list-title">
+            <div class="head">
+                <h2 id="list-title">@Text[kind.ToString()]</h2>
+                <VbMenu Id="list-menu" Label="@Text["List"]" Plain="true" Items="@Kinds(address, kind)"><Opener>@Text["AnotherList"]</Opener></VbMenu>
+                <a class="back" href="@address.On(Paths.Overview(Slug, SiteId)).Url"><VbIcon Name="IconName.Left" Size="14" /> @Text["BackToOverview"]</a>
+            </div>
+            <BreakdownTable Data="State!.Data!" Caption="@Text[kind.ToString()]" Address="address" Context="context" />
+        </section>
+    </SiteFrame>
+}
+
+@code {
+    [Parameter]
+    public required string Kind { get; set; }
+
+    private ListKind? Current => Enum.GetValues<ListKind>().Where(kind => Paths.Code(kind) == Kind).Select(static kind => (ListKind?)kind).FirstOrDefault();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Current is null)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        await base.OnParametersSetAsync();
+    }
+
+    protected override Task<BreakdownData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        Loader.LoadAsync(request, new(request.Address, [ListFields.Of(Current!.Value)], keepsEmpty: false), cancellationToken);
+
+    private IReadOnlyList<MenuItem> Kinds(ReportAddress address, ListKind current) =>
+        [.. Enum.GetValues<ListKind>().Select(kind => new MenuItem(Text[kind.ToString()], address.On(Paths.List(Slug, SiteId, kind)).Url, kind == current))];
+}

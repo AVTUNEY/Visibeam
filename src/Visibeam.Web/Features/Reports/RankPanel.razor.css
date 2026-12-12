@@ -3,3 +3,9 @@
 h3 { padding: var(--s1) 0; border-bottom: 1px solid transparent; }
 
 .failed { display: flex; gap: var(--s2); align-items: center; color: var(--alarm); font-size: var(--size-2); }
+
+.all { justify-self: start; display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); font-size: var(--size-2); }
+
+@media (pointer: coarse) {
+  .all { min-height: 44px; }
+}

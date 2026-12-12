@@ -1,0 +1,39 @@
+.scroll { position: relative; overflow-x: auto; }
+
+.data { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+th, td { padding: 8px var(--s4) 7px 0; font-weight: 400; text-align: left; white-space: nowrap; }
+
+th:first-child { position: sticky; left: 0; z-index: 1; background: var(--ground); }
+
+thead th { padding-bottom: var(--s1); color: var(--ink-3); font-size: var(--size-1); border-bottom: 1px solid var(--rule); }
+
+thead a { display: inline-flex; align-items: center; gap: 2px; min-height: 24px; text-decoration: none; }
+
+thead a:hover, thead [aria-sort] { color: var(--ink); }
+
+thead [aria-sort] a { text-decoration: underline; text-decoration-color: var(--beam); text-decoration-thickness: 2px; }
+
+.number { width: 1%; min-width: 7.5em; padding: 8px 0 7px var(--s5); text-align: right; }
+
+tbody tr { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
+
+tbody tr:hover { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 2px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
+
+tbody th:first-child { background: none; }
+
+.none { padding: var(--s4) 0; color: var(--ink-3); font-size: var(--size-2); }
+
+@media (width < 720px) {
+  tbody th:first-child { background: linear-gradient(90deg, var(--ground) 94%, transparent) 0 0 / 100% calc(100% - 2px) no-repeat; }
+}
+
+@media (forced-colors: active) {
+  tbody tr { border-bottom: 1px solid CanvasText; }
+}
+
+@media (pointer: coarse) {
+  tbody th, tbody td { padding-block: 12px 11px; }
+
+  thead a { min-height: 44px; }
+}

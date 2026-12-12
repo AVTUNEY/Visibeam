@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/compare"
+@attribute [Authorize]
+@inherits ReportPage<CompareData>
+@inject CompareLoader Loader
+
+<PageTitle>@(Context is { } named ? $"{Text["Compare"]}, {named.Site.Name}" : Text["Compare"])</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Compare" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" ExportHref="@(State?.ComparedRange is null ? null : (address with { Path = Paths.ExportComparison(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
+        <CompareView Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<CompareData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

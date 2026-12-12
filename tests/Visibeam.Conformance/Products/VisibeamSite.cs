@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Visibeam.Analytics.Activity;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
@@ -55,6 +56,8 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
 
         return new()
         {
+            FullLists = await ReadFullListsAsync(session, scope, request, cancellationToken),
+            Breakdown = request.Breakdown.Count == 0 ? [] : await BreakdownAsync(session, scope, request.Breakdown, keepsEmpty: true, cancellationToken),
             Headline = request.WantsHeadline ? await HeadlineQuery.RunAsync(session, scope, cancellationToken) : null,
             Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone)) is { } compared
                 ? await HeadlineQuery.RunAsync(session, scope with { Range = compared }, cancellationToken)
@@ -72,6 +75,27 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
                 : null,
         };
+    }
+
+    private static async Task<Dictionary<ListKind, IReadOnlyList<BreakdownRow>>> ReadFullListsAsync(
+        TenantSession session, ReportScope scope, ReportRequest request, CancellationToken cancellationToken)
+    {
+        var lists = new Dictionary<ListKind, IReadOnlyList<BreakdownRow>>();
+        foreach (var kind in request.FullLists)
+        {
+            lists[kind] = await BreakdownAsync(session, scope, [ListFields.Of(kind)], keepsEmpty: false, cancellationToken);
+        }
+
+        return lists;
+    }
+
+    private static async Task<IReadOnlyList<BreakdownRow>> BreakdownAsync(
+        TenantSession session, ReportScope scope, IReadOnlyList<FilterField> fields, bool keepsEmpty, CancellationToken cancellationToken)
+    {
+        var result = await BreakdownQuery.RunAsync(session, scope, new(new(fields) { KeepsEmpty = keepsEmpty }), cancellationToken);
+        return fields is [FilterField.Channel]
+            ? [.. result.Rows.Select(static row => row with { Key = new([$"{Enum.Parse<Channel>(row.Key.Values[0])}"], null) })]
+            : result.Rows;
     }
 
     private static FilterSet Filters(ReportRequest request)

@@ -37,7 +37,7 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
         var choices = new OverviewChoices(request.Address);
         ListKind[] kinds =
         [
-            ListKind.Channels, ListKind.Referrers, ListKind.Pages, choices.Pages, ListKind.Countries, choices.Places, ListKind.Devices, choices.Devices,
+            ListKind.Channels, choices.Referrers, ListKind.Pages, choices.Pages, ListKind.Countries, choices.Places, ListKind.Devices, choices.Devices,
         ];
         var lists = await Task.WhenAll(kinds.Distinct().Select(async kind => (
             kind,

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Visibeam.Analytics.Activity;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Lists;
 using Visibeam.Conformance.Scenarios;
 
@@ -58,6 +59,10 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         var sessions = reports.Sessions(GetAsync);
         return new()
         {
+            FullLists = await ReadFullListsAsync(request, query, cancellationToken),
+            Breakdown = request.Breakdown.Count == 0
+                ? []
+                : reports.Breakdown(request.Breakdown, await GetAsync($"breakdown?{query}&{reports.Fields(request.Breakdown)}", cancellationToken)),
             Headline = request.WantsHeadline ? ReferenceReports.Headline(stats) : null,
             Comparison = request is { WantsHeadline: true, Compare: not Domain.Reporting.ComparisonKind.None } ? ReferenceReports.Headline(stats.GetProperty("comparison")) : null,
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
@@ -71,6 +76,18 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
                 ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
                 : null,
         };
+    }
+
+    private async Task<Dictionary<ListKind, IReadOnlyList<BreakdownRow>>> ReadFullListsAsync(
+        ReportRequest request, string query, CancellationToken cancellationToken)
+    {
+        var lists = new Dictionary<ListKind, IReadOnlyList<BreakdownRow>>();
+        foreach (var kind in request.FullLists)
+        {
+            lists[kind] = reports.FullRows(kind, await GetAsync($"metrics/expanded?{query}&{reports.Type(kind)}", cancellationToken));
+        }
+
+        return lists;
     }
 
     private async Task<SiteActivity> ReadActivityAsync(CancellationToken cancellationToken)

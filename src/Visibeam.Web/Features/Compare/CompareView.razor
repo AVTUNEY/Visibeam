@@ -1,0 +1,91 @@
+@using Visibeam.Web.Features.Breakdown
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (State.ComparedRange is not { } compared)
+{
+    <VbNotice Title="@Text["NothingToCompare"]">
+        <p>@Text[Address.Comparison == ComparisonKind.None ? "ChooseComparison" : "ChooseShorterPeriod"]</p>
+        <p class="choices">
+            @if (Address.Comparison == ComparisonKind.None)
+            {
+                <VbButton Href="@((Address with { Comparison = ComparisonKind.PreviousPeriod }).Url)">@Text["ComparePreviousPeriod"]</VbButton>
+                <VbButton Href="@((Address with { Comparison = ComparisonKind.YearBefore }).Url)">@Text["CompareYearBefore"]</VbButton>
+            }
+            else
+            {
+                <VbButton Href="@((Address with { Range = RangeSelection.Default }).Url)">@Text["RangeLast30Days"]</VbButton>
+            }
+        </p>
+    </VbNotice>
+}
+else
+{
+    <p class="periods">
+        <span class="now">@Format.Span(State.Range)</span>
+        <span class="then">@Text["ComparedTo", Format.Span(compared)]</span>
+    </p>
+    <HeadlineReadouts Now="Data.Now" Before="Data.Before" IsCompared="true" ShowsBefore="true" Metric="Data.Metric" Address="Address" Format="Format" />
+    @if (_chart is { } chart)
+    {
+        <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+    }
+    else if (Data.Series is null)
+    {
+        <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+    }
+    <section class="changes" aria-labelledby="changes-title">
+        <h2 id="changes-title">@Text["QuestionChanges", Text[Data.Metric.ToString()]]</h2>
+        <div class="tools">
+            <div class="field"><VbSelect Id="compare-by" Label="@Text["CompareBy"]" Value="@Data.Field.ToString()" Options="Fields" ValueChanged="@(value => Navigation.NavigateTo(_choices.Choose(Enum.Parse<FilterField>(value)).Url))" /></div>
+            <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" SubmitText="@Text["Search"]" OnSearch="@(text => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url))" />
+            @if (Data.Changes is { } sized)
+            {
+                <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="TableChoices.RowsPerPage" Total="sized.Size" Format="Format" />
+            }
+        </div>
+        @if (Data.Changes is not null)
+        {
+            <VbDataTable Columns="_rows.Columns" Rows="_rows.Rows()" Caption="@Text["QuestionChanges", Text[Data.Metric.ToString()]]" EmptyText="@Text[_choices.Table.Search.Length > 0 ? "NoMatch" : "NothingInPeriod"]" />
+        }
+        else
+        {
+            <VbNotice IsProblem="true" Title="@Text["TableFailed"]"><p>@Text["TableFailedHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+        }
+    </section>
+}
+
+@code {
+    private CompareChoices _choices = null!;
+    private CompareRows _rows = null!;
+    private SeriesChartModel? _chart;
+    private CompareData? _shown;
+
+    [Parameter, EditorRequired]
+    public required CompareData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<CompareData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<SelectOption> Fields => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _rows = new(Address, Data, Format, Text);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = new SeriesCharts(Format, Address, Text, Context.Zone, State.LoadedAt, State.Range).OverRange(
+                Text[Data.Metric.ToString()], ChartValue.Of(Data.Series, Data.Metric), ChartValue.Of(Data.SeriesBefore, Data.Metric), State.Unit);
+            _shown = Data;
+        }
+    }
+}

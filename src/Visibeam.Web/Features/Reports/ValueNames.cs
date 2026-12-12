@@ -9,14 +9,16 @@ namespace Visibeam.Web.Features.Reports;
 
 public sealed class ValueNames(IStringLocalizer<Text> text)
 {
-    public string Of(ListKind kind, string value) => kind switch
-    {
-        ListKind.Channels => Channel(value),
-        ListKind.Countries => Country(value),
-        ListKind.Languages => Language(value),
-        ListKind.Devices => Device(value),
-        _ => value,
-    };
+    private static readonly FilterField[] _named = [FilterField.Country, FilterField.Language, FilterField.Device, FilterField.Channel];
+    private static readonly string[] _devices = ["desktop", "laptop", "mobile", "tablet", "tv", "console"];
+
+    public static bool Has(FilterField field) => _named.Contains(field);
+
+    public string Of(ListKind kind, string value) => Of(ListFields.Of(kind), value);
+
+    public IReadOnlyDictionary<FilterField, IReadOnlyDictionary<string, string>> For(IEnumerable<FilterField> fields) =>
+        fields.Where(Has).Distinct().ToDictionary(
+            static field => field, field => (IReadOnlyDictionary<string, string>)Codes(field).ToDictionary(static code => code, code => Of(field, code)));
 
     public string Of(FilterField field, string value) => field switch
     {
@@ -28,6 +30,14 @@ public sealed class ValueNames(IStringLocalizer<Text> text)
     };
 
     public static string Country(string code) => LocalNames.Current.Regions.GetValueOrDefault(code, code);
+
+    private static IEnumerable<string> Codes(FilterField field) => field switch
+    {
+        FilterField.Country => LocalNames.Current.Regions.Keys,
+        FilterField.Language => LocalNames.Current.Languages.Keys,
+        FilterField.Device => _devices,
+        _ => Enum.GetValues<Channel>().Where(static channel => channel != Domain.Events.Channel.Unknown).Select(static channel => $"{(short)channel}"),
+    };
 
     private static string Language(string code) => LocalNames.Current.Languages.GetValueOrDefault(code, code);
 
