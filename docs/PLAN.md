@@ -26,13 +26,14 @@ Done, with tests:
 4. Design system (`docs/design/`, gallery at `/design`), ADR-0007.
 5. First-run set-up, sign-in, site list, tracking code, and the overview in English and Georgian, both themes, 390 to 2560 px.
 6. Conformance harness (`docs/modules/Visibeam.Conformance.md`): 58 cases against the reference, no undeclared difference.
-7. `docker compose up` from a fresh clone, `scripts/dev.sh`, README.
+7. Demo data on `docker compose up`, and a load generator.
+8. `docker compose up` from a fresh clone, `scripts/dev.sh`, README.
 
 Open before M1 is accepted:
 
-1. Branch `m1/load`: demo and bulk data seeder, load generator, measurements, and query improvements if targets are missed.
-2. Demo data in `docker compose up`, once the seeder is merged.
-3. `independent-review` of the whole milestone in a fresh session.
+1. `independent-review` of the whole milestone in a fresh session.
+
+The speed targets are not met or not measured; see `docs/performance.md`. They are part of M8.
 
 First in M2: one complex report (breakdown) on the same design system, then rename, delete and reset for sites.
 

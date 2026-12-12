@@ -75,6 +75,15 @@ internal static class MagazineSite
             yield return new(random.Chance(0.3) ? _sections.Pick(random) : Article(visit));
         }
 
+        foreach (var step in Respond(visit, article))
+        {
+            yield return step;
+        }
+    }
+
+    private static IEnumerable<DemoStep> Respond(DemoVisit visit, DemoPage article)
+    {
+        var random = visit.Random;
         if (random.Chance(0.05))
         {
             yield return new(article, "share", new Dictionary<string, object> { ["network"] = random.Chance(0.6) ? "copy link" : "messages" });

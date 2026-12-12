@@ -16,33 +16,36 @@ internal sealed class OverviewLoad(TenantSessions sessions, WorkspaceAccess acce
         await using var benchmark = new BenchmarkAccess(owner, web);
         var now = settings.Until ?? TimeProvider.System.GetUtcNow();
         var site = settings.SiteIds.Count > 0 ? settings.SiteIds[0] : await LargestSiteAsync(owner, cancellationToken);
-        ReportFilter[] filters = settings.Path is null ? [] : [new(FilterField.Path, FilterOperator.Is, [settings.Path])];
+        ReportFilter[] filters = settings.FilterPage is null ? [] : [new(FilterField.Path, FilterOperator.Is, [settings.FilterPage])];
         var scope = new ReportScope(site, new(now.AddDays(-settings.Days), now), settings.Zone, filters);
-        var queries = OverviewPage.Queries(scope, now).Where(query => query.Name.Contains(settings.Only ?? "", StringComparison.OrdinalIgnoreCase)).ToArray();
+        var queries = OverviewPage.Queries(scope, now);
         var load = new OverviewLoad(new(web), await benchmark.OpenAsync(site, cancellationToken), settings.Runs, TimeProvider.System);
         await Console.Out.WriteLineAsync($"Site {site}, {scope.Range.From:u} to {scope.Range.Until:u}, {settings.Zone}, {filters.Length} filters, {settings.Runs} runs\n");
         await Console.Out.WriteLineAsync("| Query | p50 ms | p95 ms | Highest ms |\n|---|---|---|---|");
-        foreach (var query in queries)
+        var activity = OverviewPage.Activity(scope, now);
+        (string Name, ReportQuery First, ReportQuery[] Others)[] measurements =
+        [
+            (activity.Name, activity, []),
+            .. queries.Select(static query => (query.Name, query, Array.Empty<ReportQuery>())),
+            ("Overview as opened", activity, [.. queries.Where(static query => query.IsShownFirst)]),
+            ("Overview with every list", activity, [.. queries]),
+        ];
+        foreach (var (name, first, others) in measurements.Where(item => item.Name.Contains(settings.Only ?? "", StringComparison.OrdinalIgnoreCase)))
         {
-            await load.MeasureAsync(query.Name, [query], cancellationToken);
-        }
-
-        if (settings.Only is null)
-        {
-            await load.MeasureAsync("Page, first view", [.. queries.Where(static query => query.IsOnFirstView)], cancellationToken);
-            await load.MeasureAsync("Page, every list", queries, cancellationToken);
+            await load.MeasureAsync(name, first, others, cancellationToken);
         }
 
         return 0;
     }
 
-    private async Task MeasureAsync(string name, ReportQuery[] queries, CancellationToken cancellationToken)
+    private async Task MeasureAsync(string name, ReportQuery first, ReportQuery[] others, CancellationToken cancellationToken)
     {
         var latencies = new Latencies();
         for (var run = -WarmUpRuns; run < runs; run++)
         {
             var startedAt = clock.GetTimestamp();
-            await Task.WhenAll(queries.Select(query => RunAsync(query, cancellationToken)));
+            await RunAsync(first, cancellationToken);
+            await Task.WhenAll(others.Select(query => RunAsync(query, cancellationToken)));
             if (run >= 0)
             {
                 latencies.Add(clock.GetElapsedTime(startedAt));
@@ -50,7 +53,7 @@ internal sealed class OverviewLoad(TenantSessions sessions, WorkspaceAccess acce
         }
 
         var summary = latencies.Summarise();
-        await Console.Out.WriteLineAsync($"| {name} ({queries.Length}) | {summary.P50:F0} | {summary.P95:F0} | {summary.Highest:F0} |");
+        await Console.Out.WriteLineAsync($"| {name} ({others.Length + 1}) | {summary.P50:F0} | {summary.P95:F0} | {summary.Highest:F0} |");
     }
 
     private async Task RunAsync(ReportQuery query, CancellationToken cancellationToken)

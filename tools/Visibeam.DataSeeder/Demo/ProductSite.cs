@@ -151,7 +151,7 @@ internal static class ProductSite
                 ["revenue"] = price,
                 ["currency"] = visit.Visitor.Place.Currency == "USD" ? "USD" : "EUR",
                 ["plan"] = plan,
-                ["renews_at"] = visit.Day.AddMonths(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                ["renews_at"] = visit.Day.AddMonths(1).ToString("yyyy-MM-dd'T00:00:00Z'", CultureInfo.InvariantCulture),
             });
         }
     }

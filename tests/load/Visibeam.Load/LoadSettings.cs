@@ -18,7 +18,7 @@ internal sealed class LoadSettings
         ["--until"] = nameof(Until),
         ["--zone"] = nameof(Zone),
         ["--runs"] = nameof(Runs),
-        ["--path"] = nameof(Path),
+        ["--page"] = nameof(FilterPage),
         ["--only"] = nameof(Only),
     };
 
@@ -42,7 +42,7 @@ internal sealed class LoadSettings
 
     public int Runs { get; set; } = 30;
 
-    public string? Path { get; set; }
+    public string? FilterPage { get; set; }
 
     public string? Only { get; set; }
 
