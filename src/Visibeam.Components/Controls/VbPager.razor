@@ -1,0 +1,31 @@
+<nav class="pager" aria-label="@Label">
+    <span aria-live="polite">@Text</span>
+    @if (PreviousHref is not null)
+    {
+        <a href="@PreviousHref" rel="prev"><VbIcon Name="IconName.Left" Size="14" /> @PreviousText</a>
+    }
+    @if (NextHref is not null)
+    {
+        <a href="@NextHref" rel="next">@NextText <VbIcon Name="IconName.Right" Size="14" /></a>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Text { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string PreviousText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string NextText { get; set; }
+
+    [Parameter]
+    public string? PreviousHref { get; set; }
+
+    [Parameter]
+    public string? NextHref { get; set; }
+}

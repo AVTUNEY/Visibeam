@@ -1,0 +1,13 @@
+.search { display: flex; align-items: center; gap: var(--s2); flex: 0 1 280px; min-width: 180px; border-bottom: 1px solid var(--rule-2); color: var(--ink-3); }
+
+.search:focus-within { border-bottom-color: var(--beam); box-shadow: 0 1px 0 var(--beam); }
+
+input { width: 100%; min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font-size: var(--size-2); }
+
+input:focus-visible { outline: none; }
+
+input::placeholder { color: var(--ink-3); }
+
+@media (pointer: coarse) {
+  input { min-height: 44px; }
+}

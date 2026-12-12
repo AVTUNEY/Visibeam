@@ -1,42 +1,14 @@
 @inject IStringLocalizer<Text> Text
 
-@if (Data.Headline is { } headline)
-{
-    <div class="readouts">
-        @foreach (var figure in Figures(headline))
-        {
-            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@(figure.Difference ?? Format.Change(figure.Change))" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@(Address.Choose(OverviewChoices.MetricKey, figure.Metric, OverviewChoices.Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
-        }
-    </div>
-}
-else
-{
-    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
-}
-@if (_chart is { } chart)
-{
-    <div class="evidence">
-        <VbSeriesChart Model="chart" Description="@Text["ChartOver", chart.Name, Format.Span(State.Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
-        <ul class="key">
-            <li class="now">@chart.Name, @Format.Span(State.Range)</li>
-            @if (State.ComparedRange is { } compared && chart.HasComparison)
-            {
-                <li class="then">@chart.ComparisonName, @Format.Span(compared)</li>
-            }
-            @if (chart.PartialFrom >= 0)
-            {
-                <li class="open">@Text["StillRunning"]</li>
-            }
-        </ul>
-    </div>
-}
+<HeadlineReadouts Now="Data.Headline" Before="Data.HeadlineBefore" IsCompared="@(State.ComparedRange is not null)" Metric="_choices.Metric" Address="Address" Format="Format" />
+<SeriesEvidence Series="Data.Series" Before="Data.SeriesBefore" Address="Address" Context="Context" Metric="_choices.Metric" LoadedAt="State.LoadedAt" Range="State.Range" ComparedRange="State.ComparedRange" Unit="State.Unit" />
 <Question Id="sources" Title="@Text["QuestionSources"]">
-    <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" />
-    <RankPanel Label="@Text["Referrers"]" ListName="@Text["Referrers"]" Rows="_presenter.Rows(ListKind.Referrers)" />
+    <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" AllHref="@All(ListKind.Channels)" />
+    <RankPanel Label="@Text["Referrers"]" ListName="@Text[_choices.Referrers.ToString()]" Rows="_presenter.Rows(_choices.Referrers)" AllHref="@All(_choices.Referrers)" Choices="@Choices(OverviewChoices.ReferrersKey, OverviewChoices.ReferrerLists, _choices.Referrers)" />
 </Question>
 <Question Id="pages" Title="@Text["QuestionPages"]">
-    <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="_presenter.Rows(ListKind.Pages)" />
-    <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[_choices.Pages.ToString()]" Rows="_presenter.Rows(_choices.Pages)" Choices="@Choices(OverviewChoices.PagesKey, OverviewChoices.PageLists, _choices.Pages)" />
+    <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="_presenter.Rows(ListKind.Pages)" AllHref="@All(ListKind.Pages)" />
+    <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[_choices.Pages.ToString()]" Rows="_presenter.Rows(_choices.Pages)" AllHref="@All(_choices.Pages)" Choices="@Choices(OverviewChoices.PagesKey, OverviewChoices.PageLists, _choices.Pages)" />
 </Question>
 <Question Id="places" Title="@Text["QuestionPeople"]">
     @if (_places is { } places)
@@ -47,17 +19,16 @@ else
     {
         <div></div>
     }
-    <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[_choices.Places.ToString()]" Rows="_presenter.Rows(_choices.Places)" Choices="@Choices(OverviewChoices.PlacesKey, OverviewChoices.PlaceLists, _choices.Places)" />
+    <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[_choices.Places.ToString()]" Rows="_presenter.Rows(_choices.Places)" AllHref="@All(_choices.Places)" Choices="@Choices(OverviewChoices.PlacesKey, OverviewChoices.PlaceLists, _choices.Places)" />
 </Question>
 <Question Id="devices" Title="@Text["QuestionDevices"]">
-    <RankPanel Label="@Text["Devices"]" ListName="@Text["Devices"]" Rows="_presenter.Rows(ListKind.Devices)" />
-    <RankPanel Label="@Text["QuestionDevices"]" ListName="@Text[_choices.Devices.ToString()]" Rows="_presenter.Rows(_choices.Devices)" Choices="@Choices(OverviewChoices.DevicesKey, OverviewChoices.DeviceLists, _choices.Devices)" />
+    <RankPanel Label="@Text["Devices"]" ListName="@Text["Devices"]" Rows="_presenter.Rows(ListKind.Devices)" AllHref="@All(ListKind.Devices)" />
+    <RankPanel Label="@Text["QuestionDevices"]" ListName="@Text[_choices.Devices.ToString()]" Rows="_presenter.Rows(_choices.Devices)" AllHref="@All(_choices.Devices)" Choices="@Choices(OverviewChoices.DevicesKey, OverviewChoices.DeviceLists, _choices.Devices)" />
 </Question>
 
 @code {
     private OverviewPresenter _presenter = null!;
     private OverviewChoices _choices = null!;
-    private SeriesChartModel? _chart;
     private IReadOnlyList<WorldPlace>? _places;
     private OverviewData? _shown;
 
@@ -78,32 +49,15 @@ else
     protected override void OnParametersSet()
     {
         _choices = new(Address);
-        _presenter = new(Data, State, Address, Format, new(Text), Text, Context.Zone);
+        _presenter = new(Data, Address, Format, new(Text));
         if (!ReferenceEquals(_shown, Data))
         {
-            _chart = _presenter.Chart();
             _places = _presenter.Places();
             _shown = Data;
         }
     }
 
-    private IEnumerable<OverviewFigure> Figures(HeadlineResult now)
-    {
-        var before = Data.HeadlineBefore;
-        yield return Figure("Visitors", now.Visitors, before?.Visitors, Count, HeadlineMetric.Visitors, _choices.Metric == HeadlineMetric.Visitors);
-        yield return Figure("Views", now.Views, before?.Views, Count, HeadlineMetric.Views, _choices.Metric == HeadlineMetric.Views);
-        yield return Figure("Visits", now.Visits, before?.Visits, Count);
-        yield return Figure("BounceRate", now.BounceRate, before?.BounceRate, value => Format.Percent(value)) with { Difference = Format.Points(now.BounceRate - before?.BounceRate) };
-        yield return Figure("VisitDuration", now.AverageVisitSeconds, before?.AverageVisitSeconds, Format.Duration);
-    }
-
-    private OverviewFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false) =>
-        new(Text[name], format(now), OverviewPresenter.Change(now, before), Before(before, format), metric ?? _choices.Metric, isCurrent);
-
-    private string? Before(double? before, Func<double?, string> format) =>
-        State.ComparedRange is null ? null : (before is null or 0 ? Text["NoComparison"] : Text["ChangeFrom", format(before)]).Value;
-
-    private string Count(double? value) => Format.Compact((long)(value ?? 0));
+    private string All(ListKind kind) => Address.On(Paths.List(Context.Access.Slug, Context.Site.Id, kind)).Url;
 
     private IReadOnlyList<MenuItem> Choices(string key, IReadOnlyList<ListKind> kinds, ListKind current) =>
         [.. kinds.Select(kind => new MenuItem(Text[kind.ToString()], Address.Choose(key, kind, kinds).Url, kind == current))];

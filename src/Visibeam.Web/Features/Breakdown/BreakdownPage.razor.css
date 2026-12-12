@@ -1,0 +1,1 @@
+.breakdown { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s5) 0 var(--s7); border-top: 1px solid var(--ink); }

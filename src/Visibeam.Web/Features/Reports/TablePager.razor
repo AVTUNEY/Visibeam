@@ -1,0 +1,21 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Size > 0)
+{
+    <VbPager Label="@Text["Paging"]" Text="@Shown" PreviousText="@Text["PreviousPage"]" NextText="@Text["NextPage"]" PreviousHref="@(Choices.Page > 1 ? Choices.OnPage(Math.Min(Choices.Page - 1, Pages)).Url : null)" NextHref="@(Choices.Page < Pages ? Choices.OnPage(Choices.Page + 1).Url : null)" />
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required TableChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public long Size { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private int Pages => (int)((Size + TableChoices.RowsPerPage - 1) / TableChoices.RowsPerPage);
+
+    private string Shown => Text["RowsShown", Format.Number(Math.Min(Choices.Offset + 1, Size)), Format.Number(Math.Min(Choices.Offset + TableChoices.RowsPerPage, Size)), Format.Number(Size)];
+}

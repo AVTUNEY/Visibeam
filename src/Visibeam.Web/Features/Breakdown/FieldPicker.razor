@@ -1,0 +1,44 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+<div class="picker" role="group" aria-label="@Text["BreakdownBy"]">
+    @for (var index = 0; index < Math.Min(Fields.Count + 1, BreakdownFields.Most); index++)
+    {
+        var position = index;
+        <VbSelect @key="position" Id="@($"by-{position}")" Label="@Text[position == 0 ? "BreakdownBy" : "BreakdownThen"]" Value="@Chosen(position)" Options="@Options(position)" ValueChanged="@(value => Change(position, value))" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<FilterField> Fields { get; set; }
+
+    private string Chosen(int position) => position < Fields.Count ? BreakdownFields.Code(Fields[position]) : "";
+
+    private IReadOnlyList<SelectOption> Options(int position) =>
+    [
+        .. position == 0 && Fields.Count == 1 ? Array.Empty<SelectOption>() : [new("", Text[position < Fields.Count ? "BreakdownRemove" : "BreakdownAdd"])],
+        .. Enum.GetValues<FilterField>()
+            .Where(field => !Fields.Contains(field) || (position < Fields.Count && Fields[position] == field))
+            .Select(field => new SelectOption(BreakdownFields.Code(field), Text[$"Field{field}"])),
+    ];
+
+    private void Change(int position, string? value)
+    {
+        List<FilterField> fields = [.. Fields];
+        if (position < fields.Count)
+        {
+            fields.RemoveAt(position);
+        }
+
+        if (BreakdownFields.Parse(value) is { } field)
+        {
+            fields.Insert(position, field);
+        }
+
+        Navigation.NavigateTo(BreakdownFields.Choose(Address, fields).Choose("page", null).Choose("sort", null).Choose("order", null).Url);
+    }
+}

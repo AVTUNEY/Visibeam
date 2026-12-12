@@ -1,0 +1,9 @@
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); color: var(--ink-3); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+.pager a { display: inline-flex; align-items: center; gap: var(--s1); min-height: 28px; color: var(--ink-2); text-decoration: none; }
+
+.pager a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); }
+
+@media (pointer: coarse) {
+  .pager a { min-height: 44px; }
+}

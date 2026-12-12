@@ -1,0 +1,5 @@
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--beam); }
+
+@media (width >= 720px) {
+  .readouts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

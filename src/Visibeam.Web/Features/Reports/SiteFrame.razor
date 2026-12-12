@@ -12,10 +12,16 @@
                 }
             </p>
         </div>
-        @if (Range is { } range && HasPeriod)
-        {
-            <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" HasComparison="HasComparison" />
-        }
+        <div class="controls">
+            @if (ExportHref is not null && IsReady)
+            {
+                <a class="export" href="@ExportHref" download><VbIcon Name="IconName.Download" Size="14" /> @Text["DownloadCsv"]</a>
+            }
+            @if (Range is { } range && HasPeriod)
+            {
+                <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" HasComparison="HasComparison" />
+            }
+        </div>
     </div>
     @if (SiteSection.All.Count > 1)
     {
@@ -83,6 +89,9 @@
     public bool HasFilters { get; set; } = true;
 
     [Parameter]
+    public string? ExportHref { get; set; }
+
+    [Parameter]
     public EventCallback OnAudiencesChanged { get; set; }
 
     [Parameter, EditorRequired]
@@ -91,6 +100,7 @@
     private IReadOnlyList<MenuItem> Commands =>
     [
         .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
+        .. Enum.GetValues<ListKind>().Select(kind => new MenuItem(Text[kind.ToString()], Address.On(Paths.List(Context.Access.Slug, Context.Site.Id, kind)).Url, Detail: Text["List"])),
         .. Enum.GetValues<RangePreset>().Select(preset =>
             new MenuItem(Text[$"Range{preset}"], (Address with { Range = RangeSelection.Of(preset) }).Url, Detail: Text["Period"])),
     ];

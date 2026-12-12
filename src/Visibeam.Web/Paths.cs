@@ -1,3 +1,5 @@
+using Visibeam.Analytics.Lists;
+
 namespace Visibeam.Web;
 
 public static class Paths
@@ -17,6 +19,18 @@ public static class Paths
     public static string Overview(string slug, Guid siteId) => $"/w/{slug}/{siteId}";
 
     public static string Install(string slug, Guid siteId) => $"/w/{slug}/{siteId}/install";
+
+    public static string List(string slug, Guid siteId, ListKind kind) => $"/w/{slug}/{siteId}/lists/{Code(kind)}";
+
+    public static string ExportAll(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/lists.zip";
+
+    public static string ExportList(string slug, Guid siteId, ListKind kind) => $"/w/{slug}/{siteId}/export/lists/{Code(kind)}.csv";
+
+    public static string ExportBreakdown(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/breakdown.csv";
+
+    public static string ExportComparison(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/comparison.csv";
+
+    public static string Code(ListKind kind) => kind.ToString().ToLowerInvariant();
 
     public static string Local(string? target) =>
         target is ['/', ..] && target is not ['/', '/' or '\\', ..] && !target.Any(char.IsControl) ? target : Home;

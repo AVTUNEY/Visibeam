@@ -1,0 +1,62 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Now is { } now)
+{
+    <div class="readouts">
+        @foreach (var figure in Figures(now))
+        {
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@(figure.Difference ?? Format.Change(figure.Change))" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" ShowsBefore="ShowsBefore" Href="@(Address.Choose(MetricKey, figure.Metric, Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+
+@code {
+    public const string MetricKey = "show";
+
+    public static IReadOnlyList<HeadlineMetric> Metrics { get; } = [HeadlineMetric.Visitors, HeadlineMetric.Views];
+
+    [Parameter, EditorRequired]
+    public HeadlineResult? Now { get; set; }
+
+    [Parameter]
+    public HeadlineResult? Before { get; set; }
+
+    [Parameter]
+    public bool IsCompared { get; set; }
+
+    [Parameter]
+    public bool ShowsBefore { get; set; }
+
+    [Parameter, EditorRequired]
+    public HeadlineMetric Metric { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    internal static double? ChangeOf(double? now, double? before) =>
+        now is { } current && before is { } earlier && earlier != 0 ? (current - earlier) / earlier : null;
+
+    private IEnumerable<HeadlineFigure> Figures(HeadlineResult now)
+    {
+        yield return Figure("Visitors", now.Visitors, Before?.Visitors, Count, HeadlineMetric.Visitors, Metric == HeadlineMetric.Visitors);
+        yield return Figure("Views", now.Views, Before?.Views, Count, HeadlineMetric.Views, Metric == HeadlineMetric.Views);
+        yield return Figure("Visits", now.Visits, Before?.Visits, Count);
+        yield return Figure("BounceRate", now.BounceRate, Before?.BounceRate, value => Format.Percent(value)) with { Difference = Format.Points(now.BounceRate - Before?.BounceRate) };
+        yield return Figure("VisitDuration", now.AverageVisitSeconds, Before?.AverageVisitSeconds, Format.Duration);
+    }
+
+    private HeadlineFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false) =>
+        new(Text[name], format(now), ChangeOf(now, before), Describe(before, format), metric ?? Metric, isCurrent);
+
+    private string? Describe(double? before, Func<double?, string> format) =>
+        IsCompared ? (before is null or 0 ? Text["NoComparison"] : Text["ChangeFrom", format(before)]).Value : null;
+
+    private string Count(double? value) => Format.Compact((long)(value ?? 0));
+}

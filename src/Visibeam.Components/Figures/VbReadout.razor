@@ -19,10 +19,13 @@
             <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
             <span>@Change</span>
         }
-        <span class="hidden-text">@ChangeDescription</span>
-        @if (Change.Length == 0)
+        @if (Change.Length == 0 || ShowsBefore)
         {
-            <span aria-hidden="true">@ChangeDescription</span>
+            <span class="before">@ChangeDescription</span>
+        }
+        else
+        {
+            <span class="hidden-text">@ChangeDescription</span>
         }
     </span>
 </a>
@@ -42,6 +45,9 @@
 
     [Parameter]
     public string? ChangeDescription { get; set; }
+
+    [Parameter]
+    public bool ShowsBefore { get; set; }
 
     [Parameter, EditorRequired]
     public required string Href { get; set; }

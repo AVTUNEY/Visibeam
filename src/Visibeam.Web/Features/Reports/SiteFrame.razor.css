@@ -26,6 +26,14 @@
 
 .sections a[aria-current] { color: var(--ink); font-weight: 500; border-bottom-color: var(--beam); }
 
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
+
+.export { display: inline-flex; align-items: center; gap: var(--s1); min-height: 28px; color: var(--ink-2); font-size: var(--size-2); text-decoration: none; }
+
+.export:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); }
+
 @media (pointer: coarse) {
+  .export { min-height: 44px; }
+
   .sections a { padding-block: var(--s3); }
 }

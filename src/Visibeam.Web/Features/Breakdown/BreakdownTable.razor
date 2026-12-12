@@ -1,0 +1,43 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Data.Result is { } result)
+{
+    <div class="tools">
+        <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" ValueChanged="Search" />
+        <TablePager Choices="_choices.Table" Size="result.Size" Format="Context.Format" />
+    </div>
+    <VbDataTable Columns="_rows.Columns" Rows="_rows.Rows(Data)" Caption="@Caption" EmptyText="@Text[_choices.Table.Search.Length > 0 ? "NoMatch" : "NothingInPeriod"]" />
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["TableFailed"]"><p>@Text["TableFailedHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+
+@code {
+    private BreakdownChoices _choices = null!;
+    private BreakdownRows _rows = null!;
+
+    [Parameter, EditorRequired]
+    public required BreakdownData Data { get; set; }
+
+    [Parameter]
+    public bool KeepsEmpty { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address, Data.Fields, KeepsEmpty);
+        _rows = new(Address.Choose("page", null), Data.Fields, _choices, Context.Format, Text);
+    }
+
+    private void Search(string text) => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url, replace: true);
+}

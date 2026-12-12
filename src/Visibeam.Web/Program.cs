@@ -8,6 +8,9 @@ using OpenTelemetry.Trace;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Breakdown;
+using Visibeam.Web.Features.Compare;
+using Visibeam.Web.Features.Export;
 using Visibeam.Web.Features.Overview;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Shell;
@@ -32,6 +35,10 @@ services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
 services.AddScoped<OverviewLoader>();
+services.AddScoped<BreakdownLoader>();
+services.AddScoped<CompareLoader>();
+services.AddScoped<ExportAccess>();
+services.AddScoped<ExportTables>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {
@@ -65,5 +72,6 @@ app.MapStaticAssets();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static _ => false });
 app.MapHealthChecks("/health/ready");
 app.MapAccountActions();
+app.MapExports();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 await app.RunAsync();

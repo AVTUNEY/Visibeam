@@ -1,0 +1,42 @@
+Breakdown|Breakdown|ჭრილი
+Compare|Compare|შედარება
+List|List|სია
+Hostnames|Hostnames|ჰოსტები
+Tags|Tags|ტეგები
+Queries|Query strings|მისამართის პარამეტრები
+ReferrerBrands|Referrer brands|წყარო ბრენდები
+FieldReferrerBrand|Referrer brand|წყარო ბრენდი
+ShowAll|Show all|ყველას ჩვენება
+ShowAllOf|Show all: {0}|ყველას ჩვენება: {0}
+AnotherList|Another list|სხვა სია
+BackToOverview|Back to overview|მიმოხილვაზე დაბრუნება
+DownloadCsv|Download CSV|CSV-ის ჩამოტვირთვა
+SearchRows|Search this table|ძებნა ამ ცხრილში
+Paging|Pages of the table|ცხრილის გვერდები
+PreviousPage|Previous|წინა
+NextPage|Next|შემდეგი
+RowsShown|{0} to {1} of {2}|{0}-დან {1}-მდე, სულ {2}
+NotSet|not set|არ არის
+TableFailed|The table did not load|ცხრილი ვერ ჩაიტვირთა
+TableFailedHelp|A shorter period or fewer fields may help.|შეიძლება უფრო მოკლე პერიოდმა ან ნაკლებმა ველმა უშველოს.
+QuestionBreakdown|Which combinations bring visitors?|რომელ კომბინაციებს მოჰყავს ვიზიტორები?
+BreakdownBy|Break down by|დაყოფა
+BreakdownThen|then by|შემდეგ
+BreakdownAdd|Add a field|ველის დამატება
+BreakdownRemove|Remove this field|ამ ველის მოხსნა
+NothingToCompare|Nothing to compare with|შესადარებელი პერიოდი არ არის
+ChooseComparison|Choose which earlier period to compare with.|აირჩიეთ, რომელ წინა პერიოდს შევადაროთ.
+ChooseShorterPeriod|There is no earlier period of the same length. Choose a shorter one.|იმავე ხანგრძლივობის წინა პერიოდი არ არის. აირჩიეთ უფრო მოკლე.
+ComparedTo|compared with {0}|შედარებულია: {0}
+QuestionChanges|What changed? {0}|რა შეიცვალა? {0}
+CompareBy|Compare by|რის მიხედვით
+ThisPeriod|This period|ეს პერიოდი
+Difference|Difference|სხვაობა
+ChangeHeader|Change|ცვლილება
+OnlyNow|only now|მხოლოდ ახლა
+OnlyBefore|only before|მხოლოდ მანამდე
+Bounces|Bounces|ერთგვერდიანი ვიზიტები
+VisitSeconds|Time per visit, seconds|დრო ერთ ვიზიტზე, წამი
+CodeHeader|{0}, code|{0}, კოდი
+ColumnBefore|{0}, period before|{0}, წინა პერიოდი
+ColumnDifference|{0}, difference|{0}, სხვაობა
