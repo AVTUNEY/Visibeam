@@ -61,18 +61,18 @@ test('every list opens in full, and can be searched, sorted and paged', async ({
   await page.getByRole('link', { name: 'Show all: Pages' }).click();
   await expect(page).toHaveURL(/\/lists\/pages$/);
   await expect(page.getByRole('heading', { name: 'Pages', level: 2 })).toBeVisible();
-  await expect(page.locator('tbody tr').first()).toContainText('/kept');
+  await expect(page.locator('.data tbody tr').first()).toContainText('/kept');
   await expect(page.locator('.pager')).toContainText('1 to 50 of 62');
   await page.getByRole('link', { name: 'Next' }).click();
   await expect(page.locator('.pager')).toContainText('51 to 62 of 62');
   await expect(page).toHaveURL(/page=2/);
   await page.getByRole('link', { name: 'Page', exact: true }).click();
   await expect(page).toHaveURL(/sort=path$/);
-  await expect(page.locator('tbody tr').first()).toContainText('/article/00');
+  await expect(page.locator('.data tbody tr').first()).toContainText('/article/00');
   await page.getByRole('link', { name: 'Page', exact: true }).click();
-  await expect(page.locator('tbody tr').first()).toContainText('/new');
+  await expect(page.locator('.data tbody tr').first()).toContainText('/new');
   await search(page, 'kep');
-  await expect(page.locator('tbody tr')).toHaveCount(1);
+  await expect(page.locator('.data tbody tr')).toHaveCount(1);
   await page.getByRole('link', { name: '/kept' }).click();
   await expect(page.locator('.filters')).toContainText('/kept');
   await search(page, 'nothing like this');
@@ -93,13 +93,13 @@ test('breakdown combines up to four fields and narrows by a click', async ({ pag
   for (const [position, chosen] of ['path', 'browser', 'tag', 'device'].entries()) {
     await page.locator(`#by-${position}`).selectOption(chosen);
     await expect(page).toHaveURL(new RegExp(`by=.*${chosen}`));
-    await expect(page.locator('thead th')).toHaveCount(Math.max(2, position + 1) + 5);
+    await expect(page.locator('.data thead th')).toHaveCount(Math.max(2, position + 1) + 5);
   }
   await expect(page).toHaveURL(/by=path\.browser\.tag\.device/);
   await expect(page.getByRole('row', { name: /\/new/ })).toContainText('Firefox');
   await expect(page.getByRole('row', { name: /\/kept/ })).toContainText('not set');
   await page.getByRole('row', { name: /\/new/ }).getByRole('link', { name: 'Firefox' }).click();
-  await expect(page.locator('tbody tr')).toHaveCount(1);
+  await expect(page.locator('.data tbody tr')).toHaveCount(1);
   await page.locator('#by-3').selectOption('');
   await expect(page).toHaveURL(/by=path\.browser\.tag$/);
 });
@@ -110,9 +110,9 @@ test('compare shows both periods and values of only one of them', async ({ page 
   await expect(page.locator('.plot svg')).toBeVisible();
   await expect(page.getByRole('row', { name: /\/kept/ })).toContainText('+2');
   await search(page, 'gone');
-  await expect(page.locator('tbody tr', { hasText: '/gone' })).toContainText('only before');
+  await expect(page.locator('.data tbody tr', { hasText: '/gone' })).toContainText('only before');
   await search(page, 'new');
-  await expect(page.locator('tbody tr', { hasText: '/new' })).toContainText('only now');
+  await expect(page.locator('.data tbody tr', { hasText: '/new' })).toContainText('only now');
   await page.getByLabel('Compare by').selectOption('Browser');
   await expect(page.getByRole('row', { name: /Firefox/ })).toContainText('only now');
   await page.getByRole('button', { name: /^Compare with:/ }).click();
@@ -137,9 +137,9 @@ test('downloads follow the view and disarm formulas', async ({ page }) => {
 
 test('a page full of long Georgian titles stays connected', async ({ page }) => {
   await open(page, '/compare?by=title&range=7d');
-  await expect(page.locator('.changes tbody tr')).toHaveCount(50);
+  await expect(page.locator('.data tbody tr')).toHaveCount(50);
   await search(page, 'გრძელი სათაური 07');
-  await expect(page.locator('.changes tbody tr')).toHaveCount(1);
+  await expect(page.locator('.data tbody tr')).toHaveCount(1);
 });
 
 for (const theme of ['Light', 'Dark']) {
@@ -149,7 +149,7 @@ for (const theme of ['Light', 'Dark']) {
       await page.getByRole('button', { name: 'Account' }).click();
       await page.getByRole('button', { name: theme, exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
-      await expect(page.locator('tbody tr').first()).toBeVisible();
+      await expect(page.locator('.data tbody tr').first()).toBeVisible();
       expect(await violations(page)).toEqual([]);
     }
   });
