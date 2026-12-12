@@ -30,6 +30,8 @@ public sealed class CollectionOptions
 
     public int QueueCapacity { get; set; } = 20_000;
 
+    public int ErrorsPerMinute { get; set; } = 120;
+
     public int MaxBatchSize { get; set; } = 1_000;
 
     public int Writers { get; set; } = 2;

@@ -9,6 +9,8 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
     private const string DataExceptionClass = "22";
     private const string IntegrityViolationClass = "23";
 
+    private static readonly string[] _ensurePartitions = ["select ensure_event_partitions($1)", "select ensure_monitoring_partitions($1)"];
+
     private readonly ConcurrentDictionary<DateOnly, bool> _knownMonths = new();
 
     public async Task WriteAsync(IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
@@ -45,17 +47,20 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
         await VisitTable.AssignAsync(scope, placed);
         await EventTable.WriteAsync(scope, placed);
         await PropertyTables.WriteAsync(scope, placed);
+        await VitalsTable.WriteAsync(scope, placed);
+        await ErrorTables.WriteAsync(scope, placed);
     }
 
     private async Task EnsurePartitionsAsync(NpgsqlConnection connection, IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
     {
         foreach (var month in events.Select(static item => MonthOf(item.OccurredAt)).Distinct().Where(month => !_knownMonths.ContainsKey(month)))
         {
-            await using var command = new NpgsqlCommand("select ensure_event_partitions($1)", connection)
+            foreach (var ensure in _ensurePartitions)
             {
-                Parameters = { new() { Value = month } },
-            };
-            await command.ExecuteNonQueryAsync(cancellationToken);
+                await using var command = new NpgsqlCommand(ensure, connection) { Parameters = { new() { Value = month } } };
+                await command.ExecuteNonQueryAsync(cancellationToken);
+            }
+
             _knownMonths[month] = true;
         }
     }

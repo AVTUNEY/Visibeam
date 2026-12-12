@@ -2,7 +2,7 @@ namespace Visibeam.Storage.Erasing;
 
 internal static class ErasureSteps
 {
-    public static IReadOnlyList<string> EventTables { get; } = ["event_properties", "revenue", "events"];
+    public static IReadOnlyList<string> EventTables { get; } = ["event_properties", "revenue", "events", "vitals", "error_occurrences"];
 
     private const string LockSessions =
         """
@@ -45,6 +45,26 @@ internal static class ErasureSteps
         where site_id = $1 and id = any($3) and last_seen_at >= $2
         """;
 
+    private const string LockIssues =
+        """
+        select id from error_issues where site_id = $1 and first_seen_at < $2 and id > $3
+        order by id limit $4
+        for update
+        """;
+
+    private const string DeleteEmptyIssues =
+        """
+        delete from error_issues where site_id = $1 and first_seen_at < $2 and id = any($3) and not exists (
+            select from error_occurrences where error_occurrences.site_id = $1 and error_occurrences.issue_id = error_issues.id)
+        """;
+
+    private const string StartIssuesAgain =
+        """
+        update error_issues set first_seen_at = (
+            select min(occurred_at) from error_occurrences where error_occurrences.site_id = $1 and error_occurrences.issue_id = error_issues.id)
+        where site_id = $1 and first_seen_at < $2 and id = any($3)
+        """;
+
     public static async Task<bool> EraseRowsAsync(ErasurePiece piece, string table, int rows)
     {
         var last = await piece.MomentAsync(
@@ -65,6 +85,8 @@ internal static class ErasureSteps
         await piece.ExecuteAsync(DeleteLateProperties, ids);
         await piece.ExecuteAsync(DeleteLateRevenue, ids);
         await piece.ExecuteAsync("delete from events where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
+        await piece.ExecuteAsync("delete from vitals where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
+        await piece.ExecuteAsync("delete from error_occurrences where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
         await piece.ExecuteAsync("delete from visits where site_id = $1 and session_id = any($3) and ended_at < $2", ids);
         await piece.ExecuteAsync("delete from session_properties where site_id = $1 and session_id = any($3) and updated_at < $2", ids);
         await piece.ExecuteAsync("delete from sessions where site_id = $1 and id = any($3) and last_seen_at < $2", ids);
@@ -75,6 +97,14 @@ internal static class ErasureSteps
         }
 
         return ids.Length == sessions ? ids[^1] : null;
+    }
+
+    public static async Task<Guid?> EraseIssuesAsync(ErasurePiece piece, Guid after, int rows)
+    {
+        var ids = await piece.IdsAsync(LockIssues, after, rows);
+        await piece.ExecuteAsync(DeleteEmptyIssues, ids);
+        await piece.ExecuteAsync(StartIssuesAgain, ids);
+        return ids.Length == rows ? ids[^1] : null;
     }
 
     public static async Task<Guid?> EraseReceiptsAsync(ErasurePiece piece, Guid after, int rows)

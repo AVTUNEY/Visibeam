@@ -5,8 +5,8 @@ cd "$(dirname "$0")/.."
 version="$(node -p "require('./tests/browser/package.json').devDependencies['@playwright/test']")"
 
 (cd src/Visibeam.Tracker && npm ci --silent --no-audit --no-fund && npm run -s build)
-if ! git diff --quiet -- src/Visibeam.Collector/Assets/tracker.js; then
-  echo "The built tracker differs from the committed one. Commit src/Visibeam.Collector/Assets/tracker.js."
+if ! git diff --quiet -- src/Visibeam.Collector/Assets; then
+  echo "The built tracker differs from the committed one. Commit src/Visibeam.Collector/Assets."
   [ "${ALLOW_UNCOMMITTED:-0}" = "1" ] || exit 1
 fi
 

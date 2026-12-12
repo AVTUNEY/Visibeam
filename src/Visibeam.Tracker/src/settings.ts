@@ -37,5 +37,9 @@ export const readSettings = (script: HTMLScriptElement | null): Settings & { vis
     dropHash: isOn('dropHash'),
     credentials: (read('credentials') || 'omit') as RequestCredentials,
     beforeSend,
+    vitals: isOn('vitals'),
+    errors: isOn('errors'),
+    release: read('release'),
+    environment: read('environment'),
   };
 };

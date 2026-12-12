@@ -5,7 +5,7 @@
     <ServerGarbageCollection>true</ServerGarbageCollection>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Assets/tracker.js" LogicalName="tracker.js" />
+    <EmbeddedResource Include="Assets/tracker*.js" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Npgsql.OpenTelemetry" />

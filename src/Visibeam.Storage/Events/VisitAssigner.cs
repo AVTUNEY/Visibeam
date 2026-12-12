@@ -20,10 +20,15 @@ internal sealed class VisitAssigner
         {
             visit = new(Guid.CreateVersion7(moment), session.WorkspaceId, session.SiteId, session.Id, moment, moment);
             candidates.Add(visit);
+            _touched.Add(visit);
         }
 
-        visit.Add(moment, placed.Event.Kind);
-        _touched.Add(visit);
+        if (placed.IsActivity)
+        {
+            visit.Add(moment, placed.Event.Kind);
+            _touched.Add(visit);
+        }
+
         placed.Visit = visit;
     }
 
