@@ -1,0 +1,67 @@
+# Metric definitions
+
+The single definition of every number Visibeam shows. Names in code follow these names.
+
+## Building blocks
+
+- **Range**: from and to are both included. Buckets are calendar units in the viewer's time zone, so a day can have 23 or 25 hours.
+- **Page view**: an event of kind `view`. Link clicks and pixel views count as views in the reports of their own link or pixel.
+- **Custom event**: an event of kind `custom`. It has a name.
+- **Visitor**: a distinct session. Sessions are pseudonymous and rotate with the salt period (ADR-0003).
+- **Visit**: activity of one session without a gap of more than 30 minutes (ADR-0003).
+
+## Headline numbers
+
+Computed over the events that are in the range and match the filters, grouped by visit. A visit counts only if it has at least one
+matching page view.
+
+| Metric | Definition |
+|---|---|
+| Page views | Matching page views in visits that count |
+| Visitors | Distinct sessions of visits that count |
+| Visits | Visits that count |
+| Bounces | Visits with exactly one page view and no custom event |
+| Bounce rate | Bounces divided by visits; no value when there are no visits |
+| Visit duration | Sum of whole seconds between the first and last matching event of each visit, divided by visits |
+
+Custom events extend a visit's duration and prevent a bounce.
+
+## Series
+
+- **Page views per bucket**: count of matching page views.
+- **Visitors per bucket**: distinct sessions with a matching page view in that bucket. Buckets do not add up to the total.
+
+## Lists
+
+Each row counts distinct visitors with at least one matching page view for that value. Empty values are left out.
+
+| List | Value |
+|---|---|
+| Pages | Path including the hash |
+| Entry and exit pages | Path of the first and last page view of the visit inside the range |
+| Referrers | Referring domain without `www.`; never the site's own hostname |
+| Channels | First known channel of the visit, otherwise direct. Rules below |
+| Languages | First two letters, lower case |
+| Regions, cities | Kept apart by country |
+
+## Channel rules, version 1
+
+Checked in order on the event's query string, referrer and UTM values, ignoring case. "Paid" applies if the medium starts with `p` or
+contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
+
+1. Paid ads: a click ID or paid parameter in the query string
+2. Referral: medium contains `referral`, `app` or `link`
+3. Affiliate: medium contains `affiliate`
+4. SMS: medium or source contains `sms`
+5. AI assistant: referrer is a known assistant
+6. Search, paid or organic: referrer is a search engine, or medium contains `organic`
+7. Social, paid or organic: referrer is a social network
+8. Email: referrer is a mail service, or medium contains `mail`
+9. Shopping, paid or organic: referrer is a marketplace, or medium contains `shop`
+10. Video, paid or organic: referrer is a video site, or medium contains `video`
+11. Referral: any other external referrer
+
+## Comparison
+
+The previous period has the same length and ends right before the range. While the range is still running, only the elapsed whole
+hours are compared. "Year before" moves both ends back one year.
