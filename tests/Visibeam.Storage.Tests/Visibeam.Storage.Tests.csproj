@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
+    <ProjectReference Include="../Visibeam.Testing/Visibeam.Testing.csproj" />
+  </ItemGroup>
+</Project>

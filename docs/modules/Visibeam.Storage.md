@@ -1,0 +1,18 @@
+# Visibeam.Storage
+
+**Purpose.** PostgreSQL: schema, migrations, tenant boundary, accounts, and the event writer.
+
+**Depends on.** `Visibeam.Domain`, `Visibeam.Ingestion`.
+
+| Folder | Holds |
+|---|---|
+| `Migrations` | Numbered SQL scripts, applied once in order under an advisory lock; creation of the two service roles |
+| `Tenancy` | `WorkspaceAccess`, `TenantSessions`, `TenantSession`: the only way to tenant data (ADR-0004) |
+| `Accounts` | First-run set-up, sign-in, workspaces of a person |
+| `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue in one transaction (ADR-0002, 0003) |
+| `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
+
+**Invariants.** An applied script is never edited; add a new one. A new tenant table gets a policy and grants in the same script, or
+`IsolationTests` fails. Sessions are locked in id order before visits are assigned.
+
+**Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts.

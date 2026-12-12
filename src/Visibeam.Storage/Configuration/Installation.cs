@@ -1,0 +1,10 @@
+namespace Visibeam.Storage.Configuration;
+
+public sealed class Installation
+{
+    public short Id { get; init; }
+
+    public byte[]? SetupCodeHash { get; set; }
+
+    public DateTimeOffset? CompletedAt { get; set; }
+}

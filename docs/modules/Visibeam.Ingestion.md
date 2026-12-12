@@ -1,0 +1,19 @@
+# Visibeam.Ingestion
+
+**Purpose.** Turns a request into a `CollectedEvent` and sees it safely into storage. Hot path.
+
+**Depends on.** `Visibeam.Domain`.
+
+| Folder | Holds |
+|---|---|
+| `Payloads` | The collection payload, its validation, typed properties, revenue |
+| `Enrichment` | Addresses, campaigns, channels, browser and device, bots, client address, place |
+| `Identity` | Salt period and session key (ADR-0003) |
+| `Queueing` | Bounded intake, batch writer, health and metrics (ADR-0002) |
+| `Spooling` | Events on disk while the database is away, and their replay |
+| `Sites` | In-memory list of sites, refreshed every 15 seconds |
+
+**Invariants.** `EventIntake.EnqueueAsync` completes only when the event is stored, spooled or refused. The client address lives in
+`RequestOrigin` and never reaches `CollectedEvent`, a log or the spool.
+
+**Log events.** 1001 to 1099 writing, 1101 to 1199 spool, 1201 to 1299 replay, 1301 to 1399 sites.

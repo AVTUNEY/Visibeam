@@ -74,7 +74,8 @@ Never weaken, skip or delete an assertion to make something pass.
 
 ## Git
 - Commits and branches read as written by a human engineer. Never mention AI, assistants or agents. No attribution lines.
-- Small commits in the imperative. Branches: `m2/funnels`, `fix/visit-boundary`. Never push without being asked.
+- Small commits in the imperative. Branches: `m2/funnels`, `fix/visit-boundary`.
+- Push finished, checked work to the private `origin`. Commit with the repository's configured identity. Never make it public.
 
 ## Commands
 - Everything: `scripts/check.sh`. Faster, without Docker: `scripts/check.sh --quick`
