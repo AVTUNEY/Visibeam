@@ -1,4 +1,5 @@
 using Npgsql;
+using Visibeam.Analytics.Querying;
 using Visibeam.Domain.Events;
 using Visibeam.Storage.Tenancy;
 
@@ -24,10 +25,10 @@ public static class SessionEventsQuery
         """;
 
     public static async Task<IReadOnlyList<SessionEvent>> RunAsync(
-        TenantSession session, Guid siteId, Guid sessionId, int offset, int limit, CancellationToken cancellationToken)
+        TenantSession session, Guid siteId, Guid sessionId, PageRequest page, CancellationToken cancellationToken)
     {
         await using var command = session.Command(_text);
-        foreach (var value in new object[] { siteId, sessionId, offset, limit })
+        foreach (var value in new object[] { siteId, sessionId, page.Skip, page.Size })
         {
             command.Parameters.Add(new() { Value = value });
         }

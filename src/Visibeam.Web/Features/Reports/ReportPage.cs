@@ -68,6 +68,8 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     protected abstract Task<TData> LoadAsync(ReportRequest request, CancellationToken cancellationToken);
 
+    protected virtual bool IsOutOfDate(ReportState<TData> state) => state.Range.Until > state.LoadedAt;
+
     protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
 
     protected override Task OnParametersSetAsync() => ShowAddressAsync();
@@ -139,7 +141,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
             while (!_closing.IsCancellationRequested)
             {
                 await Task.Delay(State is { IsWaiting: true } ? _waitingInterval : RefreshInterval, _closing.Token);
-                if (State is { } state && state.Range.Until > state.LoadedAt)
+                if (State is { } state && IsOutOfDate(state))
                 {
                     await RefreshAsync();
                 }

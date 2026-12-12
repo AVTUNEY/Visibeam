@@ -1,3 +1,4 @@
+using Visibeam.Analytics.Querying;
 using Visibeam.Analytics.Sessions;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
@@ -56,8 +57,8 @@ public sealed class SessionQueryTests(TestDatabase database)
     {
         var site = await FilledAsync();
 
-        var second = await site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), null, 2, 2, Token));
-        var beyond = await site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), null, 4, 2, Token));
+        var second = await site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), null, new(2, 2), Token));
+        var beyond = await site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), null, new(3, 2), Token));
 
         Assert.Equal(_buyer, Assert.Single(second.Rows).Id);
         Assert.Equal(3, second.Total);
@@ -107,8 +108,8 @@ public sealed class SessionQueryTests(TestDatabase database)
     {
         var site = await FilledAsync();
 
-        var all = await EventsAsync(site, _buyer, 0);
-        var older = await EventsAsync(site, _buyer, 1);
+        var all = await EventsAsync(site, _buyer, new(1, Many));
+        var older = await EventsAsync(site, _buyer, new(2, 1));
 
         Assert.Equal(["order", null], all.Select(static item => item.Name));
         Assert.Equal(all[0].VisitId, all[1].VisitId);
@@ -152,9 +153,9 @@ public sealed class SessionQueryTests(TestDatabase database)
         var siteId = theirs.Tenant.SiteId;
 
         Assert.Equal(new SessionTotals(0, 0, 0, 0, 0), await TotalsAsync(mine, theirs.Scope()));
-        Assert.Equal(0, (await mine.QueryAsync(session => SessionListQuery.RunAsync(session, theirs.Scope(), null, 0, Many, Token))).Total);
+        Assert.Equal(0, (await mine.QueryAsync(session => SessionListQuery.RunAsync(session, theirs.Scope(), null, new(1, Many), Token))).Total);
         Assert.Null(await mine.QueryAsync(session => SessionProfileQuery.RunAsync(session, siteId, _reader, Token)));
-        Assert.Empty(await mine.QueryAsync(session => SessionEventsQuery.RunAsync(session, siteId, _reader, 0, Many, Token)));
+        Assert.Empty(await mine.QueryAsync(session => SessionEventsQuery.RunAsync(session, siteId, _reader, new(1, Many), Token)));
         Assert.Empty(await mine.QueryAsync(session => SessionPropertiesQuery.RunAsync(session, siteId, _reader, Token)));
         Assert.Empty((await mine.QueryAsync(session => LinkedSessionsQuery.RunAsync(session, siteId, _reader, Many, Token))).Rows);
         Assert.Null(await mine.QueryAsync(session => SessionProfileQuery.RunAsync(session, mine.Tenant.SiteId, _reader, Token)));
@@ -164,10 +165,10 @@ public sealed class SessionQueryTests(TestDatabase database)
         site.QueryAsync(session => SessionTotalsQuery.RunAsync(session, scope, Token));
 
     private static Task<SessionPage> ListAsync(TestSite site, SessionSearch? search) =>
-        site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), search, 0, Many, Token));
+        site.QueryAsync(session => SessionListQuery.RunAsync(session, site.Scope(), search, new(1, Many), Token));
 
-    private static Task<IReadOnlyList<SessionEvent>> EventsAsync(TestSite site, Guid sessionId, int offset) =>
-        site.QueryAsync(session => SessionEventsQuery.RunAsync(session, site.Tenant.SiteId, sessionId, offset, Many, Token));
+    private static Task<IReadOnlyList<SessionEvent>> EventsAsync(TestSite site, Guid sessionId, PageRequest page) =>
+        site.QueryAsync(session => SessionEventsQuery.RunAsync(session, site.Tenant.SiteId, sessionId, page, Token));
 
     private async Task<TestSite> FilledAsync()
     {

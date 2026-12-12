@@ -1,0 +1,31 @@
+@page "/w/{Slug}/{SiteId:guid}/sessions/{SessionId:guid}"
+@attribute [Authorize]
+@inherits ReportPage<SessionProfileData>
+@inject SessionProfileLoader Loader
+
+<PageTitle>@Text["SessionProfile"] – @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address && !IsUnknown)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Sessions" Activity="State?.Activity" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">
+        <SessionProfileView Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    [Parameter]
+    public Guid SessionId { get; set; }
+
+    private bool IsUnknown => State is { IsWaiting: true } or { Data.IsMissing: true };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await base.OnParametersSetAsync();
+        if (IsUnknown)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    protected override Task<SessionProfileData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        Loader.LoadAsync(request, SessionId, cancellationToken);
+}

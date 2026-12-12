@@ -9,7 +9,9 @@ using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Overview;
+using Visibeam.Web.Features.Realtime;
 using Visibeam.Web.Features.Reports;
+using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Hosting;
 
@@ -32,6 +34,9 @@ services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
 services.AddScoped<OverviewLoader>();
+services.AddScoped<RealtimeLoader>();
+services.AddScoped<SessionsLoader>();
+services.AddScoped<SessionProfileLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

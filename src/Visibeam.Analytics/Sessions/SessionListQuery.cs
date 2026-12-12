@@ -10,7 +10,7 @@ public static class SessionListQuery
     private const int VisitorColumn = 7;
 
     public static async Task<SessionPage> RunAsync(
-        TenantSession session, ReportScope scope, SessionSearch? search, int offset, int limit, CancellationToken cancellationToken)
+        TenantSession session, ReportScope scope, SessionSearch? search, PageRequest page, CancellationToken cancellationToken)
     {
         var sql = ReportSql.For(scope);
         await using var command = sql.Command(
@@ -29,7 +29,7 @@ public static class SessionListQuery
             select counted.total, page.session_id, page.visits, page.views, page.customs, page.first_at, page.last_at, {VisitorSql.Columns("sessions")}
             from (select count(*) as total from found) as counted
             left join (
-                select * from found order by last_at desc, session_id offset {sql.Add(offset)} limit {sql.Add(limit)}
+                select * from found order by last_at desc, session_id offset {sql.Add(page.Skip)} limit {sql.Add(page.Size)}
             ) as page on true
             left join sessions on sessions.site_id = {sql.Site} and sessions.id = page.session_id
             order by page.last_at desc, page.session_id

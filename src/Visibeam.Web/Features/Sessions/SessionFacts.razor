@@ -1,0 +1,44 @@
+@inject IStringLocalizer<Text> Text
+
+<dl class="facts">
+    @foreach (var (label, value, mark) in Facts())
+    {
+        <div>
+            <dt>@label</dt>
+            <dd>
+                @if (mark is not null)
+                {
+                    <VbMark Value="mark" />
+                }
+                <span>@(value ?? Text["SessionUnknown"].Value)</span>
+            </dd>
+        </div>
+    }
+</dl>
+
+@code {
+    private SessionNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public required SessionProfile Profile { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    protected override void OnInitialized() => _names = new(Text);
+
+    private IEnumerable<(string Label, string? Value, Mark? Mark)> Facts()
+    {
+        var visitor = Profile.Visitor;
+        yield return (Text["FieldDistinctId"], visitor.Identity ?? Text["SessionNoIdentity"], null);
+        yield return (Text["SessionPlace"], _names.Place(visitor), SessionNames.Flag(visitor));
+        yield return (Text["FieldDevice"], _names.Device(visitor), visitor.Device is { } device ? Mark.Device(device) : null);
+        yield return (Text["FieldBrowser"], visitor.Browser, visitor.Browser is { } browser ? Mark.Browser(browser) : null);
+        yield return (Text["FieldOperatingSystem"], visitor.OperatingSystem, visitor.OperatingSystem is { } system ? Mark.OperatingSystem(system) : null);
+        yield return (Text["FieldScreen"], Profile.Screen, null);
+        yield return (Text["FieldLanguage"], _names.Language(Profile.Language), null);
+        yield return (Text["SessionFirstReferrer"], Profile.FirstReferrer ?? Text["SessionNoReferrer"], Profile.FirstReferrer is { } referrer ? Mark.Referrer(referrer) : null);
+        yield return (Text["SessionFirstSeen"], Format.Moment(Profile.FirstSeenAt, BucketUnit.Minute), null);
+        yield return (Text["SessionLastSeen"], Format.Moment(Profile.LastSeenAt, BucketUnit.Minute), null);
+    }
+}

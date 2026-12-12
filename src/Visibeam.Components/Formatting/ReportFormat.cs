@@ -74,6 +74,25 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
         };
     }
 
+    public string Time(DateTimeOffset at) => Local(at).ToString("t", culture);
+
+    public string ExactTime(DateTimeOffset at) => Local(at).ToString("T", culture);
+
+    public string Date(DateTimeOffset at) => Local(at).ToString("D", culture);
+
+    public DateOnly LocalDate(DateTimeOffset at) => DateOnly.FromDateTime(Local(at));
+
+    public string Hour(int hour) => new DateTime(1, 1, 1, hour, 0, 0).ToString(
+        culture.DateTimeFormat.ShortTimePattern.Contains('H', StringComparison.Ordinal) ? "HH:mm" : "h tt", culture);
+
+    public string Weekday(DayOfWeek day) => culture.DateTimeFormat.GetDayName(day);
+
+    public string ShortWeekday(DayOfWeek day) => culture.DateTimeFormat.GetAbbreviatedDayName(day);
+
+    public DayOfWeek FirstDayOfWeek => culture.DateTimeFormat.FirstDayOfWeek;
+
+    public string Exact(decimal value) => value.ToString("#,0.####", culture);
+
     public string Span(DateRange range)
     {
         var first = Local(range.From);

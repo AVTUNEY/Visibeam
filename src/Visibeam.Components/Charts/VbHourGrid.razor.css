@@ -1,0 +1,43 @@
+.plot { font-size: var(--size-1); font-variant-numeric: tabular-nums; }
+
+.day, .axis { display: grid; grid-template-columns: 44px repeat(24, minmax(0, 1fr)); }
+
+.name { align-self: center; color: var(--ink-3); }
+
+.hour { position: relative; height: 26px; margin: 1px; background: color-mix(in srgb, var(--beam) calc(8% + var(--fraction) * 92%), var(--ground)); }
+
+.hour[data-empty] { background: none; box-shadow: inset 0 -1px 0 var(--rule); }
+
+.hour:hover { outline: 1px solid var(--ink); z-index: 2; }
+
+.reading { display: none; position: absolute; bottom: calc(100% + var(--s1)); left: 0; width: max-content; min-width: 0; padding: var(--s1) var(--s2); border-left: 1px solid var(--beam); pointer-events: none; }
+
+.hour:hover .reading { display: block; }
+
+.hour:nth-child(n + 14) .reading { right: 0; left: auto; border-right: 1px solid var(--beam); border-left: 0; }
+
+.axis { padding-top: var(--s1); color: var(--ink-3); white-space: nowrap; }
+
+.axis span { padding-left: 1px; }
+
+details { margin-top: var(--s3); font-size: var(--size-2); }
+
+summary { width: fit-content; color: var(--ink-3); cursor: pointer; }
+
+summary:hover { color: var(--ink); }
+
+.scroll { max-height: 320px; margin-top: var(--s2); overflow: auto; }
+
+table { min-width: min(560px, 100%); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+th, td { padding: var(--s1) var(--s3) var(--s1) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: right; white-space: nowrap; }
+
+th:first-child { text-align: left; }
+
+thead th { position: sticky; top: 0; background: var(--ground); color: var(--ink-3); }
+
+abbr { text-decoration: none; }
+
+@media (forced-colors: active) {
+  .hour { forced-color-adjust: none; }
+}

@@ -1,0 +1,17 @@
+<dl>
+    @foreach (var property in Properties)
+    {
+        <div>
+            <dt>@property.Key</dt>
+            <dd>@PropertyText.Of(property, Format)</dd>
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<EventProperty> Properties { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+}

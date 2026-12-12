@@ -1,0 +1,5 @@
+.visitor { font-weight: 500; }
+
+.line, .detail { display: flex; align-items: center; gap: var(--s2); }
+
+.detail { color: var(--ink-3); }

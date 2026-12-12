@@ -1,0 +1,106 @@
+@using Visibeam.Analytics.Series
+@inject IStringLocalizer<Text> Text
+
+@if (Data.Totals is { } totals && Data.Active is { } active)
+{
+    <div class="readouts">
+        <VbReadout Label="@Text["RealtimeActive"]" Value="@Format.Compact(active.Visitors)" ChangeDescription="@Text["RealtimeFiveMinutes"]" />
+        <VbReadout Label="@Text["Visitors"]" Value="@Format.Compact(totals.Visitors)" ChangeDescription="@Text["RealtimeHalfHour"]" Href="@Choose(HeadlineMetric.Visitors)" IsCurrent="@(_metric == HeadlineMetric.Visitors)" />
+        <VbReadout Label="@Text["Views"]" Value="@Format.Compact(totals.Views)" ChangeDescription="@Text["RealtimeHalfHour"]" Href="@Choose(HeadlineMetric.Views)" IsCurrent="@(_metric == HeadlineMetric.Views)" />
+        <VbReadout Label="@Text["SessionEvents"]" Value="@Format.Compact(totals.Events)" ChangeDescription="@Text["RealtimeHalfHour"]" />
+        <VbReadout Label="@Text["Countries"]" Value="@Format.Compact(totals.Countries)" ChangeDescription="@Text["RealtimeHalfHour"]" />
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p></VbNotice>
+}
+@if (_chart is { } chart)
+{
+    <div class="evidence">
+        <VbSeriesChart Model="chart" Description="@Text["RealtimeByMinute", chart.Name]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["RealtimeMinute"]" />
+        <p class="note">@Text["RealtimeUpdated", Format.ExactTime(Data.At)]</p>
+    </div>
+}
+<Question Id="now" Title="@Text["QuestionNow"]">
+    @foreach (var kind in RealtimeLoader.Kinds)
+    {
+        <div class="steady" @key="kind"><RankPanel Label="@Text[kind.ToString()]" ListName="@Text[kind.ToString()]" Rows="Rows(kind)" /></div>
+    }
+</Question>
+<Question Id="feed" Title="@Text["QuestionFeed"]" IsWide="true">
+    @if (Data.Feed is { } feed)
+    {
+        <RealtimeFeed Events="feed" Address="Address" Context="Context" />
+    }
+    else
+    {
+        <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
+    }
+</Question>
+
+@code {
+    private const string MetricKey = "show";
+
+    private static readonly HeadlineMetric[] _metrics = [HeadlineMetric.Visitors, HeadlineMetric.Views];
+
+    private HeadlineMetric _metric;
+    private SeriesChartModel? _chart;
+    private (RealtimeData Data, HeadlineMetric Metric)? _drawn;
+
+    [Parameter, EditorRequired]
+    public required RealtimeData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnParametersSet()
+    {
+        _metric = Address.Choice(MetricKey, _metrics);
+        if (_drawn is not { } drawn || !ReferenceEquals(drawn.Data, Data) || drawn.Metric != _metric)
+        {
+            _drawn = (Data, _metric);
+            _chart = Data.Series is { Count: > 0 } series ? Chart(series) : null;
+        }
+    }
+
+    private string Choose(HeadlineMetric metric) => Address.Choose(MetricKey, metric, _metrics).Url;
+
+    private SeriesChartModel Chart(IReadOnlyList<SeriesPoint> series) => new(
+        Text[_metric.ToString()],
+        "",
+        [.. series.Select(point => new SeriesChartPoint(Format.Time(point.At), Format.Time(point.At), Value(point), Format.Number(Value(point))))],
+        [.. NiceScale.Ticks(series.Max(Value)).Select(tick => new ChartTick(tick, Format.Compact(tick)))],
+        series.Count - 1);
+
+    private long Value(SeriesPoint point) => _metric == HeadlineMetric.Views ? point.Views : point.Visitors;
+
+    private IReadOnlyList<RankItem>? Rows(ListKind kind)
+    {
+        var names = new ValueNames(Text);
+        var total = Math.Max(1, Data.Totals?.Visitors ?? 1);
+        return Data.Lists.GetValueOrDefault(kind)?.Select(row =>
+        {
+            var fraction = Math.Min(1, (double)row.Visitors / total);
+            return new RankItem(
+                names.Of(kind, row.Value),
+                Format.Number(row.Visitors),
+                Format.Percent(fraction),
+                fraction,
+                Href: Address.With(new ReportFilter(FieldOf(kind), FilterOperator.Is, [row.Value])).Url,
+                Mark: ValueMarks.Of(kind, row));
+        }).ToArray();
+    }
+
+    private static FilterField FieldOf(ListKind kind) => kind switch
+    {
+        ListKind.Pages => FilterField.Path,
+        ListKind.Referrers => FilterField.Referrer,
+        _ => FilterField.Country,
+    };
+}

@@ -1,0 +1,122 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Data.Totals is { } totals)
+{
+    <div class="readouts">
+        @foreach (var figure in Figures(totals))
+        {
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@Format.Compact(figure.Now)" Change="@Format.Change(figure.Change)" Rose="@(figure.Change >= 0)" ChangeDescription="@Before(figure.Before)" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+<Question Id="list" Title="@Text["QuestionSessions"]" IsWide="true">
+    <form class="search" role="search" @onsubmit="Search">
+        <VbField Id="find-session" Name="find" Type="search" Label="@Text["SessionFind"]" Hint="@Text["SessionFindHint"]" Value="@_typed" maxlength="100" autocomplete="off" @oninput="change => _typed = change.Value?.ToString() ?? string.Empty" />
+        <VbButton Type="submit">@Text["SessionFindAction"]</VbButton>
+        @if (_choices.Find.Length > 0)
+        {
+            <VbButton Tone="ButtonTone.Quiet" Href="@_choices.UrlOfSearch(null)">@Text["SessionFindClear"]</VbButton>
+        }
+    </form>
+    @if (Data.List is not { } list)
+    {
+        <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
+    }
+    else if (list.Rows.Count == 0)
+    {
+        <p class="none">@(_choices.Find.Length > 0 ? Text["SessionNotFound", _choices.Find] : Text["NothingInPeriod"])</p>
+    }
+    else
+    {
+        <VbTable Caption="@Text["Sessions"]">
+            <Head>
+                <th scope="col">@Text["SessionVisitor"]</th>
+                <th scope="col" class="later">@Text["FieldDevice"]</th>
+                <th scope="col" class="number later">@Text["Visits"]</th>
+                <th scope="col" class="number">@Text["Views"]</th>
+                <th scope="col" class="number later">@Text["SessionEvents"]</th>
+                <th scope="col" class="late">@Text["SessionFirstActivity"]</th>
+                <th scope="col">@Text["SessionLastActivity"]</th>
+            </Head>
+            <Body>
+                @foreach (var row in list.Rows)
+                {
+                    <tr @key="row.Id">
+                        <VisitorCells Id="row.Id" Visitor="row.Visitor" Href="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, row.Id)).Url" />
+                        <td class="number later">@Format.Number(row.Visits)</td>
+                        <td class="number">@Format.Number(row.Views)</td>
+                        <td class="number later">@Format.Number(row.Events)</td>
+                        <td class="late">@Format.Moment(row.FirstActivityAt, BucketUnit.Minute)</td>
+                        <td>@Format.Moment(row.LastActivityAt, BucketUnit.Minute)</td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+        <VbPager Label="@Text["SessionPages"]" Summary="@Summary(list)" PreviousText="@Text["SessionNewer"]" NextText="@Text["SessionOlder"]" PreviousHref="@(Data.Page > 1 ? _choices.UrlOf(Data.Page - 1) : null)" NextHref="@(Data.Page * (long)SessionsLoader.RowsPerPage < list.Total ? _choices.UrlOf(Data.Page + 1) : null)" />
+    }
+</Question>
+<Question Id="weekly" Title="@Text["QuestionWeekly"]" IsWide="true">
+    @if (Data.Weekly is { } weekly)
+    {
+        <VbHourGrid Rows="WeeklyGrid.Rows(weekly, Format)" Description="@Text["WeeklyOf", Format.Span(State.Range)]" TableLabel="@Text["ShowTable"]" HourHeader="@Text["WeeklyHour"]" />
+    }
+    else
+    {
+        <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
+    }
+</Question>
+
+@code {
+    private SessionsChoices _choices = null!;
+    private string _typed = "";
+    private string? _shown;
+
+    [Parameter, EditorRequired]
+    public required SessionsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<SessionsData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        if (_shown != _choices.Find)
+        {
+            _shown = _typed = _choices.Find;
+        }
+    }
+
+    private void Search() => Navigation.NavigateTo(_choices.UrlOfSearch(_typed));
+
+    private IEnumerable<SessionFigure> Figures(SessionTotals now)
+    {
+        var before = Data.TotalsBefore;
+        yield return new(Text["Visitors"], now.Visitors, before?.Visitors);
+        yield return new(Text["Visits"], now.Visits, before?.Visits);
+        yield return new(Text["Views"], now.Views, before?.Views);
+        yield return new(Text["SessionEvents"], now.Events, before?.Events);
+        yield return new(Text["Countries"], now.Countries, before?.Countries);
+    }
+
+    private string? Before(long? before) =>
+        State.ComparedRange is null ? null : (before is { } value and > 0 ? Text["ChangeFrom", Format.Compact(value)] : Text["NoComparison"]).Value;
+
+    private string Summary(SessionPage list)
+    {
+        var first = ((Data.Page - 1) * (long)SessionsLoader.RowsPerPage) + 1;
+        return Text["SessionPageOf", Format.Number(first), Format.Number(first + list.Rows.Count - 1), Format.Number(list.Total)];
+    }
+}

@@ -91,7 +91,7 @@
     private IReadOnlyList<MenuItem> Commands =>
     [
         .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
-        .. Enum.GetValues<RangePreset>().Select(preset =>
+        .. (HasPeriod ? Enum.GetValues<RangePreset>() : []).Select(preset =>
             new MenuItem(Text[$"Range{preset}"], (Address with { Range = RangeSelection.Of(preset) }).Url, Detail: Text["Period"])),
     ];
 }

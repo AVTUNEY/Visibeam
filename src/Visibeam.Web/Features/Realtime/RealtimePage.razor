@@ -1,0 +1,33 @@
+@page "/w/{Slug}/{SiteId:guid}/realtime"
+@attribute [Authorize]
+@inherits ReportPage<RealtimeData>
+@inject RealtimeLoader Loader
+
+<PageTitle>@Text["Realtime"] – @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Realtime" Activity="State?.Activity" IsReady="@(State?.Data is not null)" HasPeriod="false" OnAudiencesChanged="ReloadContextAsync">
+        <RealtimeView Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+    <VbVisibility Changed="ChangeVisibilityAsync" />
+}
+
+@code {
+    private bool _isVisible = true;
+
+    protected override TimeSpan RefreshInterval => TimeSpan.FromSeconds(10);
+
+    protected override bool IsOutOfDate(ReportState<RealtimeData> state) => _isVisible;
+
+    protected override Task<RealtimeData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+
+    private async Task ChangeVisibilityAsync(bool isVisible)
+    {
+        var returned = isVisible && !_isVisible;
+        _isVisible = isVisible;
+        if (returned)
+        {
+            await RefreshAsync();
+        }
+    }
+}
