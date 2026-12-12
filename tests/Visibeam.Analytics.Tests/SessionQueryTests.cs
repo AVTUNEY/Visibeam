@@ -88,6 +88,7 @@ public sealed class SessionQueryTests(TestDatabase database)
         Assert.Equal(_buyer, Assert.Single((await ListAsync(site, new("Germany", ["DE"], []))).Rows).Id);
         Assert.Equal(_buyer, Assert.Single((await ListAsync(site, new("Phone", [], ["mobile"]))).Rows).Id);
         Assert.Equal(_silent, Assert.Single((await ListAsync(site, new($"{_silent}"[..8], [], []))).Rows).Id);
+        Assert.Empty((await ListAsync(site, new($"{_silent}"[1..9], [], []))).Rows);
     }
 
     [Fact]

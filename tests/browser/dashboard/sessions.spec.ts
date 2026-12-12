@@ -152,7 +152,7 @@ for (const theme of ['Light', 'Dark']) {
       expect(await violations(page)).toEqual([]);
       for (const width of [390, 720, 1080, 2560]) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       }
     }
   });
