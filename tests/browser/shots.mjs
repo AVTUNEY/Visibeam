@@ -28,6 +28,7 @@ for (const [size, [width, height]] of Object.entries(sizes)) {
     const context = await browser.newContext({ storageState: state, viewport: { width, height }, colorScheme: theme, timezoneId: 'Asia/Tbilisi', locale: language, hasTouch: size === 'phone' });
     const page = await context.newPage();
     page.on('console', message => ['error', 'warning'].includes(message.type()) && problems.push(`${size}-${theme}: ${message.text()}`));
+    page.on('response', response => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
     page.on('pageerror', error => problems.push(`${size}-${theme}: ${error.message}`));
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.waitForTimeout(700);
@@ -40,5 +41,5 @@ for (const [size, [width, height]] of Object.entries(sizes)) {
   }
 }
 
-console.log(problems.length ? problems.join('\n') : 'No console problems, no overflow.');
+console.log(problems.length ? [...new Set(problems)].join('\n') : 'No console problems, no overflow.');
 await browser.close();

@@ -21,18 +21,24 @@ else
             {
                 <tr style="--fraction: @item.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
                     <th scope="row">
-                        @if (item.Href is null)
-                        {
-                            <span class="name" title="@item.Label">@item.Label</span>
-                        }
-                        else
-                        {
-                            <a class="name" href="@item.Href" title="@item.Label">@item.Label</a>
-                        }
-                        @if (item.Detail is not null)
-                        {
-                            <span class="detail">@item.Detail</span>
-                        }
+                        <div class="entry">
+                            @if (item.Mark is not null)
+                            {
+                                <VbMark Value="item.Mark" />
+                            }
+                            @if (item.Href is null)
+                            {
+                                <span class="name" title="@item.Label">@item.Label</span>
+                            }
+                            else
+                            {
+                                <a class="name" href="@item.Href" title="@item.Label">@item.Label</a>
+                            }
+                            @if (item.Detail is not null)
+                            {
+                                <span class="detail">@item.Detail</span>
+                            }
+                        </div>
                     </th>
                     <td class="number">@item.Value</td>
                     <td class="number share">@item.Share</td>

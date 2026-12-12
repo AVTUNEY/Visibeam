@@ -57,6 +57,14 @@
                 <VbReadout Label="ძალიან გრძელი დასახელება ქართულად" Value="12.4M" Change="+1%" Rose="true" ChangeDescription="" Href="/design" />
             </div>
         </GallerySection>
+        <GallerySection Title="Marks">
+            <div class="row">
+                @foreach (var mark in _marks)
+                {
+                    <VbMark Value="mark" />
+                }
+            </div>
+        </GallerySection>
         <GallerySection Title="Rank list">
             <div class="pair">
                 <VbRankList Items="_ranks" Caption="Example" ValueHeader="Visitors" ShareHeader="Share" EmptyText="Nothing in this period."><Header>Pages</Header></VbRankList>
@@ -83,11 +91,20 @@
 
     private static readonly MenuItem[] _items = [new("First", "/design", true), new("Second", "/design", Detail: "Detail"), new("მესამე", "/design")];
 
+    private static readonly Mark[] _marks =
+    [
+        .. new[] { "GE", "DE", "US", "JP", "BR", "ZA" }.Select(static code => Mark.Flag(code)!),
+        .. new[] { "Chrome", "Safari", "Firefox", "Opera", "Samsung Internet", "Edge" }.Select(Mark.Browser),
+        .. new[] { "Windows 10/11", "macOS", "Android", "Linux" }.Select(Mark.OperatingSystem),
+        .. new[] { "desktop", "laptop", "mobile", "tablet", "tv", "console" }.Select(Mark.Device),
+        .. Enum.GetValues<Domain.Events.Channel>().Skip(1).Select(Mark.Channel),
+    ];
+
     private static readonly RankItem[] _ranks =
     [
         new("/", "4,348", "49%", 0.49, Href: "/design"),
         new("/a/very/long/path/that/does/not/fit/in/the/column/and/has/to/be/cut/somewhere", "3,642", "41%", 0.41, Href: "/design"),
-        new("Batumi", "12", "0%", 0.002, "Georgia"),
+        new("Batumi", "12", "0%", 0.002, "Georgia", Mark: Mark.Flag("GE")),
     ];
 
     private static readonly WorldPlace[] _places = [new("GE", "Georgia", "3,624", 0.41), new("DE", "Germany", "1,816", 0.2), new("BR", "Brazil", "120", 0.01)];

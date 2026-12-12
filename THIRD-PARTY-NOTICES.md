@@ -7,7 +7,9 @@ Parts of other projects that are distributed with this product. Package licences
 | FiraGO, copyright 2012-2018 Carrois Corporate GbR, HERE Europe B.V., The Mozilla Foundation, Telefonica S.A., bBox Type GmbH | `src/Visibeam.Components/wwwroot/fonts`, subset | SIL OFL 1.1, text beside the files |
 | Source Serif 4, copyright Adobe | `src/Visibeam.Components/wwwroot/fonts`, subset | SIL OFL 1.1, text beside the files |
 | Apache ECharts and zrender | `src/Visibeam.Components/wwwroot/js/charts.js` | Apache-2.0 and BSD-3-Clause, `charts.js.LEGAL.txt` |
-| Phosphor Icons, copyright 2023 Phosphor Icons | `src/Visibeam.Components/Controls/IconPaths.cs` | MIT |
+| Phosphor Icons, copyright 2023 Phosphor Icons | `src/Visibeam.Components/Controls/IconPaths.cs`, `wwwroot/marks` | MIT |
+| Simple Icons 16.40.0 | `src/Visibeam.Components/wwwroot/marks` | CC0 1.0; the logos remain trademarks of their owners and only name their products |
+| flag-icons 7.8.0, copyright 2013 Panayiotis Lipiridis | `src/Visibeam.Components/wwwroot/flags` | MIT, text beside the files |
 | Natural Earth, through world-atlas (ISC, copyright Michael Bostock) | `src/Visibeam.Components/wwwroot/js/world.json` | Public domain |
 | Unicode CLDR names | `src/Visibeam.Web/Resources/names.*.json` | Unicode License v3 |
 

@@ -7,6 +7,10 @@
         {
             <li>
                 <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
+                @if (MarkOf(filter) is { } mark)
+                {
+                    <VbMark Value="mark" />
+                }
                 <strong>@Values(filter)</strong>
                 <a href="@Address.Without(filter)" aria-label="@Text["RemoveFilter", Values(filter)]"><VbIcon Name="IconName.Close" Size="12" /></a>
             </li>
@@ -21,6 +25,17 @@
 
     [Parameter, EditorRequired]
     public required ValueNames Names { get; set; }
+
+    private static Mark? MarkOf(ReportFilter filter) => filter switch
+    {
+        { Values.Count: not 1 } => null,
+        { Field: FilterField.Country } => Mark.Flag(filter.Values[0]),
+        { Field: FilterField.Browser } => Mark.Browser(filter.Values[0]),
+        { Field: FilterField.OperatingSystem } => Mark.OperatingSystem(filter.Values[0]),
+        { Field: FilterField.Device } => Mark.Device(filter.Values[0]),
+        { Field: FilterField.Referrer } => Mark.Referrer(filter.Values[0]),
+        _ => null,
+    };
 
     private string Values(ReportFilter filter) => string.Join(", ", filter.Values.Select(value => Names.Of(filter.Field, value)));
 }

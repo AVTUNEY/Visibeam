@@ -22,7 +22,7 @@
         <AccountMenu />
     </div>
 </header>
-<main id="content" class="page">@ChildContent</main>
+<main id="content" class="page" data-live="@(RendererInfo.IsInteractive || AssignedRenderMode is null ? "true" : null)">@ChildContent</main>
 <CommandPalette Access="Access" Sites="Sites" Commands="Commands" />
 
 @code {

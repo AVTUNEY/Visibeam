@@ -1,9 +1,12 @@
+using System.Globalization;
 using Microsoft.Extensions.Localization;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
 using Visibeam.Components.Charts;
 using Visibeam.Components.Figures;
 using Visibeam.Components.Formatting;
+using Visibeam.Components.Marks;
+using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 using Visibeam.Web.Resources;
 
@@ -51,7 +54,8 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
                     format.Percent(fraction),
                     fraction,
                     row.Country is { } country ? ValueNames.Country(country) : null,
-                    field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])) : null);
+                    field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])) : null,
+                    MarkOf(kind, row));
             }),
         ];
     }
@@ -110,6 +114,18 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
     }
 
     private long Value(SeriesPoint point) => address.Metric == HeadlineMetric.Views ? point.Views : point.Visitors;
+
+    private static Mark? MarkOf(ListKind kind, ListRow row) => kind switch
+    {
+        ListKind.Countries => Mark.Flag(row.Value),
+        ListKind.Regions or ListKind.Cities => Mark.Flag(row.Country),
+        ListKind.Browsers => Mark.Browser(row.Value),
+        ListKind.OperatingSystems => Mark.OperatingSystem(row.Value),
+        ListKind.Devices => Mark.Device(row.Value),
+        ListKind.Referrers => Mark.Referrer(row.Value),
+        ListKind.Channels when short.TryParse(row.Value, CultureInfo.InvariantCulture, out var number) => Mark.Channel((Channel)number),
+        _ => null,
+    };
 
     private static FilterField? FieldOf(ListKind kind) => kind switch
     {

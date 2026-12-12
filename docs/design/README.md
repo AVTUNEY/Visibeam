@@ -48,6 +48,12 @@ Dark is its own design: a darkroom, with a lighter, less saturated beam and weak
 only, and is adjusted until it reaches 4.5 to 1. Change is shown with an arrow, a sign and words, never with green and red, because more
 visitors is not always good.
 
+## Flags and marks
+
+Flags mark countries, regions and cities, in their own colours. Browsers, systems, devices, channels and known referrers carry a one-colour mark
+in secondary ink, so they help the eye find a row without competing with the beam. A mark always stands beside its name, never instead of it.
+Languages get no flag, because a language is not a country. What has no mark gets a general one for its kind.
+
 ## Layout
 
 - No cards. Sections are separated by space and a rule; the question a section answers stands in the left margin, the evidence to its right.

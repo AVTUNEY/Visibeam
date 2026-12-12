@@ -16,7 +16,13 @@ export const test = base.extend<{ problems: string[] }>({
   ],
 });
 
+export const isLive = async (page: Page) => {
+  await page.locator('main[data-live], main:not(.page)').waitFor();
+  await page.waitForFunction(() => document.title.length > 0);
+};
+
 export const violations = async (page: Page) => {
+  await isLive(page);
   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   return result.violations.map(item => `${item.id}: ${item.nodes[0].html.slice(0, 120)}`);
 };

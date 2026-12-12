@@ -1,0 +1,13 @@
+@if (Value.IsFlag)
+{
+    <img class="flag" src="@Assets[Value.Path]" alt="" width="20" height="15" />
+}
+else
+{
+    <span class="mark" style="mask-image: url('@Assets[Value.Path]')" aria-hidden="true"></span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required Mark Value { get; set; }
+}

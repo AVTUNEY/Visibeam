@@ -10,6 +10,7 @@
 | `Controls` | Button, field, menu, choice, icon |
 | `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines) |
 | `Charts` | `VbSeriesChart`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript` |
+| `Marks` | Flags and product marks: `Mark` finds one for a value, `VbMark` draws it |
 | `Feedback` | Notice, placeholder |
 | `Formatting` | `ReportFormat` for one culture and time zone; `NiceScale` for axes |
 | `Assets` | TypeScript for charts and overlays. `npm run build` writes `wwwroot/js`, which is committed |

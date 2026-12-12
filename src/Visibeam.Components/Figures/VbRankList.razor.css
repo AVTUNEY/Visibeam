@@ -14,7 +14,9 @@ tbody tr { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(v
 
 tbody tr:hover { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 2px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
 
-tbody th { display: flex; gap: var(--s2); min-width: 0; }
+.entry { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+
+tbody th, tbody td { vertical-align: middle; }
 
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 
