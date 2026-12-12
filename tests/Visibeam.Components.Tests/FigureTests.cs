@@ -1,4 +1,5 @@
 using Bunit;
+using Visibeam.Components.Charts;
 using Visibeam.Components.Controls;
 using Visibeam.Components.Figures;
 
@@ -79,5 +80,37 @@ public sealed class FigureTests : BunitContext
 
         Assert.Equal("name-hint name-error", field.Find("input").GetAttribute("aria-describedby"));
         Assert.Equal("true", field.Find("input").GetAttribute("aria-invalid"));
+    }
+
+    [Fact]
+    public void Field_WithSeveralLinesIsATextarea()
+    {
+        var field = Render<VbField>(parameters => parameters
+            .Add(item => item.Id, "note").Add(item => item.Name, "note").Add(item => item.Label, "Note").Add(item => item.Lines, 3).Add(item => item.Value, "<b>"));
+
+        Assert.Equal("<b>", field.Find("textarea#note").GetAttribute("value"));
+        Assert.Empty(field.FindAll("input"));
+    }
+
+    [Fact]
+    public void Check_TellsWhatWasChosen()
+    {
+        var chosen = true;
+        var check = Render<VbCheck>(parameters => parameters
+            .Add(item => item.Id, "all").Add(item => item.Label, "All day").Add(item => item.Value, true).Add(item => item.ValueChanged, value => chosen = value));
+
+        check.Find("input").Change(false);
+
+        Assert.False(chosen);
+    }
+
+    [Fact]
+    public void Sparkline_ReachesFromTheFloorToTheTop()
+    {
+        var spark = Render<VbSparkline>(parameters => parameters.Add(item => item.Values, [0, 10, 5]));
+        var empty = Render<VbSparkline>(parameters => parameters.Add(item => item.Values, []));
+
+        Assert.Equal("M0 26 L60 2 L120 14", spark.Find(".line").GetAttribute("d"));
+        Assert.Equal("", empty.Find(".line").GetAttribute("d"));
     }
 }

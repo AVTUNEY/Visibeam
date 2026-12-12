@@ -12,7 +12,7 @@ public static class LocalTime
             : ToMoment(change(local), zone);
     }
 
-    private static DateTimeOffset ToMoment(DateTime local, TimeZoneInfo zone)
+    public static DateTimeOffset ToMoment(DateTime local, TimeZoneInfo zone)
     {
         while (zone.IsInvalidTime(local))
         {

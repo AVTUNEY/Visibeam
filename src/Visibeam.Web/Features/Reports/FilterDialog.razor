@@ -33,7 +33,7 @@
         <div class="actions">
             <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes>@Text["ApplyFilter"]</VbButton>
             <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
-            @if (!Address.Filters.ExcludeBounces)
+            @if (HasBounces && !Address.Filters.ExcludeBounces)
             {
                 <VbButton Tone="ButtonTone.Quiet" Href="@((Address with { Filters = Address.Filters with { ExcludeBounces = true } }).Url)">@Text["HideBounces"]</VbButton>
             }
@@ -53,6 +53,9 @@
 
     [Parameter, EditorRequired]
     public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public bool HasBounces { get; set; } = true;
 
     private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 

@@ -5,6 +5,7 @@ using Visibeam.Components.Charts;
 using Visibeam.Components.Figures;
 using Visibeam.Components.Formatting;
 using Visibeam.Domain.Reporting;
+using Visibeam.Web.Features.Annotations;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Resources;
 
@@ -15,7 +16,9 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
     private readonly OverviewChoices _choices = new(address);
 
     public SeriesChartModel? Chart() => new SeriesCharts(format, address, text, zone, state.LoadedAt, state.Range).OverRange(
-        text[_choices.Metric.ToString()], Values(data.Series), Values(data.SeriesBefore), state.Unit);
+        text[_choices.Metric.ToString()], Values(data.Series), Values(data.SeriesBefore), state.Unit) is { } chart
+        ? chart with { Markers = NoteMarkers.For(data.Notes ?? [], [.. data.Series!.Select(static point => point.At)], zone, format) }
+        : null;
 
     public IReadOnlyList<RankItem>? Rows(ListKind kind)
     {

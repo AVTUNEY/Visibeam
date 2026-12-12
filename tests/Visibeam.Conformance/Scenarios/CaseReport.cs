@@ -20,6 +20,10 @@ public sealed class CaseReport
 
     public List<CaseFilter> Filters { get; set; } = [];
 
+    public bool Segment { get; set; }
+
+    public CaseCohort? Cohort { get; set; }
+
     public string? Event { get; set; }
 
     public List<string> Properties { get; set; } = [];

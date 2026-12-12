@@ -9,7 +9,7 @@ internal sealed class PostgresSiteSource(CollectorDataSource database) : ISiteSo
     public async Task<IReadOnlyList<CollectedSite>> LoadAsync(CancellationToken cancellationToken)
     {
         await using var connection = await database.Source.OpenConnectionAsync(cancellationToken);
-        await using var command = new NpgsqlCommand("select id, workspace_id from sites", connection);
+        await using var command = new NpgsqlCommand("select id, workspace_id from sites where deleted_at is null", connection);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var sites = new List<CollectedSite>();
         while (await reader.ReadAsync(cancellationToken))

@@ -21,6 +21,7 @@ else if (Data.Series is null)
 {
     <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
 }
+<NotePanel Context="Context" Notes="Data.Notes" LastMoment="@(State.Range.Until > State.LoadedAt ? State.LoadedAt : State.Range.Until.AddTicks(-1))" OnChanged="OnNotesChanged" />
 <Question Id="sources" Title="@Text["QuestionSources"]">
     <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" />
     <RankPanel Label="@Text["Referrers"]" ListName="@Text["Referrers"]" Rows="_presenter.Rows(ListKind.Referrers)" />
@@ -63,6 +64,9 @@ else if (Data.Series is null)
 
     [Parameter, EditorRequired]
     public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnNotesChanged { get; set; }
 
     private ReportFormat Format => Context.Format;
 

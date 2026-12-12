@@ -38,6 +38,12 @@ public sealed class FactSet
             AddRows($"{report}/{ListNames.Of(kind)}", rows);
         }
 
+        if (answer.Trend is { } trend)
+        {
+            _facts.Add($"{report}/trend.visitors", Text(trend.Visitors));
+            _facts.Add($"{report}/trend.halves", string.Join(' ', trend.HalfDays));
+        }
+
         foreach (var (name, value) in answer.Events?.Values ?? new Dictionary<string, string>())
         {
             _facts.Add($"{report}/{name}", value);

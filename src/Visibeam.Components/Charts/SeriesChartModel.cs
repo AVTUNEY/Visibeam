@@ -7,6 +7,8 @@ public sealed record SeriesChartModel(
     IReadOnlyList<ChartTick> Ticks,
     int PartialFrom)
 {
+    public IReadOnlyList<ChartMarker> Markers { get; init; } = [];
+
     public bool HasComparison => Points.Any(static point => point.Comparison is not null);
 
     internal object ToScript() => new
@@ -15,6 +17,7 @@ public sealed record SeriesChartModel(
         ComparisonName,
         PartialFrom,
         Ticks,
+        Markers,
         Axis = Points.Select(static point => point.Axis),
         Moments = Points.Select(static point => point.Moment),
         Values = Points.Select(static point => point.Value),

@@ -1,0 +1,35 @@
+@page "/w/{Slug}/{SiteId:guid}/audiences"
+@attribute [Authorize]
+@inherits ReportPage<AudiencesData>
+@inject AudiencesLoader Loader
+
+<PageTitle>@Text["Audiences"]</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Audiences" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">
+        @if (new AudienceChoices(address, context) is { IsEditing: true } choices)
+        {
+            <AudienceEditor @key="@(choices.Edited?.Id ?? Guid.Empty)" Context="context" Address="address" Choices="choices" DraftVisitors="State!.Data!.DraftVisitors" OnChanged="FinishAsync" />
+        }
+        else
+        {
+            <AudienceList Kind="AudienceKind.Segment" Context="context" Choices="new(address, context)" Data="State!.Data!" />
+            <AudienceList Kind="AudienceKind.Cohort" Context="context" Choices="new(address, context)" Data="State!.Data!" />
+        }
+    </SiteFrame>
+}
+
+@code {
+    protected override TimeSpan RefreshInterval => TimeSpan.FromMinutes(5);
+
+    protected override Task<AudiencesData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+
+    private async Task FinishAsync()
+    {
+        await ReloadContextAsync();
+        if (Context is { } context && Address is { } address)
+        {
+            Navigation.NavigateTo(new AudienceChoices(address, context).ListUrl);
+        }
+    }
+}

@@ -1,0 +1,55 @@
+@inject SiteService SiteService
+@inject IStringLocalizer<Text> Text
+
+<form @onsubmit="SaveAsync" class="stack wide">
+    @if (_problem is SiteProblem.NotAllowed or SiteProblem.NotFound)
+    {
+        <VbNotice IsProblem="true" Title="@Text[_problem == SiteProblem.NotFound ? "SiteNotFound" : "SiteChangeNotAllowed"]" />
+    }
+    <VbField Id="site-name" Name="name" Label="@Text["SiteName"]" Hint="@Text["SiteNameHint"]" Value="@_name" Error="@(_problem == SiteProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" @oninput="change => Type(() => _name = change.Value?.ToString() ?? string.Empty)" maxlength="100" autocomplete="off" required />
+    <VbField Id="site-domain" Name="domain" Label="@Text["SiteDomain"]" Hint="@Text["SiteDomainHint"]" Value="@_domain" Error="@(_problem == SiteProblem.InvalidDomain ? Text["SiteDomainInvalid"].Value : null)" @oninput="change => Type(() => _domain = change.Value?.ToString() ?? string.Empty)" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" required />
+    <div class="actions">
+        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+        <span role="status">@(_isSaved ? Text["Saved"].Value : null)</span>
+    </div>
+</form>
+
+@code {
+    private string _name = "";
+    private string _domain = "";
+    private SiteProblem _problem;
+    private bool _isSaved;
+    private Guid? _shown;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != Context.Site.Id || _isSaved)
+        {
+            _shown = Context.Site.Id;
+            _name = Context.Site.Name;
+            _domain = Context.Site.Domain;
+        }
+    }
+
+    private void Type(Action change)
+    {
+        change();
+        _isSaved = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = await SiteService.ChangeAsync(Context.Access, Context.Site.Id, _name, _domain, CancellationToken.None);
+        _isSaved = _problem == SiteProblem.None;
+        if (_isSaved)
+        {
+            await OnChanged.InvokeAsync();
+        }
+    }
+}

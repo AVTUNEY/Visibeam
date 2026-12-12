@@ -1,0 +1,7 @@
+.check { display: inline-flex; align-items: center; gap: var(--s2); min-height: 28px; width: fit-content; font-size: var(--size-2); cursor: pointer; }
+
+input { width: 16px; height: 16px; margin: 0; accent-color: var(--beam); cursor: pointer; }
+
+@media (pointer: coarse) {
+  .check { min-height: 44px; }
+}

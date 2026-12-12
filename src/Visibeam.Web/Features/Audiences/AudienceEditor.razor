@@ -1,0 +1,145 @@
+@inject IStringLocalizer<Text> Text
+@inject AudienceService Audiences
+@inject ValueSuggestions Suggestions
+
+<Question Id="audience" Title="@Text[$"{(Audience is null ? "New" : "Edit")}{Kind}"]">
+    <div class="stack wide">
+        @if (_problem is AudienceProblem.NotAllowed or AudienceProblem.NotFound)
+        {
+            <VbNotice IsProblem="true" Title="@Text[$"Audience{_problem}"]" />
+        }
+        <form id="audience-form" @onsubmit="SaveAsync" class="stack">
+            <VbField Id="audience-title" Name="name" Label="@Text["AudienceName"]" Value="@_draft.Name" Error="@Error(AudienceProblem.NameRequired)" @oninput="change => _draft.Name = change.Value?.ToString() ?? string.Empty" maxlength="100" autocomplete="off" required />
+            @if (Kind == AudienceKind.Cohort)
+            {
+                <VbSelect Id="audience-action" Label="@Text["CohortAction"]" Value="@_draft.Action.ToString()" Options="@Actions" ValueChanged="@ChangeAction" />
+                <VbField Id="audience-value" Name="value" Label="@Text[$"Action{_draft.Action}Value"]" Value="@_draft.Value" Error="@Error(AudienceProblem.ActionRequired)" @oninput="TypeAsync" list="audience-values" autocomplete="off" required />
+                <datalist id="audience-values">
+                    @foreach (var suggestion in _suggestions)
+                    {
+                        <option value="@suggestion.Value"></option>
+                    }
+                </datalist>
+                <VbSelect Id="audience-period" Label="@Text["CohortPeriod"]" Value="@_draft.Period" Options="@Periods" ValueChanged="@(value => _draft.Period = value)" />
+                @if (_draft.Period == AudienceDraft.Custom)
+                {
+                    <div class="days">
+                        <VbField Id="audience-first" Name="first" Type="date" Label="@Text["FirstDay"]" Value="@_draft.FirstDay" @onchange="change => _draft.FirstDay = change.Value?.ToString() ?? string.Empty" required />
+                        <VbField Id="audience-last" Name="last" Type="date" Label="@Text["LastDay"]" Value="@_draft.LastDay" @onchange="change => _draft.LastDay = change.Value?.ToString() ?? string.Empty" required />
+                    </div>
+                }
+            }
+        </form>
+        <div>
+            <h3>@Text[$"{Kind}Filters"]</h3>
+            <FilterBar Address="Address" Context="Context" HasAudiences="false" />
+            @if (Error(AudienceProblem.FiltersRequired) is { } problem)
+            {
+                <p class="error" role="alert"><VbIcon Name="IconName.Warning" /> @problem</p>
+            }
+            else if (DraftVisitors is { } visitors)
+            {
+                <p class="quiet small" role="status">@Text["DraftVisitors", Context.Format.Number(visitors)]</p>
+            }
+        </div>
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong" form="audience-form">@Text["Save"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" Href="@Choices.ListUrl">@Text["Cancel"]</VbButton>
+            @if (Audience is not null)
+            {
+                <VbButton Tone="ButtonTone.Quiet" data-opens="delete-audience">@Text["Delete"]</VbButton>
+            }
+        </div>
+        @if (Audience is { } existing)
+        {
+            <dialog id="delete-audience" aria-labelledby="delete-audience-title">
+                <div class="editor">
+                    <h2 id="delete-audience-title">@Text["DeleteNamed", existing.Name]</h2>
+                    <p class="quiet">@Text["DeleteAudienceHelp"]</p>
+                    <div class="actions">
+                        <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+                        <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                    </div>
+                </div>
+            </dialog>
+        }
+    </div>
+</Question>
+
+@code {
+    private AudienceDraft _draft = new();
+    private AudienceProblem _problem;
+    private IReadOnlyList<ValueSuggestion> _suggestions = [];
+    private int _typing;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required AudienceChoices Choices { get; set; }
+
+    [Parameter]
+    public long? DraftVisitors { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    private AudienceKind Kind => Choices.Kind;
+
+    private Storage.Configuration.Audience? Audience => Choices.Edited;
+
+    private IReadOnlyList<SelectOption> Actions => [.. Enum.GetValues<CohortActionKind>().Select(kind => new SelectOption(kind.ToString(), Text[$"Action{kind}"]))];
+
+    private IReadOnlyList<SelectOption> Periods =>
+    [
+        .. Enum.GetValues<RangePreset>().Select(preset => new SelectOption(RangeSelection.Of(preset).Code, Text[$"Range{preset}"])),
+        new SelectOption(AudienceDraft.Custom, Text["CustomPeriod"]),
+    ];
+
+    protected override void OnInitialized() => _draft = Audience is { } audience ? AudienceDraft.From(audience) : new();
+
+    private string? Error(AudienceProblem problem) => _problem == problem ? Text[$"Audience{problem}"].Value : null;
+
+    private void ChangeAction(string value)
+    {
+        _draft.Action = Enum.Parse<CohortActionKind>(value);
+        _draft.Value = "";
+        _suggestions = [];
+    }
+
+    private async Task TypeAsync(ChangeEventArgs change)
+    {
+        _draft.Value = change.Value?.ToString() ?? "";
+        var current = ++_typing;
+        await Task.Delay(150);
+        if (current == _typing)
+        {
+            var field = _draft.Action == CohortActionKind.Event ? FilterField.Event : FilterField.Path;
+            _suggestions = await Suggestions.FindAsync(Context, Address, field, _draft.Value, CancellationToken.None);
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        var definition = Kind == AudienceKind.Cohort
+            ? AudienceDefinition.From(Address.Filters, _draft.ToAction(), _draft.ToRange())
+            : AudienceDefinition.From(Address.Filters);
+        _problem = (await Audiences.SaveAsync(Context.Access, Context.Site.Id, Audience?.Id, Kind, _draft.Name, definition, CancellationToken.None)).Problem;
+        if (_problem == AudienceProblem.None)
+        {
+            await OnChanged.InvokeAsync();
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        _problem = await Audiences.DeleteAsync(Context.Access, Context.Site.Id, Audience!.Id, CancellationToken.None);
+        if (_problem == AudienceProblem.None)
+        {
+            await OnChanged.InvokeAsync();
+        }
+    }
+}

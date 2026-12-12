@@ -11,6 +11,7 @@
 | `ListQuery` | Pages, entry and exit pages, referrers, channels, devices, places and more, by visitors |
 | `Events/*` | Totals, series and names of custom events, for all or one name, and the log of events and views |
 | `Properties/*` | Names, values, values over time, number statistics, date distribution and table of the properties of events or visitors, chosen by `PropertySubject` |
+| `SiteTrendQuery` | Visitors of every site of a workspace, per half day and in total, in one query |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from

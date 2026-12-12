@@ -58,6 +58,10 @@ dialog::backdrop { background: rgb(7 15 16 / 45%); }
 
 .reading strong { font-weight: 600; }
 
+.reading-note { width: 240px; margin: var(--s1) 0 0; padding: var(--s1) 0 0; border-top: 1px solid var(--rule); white-space: normal; overflow-wrap: anywhere; }
+
+.reading-note span { color: var(--ink-3); }
+
 .reading-then { color: var(--ink-3); }
 
 #blazor-error-ui { display: none; }

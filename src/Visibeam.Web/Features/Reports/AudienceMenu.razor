@@ -13,6 +13,7 @@
         {
             <button type="button" role="menuitem" class="save" data-opens="audience-dialog" data-closes>@Text["SaveSegment"]</button>
         }
+        <a href="@Address.On(SiteSection.Audiences.Path(Context)).Url" role="menuitem" class="manage" tabindex="-1">@Text["ManageAudiences"]</a>
     </Footer>
 </VbMenu>
 <dialog id="audience-dialog" aria-labelledby="audience-title">

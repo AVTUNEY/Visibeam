@@ -2,6 +2,10 @@
 
 .save { width: 100%; padding: var(--s3) var(--s4); border: 0; border-top: 1px solid var(--rule); background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
 
+.manage { display: block; padding: var(--s3) var(--s4); border-top: 1px solid var(--rule); font-size: var(--size-2); text-decoration: none; }
+
+.manage:hover { background: var(--sunk); }
+
 .save:hover { background: var(--sunk); }
 
 .editor { display: grid; gap: var(--s4); padding: var(--s5); }

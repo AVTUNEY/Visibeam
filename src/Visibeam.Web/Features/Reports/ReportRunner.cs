@@ -3,6 +3,7 @@ using Npgsql;
 using Visibeam.Analytics.Activity;
 using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Reporting;
+using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Web.Features.Reports;
@@ -19,13 +20,22 @@ public sealed partial class ReportRunner(TenantSessions sessions, TimeProvider c
         return new(context, address, now, activity, scope, compared is { } earlier ? scope with { Range = earlier } : null, Buckets.DefaultFor(range));
     }
 
-    public async Task<T?> TryAsync<T>(SiteContext context, Func<TenantSession, Task<T>> query, CancellationToken cancellationToken)
+    public Task<T?> TryAsync<T>(SiteContext context, Func<TenantSession, Task<T>> query, CancellationToken cancellationToken)
+        where T : class => TryAsync(context.Access, query, cancellationToken);
+
+    public Task<T?> TryAsync<T>(WorkspaceAccess access, Func<TenantSession, Task<T>> query, CancellationToken cancellationToken)
+        where T : class => TryAsync(async () =>
+        {
+            await using var session = await sessions.OpenAsync(access, cancellationToken);
+            return await query(session);
+        });
+
+    public async Task<T?> TryAsync<T>(Func<Task<T>> load)
         where T : class
     {
         try
         {
-            await using var session = await sessions.OpenAsync(context.Access, cancellationToken);
-            return await query(session);
+            return await load();
         }
         catch (NpgsqlException exception)
         {
@@ -34,21 +44,27 @@ public sealed partial class ReportRunner(TenantSessions sessions, TimeProvider c
         }
     }
 
-    private static DateRange Resolve(RangeSelection selection, SiteContext context, DateTimeOffset now, DateTimeOffset? firstEventAt) =>
+    public static FilterSet Narrow(FilterSet filters, Audience audience, SiteContext context, DateTimeOffset now, DateTimeOffset? firstEventAt)
+    {
+        var definition = audience.Definition;
+        if (definition.Action is not { } action)
+        {
+            return filters with { Segment = definition.ToFilters() };
+        }
+
+        var selection = RangeSelection.Parse(definition.Range) ?? RangeSelection.Default;
+        return filters with { Cohort = new(Resolve(selection, context, now, firstEventAt), action, definition.ToFilters()) };
+    }
+
+    public static DateRange Resolve(RangeSelection selection, SiteContext context, DateTimeOffset now, DateTimeOffset? firstEventAt) =>
         selection.Resolve(now, context.Zone, CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek, firstEventAt);
 
     private static FilterSet Filters(SiteContext context, ReportAddress address, DateTimeOffset now, DateTimeOffset? firstEventAt)
     {
         var filters = address.Filters;
-        if (context.Find(address.Segment, AudienceKind.Segment) is { } segment)
+        foreach (var audience in new[] { context.Find(address.Segment, AudienceKind.Segment), context.Find(address.Cohort, AudienceKind.Cohort) })
         {
-            filters = filters with { Segment = segment.Definition.ToFilters() };
-        }
-
-        if (context.Find(address.Cohort, AudienceKind.Cohort) is { Definition: { Action: { } action } definition })
-        {
-            var selection = RangeSelection.Parse(definition.Range) ?? RangeSelection.Default;
-            filters = filters with { Cohort = new(Resolve(selection, context, now, firstEventAt), action, definition.ToFilters()) };
+            filters = audience is null ? filters : Narrow(filters, audience, context, now, firstEventAt);
         }
 
         return filters;

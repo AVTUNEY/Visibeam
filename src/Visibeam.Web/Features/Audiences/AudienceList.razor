@@ -1,0 +1,69 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="@($"{Kind}s".ToLowerInvariant())" Title="@Text[$"{Kind}s"]">
+    <div class="wide">
+        <div class="lead">
+            <p>@Text[$"{Kind}sHelp"]</p>
+            @if (Context.Access.CanManageSites)
+            {
+                <VbButton Href="@Choices.NewUrl(Kind)"><VbIcon Name="IconName.Plus" /> @Text[$"New{Kind}"]</VbButton>
+            }
+        </div>
+        @if (Audiences.Length == 0)
+        {
+            <p class="none">@Text[$"No{Kind}s"]</p>
+        }
+        else
+        {
+            <table>
+                <caption class="hidden-text">@Text[$"{Kind}s"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@Text["AudienceName"]</th>
+                        <th scope="col" class="number">@Text["VisitorsInLast30Days"]</th>
+                        @if (Context.Access.CanManageSites)
+                        {
+                            <th scope="col"><span class="hidden-text">@Text["Edit"]</span></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var audience in Audiences)
+                    {
+                        <tr>
+                            <th scope="row">
+                                <a href="@Choices.ReportUrl(audience)">@audience.Name</a>
+                                <span class="rule">@_words.Describe(audience.Definition)</span>
+                            </th>
+                            <td class="number">@(Data.Visitors.GetValueOrDefault(audience.Id) is { } visitors ? Context.Format.Number(visitors) : "–")</td>
+                            @if (Context.Access.CanManageSites)
+                            {
+                                <td class="edit"><a href="@Choices.EditUrl(audience)" aria-label="@Text["EditNamed", audience.Name]">@Text["Edit"]</a></td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</Question>
+
+@code {
+    private AudienceWords _words = null!;
+
+    [Parameter, EditorRequired]
+    public AudienceKind Kind { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required AudienceChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required AudiencesData Data { get; set; }
+
+    private Storage.Configuration.Audience[] Audiences => [.. Context.Audiences.Where(audience => audience.Kind == Kind)];
+
+    protected override void OnParametersSet() => _words = new(Text, Context.Format);
+}

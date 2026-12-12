@@ -11,9 +11,10 @@ public sealed class ScenarioBuilder
     private const string Series = "series";
     private const string Activity = "activity";
     private const string Lists = "lists";
+    private const string Trend = "trend";
     private const string EventReports = "events";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, EventReports];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, EventReports];
     private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
 
     private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
@@ -82,12 +83,17 @@ public sealed class ScenarioBuilder
             report.Zone,
             report.Unit,
             report.Compare,
-            [.. report.Filters.Select(static filter => new ReportFilter(filter.Field, filter.Operator, filter.Values))],
+            Filters(report.Filters),
             Wants(report, Headline),
             Wants(report, Series),
             report.Show.Contains(Activity),
             Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))],
-            report.Show.Contains(EventReports) ? new(report.Event, [.. report.Properties.Select(Property)]) : null);
+            report.Show.Contains(EventReports) ? new(report.Event, [.. report.Properties.Select(Property)]) : null)
+        {
+            WantsTrend = report.Show.Contains(Trend),
+            AsSegment = report.Segment,
+            Cohort = report.Cohort is { } cohort ? Cohort(cohort, report.Zone, now) : null,
+        };
     }
 
     private static PropertyKey Property(string code)
@@ -96,8 +102,19 @@ public sealed class ScenarioBuilder
         return new(code[(separator + 1)..], Enum.Parse<PropertyKind>(code[..separator], ignoreCase: true));
     }
 
+    private static CohortFilter Cohort(CaseCohort cohort, string zone, DateTimeOffset now) => new(
+        Days(cohort.Days, zone, now),
+        cohort.Event is { } name ? new(CohortActionKind.Event, name) : new(CohortActionKind.Page, cohort.Page!),
+        new() { Fields = Filters(cohort.Filters) });
+
+    private static IReadOnlyList<ReportFilter> Filters(List<CaseFilter> filters) =>
+        [.. filters.Select(static filter => new ReportFilter(filter.Field, filter.Operator, filter.Values))];
+
+    private static DateRange Days(string days, string zone, DateTimeOffset now) =>
+        RangeSelection.Parse(days)!.Resolve(now, TimeZoneInfo.FindSystemTimeZoneById(zone), DayOfWeek.Monday, null);
+
     private static DateRange Range(CaseReport report, CaseClock clock, DateTimeOffset now) => report.Days is { } days
-        ? RangeSelection.Parse(days)!.Resolve(now, TimeZoneInfo.FindSystemTimeZoneById(report.Zone), DayOfWeek.Monday, null)
+        ? Days(days, report.Zone, now)
         : new(clock.Read(report.From!), clock.Read(report.Until!));
 
     private static bool Wants(CaseReport report, string section) => report.Show.Count == 0 || report.Show.Contains(section);

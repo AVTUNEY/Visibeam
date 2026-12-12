@@ -1,0 +1,101 @@
+@inject IStringLocalizer<Text> Text
+@inject AnnotationService Service
+
+@if (Notes is null)
+{
+    <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["NotesFailed"]</p>
+}
+else if (Notes.Count > 0 || Context.Access.CanManageSites)
+{
+    <section class="notes" aria-label="@Text["Notes"]">
+        @if (Notes.Count > 0)
+        {
+            <ul>
+                @foreach (var note in Notes)
+                {
+                    <li @key="note.Id">
+                        <span class="moment">@NoteMarkers.Moment(note, Context.Zone, Context.Format)</span>
+                        <span class="text">@note.Note</span>
+                        @if (Context.Access.CanManageSites)
+                        {
+                            <span class="tools">
+                                <button type="button" data-opens="note-dialog" aria-label="@Text["ChangeNote", note.Note]" @onclick="() => Open(NoteForm.From(note, Context.Zone))">@Text["Edit"]</button>
+                                <button type="button" aria-label="@Text["DeleteNote", note.Note]" @onclick="() => DeleteAsync(note.Id)">@Text["Delete"]</button>
+                            </span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        @if (_hasFailed)
+        {
+            <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["NoteNotSaved"]</p>
+        }
+        @if (Context.Access.CanManageSites)
+        {
+            <button type="button" class="add" data-opens="note-dialog" @onclick="() => Open(NoteForm.On(LastDay))"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddNote"]</button>
+            <dialog id="note-dialog" aria-labelledby="note-title">
+                <form @onsubmit="SaveAsync" class="editor">
+                    <h2 id="note-title">@Text[_form.Id is null ? "AddNote" : "EditNote"]</h2>
+                    <VbField Id="note-text" Name="note" Lines="3" Label="@Text["NoteText"]" Value="@_form.Note" @oninput="change => _form.Note = change.Value?.ToString() ?? string.Empty" maxlength="@AnnotationService.LongestNote" required />
+                    <VbField Id="note-day" Name="day" Type="date" Label="@Text["NoteDay"]" Value="@_form.Day" @onchange="change => _form.Day = change.Value?.ToString() ?? string.Empty" required />
+                    <VbCheck Id="note-all-day" Label="@Text["NoteAllDay"]" Value="@_form.IsAllDay" ValueChanged="@(value => _form.IsAllDay = value)" />
+                    @if (!_form.IsAllDay)
+                    {
+                        <VbField Id="note-time" Name="time" Type="time" Label="@Text["NoteTime"]" Value="@_form.Time" @onchange="change => _form.Time = change.Value?.ToString() ?? string.Empty" required />
+                    }
+                    <div class="actions">
+                        <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes>@Text["Save"]</VbButton>
+                        <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                    </div>
+                </form>
+            </dialog>
+        }
+    </section>
+}
+
+@code {
+    private NoteForm _form = new();
+    private bool _hasFailed;
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? Authentication { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.Annotation>? Notes { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateTimeOffset LastMoment { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    private DateOnly LastDay => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(LastMoment, Context.Zone).DateTime);
+
+    private void Open(NoteForm form)
+    {
+        _form = form;
+        _hasFailed = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        var person = Authentication is null ? null : (await Authentication).User.PersonId();
+        var problem = _form.ToDraft() is { } draft
+            ? await Service.SaveAsync(Context.Access, Context.Site.Id, _form.Id, person, draft, Context.Zone, CancellationToken.None)
+            : AnnotationProblem.NoteRequired;
+        await FinishAsync(problem);
+    }
+
+    private async Task DeleteAsync(Guid note) =>
+        await FinishAsync(await Service.DeleteAsync(Context.Access, Context.Site.Id, note, CancellationToken.None));
+
+    private Task FinishAsync(AnnotationProblem problem)
+    {
+        _hasFailed = problem is not (AnnotationProblem.None or AnnotationProblem.NotFound);
+        return _hasFailed ? Task.CompletedTask : OnChanged.InvokeAsync();
+    }
+}

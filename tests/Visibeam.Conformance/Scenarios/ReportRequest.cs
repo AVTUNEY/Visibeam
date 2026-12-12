@@ -14,4 +14,11 @@ public sealed record ReportRequest(
     bool WantsSeries,
     bool WantsActivity,
     IReadOnlyList<ListKind> Lists,
-    EventRequest? Events);
+    EventRequest? Events)
+{
+    public bool WantsTrend { get; init; }
+
+    public bool AsSegment { get; init; }
+
+    public CohortFilter? Cohort { get; init; }
+}

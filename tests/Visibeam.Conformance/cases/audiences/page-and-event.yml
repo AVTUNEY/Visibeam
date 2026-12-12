@@ -1,0 +1,24 @@
+description: >
+  Who opened a page is who viewed it. An event sent from the page without a view, as by a script that counts only clicks, is not an opening.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /shop }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /shop, name: scroll }
+  - { at: 2026-03-10T11:01:00Z, visitor: bob, url: /news }
+reports:
+  - { name: openers, days: 2026-03-10..2026-03-10, show: [headline], cohort: { page: /shop, days: 2026-03-10..2026-03-10 } }
+deviations:
+  - id: D45
+    facts:
+      - openers/headline.visitors
+      - openers/headline.views
+      - openers/headline.visits
+      - openers/headline.seconds
+expected:
+  openers/headline.visitors: "1"
+  openers/headline.views: "1"
+  openers/headline.visits: "1"
+  openers/headline.bounces: "1"
+  openers/headline.seconds: "0"

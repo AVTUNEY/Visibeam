@@ -1,0 +1,30 @@
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Npgsql;
+
+namespace Visibeam.Storage.Erasing;
+
+internal sealed partial class SiteErasureService(SiteErasure erasure, ErasureSignal signal, ILogger<SiteErasureService> logger) : BackgroundService
+{
+    private static readonly TimeSpan _interval = TimeSpan.FromSeconds(20);
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            try
+            {
+                await erasure.RunAsync(stoppingToken);
+            }
+            catch (NpgsqlException exception)
+            {
+                ErasureInterrupted(exception);
+            }
+
+            await signal.WaitAsync(_interval, stoppingToken);
+        }
+    }
+
+    [LoggerMessage(2201, LogLevel.Warning, "Removing the data of a site was interrupted. It continues in a moment.")]
+    private partial void ErasureInterrupted(Exception exception);
+}

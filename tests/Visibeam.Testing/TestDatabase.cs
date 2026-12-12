@@ -46,7 +46,7 @@ public sealed class TestDatabase : IAsyncLifetime
         Collector = new(Options);
         Sessions = new(Web);
         Workspaces = new(Web);
-        Sites = new(Sessions, TimeProvider.System);
+        Sites = new(Sessions, new(), TimeProvider.System);
     }
 
     public Task MigrateAsync() => new DatabaseMigrator(Options, NullLogger<DatabaseMigrator>.Instance).MigrateAsync(CancellationToken.None);

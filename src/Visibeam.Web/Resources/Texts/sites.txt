@@ -1,0 +1,77 @@
+Settings|Settings|პარამეტრები
+NameAndDomain|Name and domain|სახელი და დომენი
+Saved|Saved|შენახულია
+SiteChangeNotAllowed|Your role in this workspace cannot change sites.|თქვენი როლი ამ სივრცეში საიტის შეცვლას არ ითვალისწინებს.
+SiteNotFound|This site no longer exists.|ეს საიტი აღარ არსებობს.
+CodeOptions|Options, added to the line as attributes|პარამეტრები, რომლებიც ხაზს ატრიბუტებად ემატება
+OptionDomains|Counts only on these hostnames.|ითვლის მხოლოდ ამ ჰოსტებზე.
+OptionTag|Marks every event with a tag you can filter by.|ყველა ღონისძიებას ანიჭებს ტეგს, რომლითაც გაფილტრავთ.
+OptionDoNotTrack|Skips browsers that ask not to be tracked.|გამოტოვებს ბრაუზერებს, რომლებიც თვალთვალზე უარს აცხადებენ.
+OptionDropQuery|Removes everything after the question mark from addresses.|მისამართებიდან შლის ყველაფერს კითხვის ნიშნის შემდეგ.
+OptionDropHash|Removes everything after the hash sign from addresses.|მისამართებიდან შლის ყველაფერს დიეზის შემდეგ.
+OptionAuto|Counts nothing by itself. Your own code sends the events.|თავისით არაფერს ითვლის. ღონისძიებებს თქვენი კოდი აგზავნის.
+ResetData|Reset data|მონაცემების განულება
+ResetDataButton|Reset all data|ყველა მონაცემის წაშლა
+ResetHelp|Removes all visits, events, properties and revenue collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.|შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებასა და შემოსავალს. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.
+ResetRunning|Removing the data. This can take a few minutes, and numbers fall until it is done.|მონაცემები იშლება. ამას შეიძლება რამდენიმე წუთი დასჭირდეს, მანამდე რიცხვები მცირდება.
+ResetDone|Data was last reset on {0}.|მონაცემები ბოლოს წაიშალა: {0}.
+DeleteSite|Delete site|საიტის წაშლა
+DeleteSiteHelp|The site disappears at once, and its data is removed in the background. Events from pages that still have the code are refused.|საიტი მაშინვე ქრება, მონაცემები კი ფონურად იშლება. გვერდებიდან, სადაც კოდი დარჩა, ღონისძიებები აღარ მიიღება.
+CannotBeUndone|This cannot be undone.|ამის გაუქმება შეუძლებელია.
+TypeNameToConfirm|Type {0} to confirm|დასადასტურებლად აკრიფეთ {0}
+NameDoesNotMatch|This is not the name of the site.|ეს საიტის სახელი არ არის.
+ManageAudiences|Manage segments and cohorts|სეგმენტებისა და კოჰორტების მართვა
+Segments|Segments|სეგმენტები
+Cohorts|Cohorts|კოჰორტები
+SegmentsHelp|Filters saved under a name.|სახელით შენახული ფილტრები.
+CohortsHelp|Visitors who did something in a period.|ვიზიტორები, რომლებმაც რაღაც გააკეთეს პერიოდში.
+NoSegments|No segments yet.|სეგმენტები ჯერ არ არის.
+NoCohorts|No cohorts yet.|კოჰორტები ჯერ არ არის.
+NewSegment|New segment|ახალი სეგმენტი
+NewCohort|New cohort|ახალი კოჰორტა
+EditSegment|Edit segment|სეგმენტის შეცვლა
+EditCohort|Edit cohort|კოჰორტის შეცვლა
+Edit|Edit|შეცვლა
+EditNamed|Edit {0}|შეცვლა: {0}
+Delete|Delete|წაშლა
+DeleteNamed|Delete {0}|წაშლა: {0}
+DeleteAudienceHelp|Reports opened with it will show everyone.|მისით გახსნილი ანგარიშები ყველას აჩვენებს.
+AudienceName|Name|სახელი
+AudienceNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.
+AudienceFiltersRequired|Add at least one filter.|დაამატეთ მინიმუმ ერთი ფილტრი.
+AudienceActionRequired|Enter the page or the event.|შეიყვანეთ გვერდი ან ღონისძიება.
+AudienceNotAllowed|Your role in this workspace cannot change segments and cohorts.|თქვენი როლი ამ სივრცეში სეგმენტებისა და კოჰორტების შეცვლას არ ითვალისწინებს.
+AudienceNotFound|It no longer exists.|ის აღარ არსებობს.
+VisitorsInLast30Days|Visitors, last 30 days|ვიზიტორები, ბოლო 30 დღე
+DraftVisitors|Visitors in the last 30 days with these filters: {0}|ვიზიტორები ბოლო 30 დღეში ამ ფილტრებით: {0}
+CohortAction|What they did|რა გააკეთეს
+ActionPage|Opened a page|გახსნეს გვერდი
+ActionEvent|Did an event|შეასრულეს ღონისძიება
+ActionPageWords|Opened {0}|გახსნეს {0}
+ActionEventWords|Did {0}|შეასრულეს {0}
+ActionPageValue|Page|გვერდი
+ActionEventValue|Event name|ღონისძიების სახელი
+CohortPeriod|When|როდის
+CustomPeriod|Between two dates|ორ თარიღს შორის
+FirstDay|First day|პირველი დღე
+LastDay|Last day|ბოლო დღე
+CohortFilters|Only those who also match|მხოლოდ ისინი, ვინც ამასაც ემთხვევა
+SegmentFilters|Filters|ფილტრები
+And|and|და
+Or|or|ან
+Notes|Notes|შენიშვნები
+AddNote|Add note|შენიშვნის დამატება
+EditNote|Edit note|შენიშვნის შეცვლა
+NoteText|Note|შენიშვნა
+NoteDay|Date|თარიღი
+NoteAllDay|All day|მთელი დღე
+NoteTime|Time|დრო
+NoteNotSaved|The note was not saved. It needs a text of up to 500 characters and a date.|შენიშვნა არ შეინახა. საჭიროა ტექსტი, მაქსიმუმ 500 სიმბოლო, და თარიღი.
+NotesFailed|The notes did not load.|შენიშვნები ვერ ჩაიტვირთა.
+DeleteNote|Delete note: {0}|შენიშვნის წაშლა: {0}
+ChangeNote|Edit note: {0}|შენიშვნის შეცვლა: {0}
+Site|Site|საიტი
+VisitorsLast7Days|Visitors, last 7 days|ვიზიტორები, ბოლო 7 დღე
+FindSite|Find a site|საიტის პოვნა
+NoSiteFound|No site matches {0}.|{0}: ასეთი საიტი არ არის.
+TrendsFailed|The numbers did not load. The sites still open.|რიცხვები ვერ ჩაიტვირთა. საიტები მაინც იხსნება.

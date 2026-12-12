@@ -13,4 +13,8 @@ public sealed class Site
     public DateTimeOffset CreatedAt { get; init; }
 
     public DateTimeOffset? DataFrom { get; set; }
+
+    public DateTimeOffset? ResetRequestedAt { get; set; }
+
+    public DateTimeOffset? DeletedAt { get; set; }
 }

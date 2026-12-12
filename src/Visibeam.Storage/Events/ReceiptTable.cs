@@ -7,9 +7,10 @@ internal static class ReceiptTable
     private const string Insert =
         """
         insert into event_receipts (workspace_id, site_id, event_id, received_at)
-        select workspace_id, site_id, event_id, now()
+        select batch.workspace_id, batch.site_id, batch.event_id, now()
         from unnest($1::uuid[], $2::uuid[], $3::uuid[]) as batch (workspace_id, site_id, event_id)
-        order by site_id, event_id
+        join sites on sites.id = batch.site_id and sites.deleted_at is null
+        order by batch.site_id, batch.event_id
         on conflict do nothing
         returning site_id, event_id
         """;
