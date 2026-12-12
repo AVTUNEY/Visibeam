@@ -16,6 +16,7 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | OpenTelemetry.Instrumentation.AspNetCore | 1.21.0 | Apache-2.0 | Request telemetry | yes |
 | Npgsql.OpenTelemetry | 10.0.4 | PostgreSQL | Database traces | yes |
 | BlazorBlueprint.Primitives | 4.2.0 | Apache-2.0 | Accessible overlays, under evaluation (ADR-0007) | pending |
+| Microsoft.CodeAnalysis.CSharp | 5.0.0 | MIT | Architecture tests read source with it | no |
 | xunit.v3 | 4.0.4 | Apache-2.0 | Tests | no |
 | Testcontainers.PostgreSql | 4.17.0 | MIT | Real PostgreSQL in tests | no |
 | bunit | 2.15.2 | MIT | Component tests | no |

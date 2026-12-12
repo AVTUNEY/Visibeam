@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Visibeam.Analytics.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Visibeam.Domain/Visibeam.Domain.csproj" />
+    <ProjectReference Include="../Visibeam.Storage/Visibeam.Storage.csproj" />
+  </ItemGroup>
+</Project>

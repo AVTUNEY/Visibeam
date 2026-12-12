@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Visibeam.Analytics/Visibeam.Analytics.csproj" />
+    <Project Path="src/Visibeam.Collector/Visibeam.Collector.csproj" />
+    <Project Path="src/Visibeam.Components/Visibeam.Components.csproj" />
+    <Project Path="src/Visibeam.Domain/Visibeam.Domain.csproj" />
+    <Project Path="src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
+    <Project Path="src/Visibeam.Storage/Visibeam.Storage.csproj" />
+    <Project Path="src/Visibeam.Web/Visibeam.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Visibeam.Architecture.Tests/Visibeam.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

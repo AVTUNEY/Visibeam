@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Visibeam.Ingestion.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MaxMind.Db" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Visibeam.Domain/Visibeam.Domain.csproj" />
+  </ItemGroup>
+</Project>
