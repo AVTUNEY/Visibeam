@@ -1,0 +1,87 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+<div class="log">
+    @if (Choices.Event is null)
+    {
+        <div class="tools">
+            <VbChoice Label="@Text["LogKind"]" Items="@Kinds" />
+            <VbSearch Id="log-search" Label="@Text["SearchLog"]" SubmitText="@Text["Search"]" Value="@Choices.Search" OnSearch="@(search => Navigation.NavigateTo(Choices.Searching(search).Url))" />
+        </div>
+    }
+    @if (Log is not { } log)
+    {
+        <PartFailed />
+    }
+    else if (log.Rows.Count == 0)
+    {
+        <p class="quiet small" role="status">@Text[Choices.Search is null ? "NothingInPeriod" : "NoMatch"]</p>
+    }
+    else
+    {
+        <VbTable Caption="@Text["EventLog"]">
+            <Head>
+                <th scope="col">@Text["Moment"]</th>
+                <th scope="col">@Text["EventOrPage"]</th>
+                <th scope="col" class="late">@Text["Visitor"]</th>
+                <th scope="col" class="later">@Text["Place"]</th>
+                <th scope="col" class="later">@Text["FieldBrowser"]</th>
+                <th scope="col" class="late">@Text["FieldDevice"]</th>
+            </Head>
+            <Body>
+                @foreach (var row in log.Rows)
+                {
+                    <tr @key="row.Id">
+                        <td>@Format.Timestamp(row.At)</td>
+                        <th scope="row" title="@(row.Name ?? row.Path)" >
+                            <span class="what">
+                                @if (row.Name is { } name && Choices.Event is null)
+                                {
+                                    <a href="@Choices.Of(name).Url"><strong>@name</strong></a>
+                                }
+                                else
+                                {
+                                    <span>@(row.Name ?? row.Path)</span>
+                                }
+                                @if (row is { Name: not null, Properties: > 0 })
+                                {
+                                    <span class="quiet">@Text["PropertyCount", Format.Number(row.Properties)]</span>
+                                }
+                            </span>
+                        </th>
+                        <td class="late"><code>@VisitorCode(row.SessionId)</code></td>
+                        <td class="later"><MarkedValue Field="FilterField.Country" Value="@row.Country" Text="@Place(row)" /></td>
+                        <td class="later"><MarkedValue Field="FilterField.Browser" Value="@row.Browser" Text="@row.Browser" /></td>
+                        <td class="late"><MarkedValue Field="FilterField.Device" Value="@row.Device" Text="@(row.Device is { } device ? new ValueNames(Text).Of(FilterField.Device, device) : null)" /></td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+        <ReportPager Label="@Text["EventLog"]" Address="Address" PageKey="@EventChoices.PageKey" Size="EventsLoader.RowsPerPage" Total="log.Total" HasMore="log.HasMore" Format="Format" />
+    }
+</div>
+
+@code {
+    private const int CodeLength = 8;
+
+    [Parameter, EditorRequired]
+    public EventLog? Log { get; set; }
+
+    [Parameter, EditorRequired]
+    public required EventChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private IReadOnlyList<MenuItem> Kinds =>
+        [.. EventChoices.Kinds.Select(kind => new MenuItem(Text[$"LogKind{kind}"], Choices.Of(kind).Url, kind == Choices.Kind))];
+
+    private static string VisitorCode(Guid sessionId) => $"{sessionId:N}"[^CodeLength..];
+
+    private static string? Place(EventLogRow row) => row.Country is not { } country
+        ? row.City
+        : row.City is { } city ? $"{city}, {ValueNames.Country(country)}" : ValueNames.Country(country);
+}

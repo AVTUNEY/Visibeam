@@ -15,20 +15,7 @@ else
 }
 @if (_chart is { } chart)
 {
-    <div class="evidence">
-        <VbSeriesChart Model="chart" Description="@Text["ChartOver", chart.Name, Format.Span(State.Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
-        <ul class="key">
-            <li class="now">@chart.Name, @Format.Span(State.Range)</li>
-            @if (State.ComparedRange is { } compared && chart.HasComparison)
-            {
-                <li class="then">@chart.ComparisonName, @Format.Span(compared)</li>
-            }
-            @if (chart.PartialFrom >= 0)
-            {
-                <li class="open">@Text["StillRunning"]</li>
-            }
-        </ul>
-    </div>
+    <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
 }
 else if (Data.Series is null)
 {

@@ -1,0 +1,20 @@
+description: A property whose value is null, as a script sends for something that is missing.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, name: buy, properties: { coupon: null, price: 5 } }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /, name: buy, properties: { coupon: spring, price: 5 } }
+reports:
+  - { name: buy, days: 2026-03-10..2026-03-10, event: buy, show: [events] }
+deviations:
+  - id: D30
+    facts:
+      - buy/property[coupon, List]
+      - buy/property[coupon, Text]
+      - buy/row2[coupon]
+expected:
+  buy/property[coupon, Text]: "2"
+  buy/property[coupon, List]: "<missing>"
+  buy/property[price, Number]: "2"
+  buy/row1[coupon]: spring
+  buy/row2[coupon]: ""

@@ -53,6 +53,8 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
     public static SiteTrend Trend(JsonElement site) => new(
         Number(site.GetProperty("total")), [.. site.GetProperty("values").EnumerateArray().Select(Number)]);
 
+    public ReferenceEventReports Events(Func<string, Task<JsonElement>> get, string query, BucketUnit unit) => new(get, query, unit, labels);
+
     public string Type(ListKind kind) => $"type={api.Lists[kind]}";
 
     public IReadOnlyList<ListRow> Rows(ListKind kind, JsonElement rows) =>

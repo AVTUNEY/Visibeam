@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
@@ -10,7 +11,9 @@ using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Audiences;
+using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Overview;
+using Visibeam.Web.Features.Properties;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Sites;
@@ -25,7 +28,9 @@ services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section)
 services.AddSingleton(builder.Configuration.GetSection(IconOptions.Section).Get<IconOptions>() ?? new());
 services.AddSingleton<IconStore>();
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
-services.AddRazorComponents().AddInteractiveServerComponents();
+services.AddRazorComponents().AddInteractiveServerComponents()
+    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
+services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
 services.AddLocalization();
 services.AddHttpContextAccessor();
 services.AddCascadingAuthenticationState();
@@ -41,6 +46,8 @@ services.AddScoped<ValueSuggestions>();
 services.AddScoped<OverviewLoader>();
 services.AddScoped<AudiencesLoader>();
 services.AddScoped<SiteTrends>();
+services.AddScoped<PropertyLoader>();
+services.AddScoped<EventsLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

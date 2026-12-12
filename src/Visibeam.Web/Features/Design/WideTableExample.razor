@@ -1,0 +1,23 @@
+<VbSearch Id="gallery-search" Label="Search" SubmitText="Search" />
+<VbWideTable Caption="Example of a wide table">
+    <Head>
+        <th scope="col">Time</th>
+        @foreach (var column in _columns)
+        {
+            <th scope="col">@column</th>
+        }
+    </Head>
+    <Body>
+        <tr>
+            <th scope="row">Mar 10 2026, 2:03 PM</th>
+            @foreach (var column in _columns)
+            {
+                <td>A value of @column</td>
+            }
+        </tr>
+    </Body>
+</VbWideTable>
+
+@code {
+    private static readonly string[] _columns = [.. Enumerable.Range(1, 12).Select(static number => $"property_{number}")];
+}

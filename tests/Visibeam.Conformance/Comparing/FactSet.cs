@@ -44,6 +44,11 @@ public sealed class FactSet
             _facts.Add($"{report}/trend.halves", string.Join(' ', trend.HalfDays));
         }
 
+        foreach (var (name, value) in answer.Events?.Values ?? new Dictionary<string, string>())
+        {
+            _facts.Add($"{report}/{name}", value);
+        }
+
         if (answer.Activity is { } activity)
         {
             _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));

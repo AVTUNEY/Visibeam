@@ -63,6 +63,9 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Lists = lists,
             Trend = request.WantsTrend ? ReferenceReports.Trend((await ReadAsync($"charts?ids={id}&{query}", cancellationToken)).GetProperty("data").GetProperty(id)) : null,
             Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
+            Events = request.Events is { } events
+                ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
+                : null,
         };
     }
 

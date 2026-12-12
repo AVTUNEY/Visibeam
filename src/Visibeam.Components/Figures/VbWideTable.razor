@@ -1,0 +1,20 @@
+<div class="frame" tabindex="0" role="region" aria-label="@Caption">
+    <table>
+        <caption class="hidden-text">@Caption</caption>
+        <thead>
+            <tr>@Head</tr>
+        </thead>
+        <tbody>@Body</tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment Head { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment Body { get; set; }
+}

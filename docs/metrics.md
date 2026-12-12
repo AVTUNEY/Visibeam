@@ -47,6 +47,30 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
+## Events
+
+Counted over the custom events that match the filters, for all names or for the chosen one. A visit needs no page view here.
+
+| Number | Definition |
+|---|---|
+| Events | Custom events |
+| Visitors, visits | Distinct sessions and visits with such an event |
+| Different events | Distinct names |
+| Share of a name | Its events divided by all custom events in the range |
+| Event log | Custom events and views, newest first. Search looks in the name of an event and in the path of a view. The newest 10,000 can be paged |
+
+## Properties
+
+A property belongs to a custom event, or to a visitor through identify. The same name with two types is two properties.
+
+| Number | Definition |
+|---|---|
+| Occurrences of a name | Custom events, or visitors, in the range that carry it |
+| Values | Occurrences per value. Share is of all occurrences; for lists, of all items |
+| Values over time | At the time of the event; for a visitor, at the first matching event in the range |
+| Statistics of a number | Count, smallest, average, largest and sum. Median and 95th percentile interpolate between neighbours |
+| Dates | Occurrences per calendar unit of the date itself, in the viewer's time zone |
+
 ## Segments and cohorts
 
 - **Segment**: a saved set of filters. It gives the same numbers as the filters themselves.

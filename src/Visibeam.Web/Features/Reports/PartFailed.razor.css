@@ -1,0 +1,1 @@
+.failed { display: flex; gap: var(--s2); align-items: center; color: var(--alarm); font-size: var(--size-2); }

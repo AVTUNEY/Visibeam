@@ -28,6 +28,14 @@ files; run it after every change and after merging. Each feature has its own fil
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
 
+6. `SeriesCharts` and `SeriesEvidence` draw a series with its comparison, `ReportPager` the pages of a table.
+
+**Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
+`PropertyValues` and `PropertyRows` show the result. What is chosen lives in the address through `PropertyChoices`.
+
+**State handed to the circuit.** The prerendered data travels back in the first message of the circuit. `LimitedStateSerializer` leaves out data that
+is too large for it; the page then loads it again.
+
 **Icons of sites.** `IconStore` asks the domain of a site for `/favicon.ico`, then for the icons its home page names. `GuardedConnections` resolves
 the host itself, refuses it if any address is private, loopback, link-local, metadata or otherwise reserved, and connects to exactly the checked
 addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first

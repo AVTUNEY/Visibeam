@@ -43,10 +43,18 @@ const solid = (model: SeriesModel) => model.values.map((value, index) => (index 
 
 const running = (model: SeriesModel) => model.values.map((value, index) => (model.partialFrom >= 0 && index >= model.partialFrom - 1 ? value : null));
 
+const stands = (values: (number | null)[], index: number) => values[index] !== null && (values[index - 1] ?? null) === null && (values[index + 1] ?? null) === null;
+
+const symbols = (values: (number | null)[]) => {
+  const isBroken = values.some((_, index) => stands(values, index));
+  return { showSymbol: isBroken, symbolSize: isBroken ? (_: unknown, point: { dataIndex: number }) => (stands(values, point.dataIndex) ? 7 : 0) : 7 };
+};
+
 export const seriesOption = (model: SeriesModel, theme: Theme, width: number): EChartsCoreOption => {
+  const bottom = model.ticks[0]?.value ?? 0;
   const top = model.ticks[model.ticks.length - 1]?.value ?? 1;
-  const step = model.ticks[1]?.value ?? 1;
-  const line = { type: 'line', symbol: 'circle', symbolSize: 7, showSymbol: model.values.length === 1, silent: true, emphasis: { disabled: true } };
+  const step = (model.ticks[1]?.value ?? 1) - bottom;
+  const line = { type: 'line', symbol: 'circle', ...symbols(model.values), silent: true, emphasis: { disabled: true } };
   const label = { color: theme.ink3, fontFamily: theme.font, fontSize: 12 };
   return {
     animation: !prefersStillness(),
@@ -57,13 +65,13 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
       type: 'category',
       data: model.axis,
       boundaryGap: false,
-      axisLine: { lineStyle: { color: theme.ink3 } },
+      axisLine: { onZero: false, lineStyle: { color: theme.ink3 } },
       axisTick: { show: false },
       axisLabel: { ...label, margin: 10, hideOverlap: true, alignMinLabel: 'left', alignMaxLabel: 'right', interval: Math.max(0, Math.ceil(model.axis.length / (width / 78)) - 1) },
     },
     yAxis: {
       type: 'value',
-      min: 0,
+      min: bottom,
       max: top,
       interval: step,
       splitLine: { lineStyle: { color: theme.rule } },
@@ -73,7 +81,7 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
         margin: 0,
         verticalAlign: 'bottom',
         padding: [0, 0, 3, 0],
-        formatter: (value: number) => (value === 0 ? '' : model.ticks.find(tick => tick.value === value)?.text ?? ''),
+        formatter: (value: number) => (value === 0 && bottom === 0 ? '' : model.ticks.find(tick => Math.abs(tick.value - value) < step / 2)?.text ?? ''),
       },
       z: 5,
     },

@@ -64,6 +64,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 ? (await SiteTrendQuery.RunAsync(session, [tenant.SiteId], request.Range, request.Zone, cancellationToken))[tenant.SiteId]
                 : null,
             Activity = request.WantsActivity ? await SiteActivityQuery.RunAsync(session, tenant.SiteId, now, cancellationToken) : null,
+            Events = request.Events is { } events
+                ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
+                : null,
         };
     }
 

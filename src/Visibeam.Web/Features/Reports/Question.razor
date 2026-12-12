@@ -1,6 +1,6 @@
 <section class="question" aria-labelledby="@Id">
     <h2 id="@Id">@Title</h2>
-    <div class="answers">@ChildContent</div>
+    <div class="answers" data-wide="@(IsWide ? "true" : null)">@ChildContent</div>
 </section>
 
 @code {
@@ -9,6 +9,9 @@
 
     [Parameter, EditorRequired]
     public required string Title { get; set; }
+
+    [Parameter]
+    public bool IsWide { get; set; }
 
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
