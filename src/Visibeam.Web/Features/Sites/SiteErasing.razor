@@ -1,0 +1,68 @@
+@inject SiteService SiteService
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <p>@Text[IsDeletion ? "DeleteSiteHelp" : "ResetHelp"]</p>
+    @if (!IsDeletion && Context.Site.ResetRequestedAt is not null)
+    {
+        <p role="status">@Text["ResetRunning"]</p>
+    }
+    else
+    {
+        @if (!IsDeletion && Context.Site.DataFrom is { } since)
+        {
+            <p role="status" class="quiet small">@Text["ResetDone", Context.Format.Moment(since, BucketUnit.Hour)]</p>
+        }
+        <div><VbButton data-opens="@DialogId">@Action</VbButton></div>
+        <dialog id="@DialogId" aria-labelledby="@($"{DialogId}-title")">
+            <form @onsubmit="ConfirmAsync" class="editor">
+                <h2 id="@($"{DialogId}-title")">@Action</h2>
+                <p class="quiet">@Text["CannotBeUndone"]</p>
+                <VbField Id="@($"{DialogId}-name")" Name="confirmation" Label="@Text["TypeNameToConfirm", Context.Site.Name]" Value="@_typed" Error="@Error" @oninput="change => _typed = change.Value?.ToString() ?? string.Empty" autocomplete="off" spellcheck="false" required />
+                <div class="actions">
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Action</VbButton>
+                    <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                </div>
+            </form>
+        </dialog>
+    }
+</div>
+
+@code {
+    private string _typed = "";
+    private SiteProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool IsDeletion { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnDone { get; set; }
+
+    private string DialogId => IsDeletion ? "delete-site" : "reset-site";
+
+    private string Action => Text[IsDeletion ? "DeleteSite" : "ResetDataButton"];
+
+    private string? Error => _problem switch
+    {
+        SiteProblem.None => null,
+        SiteProblem.NameDoesNotMatch => Text["NameDoesNotMatch"].Value,
+        SiteProblem.NotFound => Text["SiteNotFound"].Value,
+        _ => Text["SiteChangeNotAllowed"].Value,
+    };
+
+    private async Task ConfirmAsync()
+    {
+        var (access, site) = (Context.Access, Context.Site.Id);
+        _problem = IsDeletion
+            ? await SiteService.DeleteAsync(access, site, _typed, CancellationToken.None)
+            : await SiteService.ResetAsync(access, site, _typed, CancellationToken.None);
+        if (_problem == SiteProblem.None)
+        {
+            _typed = "";
+            await OnDone.InvokeAsync();
+        }
+    }
+}

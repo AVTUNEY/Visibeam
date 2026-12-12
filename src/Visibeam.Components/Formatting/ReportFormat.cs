@@ -74,10 +74,12 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
         };
     }
 
-    public string Span(DateRange range)
+    public string Span(DateRange range) => Span(Local(range.From), Local(range.Until.AddTicks(-1)));
+
+    public string Days(DateOnly first, DateOnly last) => Span(first.ToDateTime(TimeOnly.MinValue), last.ToDateTime(TimeOnly.MinValue));
+
+    private string Span(DateTime first, DateTime last)
     {
-        var first = Local(range.From);
-        var last = Local(range.Until.AddTicks(-1));
         if (first.Date == last.Date)
         {
             return $"{first.ToString(DayPattern, culture)} {first.Year}";

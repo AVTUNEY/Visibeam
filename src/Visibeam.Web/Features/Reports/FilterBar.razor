@@ -2,7 +2,10 @@
 
 <div class="filters">
     <button type="button" class="add" data-opens="filter-dialog"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddFilter"]</button>
-    <AudienceMenu Address="Address" Context="Context" OnChanged="OnAudiencesChanged" />
+    @if (HasAudiences)
+    {
+        <AudienceMenu Address="Address" Context="Context" OnChanged="OnAudiencesChanged" />
+    }
     @if (Address.HasAudience)
     {
         <ul aria-label="@Text["Filters"]">
@@ -46,7 +49,7 @@
         </ul>
     }
 </div>
-<FilterDialog Address="Address" Context="Context" />
+<FilterDialog Address="Address" Context="Context" HasBounces="HasAudiences" />
 
 @code {
     [Parameter, EditorRequired]
@@ -54,6 +57,9 @@
 
     [Parameter, EditorRequired]
     public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public bool HasAudiences { get; set; } = true;
 
     [Parameter]
     public EventCallback OnAudiencesChanged { get; set; }

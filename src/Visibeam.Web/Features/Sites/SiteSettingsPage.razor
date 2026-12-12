@@ -1,0 +1,94 @@
+@page "/w/{Slug}/{SiteId:guid}/settings"
+@attribute [Authorize]
+@implements IDisposable
+@inject SiteContexts Contexts
+@inject NavigationManager Navigation
+@inject IHttpContextAccessor Http
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["Settings"]</PageTitle>
+@if (_context is { } context)
+{
+    <SiteFrame Context="context" Address="ReportAddress.Parse(new Uri(Navigation.Uri))" Section="SiteSection.Settings" IsReady="true" HasPeriod="false" HasFilters="false">
+        <Question Id="name" Title="@Text["NameAndDomain"]">
+            <SiteDetails Context="context" OnChanged="ReloadAsync" />
+        </Question>
+        <Question Id="code" Title="@Text["Install"]">
+            <TrackingOptions Site="context.Site" />
+        </Question>
+        <Question Id="reset" Title="@Text["ResetData"]">
+            <SiteErasing Context="context" IsDeletion="false" OnDone="ReloadAsync" />
+        </Question>
+        <Question Id="delete" Title="@Text["DeleteSite"]">
+            <SiteErasing Context="context" IsDeletion="true" OnDone="@(() => Navigation.NavigateTo(Paths.Workspace(Slug)))" />
+        </Question>
+    </SiteFrame>
+}
+
+@code {
+    private static readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(2);
+
+    private readonly CancellationTokenSource _closing = new();
+
+    private SiteContext? _context;
+    private bool _isWatching;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    [Parameter]
+    public Guid SiteId { get; set; }
+
+    [PersistentState]
+    public string? ZoneId { get; set; }
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        ZoneId ??= ViewerPreferences.Read(Http.HttpContext).TimeZoneId;
+        await ReloadAsync();
+        if (_context is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (_context?.Site.ResetRequestedAt is not null && !_isWatching)
+        {
+            _isWatching = true;
+            _ = InvokeAsync(WatchAsync);
+        }
+    }
+
+    private async Task ReloadAsync()
+    {
+        var context = await Contexts.OpenAsync(Slug, SiteId, ZoneId!, CancellationToken.None);
+        _context = context is { Access.CanManageSites: true } ? context : null;
+    }
+
+    private async Task WatchAsync()
+    {
+        try
+        {
+            while (_context?.Site.ResetRequestedAt is not null)
+            {
+                await Task.Delay(_checkInterval, _closing.Token);
+                await ReloadAsync();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        _isWatching = false;
+        StateHasChanged();
+    }
+}

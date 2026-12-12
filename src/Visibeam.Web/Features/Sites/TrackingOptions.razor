@@ -1,0 +1,31 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <p>@Text["InstallIntro", Site.Name]</p>
+    <TrackingCode SiteId="Site.Id" />
+    <h3>@Text["CodeOptions"]</h3>
+    <dl>
+        @foreach (var (option, meaning) in Options)
+        {
+            <div>
+                <dt><code>@option</code></dt>
+                <dd>@Text[meaning]</dd>
+            </div>
+        }
+    </dl>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+
+    private (string Attribute, string Meaning)[] Options =>
+    [
+        ($"data-domains=\"{Site.Domain}\"", "OptionDomains"),
+        ("data-tag=\"campaign\"", "OptionTag"),
+        ("data-do-not-track=\"true\"", "OptionDoNotTrack"),
+        ("data-drop-query=\"true\"", "OptionDropQuery"),
+        ("data-drop-hash=\"true\"", "OptionDropHash"),
+        ("data-auto=\"false\"", "OptionAuto"),
+    ];
+}

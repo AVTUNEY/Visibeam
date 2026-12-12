@@ -8,6 +8,7 @@ using OpenTelemetry.Trace;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Overview;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Shell;
@@ -32,6 +33,7 @@ services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
 services.AddScoped<OverviewLoader>();
+services.AddScoped<AudiencesLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {
