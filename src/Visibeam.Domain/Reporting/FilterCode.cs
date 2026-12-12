@@ -13,6 +13,8 @@ public static class FilterCode
         [FilterOperator.IsNot] = "not",
         [FilterOperator.Contains] = "has",
         [FilterOperator.DoesNotContain] = "lacks",
+        [FilterOperator.Matches] = "like",
+        [FilterOperator.DoesNotMatch] = "unlike",
     };
 
     public static string Format(ReportFilter filter) =>

@@ -17,7 +17,7 @@ internal sealed class OverviewLoad(TenantSessions sessions, WorkspaceAccess acce
         var now = settings.Until ?? TimeProvider.System.GetUtcNow();
         var site = settings.SiteIds.Count > 0 ? settings.SiteIds[0] : await LargestSiteAsync(owner, cancellationToken);
         ReportFilter[] filters = settings.FilterPage is null ? [] : [new(FilterField.Path, FilterOperator.Is, [settings.FilterPage])];
-        var scope = new ReportScope(site, new(now.AddDays(-settings.Days), now), settings.Zone, filters);
+        var scope = new ReportScope(site, new(now.AddDays(-settings.Days), now), settings.Zone, FilterSet.Of(filters));
         var queries = OverviewPage.Queries(scope, now);
         var load = new OverviewLoad(new(web), await benchmark.OpenAsync(site, cancellationToken), settings.Runs, TimeProvider.System);
         await Console.Out.WriteLineAsync($"Site {site}, {scope.Range.From:u} to {scope.Range.Until:u}, {settings.Zone}, {filters.Length} filters, {settings.Runs} runs\n");

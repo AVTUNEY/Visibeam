@@ -7,9 +7,10 @@ namespace Visibeam.Storage.Tenancy;
 public sealed class WebDataSource(DatabaseOptions options) : IAsyncDisposable
 {
     private const string ApplicationName = "web";
+    private const string StatementLimit = "-c statement_timeout=30s";
 
     internal NpgsqlDataSource Source { get; } =
-        new NpgsqlDataSourceBuilder(new NpgsqlConnectionStringBuilder(options.WebConnection) { ApplicationName = ApplicationName }.ConnectionString).Build();
+        new NpgsqlDataSourceBuilder(new NpgsqlConnectionStringBuilder(options.WebConnection) { ApplicationName = ApplicationName, Options = StatementLimit }.ConnectionString).Build();
 
     public async Task<bool> IsReachableAsync(CancellationToken cancellationToken)
     {

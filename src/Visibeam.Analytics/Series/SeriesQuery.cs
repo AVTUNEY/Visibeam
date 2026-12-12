@@ -10,7 +10,7 @@ public static class SeriesQuery
         TenantSession session, ReportScope scope, BucketUnit unit, CancellationToken cancellationToken)
     {
         var sql = ReportSql.For(scope);
-        var buckets = BucketSql.For(unit, sql, sql.Add(scope.TimeZone));
+        var buckets = BucketSql.For(unit, sql, sql.Zone);
         await using var command = sql.Command(
             session,
             $"""

@@ -32,6 +32,6 @@ public static class HeadlineQuery
             """);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         await reader.ReadAsync(cancellationToken);
-        return new(reader.GetInt64(0), reader.GetInt64(1), reader.GetInt64(2), reader.GetInt64(3), reader.GetInt64(4));
+        return new(reader.GetInt64(0), reader.GetInt64(1), reader.GetInt64(2), scope.Filters.ExcludeBounces ? 0 : reader.GetInt64(3), reader.GetInt64(4));
     }
 }

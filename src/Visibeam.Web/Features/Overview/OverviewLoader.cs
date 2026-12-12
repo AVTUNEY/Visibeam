@@ -30,7 +30,7 @@ public sealed partial class OverviewLoader(TenantSessions sessions, TimeProvider
             return data;
         }
 
-        var scope = new ReportScope(site.Id, range, zone.Id, address.Filters);
+        var scope = new ReportScope(site.Id, range, zone.Id, new() { Fields = address.Filters });
         var headline = TryAsync(access, session => HeadlineQuery.RunAsync(session, scope, cancellationToken), cancellationToken);
         var series = TryAsync(access, session => SeriesQuery.RunAsync(session, scope, unit, cancellationToken), cancellationToken);
         var before = compared is { } earlier ? scope with { Range = earlier } : null;

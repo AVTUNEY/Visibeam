@@ -9,13 +9,17 @@ internal sealed class ReportSql
     public const short CustomEvent = (short)Domain.Events.EventKind.Custom;
 
     private readonly List<NpgsqlParameter> _parameters = [];
+    private readonly string _timeZone;
+
+    private string? _zone;
 
     private ReportSql(ReportScope scope)
     {
         Site = Add(scope.SiteId);
         From = Add(scope.Range.From.UtcDateTime);
         Until = Add(scope.Range.Until.UtcDateTime);
-        Filters = FilterSql.Build(scope.Filters, this);
+        _timeZone = scope.TimeZone;
+        Filters = new FilterSql(this, Site, From, Until, () => Zone).Build(scope.Filters);
     }
 
     public string Site { get; }
@@ -23,6 +27,8 @@ internal sealed class ReportSql
     public string From { get; }
 
     public string Until { get; }
+
+    public string Zone => _zone ??= Add(_timeZone);
 
     public string Filters { get; }
 

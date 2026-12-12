@@ -21,11 +21,13 @@ public sealed class TestSite(TestDatabase database, TestTenant tenant)
     }
 
     public ReportScope Scope(DateTimeOffset? from = null, DateTimeOffset? until = null, string zone = "UTC", params ReportFilter[] filters) =>
-        new(tenant.SiteId, new(from ?? EventBuilder.Start.AddDays(-1), until ?? EventBuilder.Start.AddDays(2)), zone, filters);
+        new(tenant.SiteId, new(from ?? EventBuilder.Start.AddDays(-1), until ?? EventBuilder.Start.AddDays(2)), zone, FilterSet.Of(filters));
 
     public async Task<T> QueryAsync<T>(Func<TenantSession, Task<T>> query)
     {
         await using var session = await database.Sessions.OpenAsync(tenant.Access, CancellationToken.None);
         return await query(session);
     }
+
+    public ReportScope Scope(FilterSet filters) => Scope() with { Filters = filters };
 }

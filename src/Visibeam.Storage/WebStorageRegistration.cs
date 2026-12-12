@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
@@ -18,6 +19,7 @@ public static class WebStorageRegistration
         services.AddSingleton<SignInService>();
         services.AddSingleton<WorkspaceDirectory>();
         services.AddSingleton<SiteService>();
+        services.AddSingleton<AudienceService>();
         return services;
     }
 }

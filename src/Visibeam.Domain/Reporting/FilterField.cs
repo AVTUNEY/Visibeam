@@ -22,4 +22,8 @@ public enum FilterField
     Region,
     City,
     DistinctId,
+    EntryPage,
+    ExitPage,
+    Channel,
+    Event,
 }

@@ -43,7 +43,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
     public async Task<ReportAnswer> ReadAsync(ReportRequest request, CancellationToken cancellationToken)
     {
         await using var session = await database.Sessions.OpenAsync(tenant.Access, cancellationToken);
-        var scope = new ReportScope(tenant.SiteId, request.Range, request.Zone, request.Filters);
+        var scope = new ReportScope(tenant.SiteId, request.Range, request.Zone, new() { Fields = request.Filters });
         var now = TimeProvider.System.GetUtcNow();
         var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
         foreach (var kind in request.Lists)

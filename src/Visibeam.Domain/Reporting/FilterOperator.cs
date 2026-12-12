@@ -6,4 +6,6 @@ public enum FilterOperator
     IsNot,
     Contains,
     DoesNotContain,
+    Matches,
+    DoesNotMatch,
 }
