@@ -43,6 +43,19 @@ public sealed class ReportFormatTests
         Assert.Equal("Dec 31 2025 – Mar 10 2026", Format().Span(new(lateEvening.AddDays(-69), lateEvening.AddDays(1))));
     }
 
+    [Fact]
+    public void HoursAndWeekdays_FollowTheCulture()
+    {
+        Assert.Equal("3 PM", Format("en-US").Hour(15));
+        Assert.Equal("15:00", Format("ka").Hour(15));
+        Assert.Equal(DayOfWeek.Sunday, Format("en-US").FirstDayOfWeek);
+        Assert.Equal(DayOfWeek.Monday, Format("ka").FirstDayOfWeek);
+        Assert.Equal("Monday", Format().Weekday(DayOfWeek.Monday));
+    }
+
+    [Fact]
+    public void Exact_DropsEmptyDecimals() => Assert.Equal("1,234.5", Format().Exact(1234.5000m));
+
     [Theory]
     [InlineData(0, new long[] { 0, 1 })]
     [InlineData(3, new long[] { 0, 1, 2, 3 })]

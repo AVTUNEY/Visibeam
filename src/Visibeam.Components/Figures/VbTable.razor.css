@@ -10,6 +10,8 @@ table { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-v
 
 .frame ::deep .number { text-align: right; white-space: nowrap; }
 
+.frame ::deep .number + :not(.number) { padding-left: var(--s4); }
+
 .frame ::deep .moment { white-space: nowrap; }
 
 .frame ::deep tbody a { text-decoration: none; }

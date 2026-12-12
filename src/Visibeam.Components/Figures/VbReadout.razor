@@ -45,17 +45,20 @@ else
                     }
                 }
             </span>
-            <span class="change">
-                @if (Change.Length > 0)
-                {
-                    <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
-                    <span>@Change</span>
-                }
-                <span class="hidden-text">@ChangeDescription</span>
-                @if (Change.Length == 0)
-                {
-                    <span aria-hidden="true">@ChangeDescription</span>
-                }
-            </span>
+            @if (Change.Length > 0 || ChangeDescription is not null)
+            {
+                <span class="change">
+                    @if (Change.Length > 0)
+                    {
+                        <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
+                        <span>@Change</span>
+                    }
+                    <span class="hidden-text">@ChangeDescription</span>
+                    @if (Change.Length == 0)
+                    {
+                        <span aria-hidden="true">@ChangeDescription</span>
+                    }
+                </span>
+            }
         </text>;
 }

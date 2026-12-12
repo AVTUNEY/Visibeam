@@ -9,7 +9,7 @@ namespace Visibeam.Web.Features.Sessions;
 
 public sealed class SessionsLoader(ReportRunner runner, IStringLocalizer<Text> text)
 {
-    public const int RowsPerPage = 50;
+    public const int RowsPerPage = 25;
 
     public async Task<SessionsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken)
     {

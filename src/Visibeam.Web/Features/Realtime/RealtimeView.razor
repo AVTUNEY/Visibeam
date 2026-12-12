@@ -22,11 +22,13 @@ else
         <p class="note">@Text["RealtimeUpdated", Format.ExactTime(Data.At)]</p>
     </div>
 }
-<Question Id="now" Title="@Text["QuestionNow"]">
-    @foreach (var kind in RealtimeLoader.Kinds)
-    {
-        <div class="steady" @key="kind"><RankPanel Label="@Text[kind.ToString()]" ListName="@Text[kind.ToString()]" Rows="Rows(kind)" /></div>
-    }
+<Question Id="now" Title="@Text["QuestionNow"]" IsWide="true">
+    <div class="lists">
+        @foreach (var kind in RealtimeLoader.Kinds)
+        {
+            <div class="steady" @key="kind"><RankPanel Label="@Text[kind.ToString()]" ListName="@Text[kind.ToString()]" Rows="Rows(kind)" /></div>
+        }
+    </div>
 </Question>
 <Question Id="feed" Title="@Text["QuestionFeed"]" IsWide="true">
     @if (Data.Feed is { } feed)

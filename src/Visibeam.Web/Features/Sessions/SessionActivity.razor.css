@@ -14,7 +14,9 @@ time { color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: now
 
 .kind, .path { color: var(--ink-3); }
 
-.path { margin-left: var(--s2); }
+.kind { margin-right: var(--s1); }
+
+.path { margin-left: var(--s1); }
 
 strong { font-weight: 500; }
 

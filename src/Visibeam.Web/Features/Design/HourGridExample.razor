@@ -1,0 +1,9 @@
+<VbHourGrid Rows="_rows" Description="Example" TableLabel="Show as a table" HourHeader="Hour" />
+
+@code {
+    private static readonly HourGridRow[] _rows =
+    [
+        .. new[] { "Monday", "Tuesday", "Wednesday" }.Select(static (name, day) => new HourGridRow(
+            name, name[..3], [.. Enumerable.Range(0, 24).Select(hour => new HourGridCell($"{hour:00}:00", $"{hour * day}", hour * day / 46.0))])),
+    ];
+}
