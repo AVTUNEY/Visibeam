@@ -9,13 +9,14 @@ internal static class PercentDecoder
     private const int StackLimit = 512;
 
     private static readonly SearchValues<byte> _reserved = SearchValues.Create(";/?:@&=+$,#"u8);
+    private static readonly SearchValues<byte> _none = SearchValues.Create(""u8);
     private static readonly UTF8Encoding _strictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: false);
 
-    public static string DecodePath(string value) => Decode(value, plusIsSpace: false, keepReserved: true);
+    public static string DecodePath(string value) => Decode(value, plusIsSpace: false, _reserved);
 
-    public static string DecodeQueryValue(string value) => Decode(value, plusIsSpace: true, keepReserved: false);
+    public static string DecodeQueryValue(string value) => Decode(value, plusIsSpace: true, _none);
 
-    private static string Decode(string value, bool plusIsSpace, bool keepReserved)
+    private static string Decode(string value, bool plusIsSpace, SearchValues<byte> keptEscapes)
     {
         if (!value.Contains('%', StringComparison.Ordinal) && !(plusIsSpace && value.Contains('+', StringComparison.Ordinal)))
         {
@@ -28,8 +29,10 @@ internal static class PercentDecoder
         try
         {
             var length = Encoding.UTF8.GetBytes(value, source);
-            var decoded = DecodeInPlace(source[..length], plusIsSpace, keepReserved);
-            return IsValidUtf8(source[..decoded]) ? _strictUtf8.GetString(source[..decoded]) : value;
+            var decoded = DecodeInPlace(source[..length], plusIsSpace, keptEscapes);
+            return IsValidUtf8(source[..decoded])
+                ? _strictUtf8.GetString(source[..decoded])
+                : BrokenEscapes.DecodeAround(value, plusIsSpace, keptEscapes);
         }
         finally
         {
@@ -40,13 +43,13 @@ internal static class PercentDecoder
         }
     }
 
-    private static int DecodeInPlace(Span<byte> bytes, bool plusIsSpace, bool keepReserved)
+    private static int DecodeInPlace(Span<byte> bytes, bool plusIsSpace, SearchValues<byte> keptEscapes)
     {
         var written = 0;
         for (var index = 0; index < bytes.Length; index++)
         {
             var current = bytes[index];
-            if (current == '%' && TryReadEscape(bytes[index..], out var decoded) && !(keepReserved && _reserved.Contains(decoded)))
+            if (current == '%' && TryReadEscape(bytes[index..], out var decoded) && !keptEscapes.Contains(decoded))
             {
                 current = decoded;
                 index += EscapeLength - 1;
