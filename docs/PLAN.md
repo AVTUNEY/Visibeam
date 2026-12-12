@@ -54,6 +54,7 @@ Web 5180, collector 5181, PostgreSQL 5433. Ports 5000 and 7000 are taken by macO
 
 - No importer from other products (2026-12-13).
 - The reference product is never named on GitHub (2026-12-13).
+- Speed work beyond what M1 already has waits for M8 (2026-12-13). Until then the overview may miss its target on very large sites.
 
 ## Blocked or waiting for the owner
 
