@@ -69,4 +69,4 @@ contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
 ## Comparison
 
 The previous period has the same length and ends right before the range. While the range is still running, only the elapsed whole
-hours are compared. "Year before" moves both ends back one year.
+hours are compared. "Year before" moves both ends back one year and compares the same calendar days: February 28 with February 28, also around a leap year.
