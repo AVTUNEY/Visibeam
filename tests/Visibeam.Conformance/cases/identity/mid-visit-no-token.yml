@@ -1,0 +1,29 @@
+description: The same sign-in from a client that holds no token. It is still one person.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { after: 60s, visitor: ada, url: /login }
+  - { after: 30s, visitor: ada, url: /login, identify: true, identity: ada-1 }
+  - { after: 30s, visitor: ada, url: /account, identity: ada-1 }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages, browsers] }
+deviations:
+  - id: D2
+    facts:
+      - day/headline.visitors
+      - day/headline.visits
+      - day/headline.bounces
+      - day/headline.seconds
+      - day/browsers[Chrome]
+      - day/entryPages[/account]
+      - day/exitPages[/login]
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "1"
+  day/headline.visits: "1"
+  day/headline.bounces: "0"
+  day/headline.seconds: "120"
+  day/browsers[Chrome]: "1"
+  day/entryPages[/account]: <missing>
+  day/exitPages[/login]: <missing>

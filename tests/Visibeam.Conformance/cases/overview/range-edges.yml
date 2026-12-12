@@ -1,0 +1,28 @@
+description: The first second of a range counts, the first second after it does not. A visit cut by the edge counts with the part inside.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+  eve: { ip: 81.2.69.144, agent: chrome-linux }
+events:
+  - { at: 2026-03-09T23:59:59Z, visitor: bob, url: /before }
+  - { at: 2026-03-10T00:00:00Z, visitor: ada, url: /first }
+  - { at: 2026-03-10T12:10:00Z, visitor: eve, url: /in }
+  - { at: 2026-03-10T12:29:59Z, visitor: eve, url: /last-second }
+  - { at: 2026-03-10T12:30:00Z, visitor: eve, url: /out }
+  - { at: 2026-03-10T23:59:59Z, visitor: bob, url: /last }
+  - { at: 2026-03-11T00:00:00Z, visitor: ada, url: /after }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, unit: hour, show: [headline, series, pages, entryPages, exitPages] }
+  - { name: until-half, from: 2026-03-10T12:00:00Z, until: 2026-03-10T12:30:00Z, unit: minute, show: [headline, series, exitPages] }
+expected:
+  day/headline.views: "5"
+  day/headline.visitors: "3"
+  day/headline.visits: "3"
+  day/headline.bounces: "2"
+  day/headline.seconds: "1200"
+  day/pages[/first]: "1"
+  day/pages[/last]: "1"
+  until-half/headline.views: "2"
+  until-half/headline.seconds: "1199"
+  until-half/exitPages[/last-second]: "1"
+  until-half/series.views[2026-03-10 12:10]: "1"

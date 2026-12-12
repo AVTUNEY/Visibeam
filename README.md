@@ -25,7 +25,7 @@ listens on http://localhost:5181. To use your own PostgreSQL 17, set `Database__
 ## Check it
 
 ```bash
-scripts/check.sh            # build, formatting, rules, all .NET tests (Docker needed)
+scripts/check.sh            # build, formatting, rules, all .NET tests and the comparison with the reference (Docker needed)
 scripts/check.sh --quick    # the same without Docker
 scripts/test-tracker.sh     # the tracker in Chromium, WebKit and Firefox
 scripts/test-dashboard.sh   # first run to finished overview in a browser, with accessibility checks

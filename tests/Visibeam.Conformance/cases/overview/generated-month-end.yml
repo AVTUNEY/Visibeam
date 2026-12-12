@@ -1,0 +1,9 @@
+description: 150 generated visits of 30 visitors from January 25 to February 6. Every session ends with the month, so returning visitors count twice.
+traffic: { seed: 23, visitors: 30, visits: 150, from: 2026-01-25T00:00:00Z, days: 13 }
+reports:
+  - { name: all, days: 2026-01-25..2026-02-06 }
+  - { name: kolkata, zone: Asia/Kolkata, days: 2026-01-31..2026-02-01, unit: hour }
+  - { name: january, days: 2026-01-25..2026-01-31, show: [headline, entryPages, exitPages, channels] }
+  - { name: february, days: 2026-02-01..2026-02-06, show: [headline, entryPages, exitPages, channels], compare: PreviousPeriod }
+expected:
+  all/headline.visits: "150"

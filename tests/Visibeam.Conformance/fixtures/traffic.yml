@@ -1,0 +1,7 @@
+ips: [81.2.69.142, 81.2.69.160, 81.2.69.200, 2.125.160.216, 216.160.83.56, 89.160.20.112, 89.160.20.200, 175.16.199.7, 214.0.1.9, 214.78.120.4, 67.43.156.1, 202.196.224.5, 192.0.2.10, "2001:218::5", "2a02:d180::1"]
+agents: [chrome-windows, chrome-mac, chrome-linux, chrome-android, chrome-iphone, firefox-windows, firefox-android, safari-mac, edge-windows, edge-iphone, opera-windows, samsung, webview-iphone, ie11]
+screens: [1920x1080, 2560x1440, 1440x900, 390x844, 412x915, 1366x768]
+languages: [en-GB, en-US, ka-GE, ka, de-DE, fr, pt-BR, zh-Hans-CN]
+urls: [/, /pricing, "/docs/start#install", /docs/api?page=2, /blog/hello, /blog/%E1%83%93%E1%83%90, /cart, /checkout, /about/, "/?utm_source=news&utm_medium=email&utm_campaign=may", /landing?gclid=abc, "/landing?utm_source=x&utm_medium=social"]
+referrers: ["", "", "", https://www.google.com/, https://duckduckgo.com/?q=x, https://news.ycombinator.com/item?id=1, https://www.facebook.com/, https://partner.example/review, https://shop.example/, https://www.shop.example/old, https://chatgpt.com/, https://mail.yahoo.com/]
+eventNames: [signup, add-to-cart, play]

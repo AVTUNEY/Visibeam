@@ -1,0 +1,28 @@
+description: The day has 23 hours. Nothing falls into the hour that the clock skips.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-08T04:59:00Z, visitor: ada, url: /saturday }
+  - { at: 2026-03-08T05:01:00Z, visitor: ada, url: /sunday }
+  - { at: 2026-03-08T06:59:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-08T07:01:00Z, visitor: bob, url: /b }
+  - { at: 2026-03-09T03:59:00Z, visitor: ada, url: /c }
+  - { at: 2026-03-09T04:01:00Z, visitor: ada, url: /monday }
+  - { at: 2026-03-29T00:30:00Z, visitor: ada, url: /berlin }
+  - { at: 2026-03-29T01:30:00Z, visitor: ada, url: /berlin }
+reports:
+  - { name: new-york, zone: America/New_York, days: 2026-03-08..2026-03-08, unit: hour, show: [headline, series, pages] }
+  - { name: new-york-days, zone: America/New_York, days: 2026-03-07..2026-03-09, show: [series] }
+  - { name: berlin, zone: Europe/Berlin, days: 2026-03-29..2026-03-29, unit: hour, show: [series] }
+expected:
+  new-york/headline.views: "4"
+  new-york/series.views[2026-03-08 00:00]: "1"
+  new-york/series.views[2026-03-08 01:00]: "1"
+  new-york/series.views[2026-03-08 03:00]: "1"
+  new-york/series.views[2026-03-08 23:00]: "1"
+  new-york-days/series.views[2026-03-07]: "1"
+  new-york-days/series.views[2026-03-08]: "4"
+  new-york-days/series.views[2026-03-09]: "1"
+  berlin/series.views[2026-03-29 01:00]: "1"
+  berlin/series.views[2026-03-29 03:00]: "1"

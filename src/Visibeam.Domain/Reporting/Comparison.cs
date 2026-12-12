@@ -15,10 +15,13 @@ public static class Comparison
             return null;
         }
 
-        var from = kind == ComparisonKind.YearBefore ? range.From.AddYears(-1) : range.From - range.Length;
-        var until = kind == ComparisonKind.YearBefore ? (range.From + compared).AddYears(-1) : from + compared;
-        return new(from, until);
+        var previous = range.From - range.Length;
+        return kind == ComparisonKind.YearBefore
+            ? new(range.From.AddYears(-1), YearBeforeEnd(range.From + compared))
+            : new(previous, previous + compared);
     }
+
+    private static DateTimeOffset YearBeforeEnd(DateTimeOffset end) => end.AddTicks(-1).AddYears(-1).AddTicks(1);
 
     private static TimeSpan WholeHours(TimeSpan elapsed) => TimeSpan.FromHours(Math.Floor(elapsed.TotalHours));
 }

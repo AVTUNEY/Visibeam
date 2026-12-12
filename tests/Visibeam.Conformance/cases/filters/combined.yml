@@ -1,0 +1,41 @@
+description: Several filters apply together, and the headline numbers are computed from the matching events of each visit.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows, screen: 1920x1080, language: en-GB }
+  bob: { ip: 216.160.83.56, agent: firefox-mac, screen: 2560x1440, language: en-US }
+  eve: { ip: 89.160.20.112, agent: chrome-android, screen: 412x915, language: sv }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, title: Alpha, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /b, title: Beta }
+  - { at: 2026-03-10T10:10:00Z, visitor: ada, url: /b, name: buy, tag: sale }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /a, title: Alpha, host: www.shop.example }
+  - { at: 2026-03-10T11:05:00Z, visitor: bob, url: /a/deep, title: Deep, tag: sale }
+  - { at: 2026-03-10T12:00:00Z, visitor: eve, url: /b, title: Beta, referrer: "https://partner.example/" }
+  - { at: 2026-03-10T12:01:00Z, visitor: eve, url: /b, name: buy }
+reports:
+  - { name: page-a, days: 2026-03-10..2026-03-10, unit: hour, filters: [{ field: Path, values: [/a] }] }
+  - { name: two-pages, days: 2026-03-10..2026-03-10, show: [headline, pages, browsers], filters: [{ field: Path, values: [/a, /a/deep] }] }
+  - { name: path-and-browser, days: 2026-03-10..2026-03-10, show: [headline, pages, exitPages], filters: [{ field: Path, values: [/b] }, { field: Browser, values: [Chrome] }, { field: Country, operator: IsNot, values: [SE] }] }
+  - { name: contains-and-not, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: Path, operator: Contains, values: [/a] }, { field: Path, operator: DoesNotContain, values: [DEEP] }] }
+  - { name: mobile-sv, days: 2026-03-10..2026-03-10, show: [headline, countries, channels], filters: [{ field: Device, values: [mobile] }, { field: OperatingSystem, values: [Android] }, { field: Language, values: [sv] }] }
+  - { name: host-tag, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Hostname, values: [shop.example] }, { field: Tag, operator: IsNot, values: [sale] }] }
+  - { name: title, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: Title, operator: Contains, values: [beta] }, { field: Referrer, values: [partner.example] }] }
+  - { name: nothing, days: 2026-03-10..2026-03-10, filters: [{ field: Browser, values: [Safari] }] }
+expected:
+  page-a/headline.views: "2"
+  page-a/headline.visits: "2"
+  page-a/headline.bounces: "2"
+  page-a/headline.seconds: "0"
+  two-pages/headline.views: "3"
+  two-pages/headline.bounces: "1"
+  two-pages/headline.seconds: "300"
+  path-and-browser/headline.views: "1"
+  path-and-browser/headline.bounces: "0"
+  path-and-browser/headline.seconds: "480"
+  path-and-browser/exitPages[/b]: "1"
+  contains-and-not/headline.views: "2"
+  mobile-sv/headline.seconds: "60"
+  mobile-sv/channels[Referral]: "1"
+  host-tag/headline.views: "3"
+  host-tag/titles[Beta]: "2"
+  title/headline.visits: "1"
+  nothing/headline.visits: "0"

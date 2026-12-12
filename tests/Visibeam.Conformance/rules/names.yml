@@ -1,0 +1,47 @@
+browsers:
+  aol: AOL
+  android: Android Browser
+  chrome: Chrome
+  chromium-webview: Chrome WebView
+  crios: Chrome iOS
+  edge: Edge Legacy
+  edge-chromium: Edge
+  edge-ios: Edge iOS
+  facebook: Facebook
+  firefox: Firefox
+  fxios: Firefox iOS
+  ie: Internet Explorer
+  instagram: Instagram
+  ios: Safari iOS
+  ios-webview: iOS WebView
+  kakaotalk: KakaoTalk
+  miui: MIUI
+  opera: Opera
+  opera-mini: Opera Mini
+  safari: Safari
+  samsung: Samsung Internet
+  silk: Silk
+  yandexbrowser: Yandex
+operatingSystems:
+  Android OS: Android
+  Chrome OS: ChromeOS
+  Mac OS: macOS
+  Windows 10: Windows 10/11
+devices:
+  smarttv: tv
+channels:
+  direct: Direct
+  paidAds: PaidAds
+  referral: Referral
+  affiliate: Affiliate
+  sms: Sms
+  llm: Assistant
+  organicSearch: OrganicSearch
+  paidSearch: PaidSearch
+  organicSocial: OrganicSocial
+  paidSocial: PaidSocial
+  email: Email
+  organicShopping: OrganicShopping
+  paidShopping: PaidShopping
+  organicVideo: OrganicVideo
+  paidVideo: PaidVideo

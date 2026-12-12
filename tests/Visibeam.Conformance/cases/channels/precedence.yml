@@ -1,0 +1,51 @@
+description: When several rules match, the earlier one wins.
+visitors:
+  paid-beats-referral: { ip: 203.0.113.1, agent: chrome-windows }
+  referral-beats-sms: { ip: 203.0.113.2, agent: chrome-windows }
+  affiliate-beats-search: { ip: 203.0.113.3, agent: chrome-windows }
+  assistant-beats-search: { ip: 203.0.113.4, agent: chrome-windows }
+  assistant-beats-medium: { ip: 203.0.113.5, agent: chrome-windows }
+  search-beats-social: { ip: 203.0.113.6, agent: chrome-windows }
+  social-beats-email: { ip: 203.0.113.7, agent: chrome-windows }
+  email-beats-shopping: { ip: 203.0.113.8, agent: chrome-windows }
+  shopping-beats-video: { ip: 203.0.113.9, agent: chrome-windows }
+  video-beats-referral: { ip: 203.0.113.10, agent: chrome-windows }
+  facebook-click: { ip: 203.0.113.11, agent: chrome-windows }
+  facebook-click-alone: { ip: 203.0.113.12, agent: chrome-windows }
+  google-source: { ip: 203.0.113.13, agent: chrome-windows }
+  tiktok-click: { ip: 203.0.113.14, agent: chrome-windows }
+  linkedin-click: { ip: 203.0.113.15, agent: chrome-windows }
+  x-click: { ip: 203.0.113.16, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: paid-beats-referral, url: "/?msclkid=1&utm_medium=referral", referrer: "https://partner.example/" }
+  - { after: 1s, visitor: referral-beats-sms, url: "/?utm_source=sms&utm_medium=link" }
+  - { after: 1s, visitor: affiliate-beats-search, url: "/?utm_medium=affiliate", referrer: "https://www.google.com/" }
+  - { after: 1s, visitor: assistant-beats-search, url: "/", referrer: "https://copilot.microsoft.com/" }
+  - { after: 1s, visitor: assistant-beats-medium, url: "/?utm_medium=organic", referrer: "https://claude.ai/chat/1" }
+  - { after: 1s, visitor: search-beats-social, url: "/?utm_medium=organic", referrer: "https://www.reddit.com/r/a" }
+  - { after: 1s, visitor: social-beats-email, url: "/?utm_medium=email", referrer: "https://www.facebook.com/" }
+  - { after: 1s, visitor: email-beats-shopping, url: "/?utm_medium=mail-shop", referrer: "https://www.ebay.com/" }
+  - { after: 1s, visitor: shopping-beats-video, url: "/?utm_medium=video", referrer: "https://www.walmart.com/" }
+  - { after: 1s, visitor: video-beats-referral, url: "/?utm_medium=video", referrer: "https://partner.example/" }
+  - { after: 1s, visitor: facebook-click, url: "/?fbclid=1", referrer: "https://l.facebook.com/" }
+  - { after: 1s, visitor: facebook-click-alone, url: "/?fbclid=1" }
+  - { after: 1s, visitor: google-source, url: "/?utm_source=google&utm_medium=organic" }
+  - { after: 1s, visitor: tiktok-click, url: "/?ttclid=9", referrer: "https://www.tiktok.com/" }
+  - { after: 1s, visitor: linkedin-click, url: "/?li_fat_id=9" }
+  - { after: 1s, visitor: x-click, url: "/?a=1&twclid=9", referrer: "https://x.com/a" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, channels] }
+deviations:
+  - { id: D7, facts: ["day/channels[OrganicShopping]", "day/channels[OrganicSocial]"] }
+expected:
+  day/headline.visitors: "16"
+  day/channels[PaidAds]: "5"
+  day/channels[Referral]: "1"
+  day/channels[Affiliate]: "1"
+  day/channels[Assistant]: "2"
+  day/channels[OrganicSearch]: "1"
+  day/channels[OrganicSocial]: "2"
+  day/channels[Email]: "1"
+  day/channels[OrganicShopping]: "1"
+  day/channels[OrganicVideo]: "1"
+  day/channels[Direct]: "1"

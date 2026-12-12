@@ -1,0 +1,25 @@
+description: The last days of February against the year before, from and into a leap year.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2023-02-28T12:00:00Z, visitor: ada, url: /28 }
+  - { at: 2023-03-01T12:00:00Z, visitor: ada, url: /1 }
+  - { at: 2024-02-28T12:00:00Z, visitor: ada, url: /28 }
+  - { at: 2024-02-29T12:00:00Z, visitor: ada, url: /29 }
+  - { at: 2024-02-29T18:00:00Z, visitor: ada, url: /29 }
+  - { at: 2024-03-01T12:00:00Z, visitor: ada, url: /1 }
+  - { at: 2025-02-28T12:00:00Z, visitor: ada, url: /28 }
+reports:
+  - { name: feb-28-of-a-leap-year, days: 2024-02-28..2024-02-28, show: [headline], compare: YearBefore }
+  - { name: feb-29, days: 2024-02-29..2024-02-29, show: [headline], compare: YearBefore }
+  - { name: march-1, days: 2024-03-01..2024-03-01, show: [headline], compare: YearBefore }
+  - { name: feb-28-after-a-leap-year, days: 2025-02-28..2025-02-28, show: [headline], compare: YearBefore }
+  - { name: february, days: 2025-02-01..2025-02-28, show: [headline], compare: YearBefore }
+expected:
+  feb-28-of-a-leap-year/headline.views: "1"
+  feb-28-of-a-leap-year/comparison.views: "1"
+  feb-29/headline.views: "2"
+  feb-29/comparison.views: "1"
+  march-1/comparison.views: "1"
+  feb-28-after-a-leap-year/comparison.views: "1"
+  february/comparison.views: "1"

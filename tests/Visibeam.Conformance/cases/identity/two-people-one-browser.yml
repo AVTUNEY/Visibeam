@@ -1,0 +1,26 @@
+description: Ada signs out and Bob signs in on the same browser. Bob is a second visitor. Anonymous events afterwards belong to the first session.
+carryToken: true
+visitors:
+  shared: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: shared, url: / }
+  - { after: 10s, visitor: shared, url: /, identify: true, identity: ada-1 }
+  - { after: 10s, visitor: shared, url: /ada, identity: ada-1 }
+  - { after: 5m, visitor: shared, url: /login, identify: true, identity: bob-2 }
+  - { after: 10s, visitor: shared, url: /bob, identity: bob-2 }
+  - { after: 10s, visitor: shared, url: /bob-again, identity: bob-2 }
+  - { after: 5m, visitor: shared, url: /anonymous }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages] }
+  - { name: bob, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: DistinctId, values: [bob-2] }] }
+expected:
+  day/headline.views: "5"
+  day/headline.visitors: "2"
+  day/headline.visits: "2"
+  day/headline.seconds: "650"
+  day/entryPages[/]: "1"
+  day/entryPages[/bob]: "1"
+  day/exitPages[/anonymous]: "1"
+  day/exitPages[/bob-again]: "1"
+  bob/headline.views: "2"
+  bob/headline.seconds: "10"

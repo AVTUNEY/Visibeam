@@ -1,0 +1,56 @@
+description: Unicode, percent escapes, dot segments, queries and hashes in addresses.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "" }
+  - { after: 1s, visitor: ada, url: "?only=query" }
+  - { after: 1s, visitor: ada, url: "/caf%C3%A9" }
+  - { after: 1s, visitor: ada, url: "/café" }
+  - { after: 1s, visitor: ada, url: "/ბლოგი/სიახლე" }
+  - { after: 1s, visitor: ada, url: "/%E1%83%91%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98/x" }
+  - { after: 1s, visitor: ada, url: "/🎉" }
+  - { after: 1s, visitor: ada, url: "/a b" }
+  - { after: 1s, visitor: ada, url: "/a%20b" }
+  - { after: 1s, visitor: ada, url: "/a%2Fb" }
+  - { after: 1s, visitor: ada, url: "/a%3Fb%23c" }
+  - { after: 1s, visitor: ada, url: "/100%25" }
+  - { after: 1s, visitor: ada, url: "/%7Euser" }
+  - { after: 1s, visitor: ada, url: "/a//b" }
+  - { after: 1s, visitor: ada, url: "/x/../y/./z" }
+  - { after: 1s, visitor: ada, url: "/Case" }
+  - { after: 1s, visitor: ada, url: "/case" }
+  - { after: 1s, visitor: ada, url: "/trailing/" }
+  - { after: 1s, visitor: ada, url: "/search?q=a&page=2" }
+  - { after: 1s, visitor: ada, url: "/docs#install" }
+  - { after: 1s, visitor: ada, url: "/app/#/users?id=1" }
+  - { after: 1s, visitor: ada, url: "https://shop.example/full?x=1#part" }
+  - { after: 1s, visitor: ada, url: "/pipe|caret^quote\"brace{}" }
+  - { after: 1s, visitor: ada, url: "/plus+sign;semi=1,comma@at" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages, entryPages, exitPages] }
+  - { name: georgian, days: 2026-03-10..2026-03-10, show: [pages], filters: [{ field: Path, operator: Contains, values: [ბლოგ] }] }
+expected:
+  day/headline.views: "24"
+  day/headline.seconds: "23"
+  day/pages[/]: "1"
+  day/pages[/café]: "1"
+  day/pages[/ბლოგი/სიახლე]: "1"
+  day/pages[/ბლოგი/x]: "1"
+  day/pages[/🎉]: "1"
+  day/pages[/a b]: "1"
+  day/pages[/a%2Fb]: "1"
+  day/pages[/a%3Fb%23c]: "1"
+  day/pages[/100%]: "1"
+  day/pages[/~user]: "1"
+  day/pages[/a//b]: "1"
+  day/pages[/y/z]: "1"
+  day/pages[/Case]: "1"
+  day/pages[/case]: "1"
+  day/pages[/trailing/]: "1"
+  day/pages[/search]: "1"
+  day/pages[/docs#install]: "1"
+  day/pages[/app/#/users?id=1]: "1"
+  day/pages[/full#part]: "1"
+  day/entryPages[/]: "1"
+  day/exitPages[/plus+sign;semi=1,comma@at]: "1"
+  georgian/pages[/ბლოგი/x]: "1"

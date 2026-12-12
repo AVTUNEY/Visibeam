@@ -1,0 +1,22 @@
+description: Every event carries the identity, as server-side clients send it. No token is needed for the same numbers.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /login, identify: true, identity: ada-1 }
+  - { after: 10s, visitor: ada, url: /a, identity: ada-1 }
+  - { after: 60s, visitor: ada, url: /b, identity: ada-1 }
+  - { after: 10s, visitor: bob, url: /login, identify: true, identity: ბობი }
+  - { after: 10s, visitor: bob, url: /a, identity: ბობი }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages] }
+  - { name: bob, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: DistinctId, values: [ბობი] }] }
+  - { name: not-bob, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: DistinctId, operator: IsNot, values: [ბობი] }] }
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "2"
+  day/headline.visits: "2"
+  day/headline.bounces: "1"
+  day/headline.seconds: "60"
+  bob/headline.views: "1"
+  not-bob/headline.views: "2"

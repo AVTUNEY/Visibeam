@@ -1,0 +1,15 @@
+description: Events with an unusable address or host are refused by both products and leave no trace.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { after: 1s, visitor: ada, url: "http://" }
+  - { after: 1s, visitor: ada, url: "https://exa mple/" }
+  - { after: 1s, visitor: ada, url: /b, host: "bad host" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages] }
+expected:
+  "event[1]": Refused
+  "event[2]": Refused
+  "event[3]": Refused
+  day/pages[/a]: "1"

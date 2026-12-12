@@ -1,0 +1,54 @@
+description: Percent, underscore, backslash, quote and comma in a filter are plain characters.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, title: "50% off" }
+  - { after: 10s, visitor: ada, url: /b, title: "500 offers" }
+  - { after: 10s, visitor: ada, url: /c, title: "user_name" }
+  - { after: 10s, visitor: ada, url: /d, title: "user-name" }
+  - { after: 10s, visitor: ada, url: /e, title: "Hello, world" }
+  - { after: 10s, visitor: ada, url: /f, title: "Hello" }
+  - { after: 10s, visitor: ada, url: /g, title: "it's; drop table events --" }
+  - { after: 10s, visitor: ada, url: /h, title: "back\\slash" }
+reports:
+  - { name: percent, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Title, operator: Contains, values: ["50% off"] }] }
+  - { name: underscore, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Title, operator: Contains, values: ["r_n"] }] }
+  - { name: comma, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Title, values: ["Hello, world"] }] }
+  - { name: quote, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Title, values: ["it's; drop table events --"] }] }
+  - { name: backslash, days: 2026-03-10..2026-03-10, show: [headline, titles], filters: [{ field: Title, operator: Contains, values: ["k\\s"] }] }
+deviations:
+  - id: D21
+    facts:
+      - percent/headline.views
+      - percent/headline.bounces
+      - percent/headline.seconds
+      - "percent/titles[500 offers]"
+      - underscore/headline.views
+      - underscore/headline.bounces
+      - underscore/headline.seconds
+      - underscore/titles[user-name]
+      - "comma/titles[Hello, world]"
+      - comma/titles[Hello]
+      - backslash/headline.views
+      - backslash/headline.visitors
+      - backslash/headline.visits
+      - backslash/headline.bounces
+      - "backslash/titles[back\\slash]"
+expected:
+  percent/headline.bounces: "1"
+  percent/headline.seconds: "0"
+  "percent/titles[500 offers]": <missing>
+  underscore/headline.bounces: "1"
+  underscore/headline.seconds: "0"
+  underscore/titles[user-name]: <missing>
+  "comma/titles[Hello, world]": "1"
+  comma/titles[Hello]: <missing>
+  backslash/headline.visitors: "1"
+  backslash/headline.visits: "1"
+  backslash/headline.bounces: "1"
+  "backslash/titles[back\\slash]": "1"
+  percent/headline.views: "1"
+  underscore/headline.views: "1"
+  comma/headline.views: "1"
+  quote/headline.views: "1"
+  backslash/headline.views: "1"

@@ -28,6 +28,16 @@ public sealed class EventFactoryTests
     }
 
     [Theory]
+    [InlineData("/50% off", "/50% off")]
+    [InlineData("/%zz", "/%zz")]
+    [InlineData("/a%2Fb%25", "/a%2Fb%")]
+    [InlineData("/latin%E9", "/latin%E9")]
+    [InlineData("/bad%E0%A4%A", "/bad%E0%A4%A")]
+    [InlineData("/caf%C3%A9/%E9%2F+%F0%9F%8E%89", "/café/%E9%2F+🎉")]
+    public void Create_DecodesThePathAndKeepsWhatIsNoText(string url, string path) =>
+        Assert.Equal(path, TestEvents.Accepted(new() { Url = url, Host = "shop.example" }).Page.Path);
+
+    [Theory]
     [InlineData("https://shop.example/a")]
     [InlineData("https://www.shop.example/a")]
     [InlineData("/a")]

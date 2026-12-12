@@ -1,0 +1,15 @@
+description: A new address is a new visitor in both products, with a token and even with the same identity.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-android }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, identity: ada-1 }
+  - { after: 60s, visitor: ada, url: /b, identity: ada-1 }
+  - { after: 60s, visitor: ada, ip: 89.160.20.112, url: /c, identity: ada-1 }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, countries] }
+expected:
+  day/headline.visitors: "2"
+  day/headline.visits: "2"
+  day/countries[GB]: "1"
+  day/countries[SE]: "1"

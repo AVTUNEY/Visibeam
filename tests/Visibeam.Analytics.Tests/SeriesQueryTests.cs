@@ -45,6 +45,29 @@ public sealed class SeriesQueryTests(TestDatabase database)
         Assert.Equal([new(from, 1, 1), new(from.AddDays(1), 1, 1)], points);
     }
 
+    [Theory]
+    [InlineData("Africa/Cairo", "2026-04-23..2026-04-26", BucketUnit.Day)]
+    [InlineData("America/Santiago", "2026-09-05..2026-09-08", BucketUnit.Day)]
+    [InlineData("America/Havana", "2024-11-02..2024-11-04", BucketUnit.Day)]
+    [InlineData("America/Havana", "2024-11-02..2024-11-04", BucketUnit.Hour)]
+    [InlineData("Australia/Lord_Howe", "2026-04-05..2026-04-05", BucketUnit.Hour)]
+    [InlineData("Australia/Lord_Howe", "2026-10-04..2026-10-04", BucketUnit.Hour)]
+    [InlineData("Africa/Cairo", "2026-04-01..2026-06-30", BucketUnit.Month)]
+    public async Task EveryView_LandsInABucket_WhenTheClockChanges(string zone, string days, BucketUnit unit)
+    {
+        var site = await TestSite.CreateAsync(database);
+        var range = RangeSelection.Parse(days)!.Resolve(EventBuilder.Start, TimeZoneInfo.FindSystemTimeZoneById(zone), DayOfWeek.Monday, null);
+        var minutes = Enumerable.Range(0, (int)(range.Length.TotalMinutes / 10)).Select(static step => step * 10).ToArray();
+        var first = (int)(range.From - EventBuilder.Start).TotalMinutes;
+        await site.StoreAsync([.. minutes.Select(minute => site.Events.View(first + minute))]);
+
+        var points = await RunAsync(site, site.Scope(range.From, range.Until, zone), unit);
+
+        var ends = points.Skip(1).Select(static point => point.At).Append(range.Until);
+        Assert.Equal(range.From, points[0].At);
+        Assert.Equal(points.Zip(ends, static (point, end) => (long)(end - point.At).TotalMinutes / 10), points.Select(static point => point.Views));
+    }
+
     private static Task<IReadOnlyList<SeriesPoint>> RunAsync(TestSite site, ReportScope scope, BucketUnit unit) =>
         site.QueryAsync(session => SeriesQuery.RunAsync(session, scope, unit, Token));
 }

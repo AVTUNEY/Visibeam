@@ -1,0 +1,78 @@
+using System.Globalization;
+using System.Text.Json;
+using Visibeam.Analytics.Headline;
+using Visibeam.Analytics.Lists;
+using Visibeam.Conformance.Comparing;
+using Visibeam.Conformance.Scenarios;
+using Visibeam.Domain.Reporting;
+
+namespace Visibeam.Conformance.Products;
+
+internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabels labels)
+{
+    private const string ValueField = "x";
+    private const string CountField = "y";
+
+    public string Query(ReportRequest request)
+    {
+        var parameters = new List<KeyValuePair<string, string>>
+        {
+            new("startAt", Milliseconds(request.Range.From)),
+            new("endAt", Milliseconds(request.Range.Until.AddMilliseconds(-1))),
+            new("timezone", request.Zone),
+            new("unit", $"{request.Unit}".ToLowerInvariant()),
+        };
+        if (request.Compare != ComparisonKind.None)
+        {
+            parameters.Add(new("compare", api.Comparisons[request.Compare]));
+        }
+
+        foreach (var group in request.Filters.GroupBy(static filter => filter.Field))
+        {
+            parameters.AddRange(group.Select((filter, index) => Filter(filter, index)));
+        }
+
+        return string.Join('&', parameters.Select(static pair => $"{pair.Key}={Uri.EscapeDataString(pair.Value)}"));
+    }
+
+    public string Type(ListKind kind) => $"type={api.Lists[kind]}";
+
+    public IReadOnlyList<ListRow> Rows(ListKind kind, JsonElement rows) =>
+    [
+        .. rows.EnumerateArray().Select(row => new ListRow(
+            names.For(kind).ToOurs(row.GetProperty(ValueField).GetString()!),
+            Number(row.GetProperty(CountField)),
+            row.TryGetProperty("country", out var country) ? country.GetString() : null)),
+    ];
+
+    public IReadOnlyList<SeriesBucket> Series(JsonElement answer, BucketUnit unit)
+    {
+        var views = Counts(answer.GetProperty("pageviews"), unit);
+        var visitors = Counts(answer.GetProperty("sessions"), unit);
+        return [.. views.Keys.Union(visitors.Keys).Select(label => new SeriesBucket(label, visitors.GetValueOrDefault(label), views.GetValueOrDefault(label)))];
+    }
+
+    public static HeadlineResult Headline(JsonElement numbers) => new(
+        Number(numbers.GetProperty("visitors")),
+        Number(numbers.GetProperty("visits")),
+        Number(numbers.GetProperty("pageviews")),
+        Number(numbers.GetProperty("bounces")),
+        Number(numbers.GetProperty("totaltime")));
+
+    public static long Number(JsonElement value) =>
+        value.ValueKind == JsonValueKind.String ? long.Parse(value.GetString()!, CultureInfo.InvariantCulture) : value.GetInt64();
+
+    private KeyValuePair<string, string> Filter(ReportFilter filter, int index)
+    {
+        var map = names.For(filter.Field);
+        return new(
+            api.Filters[filter.Field] + (index == 0 ? "" : $"{index}"),
+            $"{api.Operators[filter.Operator]}.{string.Join(',', filter.Values.Select(map.ToReference))}");
+    }
+
+    private Dictionary<string, long> Counts(JsonElement points, BucketUnit unit) => points.EnumerateArray().ToDictionary(
+        point => labels.FromReference(point.GetProperty(ValueField).GetString()!, unit),
+        static point => Number(point.GetProperty(CountField)));
+
+    private static string Milliseconds(DateTimeOffset moment) => moment.ToUnixTimeMilliseconds().ToString(CultureInfo.InvariantCulture);
+}

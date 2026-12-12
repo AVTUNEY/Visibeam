@@ -1,0 +1,22 @@
+description: Safari on an iPhone and an iPad.
+visitors:
+  safari-iphone: { ip: 81.2.69.142, agent: safari-iphone, screen: 2048x1200 }
+  safari-ipad: { ip: 81.2.69.142, agent: safari-ipad, screen: 2048x1200 }
+  safari-mac: { ip: 81.2.69.142, agent: safari-mac, screen: 2048x1200 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: safari-iphone }
+  - { after: 1s, visitor: safari-ipad }
+  - { after: 1s, visitor: safari-mac }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers, operatingSystems, devices] }
+deviations:
+  - { id: D15, facts: ["day/browsers[Safari]", "day/browsers[Safari iOS]"] }
+expected:
+  day/browsers[Safari iOS]: <missing>
+  day/headline.visitors: "3"
+  day/browsers[Safari]: "3"
+  day/operatingSystems[iOS]: "2"
+  day/operatingSystems[macOS]: "1"
+  day/devices[mobile]: "1"
+  day/devices[tablet]: "1"
+  day/devices[desktop]: "1"

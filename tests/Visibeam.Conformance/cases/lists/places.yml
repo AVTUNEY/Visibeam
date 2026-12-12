@@ -1,0 +1,54 @@
+description: Places from the test database. The country of the network, not of its owner. A city without region, a country without city, and no place at all.
+visitors:
+  london: { ip: 81.2.69.142, agent: chrome-windows }
+  london-too: { ip: 81.2.69.200, agent: chrome-windows }
+  boxford: { ip: 2.125.160.216, agent: chrome-windows }
+  milton: { ip: 216.160.83.56, agent: chrome-windows }
+  san-diego: { ip: 214.78.120.9, agent: chrome-windows }
+  linkoping: { ip: 89.160.20.112, agent: chrome-windows }
+  changchun: { ip: 175.16.199.1, agent: chrome-windows }
+  singapore: { ip: 214.0.0.1, agent: chrome-windows }
+  melbourne: { ip: 214.0.1.1, agent: chrome-windows }
+  bhutan: { ip: 67.43.156.1, agent: chrome-windows }
+  japan: { ip: "2001:218::1", agent: chrome-windows }
+  california: { ip: "2001:480:10::1", agent: chrome-windows }
+  nowhere: { ip: 214.1.1.1, agent: chrome-windows }
+  unknown: { ip: 198.51.100.1, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: london, url: /uk }
+  - { after: 1s, visitor: london-too, url: /uk }
+  - { after: 1s, visitor: boxford, url: /uk }
+  - { after: 1s, visitor: milton }
+  - { after: 1s, visitor: san-diego }
+  - { after: 1s, visitor: linkoping }
+  - { after: 1s, visitor: changchun }
+  - { after: 1s, visitor: singapore }
+  - { after: 1s, visitor: melbourne }
+  - { after: 1s, visitor: bhutan }
+  - { after: 1s, visitor: japan }
+  - { after: 1s, visitor: california }
+  - { after: 1s, visitor: nowhere }
+  - { after: 1s, visitor: unknown }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, countries, regions, cities] }
+  - { name: england, days: 2026-03-10..2026-03-10, show: [headline, cities], filters: [{ field: Region, values: [GB-ENG] }] }
+  - { name: not-london, days: 2026-03-10..2026-03-10, show: [headline, countries], filters: [{ field: City, operator: IsNot, values: [London] }, { field: Country, values: [GB, SE, JP] }] }
+expected:
+  day/headline.visitors: "14"
+  day/countries[GB]: "3"
+  day/countries[US]: "3"
+  day/countries[SE]: "1"
+  day/countries[BT]: "1"
+  day/countries[SG]: "1"
+  day/regions[GB-ENG, GB]: "3"
+  day/regions[US-WA, US]: "1"
+  day/regions[US-CA, US]: "2"
+  day/regions[CN-22, CN]: "1"
+  day/regions[AU-VIC, AU]: "1"
+  day/cities[London, GB]: "2"
+  day/cities[Boxford, GB]: "1"
+  day/cities[Linköping, SE]: "1"
+  day/cities[Singapore, SG]: "1"
+  day/cities[San Diego, US]: "2"
+  england/headline.visitors: "3"
+  not-london/headline.visitors: "3"

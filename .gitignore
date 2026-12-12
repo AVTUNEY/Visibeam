@@ -12,5 +12,6 @@ playwright-report/
 .env
 .local/
 *.mmdb
+!tests/Visibeam.Conformance/fixtures/GeoIP2-City-Test.mmdb
 appsettings.Local.json
 test-results/

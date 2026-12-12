@@ -1,0 +1,32 @@
+description: Two visitors inside one clock hour, with a custom event, a referrer and a place.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows, screen: 1920x1080, language: en-GB }
+  bob: { ip: 216.160.83.56, agent: firefox-mac, screen: 2560x1440, language: en-US }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, title: Home, referrer: "https://www.google.com/" }
+  - { after: 60s, visitor: ada, url: "/pricing?plan=pro#faq", title: Pricing, referrer: "https://shop.example/" }
+  - { after: 30s, visitor: ada, url: /pricing, name: signup, properties: { plan: pro, seats: 3 } }
+  - { after: 5m, visitor: bob, url: /pricing, title: Pricing, referrer: "https://partner.example/a" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, unit: hour, compare: PreviousPeriod }
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "2"
+  day/headline.visits: "2"
+  day/headline.bounces: "1"
+  day/headline.seconds: "90"
+  day/comparison.views: "0"
+  day/series.views[2026-03-10 10:00]: "3"
+  day/series.visitors[2026-03-10 10:00]: "2"
+  day/pages[/pricing#faq]: "1"
+  day/pages[/pricing]: "1"
+  day/entryPages[/]: "1"
+  day/entryPages[/pricing]: "1"
+  day/exitPages[/pricing#faq]: "1"
+  day/referrers[google.com]: "1"
+  day/channels[OrganicSearch]: "1"
+  day/channels[Referral]: "1"
+  day/cities[London, GB]: "1"
+  day/regions[US-WA, US]: "1"
+  day/devices[laptop]: "1"
+  day/devices[desktop]: "1"

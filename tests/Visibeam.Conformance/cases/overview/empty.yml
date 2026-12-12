@@ -1,0 +1,11 @@
+description: A site without any event.
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, series, lists, activity], compare: YearBefore }
+expected:
+  day/headline.views: "0"
+  day/headline.visitors: "0"
+  day/headline.seconds: "0"
+  day/comparison.visits: "0"
+  day/activity.first: none
+  day/activity.last: none
+  day/activity.active: "0"

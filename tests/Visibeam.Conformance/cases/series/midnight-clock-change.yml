@@ -1,0 +1,36 @@
+description: In Cairo and Santiago the clock skips midnight, in Havana it repeats the hour after it. No later day may lose its views.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2024-11-03T03:30:00Z, visitor: ada, url: /havana-saturday }
+  - { at: 2024-11-03T04:30:00Z, visitor: ada, url: /havana-first-midnight }
+  - { at: 2024-11-03T05:30:00Z, visitor: ada, url: /havana-second-midnight }
+  - { at: 2024-11-04T05:30:00Z, visitor: ada, url: /havana-monday }
+  - { at: 2026-04-23T21:30:00Z, visitor: ada, url: /cairo-thursday }
+  - { at: 2026-04-23T22:30:00Z, visitor: ada, url: /cairo-friday }
+  - { at: 2026-04-24T21:30:00Z, visitor: ada, url: /cairo-saturday }
+  - { at: 2026-04-25T12:00:00Z, visitor: ada, url: /cairo-saturday }
+  - { at: 2026-04-26T12:00:00Z, visitor: ada, url: /cairo-sunday }
+  - { at: 2026-09-06T03:30:00Z, visitor: ada, url: /santiago-saturday }
+  - { at: 2026-09-06T04:30:00Z, visitor: ada, url: /santiago-sunday }
+  - { at: 2026-09-07T03:30:00Z, visitor: ada, url: /santiago-monday }
+reports:
+  - { name: havana-sunday, zone: America/Havana, days: 2024-11-03..2024-11-03, show: [headline, series] }
+  - { name: havana, zone: America/Havana, days: 2024-11-02..2024-11-04, show: [series] }
+  - { name: cairo, zone: Africa/Cairo, days: 2026-04-23..2026-04-26, show: [headline, series] }
+  - { name: santiago, zone: America/Santiago, days: 2026-09-05..2026-09-07, show: [headline, series] }
+expected:
+  havana-sunday/headline.views: "2"
+  havana-sunday/series.views[2024-11-03]: "2"
+  havana/series.views[2024-11-02]: "1"
+  havana/series.views[2024-11-03]: "2"
+  havana/series.views[2024-11-04]: "1"
+  cairo/headline.views: "5"
+  cairo/series.views[2026-04-23]: "1"
+  cairo/series.views[2026-04-24]: "1"
+  cairo/series.views[2026-04-25]: "2"
+  cairo/series.views[2026-04-26]: "1"
+  santiago/headline.views: "3"
+  santiago/series.views[2026-09-05]: "1"
+  santiago/series.views[2026-09-06]: "1"
+  santiago/series.views[2026-09-07]: "1"

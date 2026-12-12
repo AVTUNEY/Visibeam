@@ -1,0 +1,108 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Visibeam.Analytics.Activity;
+using Visibeam.Analytics.Lists;
+using Visibeam.Conformance.Scenarios;
+
+namespace Visibeam.Conformance.Products;
+
+internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToken, ReferenceReports reports) : ISite
+{
+    private const string CacheHeader = "x-reference-cache";
+
+    private static readonly JsonSerializerOptions _json = new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+
+    private readonly Dictionary<string, string> _tokens = new(StringComparer.Ordinal);
+
+    public async Task<Delivery> SendAsync(TrafficEvent item, CancellationToken cancellationToken)
+    {
+        if (item.StartsPage)
+        {
+            _tokens.Remove(item.VisitorKey);
+        }
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/send") { Content = JsonContent.Create(Body(item), options: _json) };
+        if (carriesToken && _tokens.TryGetValue(item.VisitorKey, out var token))
+        {
+            request.Headers.Add(CacheHeader, token);
+        }
+
+        using var response = await http.SendAsync(request, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.BadRequest)
+        {
+            return Delivery.Refused;
+        }
+
+        response.EnsureSuccessStatusCode();
+        var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken);
+        if (!answer.TryGetProperty("cache", out var cache))
+        {
+            return Delivery.Ignored;
+        }
+
+        _tokens[item.VisitorKey] = cache.GetString()!;
+        return Delivery.Accepted;
+    }
+
+    public async Task<ReportAnswer> ReadAsync(ReportRequest request, CancellationToken cancellationToken)
+    {
+        var query = reports.Query(request);
+        var stats = request.WantsHeadline ? await GetAsync($"stats?{query}", cancellationToken) : default;
+        var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
+        foreach (var kind in request.Lists)
+        {
+            lists[kind] = reports.Rows(kind, await GetAsync($"metrics?{query}&{reports.Type(kind)}", cancellationToken));
+        }
+
+        return new()
+        {
+            Headline = request.WantsHeadline ? ReferenceReports.Headline(stats) : null,
+            Comparison = request is { WantsHeadline: true, Compare: not Domain.Reporting.ComparisonKind.None } ? ReferenceReports.Headline(stats.GetProperty("comparison")) : null,
+            Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
+            Lists = lists,
+            Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
+        };
+    }
+
+    private async Task<SiteActivity> ReadActivityAsync(CancellationToken cancellationToken)
+    {
+        var active = await GetAsync("active", cancellationToken);
+        var range = await GetAsync("daterange", cancellationToken);
+        return new(Moment(range, "startDate"), Moment(range, "endDate"), ReferenceReports.Number(active.GetProperty("visitors")));
+    }
+
+    private async Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken)
+    {
+        using var response = await http.GetAsync($"/api/websites/{id}/{path}", cancellationToken);
+        return response.IsSuccessStatusCode
+            ? await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)
+            : throw new HttpRequestException($"{(int)response.StatusCode} for {path}: {await response.Content.ReadAsStringAsync(cancellationToken)}");
+    }
+
+    private object Body(TrafficEvent item) => new
+    {
+        type = item.IsIdentify ? "identify" : "event",
+        payload = new
+        {
+            website = id,
+            timestamp = item.At.ToUnixTimeSeconds(),
+            ip = item.Ip,
+            userAgent = item.UserAgent,
+            hostname = item.Host,
+            url = item.Url,
+            referrer = item.Referrer,
+            title = item.Title,
+            screen = item.Screen,
+            language = item.Language,
+            name = item.Name,
+            tag = item.Tag,
+            id = item.Identity,
+            data = item.Properties,
+        },
+    };
+
+    private static DateTimeOffset? Moment(JsonElement range, string name) =>
+        range.GetProperty(name) is { ValueKind: JsonValueKind.String } value ? value.GetDateTimeOffset() : null;
+}

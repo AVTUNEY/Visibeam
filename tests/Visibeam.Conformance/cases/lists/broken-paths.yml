@@ -1,0 +1,32 @@
+description: Addresses with broken escapes, and a page named undefined.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/50% off" }
+  - { after: 1s, visitor: ada, url: "/%zz" }
+  - { after: 1s, visitor: ada, url: "/bad%E0%A4%A" }
+  - { after: 1s, visitor: ada, url: "/latin%E9" }
+  - { after: 1s, visitor: ada, url: "/mixed%C3%A9-100%" }
+  - { after: 1s, visitor: bob, url: /undefined }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages] }
+deviations:
+  - id: D19
+    facts:
+      - "day/pages[/50% off]"
+      - "day/pages[/50%%20off]"
+      - "day/pages[/mixedé-100%]"
+      - "day/pages[/mixed%C3%A9-100%]"
+  - { id: D20, facts: ["day/pages[/undefined]"] }
+expected:
+  "day/pages[/50% off]": "1"
+  "day/pages[/50%%20off]": <missing>
+  "day/pages[/mixedé-100%]": "1"
+  "day/pages[/mixed%C3%A9-100%]": <missing>
+  "day/pages[/undefined]": "1"
+  day/headline.views: "6"
+  day/headline.visitors: "2"
+  day/pages[/%zz]: "1"
+  day/pages[/latin%E9]: "1"
+  day/pages[/bad%E0%A4%A]: "1"

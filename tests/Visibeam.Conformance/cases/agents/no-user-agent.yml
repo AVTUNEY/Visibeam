@@ -1,0 +1,18 @@
+description: A request without a user agent does not come from a browser, so it is treated like a bot.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  script: { ip: 81.2.69.143 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { after: 10s, visitor: script, url: /a }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages] }
+deviations:
+  - { id: D23, facts: ["event[1]", day/headline.views, day/headline.visitors, day/headline.visits, day/headline.bounces, "day/pages[/a]"] }
+expected:
+  "event[1]": Ignored
+  day/headline.views: "1"
+  day/headline.visitors: "1"
+  day/headline.visits: "1"
+  day/headline.bounces: "1"
+  day/pages[/a]: "1"

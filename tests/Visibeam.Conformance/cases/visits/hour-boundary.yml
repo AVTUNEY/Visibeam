@@ -1,0 +1,30 @@
+description: A person reads from 10:55 to 11:05. That is one visit of ten minutes, not two bounces.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:55:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-10T11:05:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T14:10:00Z, visitor: bob, url: /c }
+  - { at: 2026-03-10T14:20:00Z, visitor: bob, url: /d }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, unit: hour, show: [headline, series, pages, entryPages, exitPages] }
+deviations:
+  - id: D1
+    facts:
+      - day/headline.visits
+      - day/headline.bounces
+      - day/headline.seconds
+      - day/entryPages[/b]
+      - day/exitPages[/a]
+expected:
+  day/headline.views: "4"
+  day/headline.visitors: "2"
+  day/headline.visits: "2"
+  day/headline.bounces: "0"
+  day/headline.seconds: "1200"
+  day/entryPages[/a]: "1"
+  day/entryPages[/b]: <missing>
+  day/entryPages[/c]: "1"
+  day/exitPages[/a]: <missing>
+  day/exitPages[/b]: "1"

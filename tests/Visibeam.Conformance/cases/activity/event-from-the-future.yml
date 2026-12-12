@@ -1,0 +1,14 @@
+description: A client with a wrong clock sends an event two hours ahead. It is not a visitor of the last five minutes.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: now-2m, visitor: ada, url: /a }
+  - { at: now+2h, visitor: bob, url: /b }
+reports:
+  - { name: now, from: now-1h, until: now+3h, show: [headline, activity] }
+deviations:
+  - { id: D16, facts: [now/activity.active] }
+expected:
+  now/headline.views: "2"
+  now/activity.active: "1"

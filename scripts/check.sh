@@ -20,6 +20,11 @@ step "Formatting"
 dotnet format Visibeam.slnx --verify-no-changes --no-restore
 echo "Formatting check passed."
 
+if [ "$quick" -eq 0 ]; then
+  step "Reference image"
+  scripts/build-reference-image.sh
+fi
+
 step "Tests"
 if [ "$quick" -eq 1 ]; then
   dotnet test --solution Visibeam.slnx -c Release --no-build -- --filter-not-trait "Category=Docker" --ignore-exit-code 8

@@ -1,0 +1,14 @@
+description: The range still runs, so only its elapsed whole hours are compared. The events are relative to the moment of the test.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: now-26h, visitor: ada, url: /inside-the-elapsed-part }
+  - { at: now-25h, visitor: bob, url: /inside-the-elapsed-part }
+  - { at: now-23h, visitor: ada, url: /not-yet-elapsed }
+  - { at: now-2h, visitor: ada, url: /today }
+reports:
+  - { name: today, from: now-210m, until: now+1230m, show: [headline], compare: PreviousPeriod }
+expected:
+  today/headline.views: "1"
+  today/comparison.views: "2"

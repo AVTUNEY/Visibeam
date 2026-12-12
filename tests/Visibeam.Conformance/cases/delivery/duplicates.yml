@@ -1,0 +1,23 @@
+description: A client repeats an event because it saw no answer. The repeated event has the same id and counts once.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, sends: 3 }
+  - { after: 60s, visitor: bob, url: /a }
+  - { after: 60s, visitor: bob, url: /b, sends: 2 }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, unit: hour, show: [headline, series, pages] }
+deviations:
+  - id: D17
+    facts:
+      - day/headline.views
+      - day/headline.bounces
+      - "day/series.views[2026-03-10 10:00]"
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "2"
+  day/headline.bounces: "1"
+  day/headline.seconds: "60"
+  "day/series.views[2026-03-10 10:00]": "3"
+  day/pages[/a]: "2"
