@@ -1,0 +1,15 @@
+bin/
+obj/
+artifacts/
+TestResults/
+BenchmarkDotNet.Artifacts/
+node_modules/
+playwright-report/
+*.user
+.vs/
+.idea/
+.DS_Store
+.env
+.local/
+*.mmdb
+appsettings.Local.json
