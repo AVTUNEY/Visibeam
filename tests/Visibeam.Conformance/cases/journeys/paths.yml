@@ -1,0 +1,37 @@
+description: The first steps of every visit, pages and events together, with a start and an end.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: chrome-android }
+  kim: { ip: 198.51.100.1, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /plans }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /plans, name: buy }
+  - { at: 2026-03-10T10:10:00Z, visitor: bob, url: / }
+  - { at: 2026-03-10T10:12:00Z, visitor: bob, url: /plans }
+  - { at: 2026-03-10T10:20:00Z, visitor: eve, url: /plans }
+  - { at: 2026-03-10T10:21:00Z, visitor: eve, url: / }
+  - { at: 2026-03-10T10:30:00Z, visitor: kim, url: / }
+  - { at: 2026-03-10T10:31:00Z, visitor: kim, url: /plans }
+  - { at: 2026-03-10T10:32:00Z, visitor: kim, url: /blog }
+  - { at: 2026-03-10T10:33:00Z, visitor: kim, url: /about }
+reports:
+  - { name: three, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 3 } }
+  - { name: two, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 2 } }
+  - { name: seven, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 7 } }
+  - { name: from-home, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 3, start: / } }
+  - { name: to-plans, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 3, end: /plans } }
+  - { name: home-to-buy, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 3, start: /, end: buy } }
+expected:
+  three/journey[/ > /plans > buy]: "1"
+  three/journey[/ > /plans]: "1"
+  three/journey[/plans > /]: "1"
+  three/journey[/ > /plans > /blog]: "1"
+  two/journey[/ > /plans]: "3"
+  two/journey[/plans > /]: "1"
+  seven/journey[/ > /plans > /blog > /about]: "1"
+  from-home/journey[/plans > /]: <missing>
+  to-plans/journey[/ > /plans]: "1"
+  to-plans/journey[/ > /plans > buy]: <missing>
+  home-to-buy/journey[/ > /plans > buy]: "1"

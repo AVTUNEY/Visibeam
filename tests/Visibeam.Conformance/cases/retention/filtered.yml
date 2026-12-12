@@ -1,0 +1,16 @@
+description: With a filter the first day is that of the first matching event. What came before it is not a return.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-11T10:00:00Z, visitor: ada, url: /pricing }
+  - { at: 2026-03-13T10:00:00Z, visitor: ada, url: / }
+reports:
+  - { name: pricing, days: 2026-03-09..2026-03-20, show: [retention], filters: [{ field: Path, values: [/pricing] }] }
+deviations:
+  - id: D52
+    facts: ["pricing/retention[2026-03-11 +-1]"]
+expected:
+  pricing/retention[2026-03-11 +-1]: <missing>
+  pricing/retention[2026-03-11 +0]: 1 of 1
+  pricing/retention[2026-03-11 +2]: 1 of 1

@@ -1,0 +1,23 @@
+description: A funnel from a page to the same page. Ada opens it twice, Bob once. One view cannot be both steps.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /offer }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /offer }
+  - { at: 2026-03-10T10:10:00Z, visitor: bob, url: /offer }
+reports:
+  - { name: twice, days: 2026-03-10..2026-03-10, show: [behaviour], funnel: { steps: [{ page: /offer }, { page: /offer }] } }
+  - { name: strict, days: 2026-03-10..2026-03-10, show: [behaviour], funnel: { strict: true, steps: [{ page: /offer }, { page: /offer }] } }
+deviations:
+  - id: D50
+    facts: [twice/funnel.step2, twice/funnel.step2.median, twice/funnel.median, "twice/funnel.over[2026-03-10]"]
+expected:
+  twice/funnel.step1: "2"
+  twice/funnel.step2: "1"
+  twice/funnel.step2.median: "300"
+  twice/funnel.median: "300"
+  twice/funnel.over[2026-03-10]: 1 of 2
+  strict/funnel.step1: "2"
+  strict/funnel.step2: "1"
+  strict/funnel.median: "300"

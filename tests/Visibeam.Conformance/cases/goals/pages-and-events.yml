@@ -1,0 +1,46 @@
+description: Who converted out of all visitors, by first activity and by country. Ada bought twice, Bob once, Eve and Kim only looked.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: chrome-android }
+  kim: { ip: 198.51.100.1, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /plans/pro }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /plans/pro, name: buy, properties: { price: 20, colour: dark red } }
+  - { at: 2026-03-10T10:09:00Z, visitor: ada, url: /plans/pro, name: buy, properties: { price: 90, colour: blue } }
+  - { at: 2026-03-10T10:10:00Z, visitor: bob, url: / }
+  - { at: 2026-03-10T10:13:00Z, visitor: bob, url: /blog }
+  - { at: 2026-03-10T10:14:00Z, visitor: bob, url: /plans/free }
+  - { at: 2026-03-10T11:20:00Z, visitor: bob, url: /plans/free, name: buy, properties: { price: 5 } }
+  - { at: 2026-03-10T20:20:00Z, visitor: eve, url: /plans/pro }
+  - { at: 2026-03-10T20:25:00Z, visitor: eve, url: / }
+  - { at: 2026-03-11T10:00:00Z, visitor: kim, url: / }
+  - { at: 2026-03-11T10:01:00Z, visitor: kim, url: /plans/pro }
+reports:
+  - { name: buy, days: 2026-03-10..2026-03-11, zone: Asia/Tbilisi, show: [behaviour], goal: { event: buy }, by: Country }
+  - { name: plans, days: 2026-03-10..2026-03-11, show: [behaviour], goal: { page: "/plans/*" }, by: Browser }
+  - { name: one-page, days: 2026-03-10..2026-03-11, show: [behaviour], goal: { page: /plans/pro } }
+  - { name: literal, days: 2026-03-10..2026-03-11, show: [behaviour], goal: { page: "/plan_/*" } }
+  - { name: american, days: 2026-03-10..2026-03-11, show: [behaviour], goal: { event: b* }, filters: [{ field: Country, values: [US] }] }
+expected:
+  buy/goal.visitors: "4"
+  buy/goal.converted: "2"
+  buy/goal.completions: "3"
+  buy/goal.median: "300"
+  buy/goal.over[2026-03-10]: 2 of 2
+  buy/goal.over[2026-03-11]: 0 of 2
+  buy/goal.by[GB]: 1 of 1
+  buy/goal.by[US]: 1 of 1
+  buy/goal.by[SE]: 0 of 1
+  buy/goal.by[]: 0 of 1
+  plans/goal.converted: "4"
+  plans/goal.median: "60"
+  plans/goal.by[Chrome]: 3 of 3
+  plans/goal.by[Firefox]: 1 of 1
+  one-page/goal.converted: "3"
+  literal/goal.visitors: "4"
+  literal/goal.converted: "0"
+  literal/goal.median: none
+  american/goal.visitors: "1"
+  american/goal.median: "4200"
