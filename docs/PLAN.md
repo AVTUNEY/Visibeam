@@ -52,5 +52,4 @@ Web 5180, collector 5181, PostgreSQL 5433. Ports 5000 and 7000 are taken by macO
 
 ## Blocked or waiting for the owner
 
-- Review of the **proposed** entries in `docs/DEVIATIONS.md`.
 - Product name: may change; it lives in `Branding` configuration only.
