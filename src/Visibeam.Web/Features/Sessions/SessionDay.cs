@@ -3,7 +3,7 @@ using Visibeam.Components.Formatting;
 
 namespace Visibeam.Web.Features.Sessions;
 
-internal sealed record SessionDay(DateOnly Date, IReadOnlyList<SessionVisit> Visits)
+public sealed record SessionDay(DateOnly Date, IReadOnlyList<SessionVisit> Visits)
 {
     public static IReadOnlyList<SessionDay> Group(IReadOnlyList<SessionEvent> events, ReportFormat format) =>
     [

@@ -11,6 +11,7 @@
     <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
     <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
     <ProjectReference Include="../../src/Visibeam.Web/Visibeam.Web.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Components/Visibeam.Components.csproj" />
     <ProjectReference Include="../Visibeam.Testing/Visibeam.Testing.csproj" />
   </ItemGroup>
 </Project>

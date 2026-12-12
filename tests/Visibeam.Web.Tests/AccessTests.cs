@@ -1,6 +1,4 @@
 using System.Net;
-using Microsoft.AspNetCore.Identity;
-using Visibeam.Storage.Accounts;
 using Visibeam.Testing;
 
 namespace Visibeam.Web.Tests;
@@ -8,8 +6,6 @@ namespace Visibeam.Web.Tests;
 [Trait("Category", "Docker")]
 public sealed class AccessTests(TestDatabase database)
 {
-    private const string Password = "a password for tests";
-
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Fact]
@@ -19,7 +15,7 @@ public sealed class AccessTests(TestDatabase database)
         var mine = await database.CreateTenantAsync("Mine");
         var theirs = await TestSite.CreateAsync(database);
         await theirs.StoreAsync(theirs.Events.View(0, path: "/their-secret"));
-        var client = host.CreateVisitor(await SignInAsync(mine));
+        var client = host.CreateVisitor(await TestSignIn.OpenAsync(database, mine));
 
         Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, Paths.Overview(mine.Access.Slug, mine.SiteId)));
         foreach (var path in new[]
@@ -79,13 +75,5 @@ public sealed class AccessTests(TestDatabase database)
     {
         using var response = await client.GetAsync(path, Token);
         return response.StatusCode;
-    }
-
-    private async Task<string> SignInAsync(TestTenant tenant)
-    {
-        var hash = new PasswordHasher<object>().HashPassword(tenant, Password);
-        await database.ExecuteAsync($"update people set password_hash = '{hash}' where id = '{tenant.PersonId}'");
-        var email = await database.ScalarAsync<string>($"select email from people where id = '{tenant.PersonId}'");
-        return (await new SignInService(database.Web, TimeProvider.System).SignInAsync(email, Password, Token))!;
     }
 }
