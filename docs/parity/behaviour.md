@@ -21,9 +21,9 @@ What visitors do, whether they convert and whether they return.
 | B15 | Replay list with search, filters and minimum length | `replays/getSessionReplays.ts` | M5 | planned |
 | B16 | Player with timeline, speed, skip inactivity and activity list | `websites/[websiteId]/replays` | M5 | planned |
 | B17 | Masking of input and text, moderate and strict | `recorder/index.js` | M5 | planned |
-| B18 | Saved replays with a name, kept when others expire | `queries/prisma/sessionReplay.ts` | M5 | planned |
+| B18 | Saved replays with a name. Our addition: they are kept when others expire | `queries/prisma/sessionReplay.ts` | M5 | planned |
 | B19 | Replays of a session from its profile | `api/websites/[websiteId]/sessions/[sessionId]/replays` | M5 | planned |
 | B20 | Click heatmap per page over a page snapshot | `heatmap/getHeatmap.ts` | M5 | planned |
 | B21 | Scroll-depth heatmap | `heatmap/getHeatmap.ts` (`scroll`) | M5 | planned |
 | B22 | Heatmap page list with counts, filters and segments | `heatmap/getHeatmap.ts` | M5 | planned |
-| B23 | Clicks and scrolls taken from recordings and from a light recorder without replay | `heatmap/extractHeatmapEvents.ts`, `api/record` (`heatmap`) | M5 | planned |
+| B23 | Clicks and scrolls sent by the recorder on their own, so heatmaps work without replay | `recorder/index.js`, `api/record` (`heatmap`) | M5 | planned |

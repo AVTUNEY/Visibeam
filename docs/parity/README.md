@@ -15,8 +15,8 @@ Paths are relative to `../reference-source/src` unless they start with another f
 | Accounts and administration | [accounts.md](accounts.md) | U1 to U24 |
 | Platform | [platform.md](platform.md) | P1 to P22 |
 
-Completeness maps, checked by `scripts/check-parity.sh` against the reference source:
-[pages.md](pages.md) (every page) and [endpoints.md](endpoints.md) (every route handler).
+Completeness maps, checked by `scripts/check-docs.sh` against the reference source:
+[pages.md](pages.md) (every page) and [endpoints.md](endpoints.md) (every route handler). Settings of the reference are mapped in [configuration.md](configuration.md).
 
 **Status** is one of `planned`, `partial`, `done`, `deferred` (with the reason in the row) and `dropped` (with the reason).
 A row is `done` only when the definition of done in `CLAUDE.md` is met.

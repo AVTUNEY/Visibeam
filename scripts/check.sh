@@ -10,8 +10,8 @@ step() { printf '\n== %s\n' "$1"; }
 step "File sizes"
 scripts/check-file-sizes.sh
 
-step "Parity inventory"
-scripts/check-parity.sh
+step "Inventory and dependencies"
+scripts/check-docs.sh
 
 step "Build"
 dotnet build Visibeam.slnx -c Release -warnaserror -nologo -v quiet

@@ -9,7 +9,7 @@
 | One top-level type per file, methods at most 40 lines | `CodeRulesTests` |
 | `TimeProvider` instead of the system clock, no mutable static fields | `CodeRulesTests` |
 
-File lengths are checked by `scripts/check-file-sizes.sh`, the inventory by `scripts/check-parity.sh`.
+File lengths are checked by `scripts/check-file-sizes.sh`, the inventory by `scripts/check-docs.sh`.
 
 **Invariants.** C# is read with Roslyn, so strings never count as comments. Other files are scanned line by line. Add a new project to
 `AllowedDependencies` before creating it.

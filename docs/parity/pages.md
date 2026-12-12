@@ -56,7 +56,7 @@ Every page of the reference and the inventory rows that cover it.
 | `(main)/websites/[websiteId]/realtime/page.tsx` | S16 |
 | `(main)/websites/[websiteId]/replays/[replayId]/page.tsx` | B16 |
 | `(main)/websites/[websiteId]/replays/page.tsx` | B15, B18 |
-| `(main)/websites/[websiteId]/search-console/page.tsx` | P22 |
+| `(main)/websites/[websiteId]/search-console/page.tsx` | G16 |
 | `(main)/websites/[websiteId]/segments/page.tsx` | A10 |
 | `(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx` | S23, S24, B19 |
 | `(main)/websites/[websiteId]/sessions/page.tsx` | S22, S25 |

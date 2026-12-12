@@ -9,6 +9,8 @@ public sealed class CodeRulesTests
 
     private static readonly string[] _systemClock = ["DateTime.Now", "DateTime.UtcNow", "DateTimeOffset.Now", "DateTimeOffset.UtcNow", "DateTime.Today"];
 
+    private static readonly string[] _connectionTypes = ["NpgsqlConnection", "NpgsqlDataSource", "NpgsqlDataSourceBuilder", "DbConnection"];
+
     private static readonly IReadOnlyList<SourceFile> _sources = [.. SourceFile.All()];
 
     [Fact]
@@ -25,7 +27,7 @@ public sealed class CodeRulesTests
 
     [Fact]
     public void CSharpFiles_HoldOneTopLevelType() =>
-        Assert.Empty(_sources.Where(static file => file.HasSeveralTopLevelTypes()).Select(static file => file.ToString()));
+        Assert.Empty(_sources.Where(static file => file.HasSeveralTopLevelTypes()).Select(static file => file.Path));
 
     [Fact]
     public void Methods_StayWithinTheLineLimit() =>
@@ -36,6 +38,20 @@ public sealed class CodeRulesTests
         Assert.Empty(_sources.SelectMany(static file => file.MemberAccesses(_systemClock)));
 
     [Fact]
-    public void StaticFields_AreReadOnly() =>
-        Assert.Empty(_sources.SelectMany(static file => file.MutableStaticFields()));
+    public void StaticMembers_AreReadOnly() =>
+        Assert.Empty(_sources.SelectMany(static file => file.MutableStaticMembers()));
+
+    [Fact]
+    public void Async_IsNeverBlockedOn() =>
+        Assert.Empty(_sources.SelectMany(static file => file.BlockingCalls()));
+
+    [Fact]
+    public void Classes_AreSealed() =>
+        Assert.Empty(_sources.Where(static file => !file.Path.EndsWith(".razor", StringComparison.Ordinal)).SelectMany(static file => file.UnsealedClasses()));
+
+    [Fact]
+    public void DatabaseConnections_AreOpenedOnlyInStorage() =>
+        Assert.Empty(_sources
+            .Where(static file => file.Path.StartsWith("src", StringComparison.Ordinal) && !file.Path.Contains("Visibeam.Storage", StringComparison.Ordinal))
+            .SelectMany(static file => file.TypeUses(_connectionTypes)));
 }

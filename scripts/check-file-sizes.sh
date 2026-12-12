@@ -16,7 +16,7 @@ check() {
         echo "TOO LARGE: $file has $lines lines (limit $limit)"
         fail=1
       fi
-    done < <(find "$folder" \( -name bin -o -name obj -o -name node_modules -o -name dist -o -name lib \) -prune -o -type f -name "$name" -print0)
+    done < <(find "$folder" \( -name bin -o -name obj -o -name node_modules -o -name dist \) -prune -o -type f -name "$name" -print0)
   done
 }
 

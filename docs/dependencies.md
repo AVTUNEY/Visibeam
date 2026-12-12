@@ -10,6 +10,7 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | PostgreSQL | EF Core provider | yes |
 | Microsoft.EntityFrameworkCore.Relational | 10.0.16 | MIT | Accounts and configuration storage | yes |
 | Microsoft.Extensions.Identity.Core | 10.0.16 | MIT | Password hashing | yes |
+| Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | Background services in libraries | yes |
 | MaxMind.Db | 5.3.0 | Apache-2.0 | Reading a local geolocation database | yes |
 | OpenTelemetry.Extensions.Hosting | 1.21.0 | Apache-2.0 | Metrics and traces | yes |
 | OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.21.0 | Apache-2.0 | Export to a collector | yes |

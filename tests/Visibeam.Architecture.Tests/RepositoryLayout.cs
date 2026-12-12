@@ -6,7 +6,7 @@ internal static class RepositoryLayout
 
     private static readonly string[] _sourceFolders = ["src", "tests", "tools"];
 
-    private static readonly string[] _generatedFolders = ["bin", "obj", "node_modules", "dist", "lib", "artifacts"];
+    private static readonly string[] _generatedFolders = ["bin", "obj", "node_modules", "dist", "artifacts"];
 
     public static string Root { get; } = FindRoot();
 

@@ -10,4 +10,8 @@ work continues meanwhile. Capability decisions (dropped rows) are in `docs/parit
 | D3 | First account | `admin` with a known password | Owner created on first run with a one-time code | Security | `SetupTests` | approved (brief) |
 | D4 | Returning errors | A resolved issue stays resolved when the error returns | It reopens | A silent regression is the failure this feature exists to show | M5 | proposed |
 | D5 | Vendor telemetry and update checks | Sent unless switched off | None | Privacy | none needed | proposed |
+| D7 | Channel matching | Looks for the text anywhere, so `target.com` and `netflix.com` count as social (`t.co`, `x.com`) and `raid=1` counts as paid (`aid=`); a paid medium must start with a lower-case `p` | Whole domain labels, whole parameter names, case ignored everywhere | The reference puts visitors in the wrong channel | `ChannelClassifierTests` | proposed |
+| D8 | Entry and exit filters | Match any page view with that path | Match the first or last page of the visit | The label says entry page, and that is what people expect | M2 | proposed |
+| D9 | Explicit time, address and user agent | Accepted from anyone | Only when the installation allows it | Anyone could otherwise write history or choose an address for any site | `EventFactoryTests` | proposed |
+| D10 | Client address | The first address in any known header, unless proxies are configured | Headers count only when the connection comes from a trusted proxy | Any visitor could otherwise choose an address | `ClientAddressResolverTests` | proposed |
 | D6 | Salt period start | The server's local time zone | UTC | Two servers in different zones must give the same session | `SaltPeriodTests` | proposed |

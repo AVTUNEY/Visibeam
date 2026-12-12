@@ -8,7 +8,9 @@ The single definition of every number Visibeam shows. Names in code follow these
 - **Page view**: an event of kind `view`. Link clicks and pixel views count as views in the reports of their own link or pixel.
 - **Custom event**: an event of kind `custom`. It has a name.
 - **Visitor**: a distinct session. Sessions are pseudonymous and rotate with the salt period (ADR-0003).
-- **Visit**: activity of one session without a gap of more than 30 minutes (ADR-0003).
+- **Visit**: activity of one session without a gap of more than 30 minutes (ADR-0003). Visits are never merged afterwards: if a late event
+  fills the gap between two stored visits, it joins the earlier one and both remain.
+- **Active visitors**: distinct sessions with any event, of any kind, in the last five minutes. Filters do not apply.
 
 ## Headline numbers
 
@@ -46,10 +48,13 @@ Each row counts distinct visitors with at least one matching page view for that 
 
 ## Channel rules, version 1
 
-Checked in order on the event's query string, referrer and UTM values, ignoring case. "Paid" applies if the medium starts with `p` or
+Checked in order on the event's query string, referrer and UTM values, ignoring case. The exact lists of parameters and domains are in
+`src/Visibeam.Ingestion/Enrichment/ChannelRules.cs`; parameters match whole names and domains match whole labels, so `target.com` is not
+`t.co`. "Paid" applies if the medium starts with `p` or
 contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
 
-1. Paid ads: a click ID or paid parameter in the query string
+1. Paid ads: a paid parameter in the query string, such as `gclid`, `msclkid`, `ttclid`, `li_fat_id`, `twclid` or `utm_medium=cpc`. `fbclid`
+   is not one of them, because it is added to unpaid links too
 2. Referral: medium contains `referral`, `app` or `link`
 3. Affiliate: medium contains `affiliate`
 4. SMS: medium or source contains `sms`

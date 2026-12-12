@@ -14,7 +14,7 @@ Status: accepted (M0).
 | 6 | Event storage behind `IEventStore`, report queries in one project | A columnar store can replace both without touching the hosts |
 | 7 | Blazor Web App: static rendering for sign-in, set-up and shares; Interactive Server for the dashboard | See ADR-0006 |
 | 8 | Apache ECharts behind our own typed components | See ADR-0007 |
-| 9 | Trimming analysers on for `Domain`, `Ingestion` and `Collector` only | Pays off for a small stateless host, not for Blazor |
+| 9 | Trimming analysers on for `Domain` and `Ingestion` only | Keeps the hot path free of reflection. The collector references EF Core through `Storage`, so trimming it is revisited in M8 with measurements |
 
 Further decisions: 0002 durability, 0003 visitor identity, 0004 tenancy, 0005 event schema, 0006 web host, 0007 interface libraries.
 

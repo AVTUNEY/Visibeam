@@ -20,7 +20,8 @@ An identity belongs to a session; it does not create one where a session exists.
 | `ada` | `ada` or none | Same session |
 | `ada` | `bob` | A separate session for `bob`, hashed from the first one and the identity |
 
-The rule is applied by the writer under the session's row lock, so two identities cannot claim the same session. The reference needs
+The writer inserts missing sessions and then locks all sessions of the batch, both in id order, before it applies this rule and the visit
+rule. Two collectors therefore cannot claim one session for two identities, start two visits for one moment, or deadlock. The reference needs
 a client token to reach this result; ours does not depend on the client at all.
 
 ## Visit

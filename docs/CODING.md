@@ -1,7 +1,7 @@
 # Coding guide
 
 `CLAUDE.md` has the short rules. This file has the reasoning, the layouts and examples.
-`tests/Visibeam.Architecture.Tests` checks everything it can.
+`tests/Visibeam.Architecture.Tests` checks the rules listed in its module doc; the rest is for review.
 
 ## 1. Dependency direction
 
