@@ -9,6 +9,7 @@
 | `HeadlineQuery` | Visitors, visits, views, bounces, time |
 | `SeriesQuery` | Visitors and views per calendar bucket, with empty buckets filled by PostgreSQL in the viewer's time zone |
 | `ListQuery` | Pages, entry and exit pages, referrers, channels, devices, places and more, by visitors |
+| `SiteTrendQuery` | Visitors of every site of a workspace, per half day and in total, in one query |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from

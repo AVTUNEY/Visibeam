@@ -9,6 +9,7 @@
 | `Hosting` | Start-up, security headers, rate limits, languages, health |
 | `Accounts` | Session cookie, authentication, `CurrentWorkspace`, small form actions |
 | `Features/<Area>` | Pages. `Shell` has the frame, menus and command palette |
+| `Icons` | Icons of sites, fetched by the server. See below |
 | `Resources` | `Text.resx` and one file per language; `names.<language>.json` with country and language names from CLDR |
 
 **Invariants.** A page gets its `WorkspaceAccess` from `CurrentWorkspace`, never from the address alone. What a view shows is in its address
@@ -26,6 +27,13 @@ files; run it after every change and after merging. Each feature has its own fil
 3. `<Name>Loader` runs the queries through `ReportRunner.TryAsync`, one tenant session each; a part that fails is null and shown as failed.
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
+
+**Icons of sites.** `IconStore` asks the domain of a site for `/favicon.ico`, then for the icons its home page names. `GuardedConnections` resolves
+the host itself, refuses it if any address is private, loopback, link-local, metadata or otherwise reserved, and connects to exactly the checked
+addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first
+bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` stops all of it. The page shows a globe until an icon is known.
+
+**Segments and cohorts.** The editor keeps its filters in the address and uses the same filter bar as the reports.
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 

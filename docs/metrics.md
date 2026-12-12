@@ -47,6 +47,22 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
+## Segments and cohorts
+
+- **Segment**: a saved set of filters. It gives the same numbers as the filters themselves.
+- **Cohort**: visitors who viewed one page, or did one custom event, in a period, and whose event matches the cohort's filters. A report with a
+  cohort counts everything these visitors did in the range of the report. A relative period moves with today.
+- **Visitors of a segment or cohort** in its list: the visitors that the overview shows with it for the last 30 days.
+
+## Site list
+
+- **Visitors, last 7 days**: distinct sessions with a page view today or on the six days before, in the viewer's time zone.
+- **Line**: the same per half day, from midnight and from noon by the local clock, up to now. Half days do not add up to the total.
+
+## Notes
+
+A note belongs to a moment or to a whole day. A day is a date, the same in every time zone. On the chart a note stands at the bucket it falls in.
+
 ## Channel rules, version 2
 
 Checked in order on the event's query string, referrer and UTM values, ignoring case. The exact lists of parameters and domains are in

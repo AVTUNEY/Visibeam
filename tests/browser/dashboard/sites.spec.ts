@@ -8,11 +8,14 @@ const note = '<img src=x onerror="document.title=1"> Sale & launch';
 let home = '';
 
 const send = async (page: Page, site: string, payload: object) => {
-  const answer = await page.request.post(`${collector}/api/collect`, {
-    headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' },
-    data: { site, host: 'garden.example', url: '/', ...payload },
-  });
-  expect(answer.status()).toBe(200);
+  const deliver = async () => {
+    const answer = await page.request.post(`${collector}/api/collect`, {
+      headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' },
+      data: { site, host: 'garden.example', url: '/', ...payload },
+    });
+    return answer.status();
+  };
+  await expect.poll(deliver, { intervals: [1100] }).toBe(200);
 };
 
 const open = async (page: Page, path = '') => {
@@ -135,7 +138,7 @@ test('leaving the overview while its charts are still loading breaks nothing', a
   await page.getByRole('link', { name: 'Settings' }).first().click();
   await expect(page.getByLabel('Site name')).toBeVisible();
   await page.waitForTimeout(2000);
-  await page.getByLabel('Domain').fill('garden.example/');
+  await page.getByRole('textbox', { name: 'Domain' }).fill('garden.example/');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 });
