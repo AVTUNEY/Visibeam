@@ -1,4 +1,4 @@
-.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s6) 0 var(--s4); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s7) 0 var(--s5); }
 
 .search { max-width: 460px; padding-bottom: var(--s5); }
 

@@ -12,7 +12,7 @@ thead th { padding: var(--s1) 0; color: var(--ink-3); font-size: var(--size-2); 
 
 tbody a { text-decoration: none; }
 
-tbody a:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+tbody a:hover { text-decoration: underline; }
 
 tbody th a { font-weight: 500; overflow-wrap: anywhere; }
 

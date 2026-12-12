@@ -1,10 +1,12 @@
-.languages { display: flex; gap: var(--s3); }
+.languages { display: inline-flex; padding: 3px; border-radius: var(--pill); background: var(--sunk); }
 
-button { min-height: 32px; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--ink-3); font-size: var(--size-2); cursor: pointer; }
+button { min-height: 28px; padding: 0 14px; border: 0; border-radius: var(--pill); background: none; color: var(--ink-2); font-size: var(--size-2); font-weight: 500; cursor: pointer; }
 
 button:hover { color: var(--ink); }
 
-button[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--beam); }
+button:focus-visible { border-radius: var(--pill); }
+
+button[aria-pressed='true'] { background: light-dark(var(--raised), #636366); color: var(--ink); box-shadow: var(--lift); }
 
 @media (pointer: coarse) {
   button { min-height: 44px; }

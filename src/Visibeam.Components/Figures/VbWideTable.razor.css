@@ -2,14 +2,20 @@
 
 table { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
 
-.frame ::deep th, .frame ::deep td { max-width: 36ch; padding: var(--s2) var(--s5) var(--s2) 0; border-bottom: 1px solid var(--rule); overflow: hidden; text-overflow: ellipsis; font-weight: 400; text-align: left; white-space: nowrap; }
+.frame ::deep th, .frame ::deep td { max-width: 36ch; padding: 11px var(--s5) 11px 0; border-bottom: 1px solid var(--rule); overflow: hidden; text-overflow: ellipsis; font-weight: 400; text-align: left; white-space: nowrap; }
 
 .frame ::deep thead th { padding-block: 0 var(--s1); color: var(--ink-3); font-size: var(--size-1); line-height: 1.6; vertical-align: bottom; }
 
 .frame ::deep th:last-child, .frame ::deep td:last-child { padding-right: 0; }
 
-.frame ::deep tbody tr:hover > * { border-bottom-color: var(--ink-3); }
+.frame ::deep tbody tr:hover > * { background: color-mix(in srgb, var(--ink) 3%, transparent); }
 
 @media (pointer: coarse) {
   .frame ::deep tbody th, .frame ::deep tbody td { padding-block: var(--s3); }
 }
+
+.frame ::deep tbody a { color: var(--link); text-decoration: none; }
+
+.frame ::deep tbody a:hover { text-decoration: underline; }
+
+.frame ::deep tbody tr:last-child > * { border-bottom-color: transparent; }

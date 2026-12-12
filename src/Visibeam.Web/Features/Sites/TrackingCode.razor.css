@@ -1,10 +1,10 @@
-.code { display: flex; align-items: start; gap: var(--s4); padding: var(--s3) var(--s4); border-left: 2px solid var(--beam); background: var(--sunk); }
+.code { display: flex; align-items: start; gap: var(--s4); padding: var(--s3) var(--s4); border-radius: var(--corner-control); background: light-dark(var(--ground), #000000); }
 
 code { flex: 1; min-width: 0; font-size: var(--size-2); overflow-wrap: anywhere; }
 
 button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: var(--size-2); cursor: pointer; white-space: nowrap; }
 
-button:hover { color: var(--ink); text-decoration: underline; }
+button:hover { text-decoration: underline; }
 
 .done { display: none; }
 

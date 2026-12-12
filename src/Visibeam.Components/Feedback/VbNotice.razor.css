@@ -1,9 +1,7 @@
-.notice { display: flex; gap: var(--s3); padding: var(--s5) 0; border-top: 1px solid var(--rule); color: var(--ink-2); }
+.notice { display: flex; gap: var(--s4); padding: var(--s5) var(--inside); border-radius: var(--corner-card); background: var(--raised); color: var(--ink-2); }
 
-.notice[data-kind='problem'] { border-top-color: var(--alarm); }
+.notice[data-kind='problem'] > ::deep svg { color: var(--alarm); margin-top: 4px; }
 
-.notice[data-kind='problem'] > ::deep svg { color: var(--alarm); margin-top: 2px; }
+.text { display: grid; gap: var(--s2); min-width: 0; max-width: 68ch; }
 
-.text { display: grid; gap: var(--s2); max-width: 62ch; }
-
-h2 { color: var(--ink); }
+h2 { color: var(--ink); font-size: var(--size-4); }

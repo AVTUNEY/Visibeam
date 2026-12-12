@@ -21,7 +21,7 @@ else if (Data.Series is null)
 <Question Id="places" Title="@Text["QuestionPeople"]">
     @if (_places is { } places)
     {
-        <VbWorldMap Places="places" Description="@Text["MapOf", Text["Visitors"], Format.Span(State.Range)]" />
+        <div class="map"><VbWorldMap Places="places" Description="@Text["MapOf", Text["Visitors"], Format.Span(State.Range)]" /></div>
     }
     else
     {

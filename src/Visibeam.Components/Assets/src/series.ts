@@ -18,7 +18,8 @@ export interface SeriesModel {
 }
 
 const mostNotesInReading = 4;
-const markSize = [2, 12];
+const noteColor = '#ff9500';
+const labelRoom = 46;
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
 
@@ -33,6 +34,8 @@ const reading = (model: SeriesModel, index: number) => {
     .join('');
   return `<div class="reading"><div class="reading-now"><span>${escapeHtml(model.moments[index])}</span><strong>${escapeHtml(model.texts[index])}</strong></div>${previous}${notes}</div>`;
 };
+
+const translucent = (hex: string, opacity: number) => `rgba(${[1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(',')},${opacity})`;
 
 const marks = (model: SeriesModel) => {
   const marked = new Set(model.markers.map(marker => marker.index));
@@ -54,20 +57,26 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
   const bottom = model.ticks[0]?.value ?? 0;
   const top = model.ticks[model.ticks.length - 1]?.value ?? 1;
   const step = (model.ticks[1]?.value ?? 1) - bottom;
-  const line = { type: 'line', symbol: 'circle', ...symbols(model.values), silent: true, emphasis: { disabled: true } };
+  const line = { type: 'line', symbol: 'circle', smooth: 0.35, smoothMonotone: 'x', ...symbols(model.values), silent: true };
+  const fade = (strength: number) => ({
+    color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: translucent(theme.beam, strength) }, { offset: 1, color: translucent(theme.beam, 0) }] },
+  });
+  const beam = { itemStyle: { color: theme.beam }, emphasis: { itemStyle: { color: theme.beam, borderColor: theme.raised, borderWidth: 3 }, lineStyle: { width: 3 } }, z: 3 };
+  const everyLabel = Math.max(0, Math.ceil(model.axis.length / (width / 96)) - 1);
   const label = { color: theme.ink3, fontFamily: theme.font, fontSize: 12 };
   return {
     animation: !prefersStillness(),
     animationDuration: 200,
     animationDurationUpdate: 200,
-    grid: { left: 1, right: 1, top: 24, bottom: 28, containLabel: false },
+    grid: { left: 1, right: labelRoom, top: 16, bottom: 30, containLabel: false },
     xAxis: {
       type: 'category',
       data: model.axis,
       boundaryGap: false,
-      axisLine: { onZero: false, lineStyle: { color: theme.ink3 } },
+      axisLine: { onZero: false, lineStyle: { color: theme.rule } },
       axisTick: { show: false },
-      axisLabel: { ...label, margin: 10, hideOverlap: true, alignMinLabel: 'left', alignMaxLabel: 'right', interval: Math.max(0, Math.ceil(model.axis.length / (width / 78)) - 1) },
+      splitLine: { show: true, interval: everyLabel, lineStyle: { color: theme.rule, type: [2, 4] } },
+      axisLabel: { ...label, margin: 10, hideOverlap: true, alignMinLabel: 'left', alignMaxLabel: 'right', interval: everyLabel },
     },
     yAxis: {
       type: 'value',
@@ -77,13 +86,10 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
       splitLine: { lineStyle: { color: theme.rule } },
       axisLabel: {
         ...label,
-        inside: true,
-        margin: 0,
-        verticalAlign: 'bottom',
-        padding: [0, 0, 3, 0],
-        formatter: (value: number) => (value === 0 && bottom === 0 ? '' : model.ticks.find(tick => Math.abs(tick.value - value) < step / 2)?.text ?? ''),
+        margin: 10,
+        formatter: (value: number) => (model.ticks.find(tick => Math.abs(tick.value - value) < step / 2)?.text ?? ''),
       },
-      z: 5,
+      position: 'right',
     },
     tooltip: {
       trigger: 'axis',
@@ -93,18 +99,18 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
       borderWidth: 0,
       backgroundColor: 'transparent',
       extraCssText: 'box-shadow:none',
-      axisPointer: { type: 'line', animation: false, lineStyle: { color: theme.beam, width: 1, type: 'solid' } },
+      axisPointer: { type: 'line', animation: false, lineStyle: { color: theme.guide, width: 1, type: 'solid' } },
       position: (point: number[], _params: unknown, _element: unknown, _rect: unknown, size: { contentSize: number[]; viewSize: number[] }) => {
         const fitsRight = point[0] + size.contentSize[0] < size.viewSize[0];
-        return [fitsRight ? point[0] + 1 : point[0] - size.contentSize[0] - 1, 0];
+        return [fitsRight ? point[0] + 14 : point[0] - size.contentSize[0] - 14, 8];
       },
       formatter: (params: { dataIndex: number }[]) => reading(model, params[0].dataIndex),
     },
     series: [
-      { ...line, name: model.comparisonName, data: model.comparison, symbol: 'none', lineStyle: { color: theme.ink3, width: 1.25, type: [2, 4] }, z: 2 },
-      { ...line, name: model.name, data: solid(model), lineStyle: { color: theme.beam, width: 2 }, itemStyle: { color: theme.beam }, areaStyle: { color: theme.wash, opacity: 0.45 }, z: 3 },
-      { ...line, name: model.name, data: running(model), lineStyle: { color: theme.beam, width: 2, type: [5, 4] }, itemStyle: { color: theme.beam }, areaStyle: { color: theme.wash, opacity: 0.2 }, z: 3 },
-      { ...line, name: 'notes', data: marks(model), symbol: 'rect', symbolSize: markSize, symbolOffset: [0, '-50%'], showSymbol: true, clip: false, lineStyle: { opacity: 0 }, itemStyle: { color: theme.ink, opacity: 1 }, z: 6 },
+      { ...line, name: model.comparisonName, data: model.comparison, symbol: 'none', emphasis: { disabled: true }, lineStyle: { color: theme.guide, width: 2, type: [1, 5], cap: 'round' }, z: 2 },
+      { ...line, name: model.name, ...beam, data: solid(model), lineStyle: { color: theme.beam, width: 2.5, cap: 'round' }, areaStyle: fade(0.3) },
+      { ...line, name: model.name, ...beam, data: running(model), lineStyle: { color: theme.beam, width: 2.5, type: [2, 6], cap: 'round' }, areaStyle: fade(0.12) },
+      { ...line, name: 'notes', data: marks(model), symbol: 'circle', symbolSize: 10, showSymbol: true, clip: false, emphasis: { disabled: true }, lineStyle: { opacity: 0 }, itemStyle: { color: noteColor, borderColor: theme.raised, borderWidth: 2, opacity: 1 }, z: 6 },
     ],
   };
 };

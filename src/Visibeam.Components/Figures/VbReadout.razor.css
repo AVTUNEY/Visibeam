@@ -1,19 +1,21 @@
-.readout { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 var(--s4) var(--s4) var(--s3); color: var(--ink); text-decoration: none; border-left: 1px solid var(--rule); min-width: 0; }
+.readout { display: grid; align-content: start; gap: 2px; min-width: 0; padding: var(--s3) var(--s4); border-radius: 12px; color: var(--ink); text-decoration: none; transition: background-color var(--quick); }
 
-.readout::before { content: ''; position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--beam); transition: height var(--overlay) ease-out; }
+a.readout:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 
-.readout[aria-current]::before { height: 100%; }
+.readout[aria-current] { background: light-dark(var(--ground), var(--sunk)); }
 
-.label { color: var(--ink-2); font-size: var(--size-2); line-height: 1.4; }
+.label { color: var(--ink-2); font-size: var(--size-2); font-weight: 500; line-height: 1.4; }
 
-a.readout:hover .label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+.readout[aria-current] .label { color: var(--link); font-weight: 600; }
 
-.readout[aria-current] .label { color: var(--ink); font-weight: 500; }
+.figure { font-size: var(--size-figure); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.figure { font: 340 var(--size-figure) / 1.1 var(--figures); letter-spacing: -0.02em; white-space: nowrap; }
+.change { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; min-height: 1.5em; color: var(--ink-3); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
 
-.change { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; min-height: 1.5em; color: var(--ink-2); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+.figure small { margin-left: 0.06em; color: var(--ink-3); font-size: 0.5em; font-weight: 500; letter-spacing: 0; }
 
-.figure small { margin-left: 0.08em; color: var(--ink-2); font: 400 0.42em / 1 var(--words); letter-spacing: 0; }
+span + .before { margin-left: var(--s2); }
 
-span + .before { margin-left: var(--s2); color: var(--ink-3); }
+@media (width < 720px) {
+  .readout { padding: var(--s3); }
+}

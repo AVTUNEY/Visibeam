@@ -1,10 +1,12 @@
-.panel { display: grid; align-content: start; gap: var(--s2); min-width: 0; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s2); min-width: 0; }
 
-h3 { padding: var(--s1) 0; border-bottom: 1px solid transparent; }
+h3 { padding: var(--s2) 0; }
 
 .failed { display: flex; gap: var(--s2); align-items: center; color: var(--alarm); font-size: var(--size-2); }
 
-.all { justify-self: start; display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); font-size: var(--size-2); }
+.all { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; padding-left: var(--s3); color: var(--link); font-size: var(--size-2); text-decoration: none; }
+
+.all:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (pointer: coarse) {
   .all { min-height: 44px; }

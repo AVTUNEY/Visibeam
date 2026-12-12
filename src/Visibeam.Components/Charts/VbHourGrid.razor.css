@@ -4,17 +4,17 @@
 
 .name { align-self: center; color: var(--ink-3); }
 
-.hour { position: relative; height: 26px; margin: 1px; background: color-mix(in srgb, var(--beam) calc(8% + var(--fraction) * 92%), var(--ground)); }
+.hour { position: relative; height: 28px; margin: 1.5px; border-radius: 6px; background: color-mix(in srgb, var(--beam) calc(8% + var(--fraction) * 92%), var(--raised)); }
 
-.hour[data-empty] { background: none; box-shadow: inset 0 -1px 0 var(--rule); }
+.hour[data-empty] { background: var(--ground); }
 
-.hour:hover { outline: 1px solid var(--ink); z-index: 2; }
+.hour:hover { outline: 2px solid var(--ink); z-index: 2; }
 
-.reading { display: none; position: absolute; bottom: calc(100% + var(--s1)); left: 0; width: max-content; min-width: 0; padding: var(--s1) var(--s2); border-left: 1px solid var(--beam); pointer-events: none; }
+.reading { display: none; position: absolute; bottom: calc(100% + var(--s1)); left: 0; width: max-content; min-width: 0; padding: var(--s2) var(--s3); pointer-events: none; }
 
 .hour:hover .reading { display: block; }
 
-.hour:nth-child(n + 14) .reading { right: 0; left: auto; border-right: 1px solid var(--beam); border-left: 0; }
+.hour:nth-child(n + 14) .reading { right: 0; left: auto; }
 
 .axis { padding-top: var(--s1); color: var(--ink-3); white-space: nowrap; }
 
@@ -22,9 +22,9 @@
 
 details { margin-top: var(--s3); font-size: var(--size-2); }
 
-summary { width: fit-content; color: var(--ink-3); cursor: pointer; }
+summary { width: fit-content; color: var(--link); cursor: pointer; }
 
-summary:hover { color: var(--ink); }
+summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .scroll { max-height: 320px; margin-top: var(--s2); overflow: auto; }
 
@@ -34,7 +34,7 @@ th, td { padding: var(--s1) var(--s3) var(--s1) 0; border-bottom: 1px solid var(
 
 th:first-child { text-align: left; }
 
-thead th { position: sticky; top: 0; background: var(--ground); color: var(--ink-3); }
+thead th { position: sticky; top: 0; background: var(--raised); color: var(--ink-3); }
 
 abbr { text-decoration: none; }
 

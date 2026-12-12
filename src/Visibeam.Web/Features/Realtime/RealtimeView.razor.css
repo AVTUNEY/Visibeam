@@ -1,6 +1,6 @@
-.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--beam); }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.evidence { position: relative; padding-bottom: var(--s6); }
+.evidence { position: relative; padding: var(--s4) var(--inside) var(--s5); border-radius: var(--corner-card); background: var(--raised); }
 
 .note { margin-top: var(--s2); color: var(--ink-3); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
 
@@ -17,7 +17,7 @@
 
 @media (width >= 1080px) {
   .lists { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
-  .note { position: absolute; right: 0; bottom: calc(var(--s6) + 1px); margin: 0; }
+  .note { position: absolute; right: var(--inside); bottom: calc(var(--s5) + 1px); margin: 0; }
 }
 
 @media (pointer: coarse) {

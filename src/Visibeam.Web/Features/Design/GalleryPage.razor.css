@@ -4,15 +4,15 @@
 
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--s3); font-size: var(--size-2); }
 
-.swatches span { display: block; height: 56px; border: 1px solid var(--rule); }
+.swatches span { display: block; height: 56px; border: 1px solid var(--rule); border-radius: var(--corner-control); }
 
-.specimen { font: 340 var(--size-figure) / 1.1 var(--figures); }
+.specimen { font-size: var(--size-figure); font-weight: 600; letter-spacing: -0.025em; }
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
 
 .fields { display: grid; gap: var(--s4); max-width: 420px; }
 
-.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-bottom: 1px solid var(--beam); }
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s7); }
 

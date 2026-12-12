@@ -1,4 +1,4 @@
-.editor { display: grid; gap: var(--s4); padding: var(--s5); }
+.editor { display: grid; gap: var(--s4); padding: var(--s6); }
 
 .sources { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--size-2); }
 

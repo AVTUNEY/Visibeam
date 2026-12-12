@@ -1,1 +1,1 @@
-.icon { flex: none; box-sizing: border-box; width: 20px; height: 20px; padding: 1px; object-fit: contain; border-radius: var(--corner); background: light-dark(transparent, var(--ink)); }
+.icon { flex: none; box-sizing: border-box; width: 36px; height: 36px; padding: 6px; object-fit: contain; border-radius: 9px; background: light-dark(var(--ground), var(--ink)); }

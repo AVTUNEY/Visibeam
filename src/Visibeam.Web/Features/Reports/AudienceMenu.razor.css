@@ -1,13 +1,13 @@
-.none { padding: var(--s2) var(--s4); color: var(--ink-3); font-size: var(--size-2); }
+.none { padding: var(--s2) var(--s3); color: var(--ink-3); font-size: var(--size-2); }
 
-.save { width: 100%; padding: var(--s3) var(--s4); border: 0; border-top: 1px solid var(--rule); background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
+.save, .manage { display: block; width: 100%; padding: var(--s2) var(--s3); border: 0; border-radius: var(--corner); background: none; color: var(--ink); font-size: var(--size-2); text-align: left; text-decoration: none; cursor: pointer; }
 
-.manage { display: block; padding: var(--s3) var(--s4); border-top: 1px solid var(--rule); font-size: var(--size-2); text-decoration: none; }
+.save:hover, .manage:hover, .save:focus-visible, .manage:focus-visible { outline: none; background: var(--fill); color: var(--on-fill); }
 
-.manage:hover { background: var(--sunk); }
-
-.save:hover { background: var(--sunk); }
-
-.editor { display: grid; gap: var(--s4); padding: var(--s5); }
+.editor { display: grid; gap: var(--s4); padding: var(--s6); }
 
 .actions { display: flex; gap: var(--s2); }
+
+@media (pointer: coarse) {
+  .save, .manage { padding-block: var(--s3); }
+}

@@ -8,6 +8,6 @@ h3 { padding-bottom: var(--s2); }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
-.editor { display: grid; gap: var(--s4); padding: var(--s5); }
+.editor { display: grid; gap: var(--s4); padding: var(--s6); }
 
 .error { display: flex; align-items: center; gap: var(--s1); color: var(--alarm); font-size: var(--size-2); }

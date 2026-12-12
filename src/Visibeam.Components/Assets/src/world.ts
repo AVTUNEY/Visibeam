@@ -45,11 +45,11 @@ export const worldOption = (model: WorldModel, theme: Theme) => {
         top: 0,
         bottom: 0,
         selectedMode: false,
-        itemStyle: { areaColor: theme.land, borderColor: theme.rule, borderWidth: 0.6 },
+        itemStyle: { areaColor: theme.land, borderColor: theme.raised, borderWidth: 0.6 },
         label: { show: false },
         emphasis: { label: { show: false }, itemStyle: { areaColor: theme.land, borderColor: theme.beam, borderWidth: 1 } },
         data: model.places.map(place => {
-          const color = mix(theme.wash, theme.beam, Math.sqrt(place.fraction / (highest || 1)));
+          const color = mix(theme.wash, theme.beam, 0.25 + 0.75 * Math.sqrt(place.fraction / (highest || 1)));
           return { name: place.code, itemStyle: { areaColor: color }, emphasis: { itemStyle: { areaColor: color } } };
         }),
       },

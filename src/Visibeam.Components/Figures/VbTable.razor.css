@@ -1,12 +1,14 @@
 table { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
 
-.frame ::deep th, .frame ::deep td { padding: var(--s2) var(--s4) var(--s2) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.frame ::deep th, .frame ::deep td { padding: 11px var(--s4) 11px 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
 
-.frame ::deep thead th { padding-block: 0 var(--s1); color: var(--ink-3); font-size: var(--size-1); line-height: 1.6; vertical-align: bottom; overflow-wrap: normal; }
+.frame ::deep tbody tr:last-child > * { border-bottom-color: transparent; }
+
+.frame ::deep thead th { padding-block: 0 var(--s2); color: var(--ink-3); font-size: var(--size-1); line-height: 1.6; vertical-align: bottom; overflow-wrap: normal; }
 
 .frame ::deep th:last-child, .frame ::deep td:last-child { padding-right: 0; }
 
-.frame ::deep tbody tr:hover > * { border-bottom-color: var(--ink-3); }
+.frame ::deep tbody tr:hover > * { background: color-mix(in srgb, var(--ink) 3%, transparent); }
 
 .frame ::deep .number { text-align: right; white-space: nowrap; }
 
@@ -16,7 +18,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-v
 
 .frame ::deep tbody a { text-decoration: none; }
 
-.frame ::deep tbody a:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+.frame ::deep tbody a:hover { color: var(--link); text-decoration: underline; }
 
 @media (width < 1080px) {
   .frame ::deep .late { display: none; }

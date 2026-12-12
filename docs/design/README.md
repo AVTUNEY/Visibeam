@@ -2,69 +2,74 @@
 
 ## Idea
 
-A measuring instrument you can read like a well-set page. Calm ground, dark ink, hairlines, and one colour that means "this is what you
-are looking at". If a screenshot could belong to any admin template, it is not finished.
-
-## The beam
-
-One fine line in the accent colour. It marks the thing under attention and connects it to its evidence:
-
-- The chosen headline figure sends a beam down into the chart that explains it; the chart draws that figure in the beam colour.
-- The pointer moves a vertical beam through the chart, and the reading sits at its head.
-- In a list, each row rests on a hairline; the beam covers the part of the hairline that is the row's share. No filled bars.
-- The current section in the navigation and the focused control are marked by the same line.
-
-A view has one beam colour. Comparison, history and everything else is ink. No glow, gradient, blur or shadow pretending to be light.
+Quiet, roomy and exact, in the manner of Apple's own software and website (owner's decision, 2026-12-13). White cards on a light grey page, bold
+tight headings, one blue, round controls. The numbers are the loudest thing on the page. We follow the manner; we do not use Apple's logos, icons,
+pictures or font files.
 
 ## Type
 
-| Role | Face | Why |
-|---|---|---|
-| Words | FiraGO 400, 500, 600 | One family draws Latin and Georgian with the same hand, with true tabular figures. Georgian is not a fallback |
-| Figures | Source Serif 4, light, display size | Headline numbers read like an almanac, and digits need no translation |
+`--words` asks for the system font first, which is San Francisco on Apple devices, then Inter for Latin and FiraGO for Georgian, both SIL OFL 1.1
+and served by us. San Francisco itself may not be shipped. No request leaves the installation.
 
-Both are SIL OFL 1.1, subset and served by us; no request leaves the installation. Georgian text is never upper-cased and never
-letter-spaced. Sizes: 12, 13, 15 (body), 18, 24, and 34 to 52 for figures. Tables and axes use tabular figures.
+| Use | Size | Weight |
+|---|---|---|
+| Page title | `--size-6`, 30 to 44 | 600, `--tight` |
+| Section title | `--size-5`, 22 to 28 | 600, `--tight` |
+| Headline figure | `--size-figure`, 26 to 38 | 600 |
+| Card title, body | `--size-3`, 16 | 600, 400 |
+| Tables, controls | `--size-2`, 14 | 400, 500 |
+| Column heads, axes | `--size-1`, 12 | 400 |
+
+Georgian text is never upper-cased and never letter-spaced: `--tight` is zero for it. Tables and figures use tabular numbers.
 
 ## Colour
 
-Neutrals lean to the green of mineral paper, so the accent looks warmer than it is. The accent is 633 nanometres, the red-orange of the
-helium-neon laser that instrument makers align with. Contrast on the ground, measured:
+| Token | Light | Dark | For |
+|---|---|---|---|
+| `--ground` | `#f5f5f7` | `#000000` | Page |
+| `--raised` | `#ffffff` | `#1c1c1e` | Cards, menus, inputs |
+| `--sunk` | `#ebebf0` | `#2c2c2e` | Plain buttons, switches, search |
+| `--ink`, `--ink-2`, `--ink-3` | `#1d1d1f`, `#515154`, `#6e6e73` | `#f5f5f7`, `#c7c7cc`, `#98989d` | Text, secondary, labels |
+| `--rule`, `--rule-2` | `#e3e3e8`, `#86868b` | `#38383a`, `#7c7c80` | Hairline, edge of an input |
+| `--beam`, `--beam-wash` | `#0071e3`, `#e4f0fd` | `#2997ff`, `#12304f` | Charts, and the bar behind a row |
+| `--link` | `#0066cc` | `#2997ff` | Text that can be clicked |
+| `--fill`, `--on-fill` | `#0071e3`, `#ffffff` | the same | The one important button, the row under the pointer in a menu |
+| `--alarm` | `#d70015` | `#ff6961` | Errors, with icon and text |
 
-| Token | Light | | Dark | |
-|---|---|---|---|---|
-| `--ground` | `#f1f5f3` | | `#0d1517` | |
-| `--raised` overlays, inputs | `#fbfcfb` | | `#151f21` | |
-| `--ink` text | `#172426` | 14.5 | `#e3eae7` | 15.1 |
-| `--ink-2` secondary | `#465254` | 7.4 | `#a9b4b2` | 8.7 |
-| `--ink-3` labels | `#636e70` | 4.8 | `#869292` | 5.8 |
-| `--rule` hairline, `--rule-2` control edge | `#d1d7d5`, `#848f8e` | 3.0 | `#2b3537`, `#5f6c6d` | 3.4 |
-| `--beam` | `#c93c0e` | 4.6 | `#fa8048` | 7.3 |
-| `--beam-wash` | `#f9e0d8` | | `#3e2319` | |
-| `--land` map without data | `#e1e7e4` | | `#1c282a` | |
-| `--alarm` errors, with icon and text | `#b4144e` | 6.1 | `#ef869b` | 7.5 |
-
-Dark is its own design: a darkroom, with a lighter, less saturated beam and weaker hairlines. A workspace's brand colour replaces `--beam`
-only, and is adjusted until it reaches 4.5 to 1. Change is shown with an arrow, a sign and words, never with green and red, because more
-visitors is not always good.
+Text reaches 4.5 to 1 on every ground it stands on, the edge of an input 3 to 1; the browser tests check both themes. A workspace's brand colour
+replaces `--beam` only. Change is shown with an arrow, a sign and words, never with green and red, because more visitors is not always good.
+Green marks only that somebody is here now, orange only a note on a chart.
 
 ## Flags and marks
 
-Flags mark countries, regions and cities, in their own colours. Browsers, systems, devices, channels and known referrers carry a one-colour mark
-in secondary ink, so they help the eye find a row without competing with the beam. A mark always stands beside its name, never instead of it.
-Languages get no flag, because a language is not a country. What has no mark gets a general one for its kind.
+Flags mark countries, regions and cities, in their own colours. Browsers, systems, devices, channels and known referrers carry a one-colour mark.
+A mark always stands beside its name, never instead of it. Languages get no flag, because a language is not a country.
 
 ## Layout
 
-- No cards. Sections are separated by space and a rule; the question a section answers stands in the left margin, the evidence to its right.
-- Navigation follows questions: what is happening, where visitors come from, what they do, whether they convert, whether they return,
-  what is broken. A section appears when it is built.
-- One measure: 4 pixels. Page gutter 16 on phones, 32 from 720, at most 1560 wide; wider screens get margins, not longer lines.
-- Corners are 2 pixels. Only overlays cast a shadow.
+- Everything that holds data is a card: `--raised`, `--corner-card`, `--inside` as padding, no border and no shadow. Section titles stand on the page
+  above their cards. `Question` does this for a section, `.card` for anything else. No card inside a card.
+- Headline figures and the chart they explain share one card. The chosen figure has a grey ground and a blue label.
+- One measure: 4 pixels. Page gutter 16 on phones, 32 from 720, at most 1400 wide.
+- The bar at the top stays in place, translucent. Only it, menus, dialogs and readings may blur or cast a shadow.
+- Navigation has two steps: a dark pill chooses the group, a line of words the report.
+
+## Controls
+
+- Buttons are pills. One blue button in a view at most, grey for the rest, blue text for the quiet ones. They give a little when pressed.
+- `VbChoice` is the segmented switch, for two to seven views of the same thing. It scrolls sideways when it has no room.
+- Inputs have 12 pixel corners and a blue ring when focused. Menus mark the current item with a tick and the one under the pointer with blue.
+
+## Charts
+
+- One blue line that fades to nothing below it, values on the right, dashed guides at the labelled dates, rounded ends. Curves never rise above or
+  fall below the values they join.
+- The period before is dotted grey; a bucket that is still running is dashed. Both are named in the key, so colour is never alone.
+- A list shows the share of a row as a light blue bar behind it.
 
 ## Motion
 
-120 ms for state, 200 ms for overlays, ease-out, and only where it shows what changed. With reduced motion nothing moves.
+160 ms for state, 220 ms for overlays, and only where it shows what changed. With reduced motion nothing moves.
 
 ## Writing
 
@@ -72,5 +77,5 @@ Sentence case. Say what it is, not what it does for you. An empty state gives th
 
 ## States of every page
 
-Loading keeps the final geometry with quiet rules, so nothing shifts. Empty explains and offers the next step. Error keeps everything that
-did load. Partial says which part of the period is still running. No permission looks the same as not found.
+Loading keeps the final geometry, so nothing shifts. Empty explains and offers the next step. Error keeps everything that did load. Partial says
+which part of the period is still running. No permission looks the same as not found.

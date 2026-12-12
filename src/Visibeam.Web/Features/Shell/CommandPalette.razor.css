@@ -1,15 +1,15 @@
-.ask { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s4); border-bottom: 1px solid var(--beam); color: var(--ink-3); }
+.ask { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s5); border-bottom: 1px solid var(--rule); color: var(--ink-3); }
 
-.ask input { flex: 1; min-height: 52px; border: 0; outline: none; background: none; color: var(--ink); font-size: var(--size-4); }
+.ask input { flex: 1; min-width: 0; min-height: 60px; border: 0; outline: none; background: none; color: var(--ink); font-size: var(--size-4); }
 
-.list { max-height: 46vh; overflow: auto; padding: var(--s1) 0; }
+.list { max-height: 46vh; overflow: auto; padding: var(--s2); }
 
-.list a { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s4); text-decoration: none; font-size: var(--size-3); }
+.list a { display: flex; justify-content: space-between; gap: var(--s4); padding: 10px var(--s4); border-radius: 10px; text-decoration: none; font-size: var(--size-3); }
 
-.list a:hover { background: var(--sunk); }
+.list a:hover, .list a:focus-visible { outline: none; background: var(--fill); color: var(--on-fill); }
 
-.list a:focus-visible { outline: none; background: var(--sunk); box-shadow: inset 2px 0 0 var(--beam); }
+.list a:hover .detail, .list a:focus-visible .detail { color: inherit; }
 
 .detail { color: var(--ink-3); font-size: var(--size-2); }
 
-.none { padding: var(--s4); color: var(--ink-3); }
+.none { padding: var(--s5); color: var(--ink-3); text-align: center; }

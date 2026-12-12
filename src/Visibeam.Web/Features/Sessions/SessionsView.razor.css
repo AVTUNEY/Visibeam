@@ -1,12 +1,12 @@
-.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--s6); }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .search { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2); }
 
 .search ::deep .field { flex: 1 1 220px; max-width: 420px; }
 
-.search ::deep .button { min-height: 42px; }
+.search ::deep .button { min-height: 44px; }
 
-.none { padding: var(--s3) 0; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: var(--size-2); }
+.none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); }
 
 .failed { display: flex; gap: var(--s2); align-items: center; color: var(--alarm); font-size: var(--size-2); }
 

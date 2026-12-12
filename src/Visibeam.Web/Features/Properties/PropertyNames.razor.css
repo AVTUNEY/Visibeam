@@ -1,8 +1,8 @@
-.names { display: grid; align-content: start; gap: var(--s2); min-width: 0; }
+.names { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s2); min-width: 0; }
 
-button { justify-self: start; min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: var(--size-2); cursor: pointer; }
+button { justify-self: start; min-height: 28px; padding: 0; border: 0; background: none; color: var(--link); font-size: var(--size-2); cursor: pointer; }
 
-button:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+button:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (pointer: coarse) {
   button { min-height: 44px; }

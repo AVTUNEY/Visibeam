@@ -1,6 +1,6 @@
 .day { display: grid; gap: var(--s4); padding-bottom: var(--s4); }
 
-.visit { display: grid; border-left: 1px solid var(--rule-2); }
+.visit { display: grid; border-left: 3px solid var(--beam-wash); }
 
 li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: var(--s3); padding: 7px 0 7px var(--s4); font-size: var(--size-2); }
 

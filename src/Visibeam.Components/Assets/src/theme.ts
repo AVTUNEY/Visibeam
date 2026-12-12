@@ -3,7 +3,8 @@ export interface Theme {
   ink2: string;
   ink3: string;
   rule: string;
-  ground: string;
+  raised: string;
+  guide: string;
   land: string;
   beam: string;
   wash: string;
@@ -18,7 +19,8 @@ export const readTheme = (element: Element): Theme => {
     ink2: read('--ink-2'),
     ink3: read('--ink-3'),
     rule: read('--rule'),
-    ground: read('--ground'),
+    raised: read('--raised'),
+    guide: read('--rule-2'),
     land: read('--land'),
     beam: read('--beam'),
     wash: read('--beam-wash'),

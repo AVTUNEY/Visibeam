@@ -1,20 +1,21 @@
-.bar { display: flex; align-items: center; gap: var(--s3); max-width: var(--measure); margin: 0 auto; padding: var(--s3) var(--gutter); }
+.bar { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding-inline: max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter))); border-bottom: 1px solid var(--edge); background: var(--veil); backdrop-filter: saturate(180%) blur(20px); }
 
 .mark { display: grid; place-items: center; width: 36px; height: 36px; margin-left: -5px; }
 
-.workspace { font-size: var(--size-2); font-weight: 500; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace { font-size: var(--size-2); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.tools { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
+.tools { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
 
-.find { display: inline-flex; align-items: center; gap: var(--s2); min-height: 36px; padding: 0 var(--s2); border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--ink-2); font-size: var(--size-2); cursor: pointer; }
+.find { display: inline-flex; align-items: center; gap: var(--s2); min-width: 200px; min-height: 32px; padding: 0 var(--s3); border: 0; border-radius: 10px; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink-2); font-size: var(--size-2); cursor: pointer; transition: background-color var(--quick); }
 
-.find:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.find:hover { background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); }
 
-.find kbd { margin-left: var(--s5); color: var(--ink-3); font-size: var(--size-1); }
+.find kbd { margin-left: auto; color: var(--ink-2); font-family: inherit; font-size: var(--size-1); }
 
 .page { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter) var(--s8); }
 
 @media (width < 720px) {
   .find span, .find kbd { display: none; }
-  .find { border: 0; min-width: 44px; justify-content: center; }
+
+  .find { min-width: 44px; min-height: 44px; justify-content: center; background: none; }
 }

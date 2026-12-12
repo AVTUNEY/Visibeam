@@ -1,28 +1,31 @@
-.who { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule-2); border-radius: 50%; background: none; font-size: var(--size-2); font-weight: 500; cursor: pointer; }
+.who { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--fill); color: var(--on-fill); font-size: var(--size-2); font-weight: 600; cursor: pointer; }
 
-.who:hover { border-color: var(--ink); }
+.who:hover { background: var(--fill-over); }
 
-.panel { width: 260px; }
+.who:focus-visible { border-radius: 50%; }
 
-.panel > * { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); }
+.panel { width: 280px; padding: var(--s2); }
 
-.panel > *:last-child { border-bottom: 0; }
+.panel > * { padding: var(--s3); }
+
+.panel > * + * { border-top: 1px solid var(--rule); }
 
 .person { display: grid; font-size: var(--size-2); }
 
-.person strong { font-weight: 600; }
+.person strong { font-size: var(--size-3); font-weight: 600; }
 
 .person span { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
 
-h3 { margin-bottom: var(--s1); color: var(--ink-3); font-weight: 400; }
+h3 { margin-bottom: var(--s2); color: var(--ink-3); font-size: var(--size-1); font-weight: 500; }
 
 .themes { display: grid; }
 
-button:not(.who) { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 32px; padding: 0; border: 0; background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
+.themes button, .leave button { display: flex; align-items: center; gap: var(--s2); width: calc(100% + 16px); min-height: 34px; margin-inline: -8px; padding: 0 8px; border: 0; border-radius: var(--corner); background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
 
-button:not(.who):hover { text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+.themes button:hover, .leave button:hover { background: var(--sunk); }
 
 @media (pointer: coarse) {
   .who { width: 44px; height: 44px; }
-  button:not(.who) { min-height: 44px; }
+
+  .themes button, .leave button { min-height: 44px; }
 }

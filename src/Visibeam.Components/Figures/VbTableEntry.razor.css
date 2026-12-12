@@ -8,9 +8,9 @@
 
 a.name { text-decoration: none; }
 
-a.name:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+a.name:hover { color: var(--link); text-decoration: underline; }
 
-.detail { color: var(--ink-3); }
+.detail { color: var(--ink-2); }
 
 @media (width < 720px) {
   .name { max-width: 44vw; }

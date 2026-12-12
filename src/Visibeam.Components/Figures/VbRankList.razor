@@ -7,11 +7,12 @@
 }
 else
 {
+    <div class="title">@Header</div>
     <table class="ranks">
         <caption class="hidden-text">@Caption</caption>
         <thead>
             <tr>
-                <th scope="col" class="title">@Header</th>
+                <th scope="col"><span class="hidden-text">@Caption</span></th>
                 <th scope="col" class="number">@ValueHeader</th>
                 @if (SecondHeader is not null)
                 {

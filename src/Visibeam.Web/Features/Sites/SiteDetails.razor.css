@@ -1,4 +1,6 @@
-.wide { grid-column: 1 / -1; max-width: 460px; }
+.wide { grid-column: 1 / -1; }
+
+.wide ::deep .field { max-width: 460px; }
 
 .actions { display: flex; align-items: center; gap: var(--s3); }
 

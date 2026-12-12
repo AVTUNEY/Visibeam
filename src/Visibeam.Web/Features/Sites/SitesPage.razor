@@ -15,7 +15,7 @@
             <h1 data-page-title tabindex="-1">@Text["Sites"]</h1>
             @if (access.CanManageSites && _sites.Count > 0)
             {
-                <VbButton Href="@Paths.NewSite(access.Slug)"><VbIcon Name="IconName.Plus" /> @Text["AddSite"]</VbButton>
+                <VbButton Tone="ButtonTone.Strong" Href="@Paths.NewSite(access.Slug)"><VbIcon Name="IconName.Plus" /> @Text["AddSite"]</VbButton>
             }
         </div>
         @if (_sites.Count == 0)
@@ -42,7 +42,7 @@
             }
             @if (Found is { Length: > 0 } found)
             {
-                <SiteList Slug="@Slug" Sites="found" Trends="State?.Trends" />
+                <div class="card"><SiteList Slug="@Slug" Sites="found" Trends="State?.Trends" /></div>
             }
             else
             {
