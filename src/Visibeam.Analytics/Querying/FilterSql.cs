@@ -13,7 +13,7 @@ internal sealed class FilterSql(ReportSql sql, string site, string from, string 
     {
         var conditions = filters.Fields.Where(static filter => filter.Values.Count > 0).Select(Field).Concat(filters.Properties.Select(Property)).ToArray();
         var matching = conditions.Length == 0 ? "" : $" and ({string.Join(filters.MatchAny ? " or " : " and ", conditions)})";
-        return matching + (filters.ExcludeBounces ? $" and {IsNoBounce}" : "") + (filters.Cohort is { } cohort ? $" and {InCohort(cohort)}" : "");
+        return matching + (filters.Segment is { } segment ? Build(segment with { Segment = null, Cohort = null }) : "") + (filters.ExcludeBounces ? $" and {IsNoBounce}" : "") + (filters.Cohort is { } cohort ? $" and {InCohort(cohort)}" : "");
     }
 
     private string IsNoBounce =>

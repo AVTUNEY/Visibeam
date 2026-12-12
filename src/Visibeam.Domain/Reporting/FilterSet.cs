@@ -12,9 +12,11 @@ public sealed record FilterSet
 
     public bool ExcludeBounces { get; init; }
 
+    public FilterSet? Segment { get; init; }
+
     public CohortFilter? Cohort { get; init; }
 
-    public bool IsEmpty => Fields.Count == 0 && Properties.Count == 0 && !ExcludeBounces && Cohort is null;
+    public bool IsEmpty => Fields.Count == 0 && Properties.Count == 0 && !ExcludeBounces && Segment is null && Cohort is null;
 
     public static FilterSet Of(params ReportFilter[] fields) => new() { Fields = fields };
 }

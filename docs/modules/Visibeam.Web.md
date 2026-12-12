@@ -12,9 +12,21 @@
 | `Resources` | `Text.resx` and one file per language; `names.<language>.json` with country and language names from CLDR |
 
 **Invariants.** A page gets its `WorkspaceAccess` from `CurrentWorkspace`, never from the address alone. What a view shows is in its address
-(`OverviewAddress`); the page listens for address changes, because the router does not rerun a page when only the query changes. A part that
+(`ReportAddress`); the page listens for address changes, because the router does not rerun a page when only the query changes. A part that
 fails to load is shown as failed, and the rest stays. Every form action takes a form value, because only then is the anti-forgery token checked.
 
-**Adding a language.** Copy `Text.resx` to `Text.<code>.resx`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
+**Texts.** The source is `Resources/Texts/<area>.txt`, one line per text: `Key|English|Georgian`. `python3 scripts/build-texts.py` writes the resource
+files; run it after every change and after merging. Each feature has its own file. Never edit the `.resx` files.
+
+**Adding a report page.**
+
+1. Add a `SiteSection` to `SiteSection.All`. It appears in the navigation and the command palette.
+2. Create `Features/<Name>/<Name>Page.razor` with `@inherits ReportPage<TData>`: route, `LoadAsync`, and a `SiteFrame` around the view. The base
+   class opens the site, reads the address, loads, refreshes, hands the prerendered data over, and answers 404 for strangers.
+3. `<Name>Loader` runs the queries through `ReportRunner.TryAsync`, one tenant session each; a part that fails is null and shown as failed.
+4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
+5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
+
+**Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
 **Log events.** 3001 to 3099 pages.

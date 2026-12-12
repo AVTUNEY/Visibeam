@@ -1,0 +1,97 @@
+@inject IStringLocalizer<Text> Text
+
+<Frame Access="Context.Access" Sites="Context.Sites" Commands="Commands">
+    <div class="head">
+        <div class="title">
+            <h1 data-page-title tabindex="-1">@Context.Site.Name</h1>
+            <p class="quiet small">
+                <a href="https://@Context.Site.Domain" rel="noreferrer">@Context.Site.Domain</a>
+                @if (Activity is { FirstEventAt: not null } activity)
+                {
+                    <span class="now" data-active="@(activity.ActiveVisitors > 0 ? "true" : null)">@Text["ActiveNow", Context.Format.Number(activity.ActiveVisitors)]</span>
+                }
+            </p>
+        </div>
+        @if (Range is { } range && HasPeriod)
+        {
+            <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" HasComparison="HasComparison" />
+        }
+    </div>
+    @if (SiteSection.All.Count > 1)
+    {
+        <nav class="sections" aria-label="@Text["Reports"]">
+            @foreach (var section in SiteSection.All)
+            {
+                <a href="@Address.On(section.Path(Context)).Url" aria-current="@(section == Section ? "page" : null)">@Text[section.TextKey]</a>
+            }
+        </nav>
+    }
+    @if (Activity is { FirstEventAt: null })
+    {
+        <VbNotice Title="@Text["WaitingForData"]">
+            <p>@Text["InstallIntro", Context.Site.Name]</p>
+            <TrackingCode SiteId="Context.Site.Id" />
+            <p>@Text["WaitingHelp", Context.Site.Domain]</p>
+        </VbNotice>
+    }
+    else
+    {
+        @if (HasFilters)
+        {
+            <FilterBar Address="Address" Context="Context" OnAudiencesChanged="OnAudiencesChanged" />
+        }
+        @if (IsReady)
+        {
+            <div aria-busy="@(IsLoading ? "true" : "false")" class="report">@ChildContent</div>
+        }
+        else
+        {
+            <VbPlaceholder Rows="14" />
+        }
+    }
+</Frame>
+
+@code {
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteSection Section { get; set; }
+
+    [Parameter]
+    public Visibeam.Analytics.Activity.SiteActivity? Activity { get; set; }
+
+    [Parameter]
+    public DateRange? Range { get; set; }
+
+    [Parameter]
+    public bool IsLoading { get; set; }
+
+    [Parameter]
+    public bool IsReady { get; set; }
+
+    [Parameter]
+    public bool HasPeriod { get; set; } = true;
+
+    [Parameter]
+    public bool HasComparison { get; set; } = true;
+
+    [Parameter]
+    public bool HasFilters { get; set; } = true;
+
+    [Parameter]
+    public EventCallback OnAudiencesChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    private IReadOnlyList<MenuItem> Commands =>
+    [
+        .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
+        .. Enum.GetValues<RangePreset>().Select(preset =>
+            new MenuItem(Text[$"Range{preset}"], (Address with { Range = RangeSelection.Of(preset) }).Url, Detail: Text["Period"])),
+    ];
+}

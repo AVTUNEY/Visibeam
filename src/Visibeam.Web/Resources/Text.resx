@@ -6,12 +6,17 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Account" xml:space="preserve"><value>Account</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>{0} here now</value></data>
+  <data name="AddFilter" xml:space="preserve"><value>Add filter</value></data>
   <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
   <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
+  <data name="Audiences" xml:space="preserve"><value>Segments and cohorts</value></data>
   <data name="BackHome" xml:space="preserve"><value>Back to sites</value></data>
+  <data name="BooleanHint" xml:space="preserve"><value>Enter true or false.</value></data>
   <data name="BounceRate" xml:space="preserve"><value>Bounce rate</value></data>
   <data name="Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="ChangeFrom" xml:space="preserve"><value>was {0}</value></data>
   <data name="ChannelAffiliate" xml:space="preserve"><value>Affiliate</value></data>
   <data name="ChannelAssistant" xml:space="preserve"><value>AI assistants</value></data>
@@ -32,6 +37,7 @@
   <data name="ChartOver" xml:space="preserve"><value>{0} over time, {1}</value></data>
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
+  <data name="Cohort" xml:space="preserve"><value>Cohort</value></data>
   <data name="CompareNone" xml:space="preserve"><value>No comparison</value></data>
   <data name="ComparePreviousPeriod" xml:space="preserve"><value>Period before</value></data>
   <data name="CompareWith" xml:space="preserve"><value>Compare with</value></data>
@@ -42,6 +48,7 @@
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
   <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
+  <data name="DateHint" xml:space="preserve"><value>For example 2026-03-10.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>Console</value></data>
   <data name="DeviceDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="DeviceLaptop" xml:space="preserve"><value>Laptop</value></data>
@@ -50,6 +57,7 @@
   <data name="DeviceTv" xml:space="preserve"><value>TV</value></data>
   <data name="Devices" xml:space="preserve"><value>Devices</value></data>
   <data name="DoesNotContain" xml:space="preserve"><value>does not contain</value></data>
+  <data name="DoesNotMatch" xml:space="preserve"><value>does not match pattern</value></data>
   <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
   <data name="EntryPages" xml:space="preserve"><value>Entry pages</value></data>
@@ -62,10 +70,14 @@
   <data name="FieldCampaignName" xml:space="preserve"><value>Campaign</value></data>
   <data name="FieldCampaignSource" xml:space="preserve"><value>Campaign source</value></data>
   <data name="FieldCampaignTerm" xml:space="preserve"><value>Campaign term</value></data>
+  <data name="FieldChannel" xml:space="preserve"><value>Channel</value></data>
   <data name="FieldCity" xml:space="preserve"><value>City</value></data>
   <data name="FieldCountry" xml:space="preserve"><value>Country</value></data>
   <data name="FieldDevice" xml:space="preserve"><value>Device</value></data>
   <data name="FieldDistinctId" xml:space="preserve"><value>Identity</value></data>
+  <data name="FieldEntryPage" xml:space="preserve"><value>Entry page</value></data>
+  <data name="FieldEvent" xml:space="preserve"><value>Visit with event</value></data>
+  <data name="FieldExitPage" xml:space="preserve"><value>Exit page</value></data>
   <data name="FieldHostname" xml:space="preserve"><value>Hostname</value></data>
   <data name="FieldLanguage" xml:space="preserve"><value>Language</value></data>
   <data name="FieldOperatingSystem" xml:space="preserve"><value>System</value></data>
@@ -76,21 +88,35 @@
   <data name="FieldScreen" xml:space="preserve"><value>Screen</value></data>
   <data name="FieldTag" xml:space="preserve"><value>Tag</value></data>
   <data name="FieldTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="FilterBy" xml:space="preserve"><value>Filter by</value></data>
+  <data name="FilterCondition" xml:space="preserve"><value>Condition</value></data>
+  <data name="FilterField" xml:space="preserve"><value>What</value></data>
+  <data name="FilterValue" xml:space="preserve"><value>Value</value></data>
   <data name="Filters" xml:space="preserve"><value>Filters</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
   <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
+  <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Install" xml:space="preserve"><value>Tracking code</value></data>
   <data name="InstallIntro" xml:space="preserve"><value>Place this line in the head of every page of {0}.</value></data>
   <data name="Is" xml:space="preserve"><value>is</value></data>
   <data name="IsNot" xml:space="preserve"><value>is not</value></data>
+  <data name="KindBoolean" xml:space="preserve"><value>Yes or no</value></data>
+  <data name="KindDate" xml:space="preserve"><value>Date</value></data>
+  <data name="KindList" xml:space="preserve"><value>List</value></data>
+  <data name="KindNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="KindText" xml:space="preserve"><value>Text</value></data>
   <data name="Language" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageName" xml:space="preserve"><value>English</value></data>
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
   <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
   <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
+  <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
+  <data name="MatchAny" xml:space="preserve"><value>Any of these</value></data>
+  <data name="Matches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="Moment" xml:space="preserve"><value>Time</value></data>
+  <data name="NoAudiences" xml:space="preserve"><value>Nothing saved yet.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
   <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
@@ -106,6 +132,20 @@
   <data name="PasswordHint" xml:space="preserve"><value>At least 12 characters.</value></data>
   <data name="Period" xml:space="preserve"><value>Period</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>before</value></data>
+  <data name="PropertyAbove" xml:space="preserve"><value>is above</value></data>
+  <data name="PropertyAfter" xml:space="preserve"><value>is after</value></data>
+  <data name="PropertyAtLeast" xml:space="preserve"><value>is at least</value></data>
+  <data name="PropertyAtMost" xml:space="preserve"><value>is at most</value></data>
+  <data name="PropertyBefore" xml:space="preserve"><value>is before</value></data>
+  <data name="PropertyBelow" xml:space="preserve"><value>is below</value></data>
+  <data name="PropertyContains" xml:space="preserve"><value>contains</value></data>
+  <data name="PropertyDoesNotContain" xml:space="preserve"><value>does not contain</value></data>
+  <data name="PropertyDoesNotMatch" xml:space="preserve"><value>does not match pattern</value></data>
+  <data name="PropertyIs" xml:space="preserve"><value>is</value></data>
+  <data name="PropertyIsNot" xml:space="preserve"><value>is not</value></data>
+  <data name="PropertyKind" xml:space="preserve"><value>Type</value></data>
+  <data name="PropertyMatches" xml:space="preserve"><value>matches pattern</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>Property name</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>What do they use?</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
@@ -125,7 +165,13 @@
   <data name="Referrers" xml:space="preserve"><value>Referrers</value></data>
   <data name="Regions" xml:space="preserve"><value>Regions</value></data>
   <data name="RemoveFilter" xml:space="preserve"><value>Remove filter {0}</value></data>
+  <data name="Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>
   <data name="Screens" xml:space="preserve"><value>Screens</value></data>
+  <data name="Segment" xml:space="preserve"><value>Segment</value></data>
+  <data name="SegmentName" xml:space="preserve"><value>Segment name</value></data>
   <data name="SetupCode" xml:space="preserve"><value>One-time code</value></data>
   <data name="SetupCodeHint" xml:space="preserve"><value>Written to the log when the server starts.</value></data>
   <data name="SetupIntro" xml:space="preserve"><value>You create the owner account and the first workspace. The one-time code is in the server log.</value></data>
@@ -150,6 +196,9 @@
   <data name="SiteNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot add sites.</value></data>
   <data name="Sites" xml:space="preserve"><value>Sites</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="SourceEventProperty" xml:space="preserve"><value>Event property</value></data>
+  <data name="SourceField" xml:space="preserve"><value>Page, campaign, place or device</value></data>
+  <data name="SourceSessionProperty" xml:space="preserve"><value>Visitor property</value></data>
   <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
@@ -170,6 +219,7 @@
   <data name="Visits" xml:space="preserve"><value>Visits</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>Waiting for the first visit</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>Open {0} in another tab after placing the code. This page updates by itself.</value></data>
+  <data name="WithoutBounces" xml:space="preserve"><value>Without bounces</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>Workspace name</value></data>
   <data name="Workspaces" xml:space="preserve"><value>Workspaces</value></data>

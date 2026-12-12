@@ -21,7 +21,7 @@ test('period, filter and back button live in the address', async ({ page }) => {
   await page.reload();
   await expect(page.locator('.filters')).toContainText('/cups');
   await page.goBack();
-  await expect(page.locator('.filters')).toHaveCount(0);
+  await expect(page.locator('.filters li')).toHaveCount(0);
   await expect(page.locator('.readout').filter({ hasText: 'Page views' })).toContainText('2');
 });
 
@@ -42,6 +42,24 @@ test('the command palette finds and opens', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/range=yesterday/);
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('filters are added in the dialog and saved as a segment', async ({ page }) => {
+  await page.getByRole('button', { name: 'Add filter' }).click();
+  await page.getByLabel('What', { exact: true }).selectOption('EntryPage');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByLabel('Value', { exact: true }).fill('/nowhere');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.readout').filter({ hasText: 'Page views' })).toContainText('0');
+  await page.getByRole('button', { name: 'Segments and cohorts' }).click();
+  await page.getByRole('menuitem', { name: 'Save filters as a segment' }).click();
+  await page.getByLabel('Segment name').fill('Nobody');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page).toHaveURL(/segment=/);
+  await expect(page.locator('.filters li').first()).toContainText('Nobody');
+  await expect(page.locator('.readout').filter({ hasText: 'Page views' })).toContainText('0');
 });
 
 for (const theme of ['Light', 'Dark']) {

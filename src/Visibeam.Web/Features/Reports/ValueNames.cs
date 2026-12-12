@@ -5,7 +5,7 @@ using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 using Visibeam.Web.Resources;
 
-namespace Visibeam.Web.Features.Overview;
+namespace Visibeam.Web.Features.Reports;
 
 public sealed class ValueNames(IStringLocalizer<Text> text)
 {
@@ -23,6 +23,7 @@ public sealed class ValueNames(IStringLocalizer<Text> text)
         FilterField.Country => Country(value),
         FilterField.Language => Language(value),
         FilterField.Device => Device(value),
+        FilterField.Channel => Channel(value),
         _ => value,
     };
 

@@ -1,0 +1,9 @@
+.editor { display: grid; gap: var(--s4); padding: var(--s5); }
+
+.sources { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--size-2); }
+
+.sources label { display: inline-flex; align-items: center; gap: var(--s2); }
+
+.sources input { accent-color: var(--beam); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }

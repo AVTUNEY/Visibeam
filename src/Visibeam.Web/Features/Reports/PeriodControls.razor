@@ -2,17 +2,23 @@
 
 <div class="period">
     <VbMenu Id="period-menu" Label="@Text["Period"]" AlignEnd="true" Items="@Ranges"><Opener><VbIcon Name="IconName.Calendar" /> <span>@RangeName</span></Opener></VbMenu>
-    <VbMenu Id="compare-menu" Label="@Text["CompareWith"]" AlignEnd="true" Plain="true" Items="@Comparisons"><Opener><span>@Text[$"Compare{ComparisonName}"]</span></Opener></VbMenu>
+    @if (HasComparison)
+    {
+        <VbMenu Id="compare-menu" Label="@Text["CompareWith"]" AlignEnd="true" Plain="true" Items="@Comparisons"><Opener><span>@Text[$"Compare{ComparisonName}"]</span></Opener></VbMenu>
+    }
 </div>
 
 @code {
     private static readonly ComparisonKind[] _comparisons = [ComparisonKind.PreviousPeriod, ComparisonKind.YearBefore, ComparisonKind.None];
 
     [Parameter, EditorRequired]
-    public required OverviewAddress Address { get; set; }
+    public required ReportAddress Address { get; set; }
 
     [Parameter, EditorRequired]
     public required string CustomName { get; set; }
+
+    [Parameter]
+    public bool HasComparison { get; set; } = true;
 
     private string RangeName => Address.Range.Preset is { } preset ? Text[$"Range{preset}"] : CustomName;
 

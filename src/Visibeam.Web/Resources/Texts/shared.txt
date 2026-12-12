@@ -1,0 +1,220 @@
+LanguageName|English|ქართული
+SkipToContent|Skip to content|შიგთავსზე გადასვლა
+SignIn|Sign in|შესვლა
+SignOut|Sign out|გასვლა
+Email|Email|ელფოსტა
+Password|Password|პაროლი
+SignInFailed|The email or password is not right.|ელფოსტა ან პაროლი არასწორია.
+SetupTitle|Set up this installation|ამ ინსტალაციის გამართვა
+SetupIntro|You create the owner account and the first workspace. The one-time code is in the server log.|შექმნით მფლობელის ანგარიშს და პირველ სამუშაო სივრცეს. ერთჯერადი კოდი სერვერის ჟურნალშია.
+SetupCode|One-time code|ერთჯერადი კოდი
+SetupCodeHint|Written to the log when the server starts.|ჟურნალში იწერება სერვერის ჩართვისას.
+YourName|Your name|თქვენი სახელი
+WorkspaceName|Workspace name|სამუშაო სივრცის სახელი
+WorkspaceHint|Usually your company or team.|ჩვეულებრივ, თქვენი კომპანია ან გუნდი.
+PasswordHint|At least 12 characters.|მინიმუმ 12 სიმბოლო.
+FinishSetup|Create owner account|მფლობელის ანგარიშის შექმნა
+SetupWrongCode|This is not the code from the latest start of the server.|ეს არ არის სერვერის ბოლო ჩართვის კოდი.
+SetupInvalidEmail|Enter a complete email address.|შეიყვანეთ სრული ელფოსტის მისამართი.
+SetupNameRequired|Enter your name.|შეიყვანეთ თქვენი სახელი.
+SetupWorkspaceRequired|Give the workspace a name.|დაარქვით სახელი სამუშაო სივრცეს.
+SetupPasswordTooShort|Use at least 12 characters.|გამოიყენეთ მინიმუმ 12 სიმბოლო.
+Workspaces|Workspaces|სამუშაო სივრცეები
+Sites|Sites|საიტები
+AllSites|All sites|ყველა საიტი
+AddSite|Add a site|საიტის დამატება
+SiteName|Site name|საიტის სახელი
+SiteNameHint|How it appears in reports.|ასე გამოჩნდება ანგარიშებში.
+SiteDomain|Domain|დომენი
+SiteDomainHint|For example shop.example. A full address works too.|მაგალითად, shop.example. სრული მისამართიც გამოდგება.
+CreateSite|Create site|საიტის შექმნა
+SiteNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.
+SiteDomainInvalid|This is not a domain we can use.|ეს დომენი არ გამოდგება.
+SiteNotAllowed|Your role in this workspace cannot add sites.|თქვენი როლი ამ სივრცეში საიტის დამატებას არ ითვალისწინებს.
+NoSites|No sites yet|საიტები ჯერ არ არის
+NoSitesHelp|Add the first one and place one line of code on it. Numbers appear within seconds.|დაამატეთ პირველი და ჩასვით მასში კოდის ერთი ხაზი. მონაცემები წამებში გამოჩნდება.
+Install|Tracking code|თვალთვალის კოდი
+InstallIntro|Place this line in the head of every page of {0}.|ჩასვით ეს ხაზი {0}-ის ყველა გვერდის head ნაწილში.
+Copy|Copy|კოპირება
+Copied|Copied|დაკოპირდა
+WaitingForData|Waiting for the first visit|პირველი ვიზიტის მოლოდინში
+WaitingHelp|Open {0} in another tab after placing the code. This page updates by itself.|კოდის ჩასმის შემდეგ გახსენით {0} სხვა ჩანართში. ეს გვერდი თავად განახლდება.
+ShowCode|Show tracking code|კოდის ჩვენება
+Overview|Overview|მიმოხილვა
+GoTo|Go to|გადასვლა
+GoToHint|Site, report or period|საიტი, ანგარიში ან პერიოდი
+NoMatch|Nothing matches.|არაფერი მოიძებნა.
+Account|Account|ანგარიში
+Appearance|Appearance|გარეგნობა
+ThemeSystem|Like this device|როგორც მოწყობილობაზე
+ThemeLight|Light|ნათელი
+ThemeDark|Dark|მუქი
+Language|Language|ენა
+ActiveNow|{0} here now|ახლა აქ არის {0}
+Period|Period|პერიოდი
+RangeToday|Today|დღეს
+RangeYesterday|Yesterday|გუშინ
+RangeLast24Hours|Last 24 hours|ბოლო 24 საათი
+RangeLast7Days|Last 7 days|ბოლო 7 დღე
+RangeLast30Days|Last 30 days|ბოლო 30 დღე
+RangeLast90Days|Last 90 days|ბოლო 90 დღე
+RangeThisWeek|This week|ეს კვირა
+RangeThisMonth|This month|ეს თვე
+RangeThisYear|This year|ეს წელი
+RangeLast12Months|Last 12 months|ბოლო 12 თვე
+RangeAllTime|All time|მთელი დრო
+CompareWith|Compare with|შედარება
+ComparePreviousPeriod|Period before|წინა პერიოდი
+CompareYearBefore|Year before|წინა წელი
+CompareNone|No comparison|შედარების გარეშე
+PreviousPeriodShort|before|მანამდე
+EarlierPeriod|Earlier period|წინა პერიოდი
+LaterPeriod|Later period|შემდეგი პერიოდი
+Visitors|Visitors|ვიზიტორები
+Visits|Visits|ვიზიტები
+Views|Page views|ნახვები
+BounceRate|Bounce rate|უარის მაჩვენებელი
+VisitDuration|Time per visit|დრო ერთ ვიზიტზე
+NoComparison|no earlier data|წინა მონაცემები არ არის
+ChangeFrom|was {0}|იყო {0}
+ChartOver|{0} over time, {1}|{0} დროში, {1}
+ShowTable|Show as a table|ცხრილად ჩვენება
+Moment|Time|დრო
+StillRunning|Still running|ჯერ მიმდინარეობს
+QuestionSources|Where do visitors come from?|საიდან მოდიან ვიზიტორები?
+QuestionPages|What do they look at?|რას ნახულობენ?
+QuestionPeople|Where are they?|სად არიან?
+QuestionDevices|What do they use?|რას იყენებენ?
+Channels|Channels|არხები
+Referrers|Referrers|წყარო საიტები
+Pages|Pages|გვერდები
+EntryPages|Entry pages|შესვლის გვერდები
+ExitPages|Exit pages|გასვლის გვერდები
+Titles|Titles|სათაურები
+Countries|Countries|ქვეყნები
+Regions|Regions|რეგიონები
+Cities|Cities|ქალაქები
+Languages|Languages|ენები
+Browsers|Browsers|ბრაუზერები
+OperatingSystems|Systems|სისტემები
+Devices|Devices|მოწყობილობები
+Screens|Screens|ეკრანები
+ShareHeader|Share|წილი
+NothingInPeriod|Nothing in this period.|ამ პერიოდში არაფერია.
+ListFailed|This list did not load.|სია ვერ ჩაიტვირთა.
+NumbersFailed|The numbers did not load|მონაცემები ვერ ჩაიტვირთა
+TryAgain|Try again|თავიდან ცდა
+TryAgainHelp|The rest of the page is up to date. Try again in a moment.|გვერდის დანარჩენი ნაწილი განახლებულია. ცადეთ ცოტა ხანში.
+Filters|Filters|ფილტრები
+RemoveFilter|Remove filter {0}|ფილტრის მოხსნა: {0}
+ClearFilters|Clear all|ყველას მოხსნა
+Is|is|არის
+IsNot|is not|არ არის
+Contains|contains|შეიცავს
+DoesNotContain|does not contain|არ შეიცავს
+FieldPath|Page|გვერდი
+FieldTitle|Title|სათაური
+FieldQuery|Query|პარამეტრები
+FieldReferrer|Referrer|წყარო საიტი
+FieldHostname|Hostname|ჰოსტი
+FieldTag|Tag|ტეგი
+FieldCampaignSource|Campaign source|კამპანიის წყარო
+FieldCampaignMedium|Campaign medium|კამპანიის არხი
+FieldCampaignName|Campaign|კამპანია
+FieldCampaignContent|Campaign content|კამპანიის შიგთავსი
+FieldCampaignTerm|Campaign term|კამპანიის ტერმინი
+FieldBrowser|Browser|ბრაუზერი
+FieldOperatingSystem|System|სისტემა
+FieldDevice|Device|მოწყობილობა
+FieldScreen|Screen|ეკრანი
+FieldLanguage|Language|ენა
+FieldCountry|Country|ქვეყანა
+FieldRegion|Region|რეგიონი
+FieldCity|City|ქალაქი
+FieldDistinctId|Identity|იდენტობა
+ChannelDirect|Direct|პირდაპირი
+ChannelPaidAds|Paid ads|ფასიანი რეკლამა
+ChannelReferral|Referral|სხვა საიტები
+ChannelAffiliate|Affiliate|პარტნიორები
+ChannelSms|SMS|SMS
+ChannelAssistant|AI assistants|AI ასისტენტები
+ChannelOrganicSearch|Search|ძიება
+ChannelPaidSearch|Paid search|ფასიანი ძიება
+ChannelOrganicSocial|Social|სოციალური ქსელები
+ChannelPaidSocial|Paid social|ფასიანი სოციალური
+ChannelEmail|Email|ელფოსტა
+ChannelOrganicShopping|Shopping|სავაჭრო საიტები
+ChannelPaidShopping|Paid shopping|ფასიანი სავაჭრო
+ChannelOrganicVideo|Video|ვიდეო
+ChannelPaidVideo|Paid video|ფასიანი ვიდეო
+DeviceDesktop|Desktop|კომპიუტერი
+DeviceLaptop|Laptop|ლეპტოპი
+DeviceMobile|Phone|ტელეფონი
+DeviceTablet|Tablet|პლანშეტი
+DeviceTv|TV|ტელევიზორი
+DeviceConsole|Console|კონსოლი
+UnitHour|h|სთ
+UnitMinute|m|წთ
+UnitSecond|s|წმ
+UnitThousand|k|ათ.
+UnitMillion|M|მლნ
+UnitBillion|B|მლრდ
+NotFoundTitle|Nothing here|აქ არაფერია
+NotFoundHelp|The address is wrong, or it belongs to a workspace you are not a member of.|მისამართი არასწორია, ან ეკუთვნის სივრცეს, რომლის წევრიც არ ხართ.
+ErrorTitle|Something went wrong|რაღაც შეფერხდა
+ErrorHelp|The error was logged. Try again; if it stays, tell the person who runs this installation.|შეცდომა ჩაიწერა. ცადეთ თავიდან; თუ განმეორდა, შეატყობინეთ ადმინისტრატორს.
+BackHome|Back to sites|საიტებზე დაბრუნება
+ConnectionLost|The connection was lost. The numbers on this page may be out of date.|კავშირი გაწყდა. გვერდზე მონაცემები შეიძლება მოძველებული იყოს.
+Reconnect|Reload|გადატვირთვა
+UnitPoints|pts|პპ
+MapOf|World map of {0}, {1}|{0} მსოფლიო რუკაზე, {1}
+Reports|Reports|ანგარიშები
+Report|Report|ანგარიში
+AddFilter|Add filter|ფილტრის დამატება
+FilterBy|Filter by|რით გავფილტროთ
+SourceField|Page, campaign, place or device|გვერდი, კამპანია, ადგილი ან მოწყობილობა
+SourceEventProperty|Event property|ღონისძიების თვისება
+SourceSessionProperty|Visitor property|ვიზიტორის თვისება
+FilterField|What|რა
+FilterCondition|Condition|პირობა
+FilterValue|Value|მნიშვნელობა
+PropertyName|Property name|თვისების სახელი
+PropertyKind|Type|ტიპი
+KindText|Text|ტექსტი
+KindNumber|Number|რიცხვი
+KindBoolean|Yes or no|დიახ ან არა
+KindDate|Date|თარიღი
+KindList|List|სია
+DateHint|For example 2026-03-10.|მაგალითად, 2026-03-10.
+BooleanHint|Enter true or false.|შეიყვანეთ true ან false.
+ApplyFilter|Apply|გამოყენება
+Cancel|Cancel|გაუქმება
+Save|Save|შენახვა
+HideBounces|Leave out bounces|ერთგვერდიანი ვიზიტების გარეშე
+WithoutBounces|Without bounces|ერთგვერდიანი ვიზიტების გარეშე
+MatchAll|All of these|ყველა პირობა
+MatchAny|Any of these|ერთი მაინც
+Matches|matches pattern|ემთხვევა შაბლონს
+DoesNotMatch|does not match pattern|არ ემთხვევა შაბლონს
+PropertyIs|is|არის
+PropertyIsNot|is not|არ არის
+PropertyContains|contains|შეიცავს
+PropertyDoesNotContain|does not contain|არ შეიცავს
+PropertyMatches|matches pattern|ემთხვევა შაბლონს
+PropertyDoesNotMatch|does not match pattern|არ ემთხვევა შაბლონს
+PropertyAbove|is above|მეტია ვიდრე
+PropertyAtLeast|is at least|არანაკლებ
+PropertyBelow|is below|ნაკლებია ვიდრე
+PropertyAtMost|is at most|არაუმეტეს
+PropertyBefore|is before|უფრო ადრე ვიდრე
+PropertyAfter|is after|უფრო გვიან ვიდრე
+FieldEntryPage|Entry page|შესვლის გვერდი
+FieldExitPage|Exit page|გასვლის გვერდი
+FieldChannel|Channel|არხი
+FieldEvent|Visit with event|ვიზიტი ღონისძიებით
+Audiences|Segments and cohorts|სეგმენტები და კოჰორტები
+NoAudiences|Nothing saved yet.|ჯერ არაფერია შენახული.
+Segment|Segment|სეგმენტი
+Cohort|Cohort|კოჰორტა
+SaveSegment|Save filters as a segment|ფილტრების სეგმენტად შენახვა
+SegmentName|Segment name|სეგმენტის სახელი

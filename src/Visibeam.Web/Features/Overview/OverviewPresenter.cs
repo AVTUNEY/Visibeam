@@ -1,19 +1,19 @@
-using System.Globalization;
 using Microsoft.Extensions.Localization;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
 using Visibeam.Components.Charts;
 using Visibeam.Components.Figures;
 using Visibeam.Components.Formatting;
-using Visibeam.Components.Marks;
-using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
+using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Overview;
 
-public sealed class OverviewPresenter(OverviewData data, OverviewAddress address, ReportFormat format, ValueNames names, IStringLocalizer<Text> text, TimeZoneInfo zone)
+public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewData> state, ReportAddress address, ReportFormat format, ValueNames names, IStringLocalizer<Text> text, TimeZoneInfo zone)
 {
+    private readonly OverviewChoices _choices = new(address);
+
     public SeriesChartModel? Chart()
     {
         if (data.Series is not { Count: > 0 } series)
@@ -25,9 +25,9 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
         var points = series.Select((point, index) => Point(point, before is not null && index < before.Count ? before[index] : null)).ToArray();
         var highest = Math.Max(series.Max(Value), before is { Count: > 0 } ? before.Take(series.Count).Max(Value) : 0);
         var current = LastStarted(series);
-        var isRunning = data.LoadedAt < data.Range.Until && current >= 0;
+        var isRunning = state.LoadedAt < state.Range.Until && current >= 0;
         return new(
-            text[address.Metric.ToString()],
+            text[_choices.Metric.ToString()],
             text[address.Comparison == ComparisonKind.YearBefore ? "CompareYearBefore" : "ComparePreviousPeriod"],
             points,
             [.. NiceScale.Ticks(highest).Select(tick => new ChartTick(tick, format.Compact(tick)))],
@@ -54,8 +54,8 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
                     format.Percent(fraction),
                     fraction,
                     row.Country is { } country ? ValueNames.Country(country) : null,
-                    field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])) : null,
-                    MarkOf(kind, row));
+                    field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])).Url : null,
+                    ValueMarks.Of(kind, row));
             }),
         ];
     }
@@ -73,27 +73,27 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
 
     private SeriesChartPoint Point(SeriesPoint point, SeriesPoint? before)
     {
-        var hasStarted = point.At <= data.LoadedAt;
+        var hasStarted = point.At <= state.LoadedAt;
         return new(
-            format.Bucket(point.At, data.Unit),
-            format.Moment(point.At, data.Unit),
+            format.Bucket(point.At, state.Unit),
+            format.Moment(point.At, state.Unit),
             hasStarted ? Value(point) : null,
             hasStarted ? format.Number(Value(point)) : "–",
             before is null ? null : Value(before),
             before is null ? null : format.Number(Value(before)),
-            before is null ? null : format.Moment(before.At, data.Unit),
+            before is null ? null : format.Moment(before.At, state.Unit),
             hasStarted ? Zoom(point.At) : null);
     }
 
     private string? Zoom(DateTimeOffset at)
     {
-        if (data.Unit is BucketUnit.Minute or BucketUnit.Hour)
+        if (state.Unit is BucketUnit.Minute or BucketUnit.Hour)
         {
             return null;
         }
 
         var first = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime);
-        var last = data.Unit switch
+        var last = state.Unit switch
         {
             BucketUnit.Month => first.AddMonths(1).AddDays(-1),
             BucketUnit.Year => first.AddYears(1).AddDays(-1),
@@ -105,7 +105,7 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
     private int LastStarted(IReadOnlyList<SeriesPoint> series)
     {
         var last = -1;
-        for (var index = 0; index < series.Count && series[index].At <= data.LoadedAt; index++)
+        for (var index = 0; index < series.Count && series[index].At <= state.LoadedAt; index++)
         {
             last = index;
         }
@@ -113,23 +113,14 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
         return last;
     }
 
-    private long Value(SeriesPoint point) => address.Metric == HeadlineMetric.Views ? point.Views : point.Visitors;
-
-    private static Mark? MarkOf(ListKind kind, ListRow row) => kind switch
-    {
-        ListKind.Countries => Mark.Flag(row.Value),
-        ListKind.Regions or ListKind.Cities => Mark.Flag(row.Country),
-        ListKind.Browsers => Mark.Browser(row.Value),
-        ListKind.OperatingSystems => Mark.OperatingSystem(row.Value),
-        ListKind.Devices => Mark.Device(row.Value),
-        ListKind.Referrers => Mark.Referrer(row.Value),
-        ListKind.Channels when short.TryParse(row.Value, CultureInfo.InvariantCulture, out var number) => Mark.Channel((Channel)number),
-        _ => null,
-    };
+    private long Value(SeriesPoint point) => _choices.Metric == HeadlineMetric.Views ? point.Views : point.Visitors;
 
     private static FilterField? FieldOf(ListKind kind) => kind switch
     {
-        ListKind.Pages or ListKind.EntryPages or ListKind.ExitPages => FilterField.Path,
+        ListKind.Pages => FilterField.Path,
+        ListKind.EntryPages => FilterField.EntryPage,
+        ListKind.ExitPages => FilterField.ExitPage,
+        ListKind.Channels => FilterField.Channel,
         ListKind.Titles => FilterField.Title,
         ListKind.Referrers => FilterField.Referrer,
         ListKind.Browsers => FilterField.Browser,

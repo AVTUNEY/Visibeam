@@ -6,12 +6,17 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Account" xml:space="preserve"><value>ანგარიში</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>ახლა აქ არის {0}</value></data>
+  <data name="AddFilter" xml:space="preserve"><value>ფილტრის დამატება</value></data>
   <data name="AddSite" xml:space="preserve"><value>საიტის დამატება</value></data>
   <data name="AllSites" xml:space="preserve"><value>ყველა საიტი</value></data>
   <data name="Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
+  <data name="ApplyFilter" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="Audiences" xml:space="preserve"><value>სეგმენტები და კოჰორტები</value></data>
   <data name="BackHome" xml:space="preserve"><value>საიტებზე დაბრუნება</value></data>
+  <data name="BooleanHint" xml:space="preserve"><value>შეიყვანეთ true ან false.</value></data>
   <data name="BounceRate" xml:space="preserve"><value>უარის მაჩვენებელი</value></data>
   <data name="Browsers" xml:space="preserve"><value>ბრაუზერები</value></data>
+  <data name="Cancel" xml:space="preserve"><value>გაუქმება</value></data>
   <data name="ChangeFrom" xml:space="preserve"><value>იყო {0}</value></data>
   <data name="ChannelAffiliate" xml:space="preserve"><value>პარტნიორები</value></data>
   <data name="ChannelAssistant" xml:space="preserve"><value>AI ასისტენტები</value></data>
@@ -32,6 +37,7 @@
   <data name="ChartOver" xml:space="preserve"><value>{0} დროში, {1}</value></data>
   <data name="Cities" xml:space="preserve"><value>ქალაქები</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>ყველას მოხსნა</value></data>
+  <data name="Cohort" xml:space="preserve"><value>კოჰორტა</value></data>
   <data name="CompareNone" xml:space="preserve"><value>შედარების გარეშე</value></data>
   <data name="ComparePreviousPeriod" xml:space="preserve"><value>წინა პერიოდი</value></data>
   <data name="CompareWith" xml:space="preserve"><value>შედარება</value></data>
@@ -42,6 +48,7 @@
   <data name="Copy" xml:space="preserve"><value>კოპირება</value></data>
   <data name="Countries" xml:space="preserve"><value>ქვეყნები</value></data>
   <data name="CreateSite" xml:space="preserve"><value>საიტის შექმნა</value></data>
+  <data name="DateHint" xml:space="preserve"><value>მაგალითად, 2026-03-10.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>კონსოლი</value></data>
   <data name="DeviceDesktop" xml:space="preserve"><value>კომპიუტერი</value></data>
   <data name="DeviceLaptop" xml:space="preserve"><value>ლეპტოპი</value></data>
@@ -50,6 +57,7 @@
   <data name="DeviceTv" xml:space="preserve"><value>ტელევიზორი</value></data>
   <data name="Devices" xml:space="preserve"><value>მოწყობილობები</value></data>
   <data name="DoesNotContain" xml:space="preserve"><value>არ შეიცავს</value></data>
+  <data name="DoesNotMatch" xml:space="preserve"><value>არ ემთხვევა შაბლონს</value></data>
   <data name="EarlierPeriod" xml:space="preserve"><value>წინა პერიოდი</value></data>
   <data name="Email" xml:space="preserve"><value>ელფოსტა</value></data>
   <data name="EntryPages" xml:space="preserve"><value>შესვლის გვერდები</value></data>
@@ -62,10 +70,14 @@
   <data name="FieldCampaignName" xml:space="preserve"><value>კამპანია</value></data>
   <data name="FieldCampaignSource" xml:space="preserve"><value>კამპანიის წყარო</value></data>
   <data name="FieldCampaignTerm" xml:space="preserve"><value>კამპანიის ტერმინი</value></data>
+  <data name="FieldChannel" xml:space="preserve"><value>არხი</value></data>
   <data name="FieldCity" xml:space="preserve"><value>ქალაქი</value></data>
   <data name="FieldCountry" xml:space="preserve"><value>ქვეყანა</value></data>
   <data name="FieldDevice" xml:space="preserve"><value>მოწყობილობა</value></data>
   <data name="FieldDistinctId" xml:space="preserve"><value>იდენტობა</value></data>
+  <data name="FieldEntryPage" xml:space="preserve"><value>შესვლის გვერდი</value></data>
+  <data name="FieldEvent" xml:space="preserve"><value>ვიზიტი ღონისძიებით</value></data>
+  <data name="FieldExitPage" xml:space="preserve"><value>გასვლის გვერდი</value></data>
   <data name="FieldHostname" xml:space="preserve"><value>ჰოსტი</value></data>
   <data name="FieldLanguage" xml:space="preserve"><value>ენა</value></data>
   <data name="FieldOperatingSystem" xml:space="preserve"><value>სისტემა</value></data>
@@ -76,21 +88,35 @@
   <data name="FieldScreen" xml:space="preserve"><value>ეკრანი</value></data>
   <data name="FieldTag" xml:space="preserve"><value>ტეგი</value></data>
   <data name="FieldTitle" xml:space="preserve"><value>სათაური</value></data>
+  <data name="FilterBy" xml:space="preserve"><value>რით გავფილტროთ</value></data>
+  <data name="FilterCondition" xml:space="preserve"><value>პირობა</value></data>
+  <data name="FilterField" xml:space="preserve"><value>რა</value></data>
+  <data name="FilterValue" xml:space="preserve"><value>მნიშვნელობა</value></data>
   <data name="Filters" xml:space="preserve"><value>ფილტრები</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>მფლობელის ანგარიშის შექმნა</value></data>
   <data name="GoTo" xml:space="preserve"><value>გადასვლა</value></data>
   <data name="GoToHint" xml:space="preserve"><value>საიტი, ანგარიში ან პერიოდი</value></data>
+  <data name="HideBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Install" xml:space="preserve"><value>თვალთვალის კოდი</value></data>
   <data name="InstallIntro" xml:space="preserve"><value>ჩასვით ეს ხაზი {0}-ის ყველა გვერდის head ნაწილში.</value></data>
   <data name="Is" xml:space="preserve"><value>არის</value></data>
   <data name="IsNot" xml:space="preserve"><value>არ არის</value></data>
+  <data name="KindBoolean" xml:space="preserve"><value>დიახ ან არა</value></data>
+  <data name="KindDate" xml:space="preserve"><value>თარიღი</value></data>
+  <data name="KindList" xml:space="preserve"><value>სია</value></data>
+  <data name="KindNumber" xml:space="preserve"><value>რიცხვი</value></data>
+  <data name="KindText" xml:space="preserve"><value>ტექსტი</value></data>
   <data name="Language" xml:space="preserve"><value>ენა</value></data>
   <data name="LanguageName" xml:space="preserve"><value>ქართული</value></data>
   <data name="Languages" xml:space="preserve"><value>ენები</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>შემდეგი პერიოდი</value></data>
   <data name="ListFailed" xml:space="preserve"><value>სია ვერ ჩაიტვირთა.</value></data>
   <data name="MapOf" xml:space="preserve"><value>{0} მსოფლიო რუკაზე, {1}</value></data>
+  <data name="MatchAll" xml:space="preserve"><value>ყველა პირობა</value></data>
+  <data name="MatchAny" xml:space="preserve"><value>ერთი მაინც</value></data>
+  <data name="Matches" xml:space="preserve"><value>ემთხვევა შაბლონს</value></data>
   <data name="Moment" xml:space="preserve"><value>დრო</value></data>
+  <data name="NoAudiences" xml:space="preserve"><value>ჯერ არაფერია შენახული.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>წინა მონაცემები არ არის</value></data>
   <data name="NoMatch" xml:space="preserve"><value>არაფერი მოიძებნა.</value></data>
   <data name="NoSites" xml:space="preserve"><value>საიტები ჯერ არ არის</value></data>
@@ -106,6 +132,20 @@
   <data name="PasswordHint" xml:space="preserve"><value>მინიმუმ 12 სიმბოლო.</value></data>
   <data name="Period" xml:space="preserve"><value>პერიოდი</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>მანამდე</value></data>
+  <data name="PropertyAbove" xml:space="preserve"><value>მეტია ვიდრე</value></data>
+  <data name="PropertyAfter" xml:space="preserve"><value>უფრო გვიან ვიდრე</value></data>
+  <data name="PropertyAtLeast" xml:space="preserve"><value>არანაკლებ</value></data>
+  <data name="PropertyAtMost" xml:space="preserve"><value>არაუმეტეს</value></data>
+  <data name="PropertyBefore" xml:space="preserve"><value>უფრო ადრე ვიდრე</value></data>
+  <data name="PropertyBelow" xml:space="preserve"><value>ნაკლებია ვიდრე</value></data>
+  <data name="PropertyContains" xml:space="preserve"><value>შეიცავს</value></data>
+  <data name="PropertyDoesNotContain" xml:space="preserve"><value>არ შეიცავს</value></data>
+  <data name="PropertyDoesNotMatch" xml:space="preserve"><value>არ ემთხვევა შაბლონს</value></data>
+  <data name="PropertyIs" xml:space="preserve"><value>არის</value></data>
+  <data name="PropertyIsNot" xml:space="preserve"><value>არ არის</value></data>
+  <data name="PropertyKind" xml:space="preserve"><value>ტიპი</value></data>
+  <data name="PropertyMatches" xml:space="preserve"><value>ემთხვევა შაბლონს</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>თვისების სახელი</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>რას იყენებენ?</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>რას ნახულობენ?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>სად არიან?</value></data>
@@ -125,7 +165,13 @@
   <data name="Referrers" xml:space="preserve"><value>წყარო საიტები</value></data>
   <data name="Regions" xml:space="preserve"><value>რეგიონები</value></data>
   <data name="RemoveFilter" xml:space="preserve"><value>ფილტრის მოხსნა: {0}</value></data>
+  <data name="Report" xml:space="preserve"><value>ანგარიში</value></data>
+  <data name="Reports" xml:space="preserve"><value>ანგარიშები</value></data>
+  <data name="Save" xml:space="preserve"><value>შენახვა</value></data>
+  <data name="SaveSegment" xml:space="preserve"><value>ფილტრების სეგმენტად შენახვა</value></data>
   <data name="Screens" xml:space="preserve"><value>ეკრანები</value></data>
+  <data name="Segment" xml:space="preserve"><value>სეგმენტი</value></data>
+  <data name="SegmentName" xml:space="preserve"><value>სეგმენტის სახელი</value></data>
   <data name="SetupCode" xml:space="preserve"><value>ერთჯერადი კოდი</value></data>
   <data name="SetupCodeHint" xml:space="preserve"><value>ჟურნალში იწერება სერვერის ჩართვისას.</value></data>
   <data name="SetupIntro" xml:space="preserve"><value>შექმნით მფლობელის ანგარიშს და პირველ სამუშაო სივრცეს. ერთჯერადი კოდი სერვერის ჟურნალშია.</value></data>
@@ -150,6 +196,9 @@
   <data name="SiteNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში საიტის დამატებას არ ითვალისწინებს.</value></data>
   <data name="Sites" xml:space="preserve"><value>საიტები</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>შიგთავსზე გადასვლა</value></data>
+  <data name="SourceEventProperty" xml:space="preserve"><value>ღონისძიების თვისება</value></data>
+  <data name="SourceField" xml:space="preserve"><value>გვერდი, კამპანია, ადგილი ან მოწყობილობა</value></data>
+  <data name="SourceSessionProperty" xml:space="preserve"><value>ვიზიტორის თვისება</value></data>
   <data name="StillRunning" xml:space="preserve"><value>ჯერ მიმდინარეობს</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>მუქი</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>ნათელი</value></data>
@@ -170,6 +219,7 @@
   <data name="Visits" xml:space="preserve"><value>ვიზიტები</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>პირველი ვიზიტის მოლოდინში</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>კოდის ჩასმის შემდეგ გახსენით {0} სხვა ჩანართში. ეს გვერდი თავად განახლდება.</value></data>
+  <data name="WithoutBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>ჩვეულებრივ, თქვენი კომპანია ან გუნდი.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>სამუშაო სივრცის სახელი</value></data>
   <data name="Workspaces" xml:space="preserve"><value>სამუშაო სივრცეები</value></data>

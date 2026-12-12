@@ -1,0 +1,106 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+@inject ValueSuggestions Suggestions
+
+<dialog id="filter-dialog" aria-labelledby="filter-title">
+    <form @onsubmit="Apply" class="editor">
+        <h2 id="filter-title">@Text["AddFilter"]</h2>
+        <fieldset class="sources">
+            <legend class="hidden-text">@Text["FilterBy"]</legend>
+            @foreach (var source in Enum.GetValues<FilterSource>())
+            {
+                <label><input type="radio" name="source" checked="@(_draft.Source == source)" @onchange="() => Change(() => _draft.Source = source)" /> @Text[$"Source{source}"]</label>
+            }
+        </fieldset>
+        @if (_draft.Source == FilterSource.Field)
+        {
+            <VbSelect Id="filter-field" Label="@Text["FilterField"]" Value="@_draft.Field.ToString()" Options="@FieldOptions" ValueChanged="@(value => Change(() => _draft.Field = Enum.Parse<FilterField>(value)))" />
+            <VbSelect Id="filter-operator" Label="@Text["FilterCondition"]" Value="@_draft.Operator.ToString()" Options="@OperatorOptions" ValueChanged="@(value => _draft.Operator = Enum.Parse<FilterOperator>(value))" />
+        }
+        else
+        {
+            <VbField Id="filter-key" Name="key" Label="@Text["PropertyName"]" Value="@_draft.Key" @oninput="change => _draft.Key = change.Value?.ToString() ?? string.Empty" autocomplete="off" required />
+            <VbSelect Id="filter-kind" Label="@Text["PropertyKind"]" Value="@_draft.Kind.ToString()" Options="@KindOptions" ValueChanged="@ChangeKind" />
+            <VbSelect Id="filter-property-operator" Label="@Text["FilterCondition"]" Value="@_draft.PropertyOperator.ToString()" Options="@PropertyOperatorOptions" ValueChanged="@(value => _draft.PropertyOperator = Enum.Parse<PropertyOperator>(value))" />
+        }
+        <VbField Id="filter-value" Name="value" Label="@Text["FilterValue"]" Value="@_draft.Value" Hint="@ValueHint" @oninput="TypeAsync" list="filter-values" autocomplete="off" required />
+        <datalist id="filter-values">
+            @foreach (var suggestion in _suggestions)
+            {
+                <option value="@suggestion.Value">@suggestion.Name</option>
+            }
+        </datalist>
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes>@Text["ApplyFilter"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+            @if (!Address.Filters.ExcludeBounces)
+            {
+                <VbButton Tone="ButtonTone.Quiet" Href="@((Address with { Filters = Address.Filters with { ExcludeBounces = true } }).Url)">@Text["HideBounces"]</VbButton>
+            }
+        </div>
+    </form>
+</dialog>
+
+@code {
+    private static readonly PropertyKind[] _kinds = Enum.GetValues<PropertyKind>();
+
+    private FilterDraft _draft = new();
+    private IReadOnlyList<ValueSuggestion> _suggestions = [];
+    private int _typing;
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+
+    private IReadOnlyList<SelectOption> OperatorOptions => [.. Enum.GetValues<FilterOperator>().Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
+
+    private IReadOnlyList<SelectOption> KindOptions => [.. _kinds.Select(kind => new SelectOption(kind.ToString(), Text[$"Kind{kind}"]))];
+
+    private IReadOnlyList<SelectOption> PropertyOperatorOptions =>
+        [.. PropertyFilter.OperatorsFor(_draft.Kind).Select(value => new SelectOption(value.ToString(), Text[$"Property{value}"]))];
+
+    private string? ValueHint => _draft.Source == FilterSource.Field ? null : _draft.Kind switch
+    {
+        PropertyKind.Date => Text["DateHint"].Value,
+        PropertyKind.Boolean => Text["BooleanHint"].Value,
+        _ => null,
+    };
+
+    private void Change(Action change)
+    {
+        change();
+        _draft.Value = "";
+        _suggestions = [];
+    }
+
+    private void ChangeKind(string value)
+    {
+        Change(() => _draft.Kind = Enum.Parse<PropertyKind>(value));
+        _draft.KeepOperatorValid();
+    }
+
+    private async Task TypeAsync(ChangeEventArgs change)
+    {
+        _draft.Value = change.Value?.ToString() ?? "";
+        var current = ++_typing;
+        await Task.Delay(150);
+        if (current == _typing && _draft.Source == FilterSource.Field)
+        {
+            _suggestions = await Suggestions.FindAsync(Context, Address, _draft.Field, _draft.Value, CancellationToken.None);
+        }
+    }
+
+    private void Apply()
+    {
+        if (_draft.IsComplete)
+        {
+            var address = _draft.AddTo(Address);
+            _draft = new();
+            Navigation.NavigateTo(address.Url);
+        }
+    }
+}

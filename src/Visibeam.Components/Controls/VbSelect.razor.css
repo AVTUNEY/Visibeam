@@ -1,0 +1,9 @@
+.field { display: grid; gap: var(--s1); }
+
+label { font-size: var(--size-2); font-weight: 500; }
+
+select { width: 100%; min-height: 42px; padding: var(--s2) var(--s3); border: 1px solid var(--rule-2); border-radius: var(--corner); background: var(--raised); }
+
+select:hover { border-color: var(--ink-2); }
+
+select:focus-visible { outline: none; border-color: var(--beam); box-shadow: inset 0 -2px 0 var(--beam); }

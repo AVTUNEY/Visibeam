@@ -17,3 +17,15 @@
 .report { transition: opacity var(--quick); }
 
 .report[aria-busy='true'] { opacity: 0.6; }
+
+.sections { display: flex; gap: var(--s5); margin-bottom: var(--s5); overflow-x: auto; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+
+.sections a { flex: none; padding: var(--s2) 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); font-size: var(--size-3); text-decoration: none; }
+
+.sections a:hover { color: var(--ink); }
+
+.sections a[aria-current] { color: var(--ink); font-weight: 500; border-bottom-color: var(--beam); }
+
+@media (pointer: coarse) {
+  .sections a { padding-block: var(--s3); }
+}

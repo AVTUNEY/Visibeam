@@ -1,0 +1,61 @@
+@inject IStringLocalizer<Text> Text
+@inject AudienceService Audiences
+@inject NavigationManager Navigation
+
+<VbMenu Id="audience-menu" Label="@Text["Audiences"]" Plain="true" Items="@Items">
+    <Opener>@Text["Audiences"]</Opener>
+    <Footer>
+        @if (Items.Count == 0)
+        {
+            <p class="none">@Text["NoAudiences"]</p>
+        }
+        @if (CanSave)
+        {
+            <button type="button" role="menuitem" class="save" data-opens="audience-dialog" data-closes>@Text["SaveSegment"]</button>
+        }
+    </Footer>
+</VbMenu>
+<dialog id="audience-dialog" aria-labelledby="audience-title">
+    <form @onsubmit="SaveAsync" class="editor">
+        <h2 id="audience-title">@Text["SaveSegment"]</h2>
+        <VbField Id="audience-name" Name="name" Label="@Text["SegmentName"]" Value="@_name" @oninput="change => _name = change.Value?.ToString() ?? string.Empty" maxlength="100" autocomplete="off" required />
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes>@Text["Save"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+        </div>
+    </form>
+</dialog>
+
+@code {
+    private string _name = "";
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private bool CanSave => Context.Access.CanManageSites && Address.Filters.Fields.Count + Address.Filters.Properties.Count > 0;
+
+    private IReadOnlyList<MenuItem> Items =>
+    [
+        .. Context.Audiences.Select(audience => audience.Kind == AudienceKind.Segment
+            ? new MenuItem(audience.Name, (Address with { Segment = audience.Id == Address.Segment ? null : audience.Id }).Url, audience.Id == Address.Segment, Text["Segment"])
+            : new MenuItem(audience.Name, (Address with { Cohort = audience.Id == Address.Cohort ? null : audience.Id }).Url, audience.Id == Address.Cohort, Text["Cohort"])),
+    ];
+
+    private async Task SaveAsync()
+    {
+        var change = await Audiences.SaveAsync(
+            Context.Access, Context.Site.Id, null, AudienceKind.Segment, _name, AudienceDefinition.From(Address.Filters), CancellationToken.None);
+        if (change.Audience is { } audience)
+        {
+            _name = "";
+            await OnChanged.InvokeAsync();
+            Navigation.NavigateTo((Address with { Segment = audience.Id, Filters = FilterSet.None with { ExcludeBounces = Address.Filters.ExcludeBounces } }).Url);
+        }
+    }
+}

@@ -1,0 +1,66 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="filters">
+    <button type="button" class="add" data-opens="filter-dialog"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddFilter"]</button>
+    <AudienceMenu Address="Address" Context="Context" OnChanged="OnAudiencesChanged" />
+    @if (Address.HasAudience)
+    {
+        <ul aria-label="@Text["Filters"]">
+            @if (Address.Filters.Fields.Count + Address.Filters.Properties.Count > 1)
+            {
+                <li class="mode"><a href="@((Address with { Filters = Address.Filters with { MatchAny = !Address.Filters.MatchAny } }).Url)">@Text[Address.Filters.MatchAny ? "MatchAny" : "MatchAll"]</a></li>
+            }
+            @if (Context.Find(Address.Segment, AudienceKind.Segment) is { } segment)
+            {
+                <li><span class="quiet">@Text["Segment"]</span> <strong>@segment.Name</strong> <a href="@((Address with { Segment = null }).Url)" aria-label="@Text["RemoveFilter", segment.Name]"><VbIcon Name="IconName.Close" Size="12" /></a></li>
+            }
+            @if (Context.Find(Address.Cohort, AudienceKind.Cohort) is { } cohort)
+            {
+                <li><span class="quiet">@Text["Cohort"]</span> <strong>@cohort.Name</strong> <a href="@((Address with { Cohort = null }).Url)" aria-label="@Text["RemoveFilter", cohort.Name]"><VbIcon Name="IconName.Close" Size="12" /></a></li>
+            }
+            @foreach (var filter in Address.Filters.Fields)
+            {
+                <li>
+                    <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
+                    @if (ValueMarks.Of(filter) is { } mark)
+                    {
+                        <VbMark Value="mark" />
+                    }
+                    <strong>@Values(filter)</strong>
+                    <a href="@Address.Without(filter).Url" aria-label="@Text["RemoveFilter", Values(filter)]"><VbIcon Name="IconName.Close" Size="12" /></a>
+                </li>
+            }
+            @foreach (var filter in Address.Filters.Properties)
+            {
+                <li>
+                    <span class="quiet">@filter.Key @Text[$"Property{filter.Operator}"]</span>
+                    <strong>@filter.Value</strong>
+                    <a href="@Address.Without(filter).Url" aria-label="@Text["RemoveFilter", filter.Key]"><VbIcon Name="IconName.Close" Size="12" /></a>
+                </li>
+            }
+            @if (Address.Filters.ExcludeBounces)
+            {
+                <li><strong>@Text["WithoutBounces"]</strong> <a href="@((Address with { Filters = Address.Filters with { ExcludeBounces = false } }).Url)" aria-label="@Text["RemoveFilter", Text["WithoutBounces"]]"><VbIcon Name="IconName.Close" Size="12" /></a></li>
+            }
+            <li class="clear"><a href="@Address.WithoutAudience().Url">@Text["ClearFilters"]</a></li>
+        </ul>
+    }
+</div>
+<FilterDialog Address="Address" Context="Context" />
+
+@code {
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnAudiencesChanged { get; set; }
+
+    private string Values(ReportFilter filter)
+    {
+        var names = new ValueNames(Text);
+        return string.Join(", ", filter.Values.Select(value => names.Of(filter.Field, value)));
+    }
+}

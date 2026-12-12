@@ -136,7 +136,12 @@ const onClick = (event: MouseEvent) => {
     return;
   }
 
-  if (target.closest('a, [data-closes]')) {
+  const closer = target.closest<HTMLElement>('a, [data-closes]');
+  if (closer instanceof HTMLButtonElement && closer.type === 'submit' && !closer.form?.checkValidity()) {
+    return;
+  }
+
+  if (closer) {
     target.closest<HTMLElement>('[popover]')?.hidePopover();
     target.closest('dialog')?.close();
   }

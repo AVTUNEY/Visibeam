@@ -1,0 +1,29 @@
+<div class="field">
+    <label for="@Id">@Label</label>
+    <select id="@Id" name="@Name" value="@Value" @onchange="change => ValueChanged.InvokeAsync(change.Value?.ToString())">
+        @foreach (var option in Options)
+        {
+            <option value="@option.Value" selected="@(option.Value == Value)">@option.Text</option>
+        }
+    </select>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter]
+    public string? Name { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<SelectOption> Options { get; set; }
+
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+}
