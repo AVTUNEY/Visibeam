@@ -1,0 +1,12 @@
+{
+  "name": "visibeam-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tracker": "playwright test --config tracker.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
+}

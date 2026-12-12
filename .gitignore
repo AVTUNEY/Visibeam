@@ -13,3 +13,4 @@ playwright-report/
 .local/
 *.mmdb
 appsettings.Local.json
+test-results/

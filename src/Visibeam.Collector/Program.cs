@@ -4,6 +4,8 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 using Visibeam.Collector.Collecting;
 using Visibeam.Collector.Health;
+using Visibeam.Collector.Tracking;
+using Visibeam.Domain.Branding;
 using Visibeam.Ingestion;
 using Visibeam.Ingestion.Queueing;
 using Visibeam.Storage;
@@ -22,7 +24,7 @@ builder.Services.AddSingleton<ClientRequest>();
 builder.Services.AddSingleton<EventCollector>();
 builder.Services.AddHealthChecks().AddCheck<CollectorReadiness>("spool");
 builder.Services.AddCors(static options => options.AddDefaultPolicy(static policy =>
-    policy.AllowAnyOrigin().AllowAnyHeader().WithMethods(HttpMethods.Post).SetPreflightMaxAge(TimeSpan.FromDays(1))));
+    policy.AllowAnyOrigin().AllowAnyHeader().WithMethods(HttpMethods.Get, HttpMethods.Post).SetPreflightMaxAge(TimeSpan.FromDays(1))));
 var telemetry = builder.Services.AddOpenTelemetry()
     .WithMetrics(static metrics => metrics.AddMeter(CollectorMetrics.MeterName).AddAspNetCoreInstrumentation())
     .WithTracing(static traces => traces.AddNpgsql());
@@ -33,7 +35,9 @@ if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
 
 var app = builder.Build();
 app.UseCors();
-app.MapCollection(app.Configuration["Collection:Path"] ?? DefaultCollectPath);
+var collectPath = app.Configuration["Collection:Path"] ?? DefaultCollectPath;
+app.MapCollection(collectPath);
+app.MapTracker(app.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new(), collectPath);
 app.MapHealthChecks(LivePath, new HealthCheckOptions { Predicate = static _ => false });
 app.MapHealthChecks(ReadyPath);
 await app.RunAsync();

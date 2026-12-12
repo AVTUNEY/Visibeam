@@ -15,3 +15,5 @@ work continues meanwhile. Capability decisions (dropped rows) are in `docs/parit
 | D9 | Explicit time, address and user agent | Accepted from anyone | Only when the installation allows it | Anyone could otherwise write history or choose an address for any site | `EventFactoryTests` | proposed |
 | D10 | Client address | The first address in any known header, unless proxies are configured | Headers count only when the connection comes from a trusted proxy | Any visitor could otherwise choose an address | `ClientAddressResolverTests` | proposed |
 | D6 | Salt period start | The server's local time zone | UTC | Two servers in different zones must give the same session | `SaltPeriodTests` | proposed |
+| D11 | Return from the back-forward cache | Not counted | Counted as a view, like a full reload of the same page | Whether a browser kept the page in memory must not change the numbers | browser test to be added in M1 | proposed |
+| D12 | Quick successive navigations | One view is lost and the next is sent twice | Each address is sent once | Wrong counts | `navigation.spec.ts` | proposed |
