@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Visibeam.DataSeeder.Tests" />
+  </ItemGroup>
+</Project>

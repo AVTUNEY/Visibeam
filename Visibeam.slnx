@@ -9,6 +9,7 @@
     <Project Path="src/Visibeam.Web/Visibeam.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/load/Visibeam.Load/Visibeam.Load.csproj" />
     <Project Path="tests/Visibeam.Analytics.Tests/Visibeam.Analytics.Tests.csproj" />
     <Project Path="tests/Visibeam.Components.Tests/Visibeam.Components.Tests.csproj" />
     <Project Path="tests/Visibeam.Web.Tests/Visibeam.Web.Tests.csproj" />
@@ -19,5 +20,8 @@
     <Project Path="tests/Visibeam.Architecture.Tests/Visibeam.Architecture.Tests.csproj" />
     <Project Path="tests/Visibeam.Storage.Tests/Visibeam.Storage.Tests.csproj" />
     <Project Path="tests/Visibeam.Testing/Visibeam.Testing.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Visibeam.DataSeeder/Visibeam.DataSeeder.csproj" />
   </Folder>
 </Solution>
