@@ -47,6 +47,18 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
+## Events
+
+Counted over the custom events that match the filters, for all names or for the chosen one. A visit needs no page view here.
+
+| Number | Definition |
+|---|---|
+| Events | Custom events |
+| Visitors, visits | Distinct sessions and visits with such an event |
+| Different events | Distinct names |
+| Share of a name | Its events divided by all custom events in the range |
+| Event log | Custom events and views, newest first. Search looks in the name of an event and in the path of a view. The newest 10,000 can be paged |
+
 ## Properties
 
 A property belongs to a custom event, or to a visitor through identify. The same name with two types is two properties.

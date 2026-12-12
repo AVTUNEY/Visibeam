@@ -10,7 +10,9 @@ using OpenTelemetry.Trace;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Overview;
+using Visibeam.Web.Features.Properties;
 using Visibeam.Web.Features.Realtime;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Sessions;
@@ -42,6 +44,8 @@ services.AddScoped<OverviewLoader>();
 services.AddScoped<RealtimeLoader>();
 services.AddScoped<SessionsLoader>();
 services.AddScoped<SessionProfileLoader>();
+services.AddScoped<PropertyLoader>();
+services.AddScoped<EventsLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

@@ -1,0 +1,7 @@
+.log { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); }
+
+.what { display: inline-flex; flex-wrap: wrap; gap: 0 var(--s2); }
+
+strong { font-weight: 500; }

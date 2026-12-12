@@ -6,9 +6,11 @@ public sealed record SiteSection(string TextKey, string Segment)
 
     public static SiteSection Realtime { get; } = new("Realtime", "realtime");
 
+    public static SiteSection Events { get; } = new("Events", "events");
+
     public static SiteSection Sessions { get; } = new("Sessions", "sessions");
 
-    public static IReadOnlyList<SiteSection> All { get; } = [Overview, Realtime, Sessions];
+    public static IReadOnlyList<SiteSection> All { get; } = [Overview, Realtime, Events, Sessions];
 
     public string Path(SiteContext context) =>
         Segment.Length == 0 ? Paths.Overview(context.Access.Slug, context.Site.Id) : $"{Paths.Overview(context.Access.Slug, context.Site.Id)}/{Segment}";

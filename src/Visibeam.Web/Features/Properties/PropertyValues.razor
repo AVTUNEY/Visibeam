@@ -1,0 +1,84 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="values">
+    @if (Data.Selected is { } selected)
+    {
+        <h3><bdi>@selected.Name</bdi> <span class="quiet">@Text[$"Kind{selected.Kind}"]</span></h3>
+        @switch (selected.Kind)
+        {
+            case PropertyKind.Number when Data.Numbers is { Count: > 0 } numbers:
+                <div class="figures">
+                    @foreach (var figure in _presenter.Figures(numbers))
+                    {
+                        <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Href="@figure.Href" IsCurrent="figure.IsCurrent" />
+                    }
+                </div>
+                break;
+            case PropertyKind.Date when Data.Dates is { Earliest: { } earliest, Latest: { } latest }:
+                <p class="span">@Text["DatesBetween", Format.Timestamp(earliest), Format.Timestamp(latest)]</p>
+                break;
+            case PropertyKind.Number when Data.Numbers is null:
+            case PropertyKind.Date when Data.Dates is null:
+                <PartFailed />
+                break;
+        }
+        @if (_chart is { } chart && Data.Breakdown is not { Total: 0 } && Data.Numbers is not { Count: 0 })
+        {
+            <SeriesEvidence Chart="chart" Range="Span" Format="Format" />
+        }
+        else if (Data.Dates is { Points.Count: 0, Count: > 0 })
+        {
+            <p class="quiet small">@Text["DatesTooFarApart"]</p>
+        }
+        @if (selected.Kind != PropertyKind.Number)
+        {
+            <RankPanel Label="@Text["Values"]" ListName="@Text["Values"]" ValueHeader="@Text["Occurrences"]" Rows="_presenter.Values()" />
+            @if (Data.Breakdown is { } breakdown && breakdown.DistinctValues > breakdown.Rows.Count)
+            {
+                <p class="quiet small">@Text["MostFrequentOf", Format.Number(breakdown.Rows.Count), Format.Number(breakdown.DistinctValues)]</p>
+            }
+        }
+        else if (Data.Numbers is { Count: 0 })
+        {
+            <p class="quiet small">@Text["NothingInPeriod"]</p>
+        }
+    }
+</div>
+
+@code {
+    private PropertyPresenter _presenter = null!;
+    private SeriesChartModel? _chart;
+    private PropertyData? _shown;
+
+    [Parameter, EditorRequired]
+    public required PropertyData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required DateTimeOffset LoadedAt { get; set; }
+
+    [Parameter, EditorRequired]
+    public required DateRange Range { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BucketUnit Unit { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private DateRange Span => Data.Dates is { Earliest: { } earliest, Latest: { } latest } ? new(earliest, latest.AddTicks(1)) : Range;
+
+    protected override void OnParametersSet()
+    {
+        _presenter = new(Data, Address, Format, Text);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = _presenter.Chart(new(Format, Address, Text, Context.Zone, LoadedAt, Range), Unit);
+            _shown = Data;
+        }
+    }
+}

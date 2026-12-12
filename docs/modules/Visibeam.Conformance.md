@@ -45,7 +45,7 @@ once; both test classes read the same run.
 | `visitors` | Name to `ip`, `agent` (a name from `fixtures/agents.yml`), `screen`, `language` |
 | `events` | In sending order. `at` is a time, `now-3m` or `hour-2h`; `after` counts from the event before. `name` makes a custom event, `identify: true` an identify call, `identity` is sent with any event, `sends` repeats the delivery, `ip`, `host`, `screen`, `language` override |
 | `traffic` | Instead of events: seeded random visits, each inside one clock hour, so visit rules do not matter |
-| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `lists` or names of single lists; only when named: `sessions` (with `find` to search), `weekly`, `realtime` |
+| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `lists`, `events` or names of single lists. `events` also takes `event` (a name) and `properties` such as `number.price`. Only when named: `sessions` (with `find` to search), `weekly`, `realtime` |
 | `carryToken` | See below |
 | `expected` | Facts worked out by hand from the events and `docs/metrics.md`. Required in every case |
 | `deviations` | Id of the row in `docs/DEVIATIONS.md` and the facts that differ |

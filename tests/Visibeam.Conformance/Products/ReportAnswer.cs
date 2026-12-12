@@ -2,6 +2,7 @@ using Visibeam.Analytics.Activity;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Weekly;
+using Visibeam.Conformance.Comparing;
 
 namespace Visibeam.Conformance.Products;
 
@@ -22,4 +23,6 @@ public sealed record ReportAnswer
     public IReadOnlyList<WeeklyHour> Weekly { get; init; } = [];
 
     public RealtimeAnswer? Realtime { get; init; }
+
+    public EventFacts? Events { get; init; }
 }

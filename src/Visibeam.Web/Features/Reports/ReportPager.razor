@@ -1,0 +1,38 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Total > Size)
+{
+    <VbPager Label="@Label" Summary="@Summary" PreviousText="@Text["PreviousPage"]" NextText="@Text["NextPage"]" PreviousHref="@Url(_page.Number - 1)" NextHref="@Url(_page.Number + 1)" />
+}
+
+@code {
+    private PageRequest _page;
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string PageKey { get; set; }
+
+    [Parameter, EditorRequired]
+    public int Size { get; set; }
+
+    [Parameter, EditorRequired]
+    public long Total { get; set; }
+
+    [Parameter]
+    public bool HasMore { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private string Summary =>
+        Text[HasMore ? "PagePositionMore" : "PagePosition", Format.Number((long)_page.Skip + 1), Format.Number(Math.Min(Total, (long)_page.Skip + Size)), Format.Number(Total)];
+
+    protected override void OnParametersSet() => _page = new PageRequest(Address.PageChoice(PageKey), Size).Within(Total);
+
+    private string? Url(int number) => number == new PageRequest(number, Size).Within(Total).Number ? Address.ChoosePage(PageKey, number).Url : null;
+}

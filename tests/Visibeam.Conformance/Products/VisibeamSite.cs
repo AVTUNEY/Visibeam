@@ -64,6 +64,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             Sessions = request.WantsSessions ? await VisibeamSessions.ReadAsync(session, scope, request.Find, cancellationToken) : null,
             Weekly = request.WantsWeekly ? await WeeklyQuery.RunAsync(session, scope, cancellationToken) : [],
             Realtime = request.WantsRealtime ? await VisibeamSessions.ReadRealtimeAsync(session, scope, now, cancellationToken) : null,
+            Events = request.Events is { } events
+                ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
+                : null,
         };
     }
 

@@ -1,0 +1,35 @@
+<form class="search" role="search" @onsubmit="() => OnSearch.InvokeAsync(_typed)">
+    <label for="@Id" class="hidden-text">@Label</label>
+    <VbIcon Name="IconName.Search" Size="14" />
+    <input id="@Id" name="search" type="search" value="@_typed" placeholder="@Label" autocomplete="off" maxlength="200" @oninput="change => _typed = change.Value?.ToString() ?? string.Empty" />
+    <button type="submit">@SubmitText</button>
+</form>
+
+@code {
+    private string _typed = "";
+    private string? _shown;
+
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string SubmitText { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnSearch { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != Value)
+        {
+            _shown = Value;
+            _typed = Value ?? "";
+        }
+    }
+}

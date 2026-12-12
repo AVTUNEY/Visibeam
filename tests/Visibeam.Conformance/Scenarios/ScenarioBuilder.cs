@@ -1,4 +1,6 @@
 using Visibeam.Analytics.Lists;
+using Visibeam.Analytics.Properties;
+using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 
 namespace Visibeam.Conformance.Scenarios;
@@ -12,8 +14,9 @@ public sealed class ScenarioBuilder
     private const string Sessions = "sessions";
     private const string Weekly = "weekly";
     private const string Realtime = "realtime";
+    private const string EventReports = "events";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Sessions, Weekly, Realtime];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Sessions, Weekly, Realtime, EventReports];
     private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
 
     private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
@@ -86,13 +89,20 @@ public sealed class ScenarioBuilder
             Wants(report, Headline),
             Wants(report, Series),
             report.Show.Contains(Activity),
-            Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))])
+            Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))],
+            report.Show.Contains(EventReports) ? new(report.Event, [.. report.Properties.Select(Property)]) : null)
         {
             Find = report.Find,
             WantsSessions = report.Show.Contains(Sessions),
             WantsWeekly = report.Show.Contains(Weekly),
             WantsRealtime = report.Show.Contains(Realtime),
         };
+    }
+
+    private static PropertyKey Property(string code)
+    {
+        var separator = code.IndexOf('.', StringComparison.Ordinal);
+        return new(code[(separator + 1)..], Enum.Parse<PropertyKind>(code[..separator], ignoreCase: true));
     }
 
     private static DateRange Range(CaseReport report, CaseClock clock, DateTimeOffset now) => report.Days is { } days

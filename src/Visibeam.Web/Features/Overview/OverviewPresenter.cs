@@ -14,25 +14,8 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
 {
     private readonly OverviewChoices _choices = new(address);
 
-    public SeriesChartModel? Chart()
-    {
-        if (data.Series is not { Count: > 0 } series)
-        {
-            return null;
-        }
-
-        var before = data.SeriesBefore;
-        var points = series.Select((point, index) => Point(point, before is not null && index < before.Count ? before[index] : null)).ToArray();
-        var highest = Math.Max(series.Max(Value), before is { Count: > 0 } ? before.Take(series.Count).Max(Value) : 0);
-        var current = LastStarted(series);
-        var isRunning = state.LoadedAt < state.Range.Until && current >= 0;
-        return new(
-            text[_choices.Metric.ToString()],
-            text[address.Comparison == ComparisonKind.YearBefore ? "CompareYearBefore" : "ComparePreviousPeriod"],
-            points,
-            [.. NiceScale.Ticks(highest).Select(tick => new ChartTick(tick, format.Compact(tick)))],
-            isRunning ? current : -1);
-    }
+    public SeriesChartModel? Chart() => new SeriesCharts(format, address, text, zone, state.LoadedAt, state.Range).OverRange(
+        text[_choices.Metric.ToString()], Values(data.Series), Values(data.SeriesBefore), state.Unit);
 
     public IReadOnlyList<RankItem>? Rows(ListKind kind)
     {
@@ -79,49 +62,8 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
             : filtered;
     }
 
-    private SeriesChartPoint Point(SeriesPoint point, SeriesPoint? before)
-    {
-        var hasStarted = point.At <= state.LoadedAt;
-        return new(
-            format.Bucket(point.At, state.Unit),
-            format.Moment(point.At, state.Unit),
-            hasStarted ? Value(point) : null,
-            hasStarted ? format.Number(Value(point)) : "–",
-            before is null ? null : Value(before),
-            before is null ? null : format.Number(Value(before)),
-            before is null ? null : format.Moment(before.At, state.Unit),
-            hasStarted ? Zoom(point.At) : null);
-    }
-
-    private string? Zoom(DateTimeOffset at)
-    {
-        if (state.Unit is BucketUnit.Minute or BucketUnit.Hour)
-        {
-            return null;
-        }
-
-        var first = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime);
-        var last = state.Unit switch
-        {
-            BucketUnit.Month => first.AddMonths(1).AddDays(-1),
-            BucketUnit.Year => first.AddYears(1).AddDays(-1),
-            _ => first,
-        };
-        return (address with { Range = RangeSelection.Between(first, last) }).Url;
-    }
-
-    private int LastStarted(IReadOnlyList<SeriesPoint> series)
-    {
-        var last = -1;
-        for (var index = 0; index < series.Count && series[index].At <= state.LoadedAt; index++)
-        {
-            last = index;
-        }
-
-        return last;
-    }
-
-    private long Value(SeriesPoint point) => _choices.Metric == HeadlineMetric.Views ? point.Views : point.Visitors;
+    private ChartValue[]? Values(IReadOnlyList<SeriesPoint>? points) =>
+        points?.Select(point => new ChartValue(point.At, _choices.Metric == HeadlineMetric.Views ? point.Views : point.Visitors)).ToArray();
 
     private static FilterField? FieldOf(ListKind kind) => kind switch
     {

@@ -8,7 +8,9 @@
   <data name="ActiveNow" xml:space="preserve"><value>{0} here now</value></data>
   <data name="AddFilter" xml:space="preserve"><value>Add filter</value></data>
   <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
+  <data name="AllEvents" xml:space="preserve"><value>All events</value></data>
   <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
+  <data name="AllValues" xml:space="preserve"><value>All values</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
   <data name="Audiences" xml:space="preserve"><value>Segments and cohorts</value></data>
@@ -36,6 +38,7 @@
   <data name="Channels" xml:space="preserve"><value>Channels</value></data>
   <data name="ChartFailed" xml:space="preserve"><value>The chart did not load</value></data>
   <data name="ChartOver" xml:space="preserve"><value>{0} over time, {1}</value></data>
+  <data name="ChooseEvent" xml:space="preserve"><value>Choose an event to see its properties.</value></data>
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
   <data name="Cohort" xml:space="preserve"><value>Cohort</value></data>
@@ -50,6 +53,8 @@
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
   <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
   <data name="DateHint" xml:space="preserve"><value>For example 2026-03-10.</value></data>
+  <data name="DatesBetween" xml:space="preserve"><value>From {0} to {1}</value></data>
+  <data name="DatesTooFarApart" xml:space="preserve"><value>The dates are too far apart for a chart.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>Console</value></data>
   <data name="DeviceDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="DeviceLaptop" xml:space="preserve"><value>Laptop</value></data>
@@ -61,9 +66,16 @@
   <data name="DoesNotMatch" xml:space="preserve"><value>does not match pattern</value></data>
   <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
   <data name="EntryPages" xml:space="preserve"><value>Entry pages</value></data>
   <data name="ErrorHelp" xml:space="preserve"><value>The error was logged. Try again; if it stays, tell the person who runs this installation.</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="EventColumn" xml:space="preserve"><value>Event</value></data>
+  <data name="EventLog" xml:space="preserve"><value>Event log</value></data>
+  <data name="EventNames" xml:space="preserve"><value>Different events</value></data>
+  <data name="EventOrPage" xml:space="preserve"><value>Event or page</value></data>
+  <data name="Events" xml:space="preserve"><value>Events</value></data>
+  <data name="EventsWithProperties" xml:space="preserve"><value>Events with their properties</value></data>
   <data name="ExitPages" xml:space="preserve"><value>Exit pages</value></data>
   <data name="FieldBrowser" xml:space="preserve"><value>Browser</value></data>
   <data name="FieldCampaignContent" xml:space="preserve"><value>Campaign content</value></data>
@@ -112,13 +124,21 @@
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
   <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
+  <data name="LogKind" xml:space="preserve"><value>Show</value></data>
+  <data name="LogKindEvents" xml:space="preserve"><value>Events</value></data>
+  <data name="LogKindEverything" xml:space="preserve"><value>Everything</value></data>
+  <data name="LogKindViews" xml:space="preserve"><value>Page views</value></data>
   <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
   <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
   <data name="MatchAny" xml:space="preserve"><value>Any of these</value></data>
   <data name="Matches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="Moment" xml:space="preserve"><value>Time</value></data>
+  <data name="MoreProperties" xml:space="preserve"><value>The {0} most frequent of {1} properties.</value></data>
+  <data name="MostFrequentOf" xml:space="preserve"><value>The {0} most frequent of {1} values.</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Next</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>Nothing saved yet.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
+  <data name="NoEventsHelp" xml:space="preserve"><value>No events in this period. Record one by adding an attribute to a button:</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
   <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
   <data name="NoSitesHelp" xml:space="preserve"><value>Add the first one and place one line of code on it. Numbers appear within seconds.</value></data>
@@ -126,13 +146,19 @@
   <data name="NotFoundTitle" xml:space="preserve"><value>Nothing here</value></data>
   <data name="NothingInPeriod" xml:space="preserve"><value>Nothing in this period.</value></data>
   <data name="NumbersFailed" xml:space="preserve"><value>The numbers did not load</value></data>
+  <data name="Occurrences" xml:space="preserve"><value>Times</value></data>
   <data name="OperatingSystems" xml:space="preserve"><value>Systems</value></data>
   <data name="Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="PagePosition" xml:space="preserve"><value>{0} to {1} of {2}</value></data>
+  <data name="PagePositionMore" xml:space="preserve"><value>{0} to {1} of more than {2}</value></data>
   <data name="Pages" xml:space="preserve"><value>Pages</value></data>
   <data name="Password" xml:space="preserve"><value>Password</value></data>
   <data name="PasswordHint" xml:space="preserve"><value>At least 12 characters.</value></data>
   <data name="Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Place" xml:space="preserve"><value>Place</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>before</value></data>
+  <data name="Properties" xml:space="preserve"><value>Properties</value></data>
   <data name="PropertyAbove" xml:space="preserve"><value>is above</value></data>
   <data name="PropertyAfter" xml:space="preserve"><value>is after</value></data>
   <data name="PropertyAtLeast" xml:space="preserve"><value>is at least</value></data>
@@ -140,6 +166,7 @@
   <data name="PropertyBefore" xml:space="preserve"><value>is before</value></data>
   <data name="PropertyBelow" xml:space="preserve"><value>is below</value></data>
   <data name="PropertyContains" xml:space="preserve"><value>contains</value></data>
+  <data name="PropertyCount" xml:space="preserve"><value>Properties: {0}</value></data>
   <data name="PropertyDoesNotContain" xml:space="preserve"><value>does not contain</value></data>
   <data name="PropertyDoesNotMatch" xml:space="preserve"><value>does not match pattern</value></data>
   <data name="PropertyIs" xml:space="preserve"><value>is</value></data>
@@ -148,7 +175,10 @@
   <data name="PropertyMatches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="PropertyName" xml:space="preserve"><value>Property name</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>What do they use?</value></data>
+  <data name="QuestionEventRows" xml:space="preserve"><value>What came with each event?</value></data>
+  <data name="QuestionEvents" xml:space="preserve"><value>What do visitors do?</value></data>
   <data name="QuestionFeed" xml:space="preserve"><value>Latest activity</value></data>
+  <data name="QuestionLog" xml:space="preserve"><value>What happened, one by one?</value></data>
   <data name="QuestionNow" xml:space="preserve"><value>What is happening now?</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
@@ -158,6 +188,7 @@
   <data name="QuestionSessionProperties" xml:space="preserve"><value>What did your site tell us?</value></data>
   <data name="QuestionSessions" xml:space="preserve"><value>Who came?</value></data>
   <data name="QuestionSources" xml:space="preserve"><value>Where do visitors come from?</value></data>
+  <data name="QuestionValues" xml:space="preserve"><value>What are the values?</value></data>
   <data name="QuestionWeekly" xml:space="preserve"><value>When do they come?</value></data>
   <data name="RangeAllTime" xml:space="preserve"><value>All time</value></data>
   <data name="RangeLast12Months" xml:space="preserve"><value>Last 12 months</value></data>
@@ -188,6 +219,8 @@
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>
   <data name="Screens" xml:space="preserve"><value>Screens</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchLog" xml:space="preserve"><value>Event or page</value></data>
   <data name="Segment" xml:space="preserve"><value>Segment</value></data>
   <data name="SegmentName" xml:space="preserve"><value>Segment name</value></data>
   <data name="SessionActivityPages" xml:space="preserve"><value>Pages of activity</value></data>
@@ -238,7 +271,9 @@
   <data name="SetupWorkspaceRequired" xml:space="preserve"><value>Give the workspace a name.</value></data>
   <data name="SetupWrongCode" xml:space="preserve"><value>This is not the code from the latest start of the server.</value></data>
   <data name="ShareHeader" xml:space="preserve"><value>Share</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
   <data name="ShowCode" xml:space="preserve"><value>Show tracking code</value></data>
+  <data name="ShowFewer" xml:space="preserve"><value>Show fewer</value></data>
   <data name="ShowTable" xml:space="preserve"><value>Show as a table</value></data>
   <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
   <data name="SignInFailed" xml:space="preserve"><value>The email or password is not right.</value></data>
@@ -257,6 +292,14 @@
   <data name="SourceEventProperty" xml:space="preserve"><value>Event property</value></data>
   <data name="SourceField" xml:space="preserve"><value>Page, campaign, place or device</value></data>
   <data name="SourceSessionProperty" xml:space="preserve"><value>Visitor property</value></data>
+  <data name="StatisticAverage" xml:space="preserve"><value>Average</value></data>
+  <data name="StatisticCount" xml:space="preserve"><value>Count</value></data>
+  <data name="StatisticMaximum" xml:space="preserve"><value>Largest</value></data>
+  <data name="StatisticMedian" xml:space="preserve"><value>Median</value></data>
+  <data name="StatisticMinimum" xml:space="preserve"><value>Smallest</value></data>
+  <data name="StatisticOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="StatisticPercentile95" xml:space="preserve"><value>95th percentile</value></data>
+  <data name="StatisticSum" xml:space="preserve"><value>Sum</value></data>
   <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
@@ -271,8 +314,12 @@
   <data name="UnitPoints" xml:space="preserve"><value>pts</value></data>
   <data name="UnitSecond" xml:space="preserve"><value>s</value></data>
   <data name="UnitThousand" xml:space="preserve"><value>k</value></data>
+  <data name="ValueNo" xml:space="preserve"><value>No</value></data>
+  <data name="ValueYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Values" xml:space="preserve"><value>Values</value></data>
   <data name="Views" xml:space="preserve"><value>Page views</value></data>
   <data name="VisitDuration" xml:space="preserve"><value>Time per visit</value></data>
+  <data name="Visitor" xml:space="preserve"><value>Visitor</value></data>
   <data name="Visitors" xml:space="preserve"><value>Visitors</value></data>
   <data name="Visits" xml:space="preserve"><value>Visits</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>Waiting for the first visit</value></data>

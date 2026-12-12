@@ -66,6 +66,9 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Sessions = request.WantsSessions ? await sessions.ReadAsync(query, request.Find, cancellationToken) : null,
             Weekly = request.WantsWeekly ? await sessions.ReadWeeklyAsync(query, cancellationToken) : [],
             Realtime = request.WantsRealtime ? ReferenceSessions.Realtime(await FetchAsync($"/api/realtime/{id}?timezone=UTC&unit=minute", cancellationToken)) : null,
+            Events = request.Events is { } events
+                ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
+                : null,
         };
     }
 

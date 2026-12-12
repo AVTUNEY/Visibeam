@@ -1,21 +1,5 @@
 .readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--beam); }
 
-.evidence { position: relative; padding-bottom: var(--s6); }
-
-.key { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-top: var(--s2); color: var(--ink-2); font-size: var(--size-2); }
-
-.key li { display: flex; align-items: center; gap: var(--s2); }
-
-.key li::before { content: ''; width: 20px; border-top: 2px solid var(--beam); }
-
-.key .then::before { border-top: 2px dotted var(--ink-3); }
-
-.key .open::before { border-top-style: dashed; }
-
 @media (width >= 720px) {
   .readouts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
-
-@media (width >= 1080px) {
-  .key { position: absolute; right: 0; bottom: calc(var(--s6) + 1px); }
 }

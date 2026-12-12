@@ -1,0 +1,29 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="names">
+    <RankPanel Label="@Text["Properties"]" ListName="@Text["Properties"]" ValueHeader="@Text["Occurrences"]" Rows="@Shown" />
+    @if (_rows?.Count > Few)
+    {
+        <button type="button" aria-expanded="@(_showsAll ? "true" : "false")" @onclick="() => _showsAll = !_showsAll">@(_showsAll ? Text["ShowFewer"] : Text["ShowAll", Format.Number(_rows.Count)])</button>
+    }
+</div>
+
+@code {
+    private const int Few = 10;
+
+    private IReadOnlyList<RankItem>? _rows;
+    private bool _showsAll;
+
+    [Parameter, EditorRequired]
+    public required PropertyData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private IReadOnlyList<RankItem>? Shown => _showsAll ? _rows : _rows?.Take(Few).ToArray();
+
+    protected override void OnParametersSet() => _rows = new PropertyPresenter(Data, Address, Format, Text).Names();
+}

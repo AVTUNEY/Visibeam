@@ -63,5 +63,20 @@ public sealed class ReportFormatTests
     [InlineData(1264, new long[] { 0, 500, 1000, 1500 })]
     public void Ticks_AreRoundAndCoverTheHighestValue(long highest, long[] expected) => Assert.Equal(expected, NiceScale.Ticks(highest));
 
+    [Theory]
+    [InlineData(null, "–")]
+    [InlineData(0.12345, "0.1235")]
+    [InlineData(23.333333, "23.33")]
+    [InlineData(-1.5, "-1.5")]
+    [InlineData(1_250_000.5, "1.3M")]
+    public void Fractions_AreKeptShort(double? value, string expected) => Assert.Equal(expected, Format().Compact(value));
+
+    [Theory]
+    [InlineData(0, 0.35, "0 0.1 0.2 0.3 0.4")]
+    [InlineData(-12, 5, "-15 -10 -5 0 5")]
+    [InlineData(0, 0, "0 0.25 0.5 0.75 1")]
+    public void Ticks_CoverFractionsAndNegativeValues(double lowest, double highest, string expected) =>
+        Assert.Equal(expected, string.Join(' ', NiceScale.Ticks(lowest, highest).Select(static tick => tick.ToString("0.##", CultureInfo.InvariantCulture))));
+
     private static ReportFormat Format(string culture = "en-US") => new(CultureInfo.GetCultureInfo(culture), _tbilisi, _units);
 }
