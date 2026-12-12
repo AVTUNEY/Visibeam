@@ -7,6 +7,7 @@ namespace Visibeam.Web.Features.Campaigns;
 public static class CampaignViews
 {
     private const string Key = "by";
+    private const string Prefix = "Campaign";
 
     public static IReadOnlyList<CampaignView> All { get; } = Enum.GetValues<CampaignView>();
 
@@ -15,6 +16,9 @@ public static class CampaignViews
     public static ReportAddress Choose(ReportAddress address, CampaignView view) => address.On(address.Path).Choose(Key, view, All);
 
     public static BreakdownChoices Choices(ReportAddress address) => new(address, Fields(Of(address)), keepsEmpty: true, needsAnyValue: true);
+
+    public static string ShortName(string field) =>
+        field.StartsWith(Prefix, StringComparison.Ordinal) ? $"{nameof(SiteSection.Campaigns)}{field[Prefix.Length..]}" : $"Field{field}";
 
     private static IReadOnlyList<FilterField> Fields(CampaignView view) => view switch
     {

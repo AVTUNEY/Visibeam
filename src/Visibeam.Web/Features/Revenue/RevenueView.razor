@@ -17,7 +17,10 @@
 
     return;
 }
-<CurrencyChoice Currency="@currency" Currencies="Data.Currencies" Choices="_choices" Format="Format" />
+<div class="choices">
+    <CurrencyChoice Currency="@currency" Currencies="Data.Currencies" Choices="_choices" Format="Format" />
+    <VbChoice Label="@Text["RevenuePace"]" Items="@Paces" />
+</div>
 @if (_choices.Event is { } name)
 {
     <ChosenValue Label="@Text["EventColumn"]" Value="@name" AllText="@Text["AllEvents"]" AllHref="@_choices.Of((string?)null).Url" />
@@ -38,7 +41,6 @@ else
 @if (_chart is { } chart)
 {
     <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
-    <div class="pace"><VbChoice Label="@Text["RevenuePace"]" Items="@Paces" /></div>
 }
 else if (Data.Series is null)
 {
@@ -100,7 +102,7 @@ else if (Data.Series is null)
     private RenderFragment Panel(string label, string key, IReadOnlyList<FilterField> lists)
     {
         var current = _choices.List(key, lists);
-        var items = lists.Select(field => new MenuItem(Text[$"Field{field}"], Address.Choose(key, field, lists).Url, field == current)).ToArray();
+        var items = lists.Select(field => new MenuItem(Text[CampaignViews.ShortName($"{field}")], Address.Choose(key, field, lists).Url, field == current)).ToArray();
         return @<RankPanel Label="@Text[label]" ListName="@Text[$"Field{current}"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Rows(current)" Choices="items" Note="@Largest(Data.Lists.GetValueOrDefault(current)?.Count)" />;
     }
 }

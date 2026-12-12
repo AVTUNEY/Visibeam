@@ -36,10 +36,11 @@ else
     private IReadOnlyList<TableColumn> Columns =>
     [
         new(Text["Visitor"]),
-        new(Text["FieldDevice"]),
-        Sorted("RevenueOrders", "orders"),
         Sorted("Revenue", "amount"),
+        Sorted("RevenueOrders", "orders"),
         Sorted("RevenueLastOrder", RevenueChoices.StandardSort),
+        new(Text["Place"]),
+        new(Text["FieldDevice"]),
     ];
 
     protected override void OnInitialized() => _names = new(Text);
@@ -52,15 +53,14 @@ else
         [
             new(
                 _names.Visitor(row.SessionId, row.Visitor.Identity),
-                Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, row.SessionId)).Url,
-                SessionNames.Flag(row.Visitor),
-                _names.Place(row.Visitor)),
+                Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, row.SessionId)).Url),
+            new(Money(row.Sum)),
+            new(Context.Format.Number(row.Orders)),
+            new(Context.Format.Timestamp(row.LastOrderAt)),
+            _names.Place(row.Visitor) is { } place ? new(place, Mark: SessionNames.Flag(row.Visitor)) : new(Text["SessionUnknown"], IsQuiet: true),
             row.Visitor.Device is { } device
                 ? new(_names.Device(row.Visitor)!, Mark: Mark.Device(device), Detail: _names.Software(row.Visitor))
                 : new(Text["SessionUnknown"], IsQuiet: true),
-            new(Context.Format.Number(row.Orders)),
-            new(Money(row.Sum)),
-            new(Context.Format.Timestamp(row.LastOrderAt)),
         ])),
     ];
 

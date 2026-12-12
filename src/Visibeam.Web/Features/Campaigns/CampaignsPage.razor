@@ -9,7 +9,9 @@
 {
     <SiteFrame Context="context" Address="address" Section="SiteSection.Campaigns" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" ExportHref="@((address with { Path = Paths.ExportCampaigns(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
         <Question Id="campaigns" Title="@Text["QuestionCampaigns"]" IsWide="true">
-            <VbChoice Label="@Text["CampaignsBy"]" Items="@Views(address)" />
+            <div>
+                <VbChoice Label="@Text["CampaignsBy"]" Items="@Views(address)" />
+            </div>
             <div>
                 <BreakdownTable Data="State!.Data!" KeepsEmpty="true" Caption="@Text["Campaigns"]" Address="address" Context="context" />
             </div>

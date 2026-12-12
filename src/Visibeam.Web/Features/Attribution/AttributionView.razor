@@ -46,22 +46,18 @@ else
     private ReportFormat Format => Context.Format;
 
     private IReadOnlyList<RankItem>? Events => Offer(
-        Data.Events?.Select(static name => (name.Name, name.Events)).ToArray(), ConversionKind.Event);
+        Data.Events?.Select(static name => (name.Name, name.Events)).ToArray(), Data.EventTotals?.Events, ConversionKind.Event);
 
     private IReadOnlyList<RankItem>? Pages => Offer(
-        Data.Pages?.Select(static page => (page.Value, page.Visitors)).ToArray(), ConversionKind.Page);
+        Data.Pages?.Select(static page => (page.Value, page.Visitors)).ToArray(), Data.Headline?.Visitors, ConversionKind.Page);
 
     protected override void OnParametersSet() => _choices = new(Address);
 
-    private RankItem[]? Offer(IReadOnlyList<(string Value, long Count)>? offers, ConversionKind kind)
-    {
-        var total = Math.Max(1, offers?.Sum(static offer => offer.Count) ?? 1);
-        return offers?.Select(offer =>
+    private RankItem[]? Offer(IReadOnlyList<(string Value, long Count)>? offers, long? total, ConversionKind kind) => offers?.Select(offer =>
         {
-            var share = (double)offer.Count / total;
+            var share = total is null or 0 ? 0 : (double)offer.Count / total.Value;
             return new RankItem(offer.Value, Format.Number(offer.Count), Format.Percent(share), share, Href: _choices.Choose(kind, offer.Value).Url);
         }).ToArray();
-    }
 
     private RankItem[] Rows(AttributionSource source) =>
     [
@@ -83,7 +79,7 @@ else
     private RenderFragment Panel(string label, string key, IReadOnlyList<AttributionSource> sources)
     {
         var current = Address.Choice(key, sources);
-        var items = sources.Select(source => new MenuItem(Text[$"Field{source}"], Address.Choose(key, source, sources).Url, source == current)).ToArray();
+        var items = sources.Select(source => new MenuItem(Text[CampaignViews.ShortName($"{source}")], Address.Choose(key, source, sources).Url, source == current)).ToArray();
         return @<RankPanel Label="@Text[label]" ListName="@Text[$"Field{current}"]" Rows="@Rows(current)" Choices="items" Note="@Largest(current)" />;
     }
 }
