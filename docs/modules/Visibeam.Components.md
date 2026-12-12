@@ -7,9 +7,9 @@
 | Folder | Holds |
 |---|---|
 | `wwwroot/css` | `tokens.css` (fonts, colour, size, space, both themes) and `base.css` |
-| `Controls` | Button, field, menu, choice, icon |
-| `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines) |
-| `Charts` | `VbSeriesChart`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript` |
+| `Controls` | Button, field, menu, choice, pager, icon. `VbVisibility` tells a page when its tab is hidden |
+| `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines), `VbTable` (plain table) |
+| `Charts` | `VbSeriesChart`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript`. `VbHourGrid`: weekday by hour, plain HTML |
 | `Marks` | Flags and product marks: `Mark` finds one for a value, `VbMark` draws it |
 | `Feedback` | Notice, placeholder |
 | `Formatting` | `ReportFormat` for one culture and time zone; `NiceScale` for axes |

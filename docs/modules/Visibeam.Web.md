@@ -27,6 +27,12 @@ files; run it after every change and after merging. Each feature has its own fil
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
 
+**Realtime.** `RealtimePage` refreshes every ten seconds through `RefreshInterval` and `IsOutOfDate`. `VbVisibility` tells it when the tab is hidden, and
+it loads at once when the tab returns. The lists have a fixed height, so nothing below them moves.
+
+**State from the prerendered page.** `LimitedStateSerializer` carries up to 256 KB to the live page. Larger state is dropped and loaded again, so that
+a session with very long properties cannot break the connection.
+
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
 **Log events.** 3001 to 3099 pages.

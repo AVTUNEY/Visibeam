@@ -13,5 +13,6 @@ export default defineConfig({
   projects: [
     { name: 'first-run', testMatch: 'first-run.spec.ts' },
     { name: 'dashboard', testMatch: 'overview.spec.ts', dependencies: ['first-run'] },
+    { name: 'sessions', testMatch: 'sessions.spec.ts', dependencies: ['first-run'] },
   ],
 });
