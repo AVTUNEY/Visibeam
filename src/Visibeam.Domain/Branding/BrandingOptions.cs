@@ -4,13 +4,13 @@ public sealed class BrandingOptions
 {
     public const string Section = "Branding";
 
-    public string ProductName { get; init; } = "Visibeam";
+    public string ProductName { get; set; } = "Visibeam";
 
-    public string Domain { get; init; } = "visibeam.local";
+    public string Domain { get; set; } = "visibeam.local";
 
-    public string LogoPath { get; init; } = "/brand/mark.svg";
+    public string LogoPath { get; set; } = "/brand/mark.svg";
 
-    public string TrackerGlobal { get; init; } = "visibeam";
+    public string TrackerGlobal { get; set; } = "visibeam";
 
-    public string TrackerFile { get; init; } = "beam.js";
+    public string TrackerFile { get; set; } = "beam.js";
 }

@@ -1,0 +1,60 @@
+using Visibeam.Ingestion.Payloads;
+using Visibeam.Ingestion.Queueing;
+using Visibeam.Ingestion.Sites;
+
+namespace Visibeam.Collector.Collecting;
+
+internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics)
+{
+    public async Task<CollectResult> CollectAsync(EventPayload payload, RequestOrigin origin, CancellationToken cancellationToken)
+    {
+        if (payload.Site == Guid.Empty)
+        {
+            return Reject(StatusCodes.Status400BadRequest, PayloadProblem.MissingSite);
+        }
+
+        var lookup = await sites.FindAsync(payload.Site, cancellationToken);
+        if (lookup.Site is null)
+        {
+            return lookup.IsAvailable
+                ? Reject(StatusCodes.Status404NotFound, PayloadProblem.UnknownSite)
+                : new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
+        }
+
+        var outcome = factory.Create(payload, lookup.Site, origin);
+        if (outcome.Problem is not null)
+        {
+            return Reject(StatusCodes.Status400BadRequest, outcome.Problem);
+        }
+
+        if (outcome.Event is null)
+        {
+            metrics.Ignored();
+            return new(StatusCodes.Status200OK, CollectResponse.Ignored);
+        }
+
+        return Answer(await intake.EnqueueAsync(outcome.Event));
+    }
+
+    private CollectResult Answer(WriteResult result)
+    {
+        switch (result)
+        {
+            case WriteResult.Stored or WriteResult.Spooled:
+                return new(StatusCodes.Status200OK, CollectResponse.Stored);
+            case WriteResult.Refused:
+                return new(StatusCodes.Status500InternalServerError, CollectResponse.Failed);
+            case WriteResult.QueueFull:
+                metrics.Rejected("queue_full");
+                return new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
+            default:
+                return new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
+        }
+    }
+
+    private CollectResult Reject(int statusCode, PayloadProblem problem)
+    {
+        metrics.Rejected(problem.Code);
+        return new(statusCode, new("rejected", problem.Code, problem.Message));
+    }
+}

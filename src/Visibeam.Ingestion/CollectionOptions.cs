@@ -6,33 +6,33 @@ public sealed class CollectionOptions
 {
     public const string Section = "Collection";
 
-    public string Secret { get; init; } = "";
+    public string Secret { get; set; } = "";
 
-    public SaltRotation SaltRotation { get; init; } = SaltRotation.Monthly;
+    public SaltRotation SaltRotation { get; set; } = SaltRotation.Monthly;
 
-    public bool AllowClientSalt { get; init; }
+    public bool AllowClientSalt { get; set; }
 
-    public bool AcceptServerSideFields { get; init; }
+    public bool AcceptServerSideFields { get; set; }
 
-    public bool FilterBots { get; init; } = true;
+    public bool FilterBots { get; set; } = true;
 
-    public bool RemoveTrailingSlash { get; init; }
+    public bool RemoveTrailingSlash { get; set; }
 
-    public string? GeoDatabasePath { get; init; }
+    public string? GeoDatabasePath { get; set; }
 
-    public string[] BlockedNetworks { get; init; } = [];
+    public string[] BlockedNetworks { get; set; } = [];
 
-    public string[] TrustedProxies { get; init; } = ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"];
+    public string[] TrustedProxies { get; set; } = ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"];
 
-    public string? ClientAddressHeader { get; init; }
+    public string? ClientAddressHeader { get; set; }
 
-    public int QueueCapacity { get; init; } = 20_000;
+    public int QueueCapacity { get; set; } = 20_000;
 
-    public int MaxBatchSize { get; init; } = 1_000;
+    public int MaxBatchSize { get; set; } = 1_000;
 
-    public int Writers { get; init; } = 2;
+    public int Writers { get; set; } = 2;
 
-    public string SpoolDirectory { get; init; } = "spool";
+    public string SpoolDirectory { get; set; } = "spool";
 
-    public long MaxSpoolBytes { get; init; } = 2L * 1024 * 1024 * 1024;
+    public long MaxSpoolBytes { get; set; } = 2L * 1024 * 1024 * 1024;
 }

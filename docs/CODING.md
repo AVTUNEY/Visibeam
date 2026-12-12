@@ -89,4 +89,6 @@ Tests mirror the source folder: `tests/Visibeam.<Project>.Tests/<Feature>/<Type>
 - Search for an existing helper before writing one. Move it to a shared place on the second use, not the first.
 - A change to a metric definition, the tenant boundary, the collection payload or a public API needs an ADR.
 - Logging uses `[LoggerMessage]` with stable event ids. Ranges are listed per module doc.
+- Source generators do not honour `init`: the configuration binder skips `init` properties, and the JSON reader loses their default
+  values. Options classes use `set`, and an optional JSON field is nullable and handled where it is read.
 - Tests are deterministic: `FakeTimeProvider`, fixed seeds, no network outside the conformance tests.

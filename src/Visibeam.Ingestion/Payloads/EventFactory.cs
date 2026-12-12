@@ -78,7 +78,7 @@ public sealed class EventFactory(
 
     private static EventKind? ReadKind(EventPayload payload) => payload.Kind switch
     {
-        PayloadKinds.View => EventKind.View,
+        null or PayloadKinds.View => EventKind.View,
         PayloadKinds.Event => EventKind.Custom,
         PayloadKinds.Identify => EventKind.Identify,
         _ => null,

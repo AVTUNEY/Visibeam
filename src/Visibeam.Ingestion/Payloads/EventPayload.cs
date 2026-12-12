@@ -6,7 +6,7 @@ public sealed record EventPayload
 {
     public Guid Site { get; init; }
 
-    public string Kind { get; init; } = PayloadKinds.View;
+    public string? Kind { get; init; }
 
     public Guid? Id { get; init; }
 

@@ -1,4 +1,39 @@
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Npgsql;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Trace;
+using Visibeam.Collector.Collecting;
+using Visibeam.Collector.Health;
+using Visibeam.Ingestion;
+using Visibeam.Ingestion.Queueing;
+using Visibeam.Storage;
+
+const string ReadyPath = "/health/ready";
+const string LivePath = "/health/live";
+const string DefaultCollectPath = "/api/collect";
+
 var builder = WebApplication.CreateSlimBuilder(args);
+var collection = builder.Configuration.GetSection(CollectionOptions.Section).Get<CollectionOptions>() ?? new();
+var database = builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new();
+
+builder.Services.AddIngestion(collection);
+builder.Services.AddCollectorStorage(database);
+builder.Services.AddSingleton<ClientRequest>();
+builder.Services.AddSingleton<EventCollector>();
+builder.Services.AddHealthChecks().AddCheck<CollectorReadiness>("spool");
+builder.Services.AddCors(static options => options.AddDefaultPolicy(static policy =>
+    policy.AllowAnyOrigin().AllowAnyHeader().WithMethods(HttpMethods.Post).SetPreflightMaxAge(TimeSpan.FromDays(1))));
+var telemetry = builder.Services.AddOpenTelemetry()
+    .WithMetrics(static metrics => metrics.AddMeter(CollectorMetrics.MeterName).AddAspNetCoreInstrumentation())
+    .WithTracing(static traces => traces.AddNpgsql());
+if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
+{
+    OpenTelemetry.OpenTelemetryBuilderOtlpExporterExtensions.UseOtlpExporter(telemetry);
+}
+
 var app = builder.Build();
-app.MapGet("/health/live", static () => Results.Ok());
+app.UseCors();
+app.MapCollection(app.Configuration["Collection:Path"] ?? DefaultCollectPath);
+app.MapHealthChecks(LivePath, new HealthCheckOptions { Predicate = static _ => false });
+app.MapHealthChecks(ReadyPath);
 await app.RunAsync();

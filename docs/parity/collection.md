@@ -18,19 +18,19 @@ How traffic gets in: tracker, payloads, enrichment and visitor identity.
 | C12 | Options: collector host and fetch credentials; configuration through a global object instead of attributes | `data-host-url`, `data-fetch-credentials`, `referenceConfig` | M1 | planned |
 | C13 | Visitor opt-out through local storage; collector can tell a page to stop sending | `tracker/index.ts` (`reference.disabled`, `disabled`) | M1 | planned |
 | C14 | Custom events by function call and by HTML attributes, with properties | `track()`, `data-reference-event-*` | M1 | planned |
-| C15 | Typed properties: text, number, boolean, date, list; nested objects flattened with dots; depth, size and range limits | `lib/data.ts`, `api/send/request-schema.ts` | M1 | planned |
-| C16 | Identify a visitor with a distinct ID and session properties; the last value of a property wins | `identify()`, `sessions/saveSessionData.ts` | M1 | planned |
-| C17 | Keep the anonymous session when a visitor identifies, unless another identity already owns it | `sessions/tryClaimAnonymousSession.ts` | M1 | planned |
-| C18 | Single-event endpoint with validation messages | `api/send/route.ts` | M1 | planned |
-| C19 | Batch endpoint: up to 500 events, errors reported per item | `api/batch/route.ts` | M1 | planned |
-| C20 | Explicit time, IP, user agent, browser, OS and device for server-side and historical events | `api/send/request-schema.ts` | M1 | planned |
-| C21 | Browser, OS and device detection; laptop and desktop split by screen width | `lib/detect.ts` | M1 | planned |
-| C22 | Country, region and city from CDN headers or a local GeoLite2 database | `lib/detect.ts` | M1 | planned |
-| C23 | Client IP behind proxies: known headers, `Forwarded`, trusted proxy ranges, custom header | `lib/ip.ts` | M1 | planned |
-| C24 | Bot filtering by user agent, can be switched off | `api/send/route.ts` | M1 | planned |
+| C15 | Typed properties: text, number, boolean, date, list; nested objects flattened with dots; depth, size and range limits | `lib/data.ts`, `api/send/request-schema.ts` | M1 | partial |
+| C16 | Identify a visitor with a distinct ID and session properties; the last value of a property wins | `identify()`, `sessions/saveSessionData.ts` | M1 | partial |
+| C17 | Keep the anonymous session when a visitor identifies, unless another identity already owns it | `sessions/tryClaimAnonymousSession.ts` | M1 | partial |
+| C18 | Single-event endpoint with validation messages | `api/send/route.ts` | M1 | partial |
+| C19 | Batch endpoint: up to 500 events, errors reported per item | `api/batch/route.ts` | M1 | partial |
+| C20 | Explicit time, IP, user agent, browser, OS and device for server-side and historical events | `api/send/request-schema.ts` | M1 | partial |
+| C21 | Browser, OS and device detection; laptop and desktop split by screen width | `lib/detect.ts` | M1 | partial |
+| C22 | Country, region and city from CDN headers or a local GeoLite2 database | `lib/detect.ts` | M1 | partial |
+| C23 | Client IP behind proxies: known headers, `Forwarded`, trusted proxy ranges, custom header | `lib/ip.ts` | M1 | partial |
+| C24 | Bot filtering by user agent, can be switched off | `api/send/route.ts` | M1 | partial |
 | C25 | Block IP addresses, ranges and network operators (ASN) | `lib/detect.ts` | M1 (IP), M6 (ASN, per site) | planned |
-| C26 | UTM parameters and click IDs (Google, Meta, Microsoft, TikTok, LinkedIn, X) | `api/send/route.ts` | M1 | planned |
-| C27 | Self-referrals are never stored as a referrer; `www.` is ignored | `api/send/route.ts` | M1 | planned |
-| C28 | Cookieless session from site, IP, user agent and a salt that rotates monthly, weekly, daily or never | `lib/crypto.ts`, `lib/collection-session.ts` | M1 | planned |
-| C29 | Visits end after 30 minutes | `lib/collection-session.ts` | M1 | planned |
-| C30 | Optional removal of trailing slashes from paths | `REMOVE_TRAILING_SLASH` | M1 | planned |
+| C26 | UTM parameters and click IDs (Google, Meta, Microsoft, TikTok, LinkedIn, X) | `api/send/route.ts` | M1 | partial |
+| C27 | Self-referrals are never stored as a referrer; `www.` is ignored | `api/send/route.ts` | M1 | partial |
+| C28 | Cookieless session from site, IP, user agent and a salt that rotates monthly, weekly, daily or never | `lib/crypto.ts`, `lib/collection-session.ts` | M1 | partial |
+| C29 | Visits end after 30 minutes | `lib/collection-session.ts` | M1 | partial |
+| C30 | Optional removal of trailing slashes from paths | `REMOVE_TRAILING_SLASH` | M1 | partial |

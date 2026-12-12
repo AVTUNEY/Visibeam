@@ -15,4 +15,7 @@
     <ProjectReference Include="../Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
     <ProjectReference Include="../Visibeam.Storage/Visibeam.Storage.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Visibeam.Collector.Tests" />
+  </ItemGroup>
 </Project>

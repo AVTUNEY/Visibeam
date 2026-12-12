@@ -4,11 +4,11 @@ public sealed class DatabaseOptions
 {
     public const string Section = "Database";
 
-    public string OwnerConnection { get; init; } = "";
+    public string OwnerConnection { get; set; } = "";
 
-    public string WebConnection { get; init; } = "";
+    public string WebConnection { get; set; } = "";
 
-    public string CollectorConnection { get; init; } = "";
+    public string CollectorConnection { get; set; } = "";
 
-    public bool MigrateOnStart { get; init; } = true;
+    public bool MigrateOnStart { get; set; } = true;
 }
