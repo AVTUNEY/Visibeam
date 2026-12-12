@@ -20,7 +20,7 @@ public sealed class SessionPagesTests(TestDatabase database)
         var (own, foreign) = (Guid.NewGuid(), Guid.NewGuid());
         await mine.StoreAsync(mine.Events.View(0, own, "/mine"));
         await theirs.StoreAsync(theirs.Events.View(0, foreign, $"/{Secret}", Secret));
-        var client = host.CreateVisitor(await TestSignIn.OpenAsync(database, mine.Tenant));
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, mine.Tenant));
         var (slug, siteId) = (mine.Tenant.Access.Slug, mine.Tenant.SiteId);
 
         Assert.Contains("/mine", await ReadAsync(client, Paths.Session(slug, siteId, own), HttpStatusCode.OK), StringComparison.Ordinal);
@@ -42,7 +42,7 @@ public sealed class SessionPagesTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var tenant = await database.CreateTenantAsync();
-        var client = host.CreateVisitor(await TestSignIn.OpenAsync(database, tenant));
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, tenant));
 
         await ReadAsync(client, Paths.Session(tenant.Access.Slug, tenant.SiteId, Guid.NewGuid()), HttpStatusCode.NotFound);
     }
@@ -55,7 +55,7 @@ public sealed class SessionPagesTests(TestDatabase database)
         var theirs = await TestSite.CreateAsync(database);
         await mine.StoreAsync(mine.Events.View(0));
         await theirs.StoreAsync(theirs.Events.View(0, path: $"/{Secret}", distinctId: Secret));
-        var client = host.CreateVisitor(await TestSignIn.OpenAsync(database, mine.Tenant));
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, mine.Tenant));
 
         foreach (var section in SiteSection.All.Select(static section => section.Segment))
         {

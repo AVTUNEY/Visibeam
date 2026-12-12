@@ -55,7 +55,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
         return new()
         {
             Headline = request.WantsHeadline ? await HeadlineQuery.RunAsync(session, scope, cancellationToken) : null,
-            Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now) is { } compared
+            Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone)) is { } compared
                 ? await HeadlineQuery.RunAsync(session, scope with { Range = compared }, cancellationToken)
                 : null,
             Series = request.WantsSeries ? await ReadSeriesAsync(session, scope, request.Unit, cancellationToken) : [],

@@ -21,7 +21,7 @@ internal static class OverviewPage
 
     public static IReadOnlyList<ReportQuery> Queries(ReportScope scope, DateTimeOffset now)
     {
-        var earlier = scope with { Range = Comparison.For(ComparisonKind.PreviousPeriod, scope.Range, now)!.Value };
+        var earlier = scope with { Range = Comparison.For(ComparisonKind.PreviousPeriod, scope.Range, now, TimeZoneInfo.FindSystemTimeZoneById(scope.TimeZone))!.Value };
         var unit = Buckets.DefaultFor(scope.Range);
         return
         [

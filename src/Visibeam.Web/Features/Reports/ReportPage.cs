@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.Extensions.Localization;
+using Microsoft.JSInterop;
+using Npgsql;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Resources;
 
@@ -21,6 +23,9 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     [Inject]
     public required NavigationManager Navigation { get; set; }
+
+    [Inject]
+    public required IJSRuntime Browser { get; set; }
 
     [Inject]
     public required IHttpContextAccessor Http { get; set; }
@@ -134,20 +139,50 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         }
     }
 
+    private async Task CatchUpWithBrowserAsync()
+    {
+        var shown = await Browser.GetValueAsync<string>("location.href", Closing);
+        if (shown != Navigation.Uri)
+        {
+            Navigation.NavigateTo(shown, replace: true);
+        }
+    }
+
+    private async Task<bool> IsStillOpenAsync()
+    {
+        try
+        {
+            await ReloadContextAsync();
+        }
+        catch (NpgsqlException)
+        {
+            return true;
+        }
+
+        return Context is not null;
+    }
+
     private async Task KeepFreshAsync()
     {
         try
         {
+            await CatchUpWithBrowserAsync();
             while (!_closing.IsCancellationRequested)
             {
                 await Task.Delay(State is { IsWaiting: true } ? _waitingInterval : RefreshInterval, _closing.Token);
+                if (!await IsStillOpenAsync())
+                {
+                    Navigation.Refresh(forceReload: true);
+                    return;
+                }
+
                 if (State is { } state && IsOutOfDate(state))
                 {
                     await RefreshAsync();
                 }
             }
         }
-        catch (OperationCanceledException)
+        catch (Exception exception) when (exception is OperationCanceledException or JSDisconnectedException)
         {
             IsLoading = false;
         }

@@ -4,15 +4,15 @@ using Visibeam.Testing;
 
 namespace Visibeam.Web.Tests;
 
-internal static class TestSignIn
+internal static class TestPeople
 {
     private const string Password = "a password for tests";
 
-    public static async Task<string> OpenAsync(TestDatabase database, TestTenant tenant)
+    public static async Task<string> SignInAsync(TestDatabase database, TestTenant tenant)
     {
         var hash = new PasswordHasher<object>().HashPassword(tenant, Password);
         await database.ExecuteAsync($"update people set password_hash = '{hash}' where id = '{tenant.PersonId}'");
         var email = await database.ScalarAsync<string>($"select email from people where id = '{tenant.PersonId}'");
-        return (await new SignInService(database.Web, TimeProvider.System).SignInAsync(email, Password, TestContext.Current.CancellationToken))!;
+        return (await new SignInService(database.Web, TimeProvider.System).SignInAsync(email, Password, CancellationToken.None))!;
     }
 }

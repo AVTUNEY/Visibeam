@@ -62,7 +62,14 @@ public sealed class SignInService(WebDataSource database, TimeProvider clock)
             await session.CommitAsync(cancellationToken);
         }
 
-        return new(person.Id, person.Email, person.DisplayName, person.Theme, person.Culture, person.TimeZone);
+        return new(person.Id, signIn.Id, person.Email, person.DisplayName, person.Theme, person.Culture, person.TimeZone);
+    }
+
+    public async Task<bool> IsActiveAsync(Guid sessionId, CancellationToken cancellationToken)
+    {
+        await using var session = await DatabaseSession.OpenAsync(database, cancellationToken);
+        var now = clock.GetUtcNow();
+        return await session.Context.SignInSessions.AnyAsync(item => item.Id == sessionId && item.ExpiresAt > now, cancellationToken);
     }
 
     public async Task SignOutAsync(string token, CancellationToken cancellationToken)

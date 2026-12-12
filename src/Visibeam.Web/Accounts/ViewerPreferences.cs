@@ -1,3 +1,5 @@
+using Visibeam.Domain.Reporting;
+
 namespace Visibeam.Web.Accounts;
 
 public sealed record ViewerPreferences(string Theme, string TimeZoneId)
@@ -14,6 +16,6 @@ public sealed record ViewerPreferences(string Theme, string TimeZoneId)
         var zone = context?.User.TimeZoneId() ?? context?.Request.Cookies[TimeZoneCookie];
         return new(
             theme is not null && Themes.Contains(theme) ? theme : SystemTheme,
-            zone is not null && TimeZoneInfo.TryFindSystemTimeZoneById(zone, out var known) && known.HasIanaId ? known.Id : TimeZoneInfo.Utc.Id);
+            TimeZoneNames.Find(zone)?.Id ?? TimeZoneInfo.Utc.Id);
     }
 }
