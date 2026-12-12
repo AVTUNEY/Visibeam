@@ -47,7 +47,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
 
     public async Task<ReportAnswer> ReadAsync(ReportRequest request, CancellationToken cancellationToken)
     {
-        var query = reports.Query(request);
+        var query = reports.Query(request) + await SaveAudiencesAsync(request, cancellationToken);
         var stats = request.WantsHeadline ? await GetAsync($"stats?{query}", cancellationToken) : default;
         var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
         foreach (var kind in request.Lists)
@@ -61,6 +61,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Comparison = request is { WantsHeadline: true, Compare: not Domain.Reporting.ComparisonKind.None } ? ReferenceReports.Headline(stats.GetProperty("comparison")) : null,
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
             Lists = lists,
+            Trend = request.WantsTrend ? ReferenceReports.Trend((await ReadAsync($"charts?ids={id}&{query}", cancellationToken)).GetProperty("data").GetProperty(id)) : null,
             Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
         };
     }
@@ -72,9 +73,26 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         return new(Moment(range, "startDate"), Moment(range, "endDate"), ReferenceReports.Number(active.GetProperty("visitors")));
     }
 
-    private async Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken)
+    private async Task<string> SaveAudiencesAsync(ReportRequest request, CancellationToken cancellationToken)
     {
-        using var response = await http.GetAsync($"/api/websites/{id}/{path}", cancellationToken);
+        var segment = request.AsSegment ? $"&segment={await SaveAudienceAsync(reports.Segment(request), cancellationToken)}" : "";
+        return request.Cohort is { } cohort
+            ? $"{segment}&cohort={await SaveAudienceAsync(reports.Cohort(request.Name, cohort), cancellationToken)}"
+            : segment;
+    }
+
+    private async Task<string> SaveAudienceAsync(object audience, CancellationToken cancellationToken)
+    {
+        using var response = await http.PostAsJsonAsync($"/api/websites/{id}/segments", audience, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetString()!;
+    }
+
+    private Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken) => ReadAsync($"{id}/{path}", cancellationToken);
+
+    private async Task<JsonElement> ReadAsync(string path, CancellationToken cancellationToken)
+    {
+        using var response = await http.GetAsync($"/api/websites/{path}", cancellationToken);
         return response.IsSuccessStatusCode
             ? await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)
             : throw new HttpRequestException($"{(int)response.StatusCode} for {path}: {await response.Content.ReadAsStringAsync(cancellationToken)}");

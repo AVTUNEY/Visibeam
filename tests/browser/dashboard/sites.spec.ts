@@ -126,6 +126,20 @@ for (const theme of ['Light', 'Dark']) {
   });
 }
 
+test('leaving the overview while its charts are still loading breaks nothing', async ({ page }) => {
+  await page.route('**/world*.json', async route => {
+    await new Promise(done => setTimeout(done, 1500));
+    await route.continue();
+  });
+  await open(page);
+  await page.getByRole('link', { name: 'Settings' }).first().click();
+  await expect(page.getByLabel('Site name')).toBeVisible();
+  await page.waitForTimeout(2000);
+  await page.getByLabel('Domain').fill('garden.example/');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+});
+
 test('settings rename, reset and delete the site', async ({ page }) => {
   await open(page);
   await page.getByRole('link', { name: 'Settings' }).first().click();

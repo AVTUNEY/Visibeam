@@ -38,6 +38,12 @@ public sealed class FactSet
             AddRows($"{report}/{ListNames.Of(kind)}", rows);
         }
 
+        if (answer.Trend is { } trend)
+        {
+            _facts.Add($"{report}/trend.visitors", Text(trend.Visitors));
+            _facts.Add($"{report}/trend.halves", string.Join(' ', trend.HalfDays));
+        }
+
         if (answer.Activity is { } activity)
         {
             _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));

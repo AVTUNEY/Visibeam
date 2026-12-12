@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
+using Visibeam.Analytics.Sites;
 using Visibeam.Conformance.Comparing;
 using Visibeam.Conformance.Scenarios;
 using Visibeam.Domain.Reporting;
@@ -27,13 +28,30 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
             parameters.Add(new("compare", api.Comparisons[request.Compare]));
         }
 
-        foreach (var group in request.Filters.GroupBy(static filter => filter.Field))
+        foreach (var group in (request.AsSegment ? [] : request.Filters).GroupBy(static filter => filter.Field))
         {
             parameters.AddRange(group.Select((filter, index) => Filter(filter, index)));
         }
 
         return string.Join('&', parameters.Select(static pair => $"{pair.Key}={Uri.EscapeDataString(pair.Value)}"));
     }
+
+    public object Segment(ReportRequest request) => new { type = "segment", name = request.Name, parameters = new { filters = Saved(request.Filters) } };
+
+    public object Cohort(string name, CohortFilter cohort) => new
+    {
+        type = "cohort",
+        name,
+        parameters = new
+        {
+            filters = Saved(cohort.Filters.Fields),
+            dateRange = $"range:{Milliseconds(cohort.Range.From)}:{Milliseconds(cohort.Range.Until.AddMilliseconds(-1))}",
+            action = new { type = cohort.Action.Kind == CohortActionKind.Event ? "event" : "path", value = cohort.Action.Value },
+        },
+    };
+
+    public static SiteTrend Trend(JsonElement site) => new(
+        Number(site.GetProperty("total")), [.. site.GetProperty("values").EnumerateArray().Select(Number)]);
 
     public string Type(ListKind kind) => $"type={api.Lists[kind]}";
 
@@ -61,6 +79,16 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
 
     public static long Number(JsonElement value) =>
         value.ValueKind == JsonValueKind.String ? long.Parse(value.GetString()!, CultureInfo.InvariantCulture) : value.GetInt64();
+
+    private object[] Saved(IReadOnlyList<ReportFilter> filters) =>
+    [
+        .. filters.Select(filter => new
+        {
+            name = api.Filters[filter.Field],
+            @operator = api.Operators[filter.Operator],
+            value = string.Join(',', filter.Values.Select(names.For(filter.Field).ToReference)),
+        }),
+    ];
 
     private KeyValuePair<string, string> Filter(ReportFilter filter, int index)
     {

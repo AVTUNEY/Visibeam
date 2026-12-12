@@ -1,0 +1,36 @@
+description: >
+  A cohort is every visitor who opened a page or did an event in a period. It keeps all they did in the range of the report. Ada bought on the
+  tenth, Bob only opened the same page, Eve bought a day later.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: chrome-android }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /shop }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /shop, name: buy }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /shop }
+  - { at: 2026-03-11T09:00:00Z, visitor: eve, url: /shop, name: buy }
+  - { at: 2026-03-11T09:10:00Z, visitor: eve, url: /thanks }
+  - { at: 2026-03-12T12:00:00Z, visitor: ada, url: /news }
+  - { at: 2026-03-12T12:01:00Z, visitor: ada, url: /about }
+  - { at: 2026-03-12T13:00:00Z, visitor: bob, url: /news }
+  - { at: 2026-03-12T14:00:00Z, visitor: eve, url: /news }
+reports:
+  - { name: buyers, days: 2026-03-12..2026-03-12, show: [headline, pages], cohort: { event: buy, days: 2026-03-10..2026-03-11 } }
+  - { name: first-buyers, days: 2026-03-12..2026-03-12, show: [headline, pages], cohort: { event: buy, days: 2026-03-10..2026-03-10 } }
+  - { name: openers, days: 2026-03-12..2026-03-12, show: [headline, browsers], cohort: { page: /news, days: 2026-03-12..2026-03-12 } }
+  - { name: mobile-buyers, days: 2026-03-12..2026-03-12, show: [headline], cohort: { event: buy, days: 2026-03-10..2026-03-11, filters: [{ field: Device, values: [mobile] }] } }
+  - { name: filtered-buyers, days: 2026-03-12..2026-03-12, show: [headline], filters: [{ field: Path, values: [/about] }], cohort: { event: buy, days: 2026-03-10..2026-03-11 } }
+  - { name: nobody, days: 2026-03-12..2026-03-12, show: [headline], cohort: { event: refund, days: 2026-03-10..2026-03-12 } }
+expected:
+  buyers/headline.visitors: "2"
+  buyers/headline.views: "3"
+  buyers/pages[/news]: "2"
+  first-buyers/headline.visitors: "1"
+  first-buyers/headline.views: "2"
+  openers/headline.visitors: "3"
+  mobile-buyers/headline.visitors: "1"
+  mobile-buyers/headline.views: "1"
+  filtered-buyers/headline.visitors: "1"
+  filtered-buyers/headline.views: "1"
+  nobody/headline.visitors: "0"
