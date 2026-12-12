@@ -112,5 +112,103 @@ public sealed class DurabilityTests : IDisposable
         Assert.Single(Directory.GetFiles(Path.Combine(_directory, "rejected")));
     }
 
+    [Fact]
+    public async Task ReplayedPoison_StaysPendingWhileItCannotBeSetAside()
+    {
+        await using var pipeline = new Pipeline(_store, _directory);
+        var poison = await SpoolPoisonAsync(pipeline);
+        var rejected = Path.Combine(_directory, "rejected");
+        await File.WriteAllTextAsync(rejected, "", TestContext.Current.CancellationToken);
+
+        await pipeline.ReplayAsync();
+        Assert.Single(pipeline.Spool.PendingFiles());
+
+        File.Delete(rejected);
+        await pipeline.ReplayAsync();
+        Assert.Empty(pipeline.Spool.PendingFiles());
+        Assert.Contains($"{poison.Id:N}", Assert.Single(Directory.GetFiles(rejected)), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task UnreadableFile_IsSetAsideAndDoesNotHoldBackTheRest()
+    {
+        _store.IsDown = true;
+        await using var pipeline = new Pipeline(_store, _directory);
+        await pipeline.StartAsync();
+        await pipeline.Intake.EnqueueAsync(NewEvent());
+        await File.WriteAllTextAsync(Path.Combine(_directory, "pending", "0.jsonl"), "{\"id\":", TestContext.Current.CancellationToken);
+        _store.IsDown = false;
+
+        await pipeline.ReplayAsync();
+
+        Assert.Single(_store.Stored);
+        Assert.Empty(pipeline.Spool.PendingFiles());
+        Assert.Equal("0.jsonl", Path.GetFileName(Assert.Single(Directory.GetFiles(Path.Combine(_directory, "rejected")))));
+    }
+
+    [Fact]
+    public async Task OldFile_IsSetAsideInsteadOfCountedTwice()
+    {
+        _store.IsDown = true;
+        await using var pipeline = new Pipeline(_store, _directory);
+        await pipeline.StartAsync();
+        await pipeline.Intake.EnqueueAsync(NewEvent());
+        _store.IsDown = false;
+        pipeline.Clock.SetUtcNow(new DateTimeOffset(File.GetCreationTimeUtc(Assert.Single(pipeline.Spool.PendingFiles()))).AddDays(13.1));
+
+        await pipeline.ReplayAsync();
+
+        Assert.Empty(_store.Stored);
+        Assert.Empty(pipeline.Spool.PendingFiles());
+        Assert.Single(Directory.GetFiles(Path.Combine(_directory, "expired")));
+    }
+
+    [Fact]
+    public async Task Append_KeepsWorkingWhileFilesAreReplayed()
+    {
+        await using var pipeline = new Pipeline(_store, _directory);
+        var appended = Task.Run(async () =>
+        {
+            var results = new List<bool>();
+            for (var index = 0; index < 300; index++)
+            {
+                results.Add(await pipeline.Spool.TryAppendAsync([NewEvent()]));
+            }
+
+            return results;
+        }, TestContext.Current.CancellationToken);
+
+        while (!appended.IsCompleted)
+        {
+            await pipeline.ReplayAsync();
+        }
+
+        Assert.All(await appended, Assert.True);
+        await pipeline.ReplayAsync();
+        Assert.Equal(300, _store.Stored.Count);
+    }
+
+    [Fact]
+    public async Task FullSpool_AcceptsEventsAgainAfterAReplay()
+    {
+        await using var pipeline = new Pipeline(_store, _directory, maxSpoolBytes: 1);
+
+        Assert.True(await pipeline.Spool.TryAppendAsync([NewEvent()]));
+        Assert.False(await pipeline.Spool.TryAppendAsync([NewEvent()]));
+        await pipeline.ReplayAsync();
+        Assert.True(await pipeline.Spool.TryAppendAsync([NewEvent()]));
+    }
+
+    private async Task<CollectedEvent> SpoolPoisonAsync(Pipeline pipeline)
+    {
+        _store.IsDown = true;
+        var poison = NewEvent();
+        await pipeline.StartAsync();
+        await pipeline.Intake.EnqueueAsync(poison);
+        _store.IsDown = false;
+        _store.Poison = poison.Id;
+        return poison;
+    }
+
     private static CollectedEvent NewEvent() => TestEvents.Accepted(new() { Url = "/", Id = Guid.NewGuid() });
 }

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using Npgsql;
@@ -26,7 +27,8 @@ services.AddCascadingAuthenticationState();
 services.AddAuthentication(SignInCookie.Scheme)
     .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(SignInCookie.Scheme, null);
 services.AddAuthorization();
-services.AddSignInLimits();
+services.AddSingleton<SignInAttempts>();
+services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
@@ -49,6 +51,7 @@ if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
 
 var app = builder.Build();
 await app.PrepareDatabaseAsync();
+app.UseTrustedProxies();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error");
@@ -57,7 +60,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseSecurityHeaders();
 app.UseRequestLocalization();
-app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Visibeam.Ingestion.Events;
@@ -63,22 +64,38 @@ internal sealed partial class SpoolReplayService(
             return;
         }
 
-        var events = await EventSpool.ReadAsync(file, cancellationToken);
-        if (await TryStoreAsync(events, cancellationToken))
+        if (await TryReadAsync(file, cancellationToken) is { } events
+            && (await TryStoreAsync(events, cancellationToken) || await TryStoreEachAsync(events, cancellationToken)))
         {
-            EventSpool.Remove(file);
-            return;
+            spool.Remove(file);
         }
+    }
 
+    private async Task<IReadOnlyList<CollectedEvent>?> TryReadAsync(string file, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await EventSpool.ReadAsync(file, cancellationToken);
+        }
+        catch (JsonException exception)
+        {
+            spool.SetAsideRejected(file);
+            FileUnreadable(Path.GetFileName(file), exception);
+            return null;
+        }
+    }
+
+    private async Task<bool> TryStoreEachAsync(IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
+    {
         foreach (var collected in events)
         {
-            if (!await TryStoreAsync([collected], cancellationToken))
+            if (!await TryStoreAsync([collected], cancellationToken) && !await spool.TryKeepRejectedAsync(collected))
             {
-                await spool.TryKeepRejectedAsync(collected);
+                return false;
             }
         }
 
-        EventSpool.Remove(file);
+        return true;
     }
 
     private async Task<bool> TryStoreAsync(IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
@@ -95,7 +112,7 @@ internal sealed partial class SpoolReplayService(
         }
     }
 
-    [LoggerMessage(1201, LogLevel.Information, "The event store is back and the spool is empty.")]
+    [LoggerMessage(1201, LogLevel.Information, "The event store is back.")]
     private partial void StoreIsBack();
 
     [LoggerMessage(1202, LogLevel.Error, "The spool could not be replayed. It will be tried again.")]
@@ -106,4 +123,7 @@ internal sealed partial class SpoolReplayService(
 
     [LoggerMessage(1204, LogLevel.Error, "A spooled group of {Count} events could not be stored.")]
     private partial void EventsRefused(int count, Exception exception);
+
+    [LoggerMessage(1205, LogLevel.Critical, "Spool file {File} cannot be read and was set aside.")]
+    private partial void FileUnreadable(string file, Exception exception);
 }

@@ -2,26 +2,35 @@ namespace Visibeam.Domain.Reporting;
 
 public static class Comparison
 {
-    public static DateRange? For(ComparisonKind kind, DateRange range, DateTimeOffset now)
+    public static DateRange? For(ComparisonKind kind, DateRange range, DateTimeOffset now, TimeZoneInfo zone)
     {
-        if (kind == ComparisonKind.None || range.IsEmpty)
+        var until = now < range.Until ? now : range.Until;
+        if (kind == ComparisonKind.None || until <= range.From)
         {
             return null;
         }
 
-        var compared = now < range.Until ? WholeHours(now - range.From) : range.Length;
-        if (compared <= TimeSpan.Zero)
+        if (kind == ComparisonKind.YearBefore)
         {
-            return null;
+            return Move(range.From, until, zone, static local => local.AddYears(-1));
         }
 
-        var previous = range.From - range.Length;
-        return kind == ComparisonKind.YearBefore
-            ? new(range.From.AddYears(-1), YearBeforeEnd(range.From + compared))
-            : new(previous, previous + compared);
+        return WholeDays(range, zone) is { } days
+            ? Move(range.From, until, zone, local => local.AddDays(-days))
+            : new(range.From - range.Length, until - range.Length);
     }
 
-    private static DateTimeOffset YearBeforeEnd(DateTimeOffset end) => end.AddTicks(-1).AddYears(-1).AddTicks(1);
+    private static DateRange Move(DateTimeOffset from, DateTimeOffset until, TimeZoneInfo zone, Func<DateTime, DateTime> change) =>
+        new(LocalTime.Shift(from, zone, change), LocalTime.Shift(until.AddTicks(-1), zone, change).AddTicks(1));
 
-    private static TimeSpan WholeHours(TimeSpan elapsed) => TimeSpan.FromHours(Math.Floor(elapsed.TotalHours));
+    private static int? WholeDays(DateRange range, TimeZoneInfo zone)
+    {
+        var first = LocalDay(range.From, zone);
+        var last = LocalDay(range.Until, zone);
+        return LocalTime.StartOfDay(first, zone) == range.From && LocalTime.StartOfDay(last, zone) == range.Until
+            ? last.DayNumber - first.DayNumber
+            : null;
+    }
+
+    private static DateOnly LocalDay(DateTimeOffset moment, TimeZoneInfo zone) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(moment, zone).DateTime);
 }

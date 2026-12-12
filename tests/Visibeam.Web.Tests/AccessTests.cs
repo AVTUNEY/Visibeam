@@ -1,6 +1,4 @@
 using System.Net;
-using Microsoft.AspNetCore.Identity;
-using Visibeam.Storage.Accounts;
 using Visibeam.Testing;
 
 namespace Visibeam.Web.Tests;
@@ -8,8 +6,6 @@ namespace Visibeam.Web.Tests;
 [Trait("Category", "Docker")]
 public sealed class AccessTests(TestDatabase database)
 {
-    private const string Password = "a password for tests";
-
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Fact]
@@ -19,7 +15,7 @@ public sealed class AccessTests(TestDatabase database)
         var mine = await database.CreateTenantAsync("Mine");
         var theirs = await TestSite.CreateAsync(database);
         await theirs.StoreAsync(theirs.Events.View(0, path: "/their-secret"));
-        var client = host.CreateVisitor(await SignInAsync(mine));
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, mine));
 
         Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, Paths.Overview(mine.Access.Slug, mine.SiteId)));
         foreach (var path in new[]
@@ -34,6 +30,21 @@ public sealed class AccessTests(TestDatabase database)
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
             Assert.DoesNotContain("their-secret", await response.Content.ReadAsStringAsync(Token), StringComparison.Ordinal);
         }
+    }
+
+    [Fact]
+    public async Task NewSite_CannotBePostedIntoAnotherWorkspace()
+    {
+        await using var host = new WebHost(database);
+        var mine = await database.CreateTenantAsync();
+        var theirs = await database.CreateTenantAsync();
+        var session = await TestPeople.SignInAsync(database, mine);
+        var (cookie, token) = await TestForms.OpenAsync(host.CreateVisitor(session), Paths.NewSite(mine.Access.Slug));
+
+        Assert.Equal(HttpStatusCode.BadRequest, await PostSiteAsync(host, theirs, $"session={session}; {cookie}", token));
+        Assert.Equal(1L, await SiteCountAsync(theirs));
+        Assert.Equal(HttpStatusCode.Found, await PostSiteAsync(host, mine, $"session={session}; {cookie}", token));
+        Assert.Equal(2L, await SiteCountAsync(mine));
     }
 
     [Fact]
@@ -75,17 +86,27 @@ public sealed class AccessTests(TestDatabase database)
         Assert.Equal("nosniff", string.Join(' ', response.Headers.GetValues("X-Content-Type-Options")));
     }
 
+    private static async Task<HttpStatusCode> PostSiteAsync(WebHost host, TestTenant tenant, string cookies, string token)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, Paths.NewSite(tenant.Access.Slug));
+        request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["_handler"] = "new-site",
+            [TestForms.TokenField] = token,
+            ["Form.Name"] = "Another",
+            ["Form.Domain"] = "another.example",
+        });
+        request.Headers.Add("Cookie", cookies);
+        using var response = await host.CreateVisitor().SendAsync(request, Token);
+        return response.StatusCode;
+    }
+
+    private Task<long> SiteCountAsync(TestTenant tenant) =>
+        database.ScalarAsync<long>($"select count(*) from sites where workspace_id = '{tenant.Access.WorkspaceId}'");
+
     private static async Task<HttpStatusCode> StatusAsync(HttpClient client, string path)
     {
         using var response = await client.GetAsync(path, Token);
         return response.StatusCode;
-    }
-
-    private async Task<string> SignInAsync(TestTenant tenant)
-    {
-        var hash = new PasswordHasher<object>().HashPassword(tenant, Password);
-        await database.ExecuteAsync($"update people set password_hash = '{hash}' where id = '{tenant.PersonId}'");
-        var email = await database.ScalarAsync<string>($"select email from people where id = '{tenant.PersonId}'");
-        return (await new SignInService(database.Web, TimeProvider.System).SignInAsync(email, Password, Token))!;
     }
 }

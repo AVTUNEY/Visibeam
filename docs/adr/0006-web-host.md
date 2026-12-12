@@ -10,8 +10,10 @@ Status: accepted (M0).
 4. **Circuits.** A dropped circuit resumes when possible; when it cannot, the page reloads itself at the same URL. A quiet bar tells
    the person, and numbers stay visible.
 5. **Sign-in.** An opaque random token in a `Secure`, `HttpOnly`, `SameSite=Lax` cookie; the database stores its hash. Sessions can be
-   listed and ended, and a password change ends the others. This cookie is for people who use the dashboard, never for visitors.
+   listed and ended, and a password change ends the others. Open pages check every 15 seconds that their session still exists, and every
+   30 seconds that the person may still see the site. The cookie is `Secure` when the request was HTTPS, also behind a trusted proxy
+   (`Proxy:Trusted`). This cookie is for people who use the dashboard, never for visitors.
 6. **Passwords** are hashed with PBKDF2 from `Microsoft.Extensions.Identity.Core` at its current strength, with rehash on sign-in.
-   Sign-in is rate limited per address and per account, and takes equally long for unknown accounts.
+   Sign-in is limited to 10 attempts in 5 minutes per address and 30 in 15 minutes per account, and takes equally long for unknown accounts.
 7. **First run.** There is no default account. While no person exists, the set-up page creates the owner and workspace. It needs a
    one-time code that is written to the server log, so a stranger who finds a new installation first cannot claim it.
