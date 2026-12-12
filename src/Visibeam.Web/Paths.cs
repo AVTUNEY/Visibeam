@@ -18,6 +18,8 @@ public static class Paths
 
     public static string Install(string slug, Guid siteId) => $"/w/{slug}/{siteId}/install";
 
+    public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
+
     public static string Local(string? target) =>
         target is ['/', ..] && target is not ['/', '/' or '\\', ..] && !target.Any(char.IsControl) ? target : Home;
 }
