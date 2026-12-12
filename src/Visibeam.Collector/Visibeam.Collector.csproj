@@ -20,5 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Visibeam.Collector.Tests" />
+    <InternalsVisibleTo Include="Visibeam.Conformance" />
+    <InternalsVisibleTo Include="Visibeam.Testing" />
   </ItemGroup>
 </Project>

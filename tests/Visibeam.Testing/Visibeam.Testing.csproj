@@ -7,13 +7,19 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Testcontainers.PostgreSql" />
     <PackageReference Include="Npgsql" />
     <PackageReference Include="xunit.v3.extensibility.core" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Collector/Visibeam.Collector.csproj" />
     <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
     <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
     <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Visibeam.Collector.Tests" />
+    <InternalsVisibleTo Include="Visibeam.Conformance" />
   </ItemGroup>
 </Project>
