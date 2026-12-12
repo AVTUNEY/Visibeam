@@ -35,6 +35,9 @@ files; run it after every change and after merging. Each feature has its own fil
 **Realtime.** `RealtimePage` refreshes every ten seconds through `RefreshInterval` and `IsOutOfDate`. `VbVisibility` tells it when the tab is hidden, and
 it loads at once when the tab returns. The lists have a fixed height, so nothing below them moves.
 
+**Before the circuit is ready** a link loads the next page in full (`data-enhance-nav="false"` on the body). Enhanced navigation would change the page
+under the starting circuit, which then shows the first page again at the new address.
+
 **State handed to the circuit.** The prerendered data travels back in the first message of the circuit. `LimitedStateSerializer` leaves out data that
 is too large for it; the page then loads it again.
 

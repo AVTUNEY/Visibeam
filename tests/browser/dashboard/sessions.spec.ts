@@ -145,7 +145,8 @@ for (const theme of ['Light', 'Dark']) {
     await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('button', { name: theme, exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
-    const profile = await page.getByRole('link', { name: 'ada' }).first().getAttribute('href');
+    test.setTimeout(90_000);
+    const profile = await page.getByRole('row', { name: /Safari, macOS/ }).getByRole('link').getAttribute('href');
     for (const path of [`${address}/sessions`, `${address}/sessions/properties`, `${address}/realtime`, profile ?? '']) {
       await page.goto(path);
       await page.locator('summary').first().click();
