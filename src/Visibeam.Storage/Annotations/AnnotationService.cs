@@ -30,15 +30,9 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
     public async Task<AnnotationProblem> SaveAsync(
         WorkspaceAccess access, Guid siteId, Guid? noteId, Guid? personId, AnnotationDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken)
     {
-        if (!access.CanManageSites)
+        if (Validate(access, draft) is var problem and not AnnotationProblem.None)
         {
-            return AnnotationProblem.NotAllowed;
-        }
-
-        var text = draft.Note.Trim();
-        if (text.Length is 0 or > LongestNote)
-        {
-            return AnnotationProblem.NoteRequired;
+            return problem;
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
@@ -56,7 +50,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
                 WorkspaceId = access.WorkspaceId,
                 SiteId = siteId,
                 PersonId = personId,
-                Note = text,
+                Note = draft.Note,
                 CreatedAt = now,
             }).Entity;
         if (note is null)
@@ -64,7 +58,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
             return AnnotationProblem.NotFound;
         }
 
-        note.Note = text;
+        note.Note = draft.Note.Trim();
         note.IsAllDay = draft.Time is null;
         note.OccurredAt = draft.Time is { } time ? LocalTime.ToMoment(draft.Day.ToDateTime(time), zone) : AnnotationMoment.OfDay(draft.Day);
         note.UpdatedAt = now;
@@ -84,4 +78,9 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
         await session.CommitAsync(cancellationToken);
         return deleted == 0 ? AnnotationProblem.NotFound : AnnotationProblem.None;
     }
+
+    private static AnnotationProblem Validate(WorkspaceAccess access, AnnotationDraft draft) =>
+        !access.CanManageSites ? AnnotationProblem.NotAllowed
+        : draft.Note.Trim().Length is 0 or > LongestNote ? AnnotationProblem.NoteRequired
+        : AnnotationProblem.None;
 }
