@@ -21,7 +21,7 @@
             <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" HasComparison="HasComparison" />
         }
     </div>
-    @if (SiteSection.All.Count > 1)
+    @if (SiteSection.All.Count > 1 || !SiteSection.All.Contains(Section))
     {
         <nav class="sections" aria-label="@Text["Reports"]">
             @foreach (var section in SiteSection.All)
