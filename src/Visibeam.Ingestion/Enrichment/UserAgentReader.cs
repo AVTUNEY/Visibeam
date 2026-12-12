@@ -69,6 +69,7 @@ internal static class UserAgentReader
         new(Console, "PlayStation"),
         new(Console, "Xbox"),
         new(Console, "Nintendo"),
+        new(Mobile, "Opera Mini"),
         new(Tablet, "iPad"),
         new(Tablet, "Tablet"),
         new(Tablet, "Silk/", Without: "Mobile"),
