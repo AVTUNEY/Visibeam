@@ -55,6 +55,21 @@ public sealed class FigureTests : BunitContext
         Assert.Equal("true", readout.Find("a").GetAttribute("aria-current"));
     }
 
+    [Theory]
+    [InlineData("+12%", 1)]
+    [InlineData("−1.4%", 1)]
+    [InlineData("0%", 0)]
+    public void Readout_PointsOnlyWhereSomethingChanged(string change, int arrows)
+    {
+        var readout = Render<VbReadout>(parameters => parameters
+            .Add(item => item.Label, "Visits")
+            .Add(item => item.Value, "4")
+            .Add(item => item.Change, change)
+            .Add(item => item.Href, "/x"));
+
+        Assert.Equal(arrows, readout.FindAll(".change svg").Count);
+    }
+
     [Fact]
     public void Field_ConnectsHintAndError()
     {

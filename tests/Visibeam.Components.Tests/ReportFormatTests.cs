@@ -26,10 +26,12 @@ public sealed class ReportFormatTests
 
     [Theory]
     [InlineData(null, "")]
-    [InlineData(0.0, "+0.0%")]
+    [InlineData(0.0, "0%")]
+    [InlineData(-0.0004, "0%")]
+    [InlineData(0.0005, "+0.1%")]
     [InlineData(-0.28, "−28%")]
     [InlineData(0.012, "+1.2%")]
-    public void Change_AlwaysHasASign(double? change, string expected) => Assert.Equal(expected, Format().Change(change));
+    public void Change_HasASignUnlessNothingChanged(double? change, string expected) => Assert.Equal(expected, Format().Change(change));
 
     [Fact]
     public void Dates_FollowTheViewersZoneAndLanguage()

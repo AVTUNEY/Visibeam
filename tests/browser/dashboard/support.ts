@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
 export const collector = process.env.COLLECTOR_URL ?? 'http://localhost:5181';
@@ -19,6 +19,13 @@ export const test = base.extend<{ problems: string[] }>({
 export const isLive = async (page: Page) => {
   await page.locator('main[data-live], main:not(.page)').waitFor();
   await page.waitForFunction(() => document.title.length > 0);
+};
+
+export const switchTheme = async (page: Page, theme: string) => {
+  await isLive(page);
+  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('button', { name: theme, exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
 };
 
 export const violations = async (page: Page) => {

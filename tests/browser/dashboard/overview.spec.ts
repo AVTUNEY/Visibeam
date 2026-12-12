@@ -1,4 +1,4 @@
-import { expect, isLive, owner, test, violations } from './support';
+import { expect, isLive, owner, switchTheme, test, violations } from './support';
 
 test.use({ storageState: owner.state });
 
@@ -64,9 +64,7 @@ test('filters are added in the dialog and saved as a segment', async ({ page }) 
 
 for (const theme of ['Light', 'Dark']) {
   test(`meets WCAG 2.2 AA in the ${theme.toLowerCase()} theme`, async ({ page }) => {
-    await page.getByRole('button', { name: 'Account' }).click();
-    await page.getByRole('button', { name: theme, exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
+    await switchTheme(page, theme);
     await expect(page.locator('.plot svg')).toBeVisible();
     expect(await violations(page)).toEqual([]);
   });
@@ -75,7 +73,7 @@ for (const theme of ['Light', 'Dark']) {
 test('fits every width', async ({ page }) => {
   for (const width of [390, 720, 1080, 1440, 2560]) {
     await page.setViewportSize({ width, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
 

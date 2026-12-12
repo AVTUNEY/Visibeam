@@ -6,6 +6,7 @@ namespace Visibeam.Components.Formatting;
 public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, DurationUnits units)
 {
     private const string NoValue = "–";
+    private const double SmallestChange = 0.0005;
     private const int CompactFrom = 100_000;
     private const string Fraction = "#,##0.##";
     private const string LongFraction = "#,##0.####";
@@ -54,11 +55,12 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     {
         null => "",
         { } value when double.IsInfinity(value) => "",
+        { } value when Math.Abs(value) < SmallestChange => Percent(0),
         { } value => $"{(value < 0 ? "−" : "+")}{Percent(Math.Abs(value), Math.Abs(value) < 0.1 ? 1 : 0)}",
     };
 
     public string Points(double? difference) => difference is { } value
-        ? $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
+        ? Math.Abs(value) < SmallestChange ? $"0 {units.Points}" : $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
         : "";
 
     public string Bucket(DateTimeOffset at, BucketUnit unit)

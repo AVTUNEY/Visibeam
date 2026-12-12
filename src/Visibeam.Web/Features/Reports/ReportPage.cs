@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.Extensions.Localization;
-using Microsoft.JSInterop;
 using Npgsql;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Resources;
@@ -23,9 +22,6 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     [Inject]
     public required NavigationManager Navigation { get; set; }
-
-    [Inject]
-    public required IJSRuntime Browser { get; set; }
 
     [Inject]
     public required IHttpContextAccessor Http { get; set; }
@@ -137,15 +133,6 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         }
     }
 
-    private async Task CatchUpWithBrowserAsync()
-    {
-        var shown = await Browser.GetValueAsync<string>("location.href", Closing);
-        if (shown != Navigation.Uri)
-        {
-            Navigation.NavigateTo(shown, replace: true);
-        }
-    }
-
     private async Task<bool> IsStillOpenAsync()
     {
         try
@@ -164,7 +151,6 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
     {
         try
         {
-            await CatchUpWithBrowserAsync();
             while (!_closing.IsCancellationRequested)
             {
                 await Task.Delay(State is { IsWaiting: true } ? _waitingInterval : RefreshInterval, _closing.Token);
@@ -180,7 +166,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
                 }
             }
         }
-        catch (Exception exception) when (exception is OperationCanceledException or JSDisconnectedException)
+        catch (OperationCanceledException)
         {
             IsLoading = false;
         }

@@ -1,4 +1,4 @@
-import { collector, expect, owner, test, violations } from './support';
+import { collector, expect, owner, switchTheme, test, violations } from './support';
 
 const hostile = '<img src=x onerror=alert(1)>';
 const agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
@@ -116,9 +116,7 @@ test('filters of the site apply', async ({ page }) => {
 
 for (const theme of ['Light', 'Dark']) {
   test(`meets WCAG 2.2 AA in the ${theme.toLowerCase()} theme`, async ({ page }) => {
-    await page.getByRole('button', { name: 'Account' }).click();
-    await page.getByRole('button', { name: theme, exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
+    await switchTheme(page, theme);
     expect(await violations(page)).toEqual([]);
     for (const property of ['number.price', 'text.colour', 'date.due']) {
       await page.goto(`${report}?event=buy&property=${property}`);
@@ -133,7 +131,7 @@ test('fits every width', async ({ page }) => {
     await page.goto(address);
     for (const width of [390, 720, 1080, 1440, 2560]) {
       await page.setViewportSize({ width, height: 900 });
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
   }
 });
