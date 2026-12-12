@@ -10,9 +10,11 @@
 | `Tenancy` | `WorkspaceAccess`, `TenantSessions`, `TenantSession`: the only way to tenant data (ADR-0004) |
 | `Accounts` | First-run set-up, sign-in, workspaces of a person |
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue in one transaction (ADR-0002, 0003) |
+| `Sites`, `Audiences`, `Annotations` | Services for sites, segments and cohorts, and chart notes. They check the role, not only the page |
+| `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
 **Invariants.** An applied script is never edited; add a new one. A new tenant table gets a policy and grants in the same script, or
 `IsolationTests` fails. Sessions are locked in id order before visits are assigned.
 
-**Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts.
+**Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts, 2201 to 2299 erasing.

@@ -54,8 +54,6 @@ class View<T> {
   }
 }
 
-const nothing = { update: () => undefined, dispose: () => undefined };
-
 const navigate = (link: string | null | undefined) => {
   if (link) {
     (window as unknown as { Blazor?: { navigateTo: (url: string) => void } }).Blazor?.navigateTo(link);
@@ -73,7 +71,11 @@ class SeriesView extends View<SeriesModel> {
   }
 }
 
-export const createSeries = (element: HTMLElement, model: SeriesModel) => (element?.isConnected ? new SeriesView(element, model) : nothing);
+const gone = { update: () => undefined, dispose: () => undefined };
+
+const isShown = (element: HTMLElement | null): element is HTMLElement => element?.isConnected === true;
+
+export const createSeries = (element: HTMLElement | null, model: SeriesModel) => (isShown(element) ? new SeriesView(element, model) : gone);
 
 let world: Promise<void> | undefined;
 
@@ -82,7 +84,7 @@ const loadWorld = async () => {
   registerMap('world', await response.json());
 };
 
-export const createWorld = async (element: HTMLElement, model: WorldModel) => {
+export const createWorld = async (element: HTMLElement | null, model: WorldModel) => {
   await (world ??= loadWorld());
-  return element?.isConnected ? new View(element, model, worldOption) : nothing;
+  return isShown(element) ? new View(element, model, worldOption) : gone;
 };

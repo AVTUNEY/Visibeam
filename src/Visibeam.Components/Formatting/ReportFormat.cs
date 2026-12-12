@@ -6,6 +6,7 @@ namespace Visibeam.Components.Formatting;
 public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, DurationUnits units)
 {
     private const string NoValue = "–";
+    private const double SmallestChange = 0.0005;
     private const int CompactFrom = 100_000;
     private const string Fraction = "#,##0.##";
     private const string LongFraction = "#,##0.####";
@@ -54,13 +55,14 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     {
         null => "",
         { } value when double.IsInfinity(value) => "",
+        { } value when Math.Abs(value) < SmallestChange => Percent(0),
         { } value => $"{(value < 0 ? "−" : "+")}{Percent(Math.Abs(value), Math.Abs(value) < 0.1 ? 1 : 0)}",
     };
 
     public string Difference(long value) => value == 0 ? Number(0) : $"{(value < 0 ? "−" : "+")}{Number(Math.Abs(value))}";
 
     public string Points(double? difference) => difference is { } value
-        ? $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
+        ? Math.Abs(value) < SmallestChange ? $"0 {units.Points}" : $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
         : "";
 
     public string Bucket(DateTimeOffset at, BucketUnit unit)
@@ -97,10 +99,12 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
 
     public string Exact(decimal value) => value.ToString("#,0.####", culture);
 
-    public string Span(DateRange range)
+    public string Span(DateRange range) => Span(Local(range.From), Local(range.Until.AddTicks(-1)));
+
+    public string Days(DateOnly first, DateOnly last) => Span(first.ToDateTime(TimeOnly.MinValue), last.ToDateTime(TimeOnly.MinValue));
+
+    private string Span(DateTime first, DateTime last)
     {
-        var first = Local(range.From);
-        var last = Local(range.Until.AddTicks(-1));
         if (first.Date == last.Date)
         {
             return $"{first.ToString(DayPattern, culture)} {first.Year}";

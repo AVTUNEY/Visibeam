@@ -53,7 +53,10 @@ else
                 <span class="change">
                     @if (Change.Length > 0)
                     {
-                        <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
+                        @if (Change[0] is '+' or '−')
+            {
+                <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
+            }
                         <span>@Change</span>
                     }
                     <span class="@(Change.Length == 0 || ShowsBefore ? "before" : "hidden-text")">@ChangeDescription</span>

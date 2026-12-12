@@ -31,7 +31,7 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<SignInSession>().ToTable("sign_in_sessions");
         modelBuilder.Entity<Workspace>().ToTable("workspaces");
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
-        modelBuilder.Entity<Site>().ToTable("sites");
+        modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(

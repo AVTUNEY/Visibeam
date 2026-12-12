@@ -47,6 +47,8 @@
                 <VbField Id="g2" Name="g2" Label="Filled" Value="A value" />
                 <VbField Id="g3" Name="g3" Label="Wrong" Value="Nope" Error="Says what to change." />
                 <VbField Id="g4" Name="g4" Label="Disabled" Value="Fixed" disabled />
+                <VbField Id="g5" Name="g5" Label="Several lines" Lines="3" Value="A longer text" />
+                <VbCheck Id="g6" Label="Checked" Value="true" />
             </div>
         </GallerySection>
         <GallerySection Title="Readouts">
@@ -79,6 +81,9 @@
         </GallerySection>
         <GallerySection Title="Series chart">
             <VbSeriesChart Model="_series" Description="Example" TableLabel="Show as a table" MomentHeader="Time" />
+        </GallerySection>
+        <GallerySection Title="Sparkline">
+            <div class="fields"><VbSparkline Values="[4, 9, 3, 12, 6, 8, 15, 7]" /><VbSparkline Values="[0, 0, 0, 0]" /></div>
         </GallerySection>
         <GallerySection Title="World map">
             <div class="map"><VbWorldMap Places="_places" Description="Example" /></div>
@@ -128,7 +133,7 @@
         "Period before",
         [.. Enumerable.Range(0, 14).Select(static day => new SeriesChartPoint($"{day + 1}", $"Day {day + 1}", 60 + (day * 7 % 40), $"{60 + (day * 7 % 40)}", 50 + (day * 11 % 35), $"{50 + (day * 11 % 35)}", $"Day {day + 1} before"))],
         [new(0, "0"), new(50, "50"), new(100, "100")],
-        13);
+        13) { Markers = [new(4, "Day 5", "Newsletter sent")] };
 
     protected override void OnInitialized()
     {

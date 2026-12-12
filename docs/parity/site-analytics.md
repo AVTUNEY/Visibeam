@@ -31,5 +31,5 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 | S25 | Session properties: the same charts, statistics and pivot as event properties | `sessions/getSessionData*.ts` | M2 | planned |
 | S26 | Compare page: chart and tables for two periods with change per row | `websites/[websiteId]/compare` | M2 | done |
 | S27 | Breakdown: headline numbers by any combination of dimensions | `breakdown/getBreakdown.ts` | M2 | done |
-| S28 | Site list with sparklines and visitor totals; search; favicon | `getWebsiteListCharts.ts`, `api/websites/charts` | M1 (list), M2 (sparklines) | planned |
+| S28 | Site list with sparklines and visitor totals; search; favicon | `getWebsiteListCharts.ts`, `api/websites/charts` | M1 (list), M2 (sparklines) | done |
 | S29 | First and last recorded event of a site | `getWebsiteDateRange.ts` | M1 | planned |

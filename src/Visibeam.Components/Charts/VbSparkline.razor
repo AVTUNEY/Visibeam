@@ -1,0 +1,26 @@
+<svg class="spark" viewBox="0 0 @Width @Height" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ground" d="M0 @Floor H@(Width)" />
+    <path class="line" d="@Line" />
+</svg>
+
+@code {
+    private const int Width = 120;
+    private const int Height = 28;
+    private const int Edge = 2;
+    private const int Floor = Height - Edge;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<long> Values { get; set; }
+
+    private string Line
+    {
+        get
+        {
+            var highest = Math.Max(1, Values.DefaultIfEmpty().Max());
+            var step = (double)Width / Math.Max(1, Values.Count - 1);
+            var points = Values.Select((value, index) => string.Create(
+                CultureInfo.InvariantCulture, $"{index * step:0.##} {Floor - ((double)value / highest * (Floor - Edge)):0.##}"));
+            return Values.Count == 0 ? "" : $"M{string.Join(" L", points)}";
+        }
+    }
+}

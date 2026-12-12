@@ -1,0 +1,13 @@
+.wide { grid-column: 1 / -1; min-width: 0; gap: var(--s5); }
+
+form.stack { max-width: 460px; }
+
+h3 { padding-bottom: var(--s2); }
+
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.editor { display: grid; gap: var(--s4); padding: var(--s5); }
+
+.error { display: flex; align-items: center; gap: var(--s1); color: var(--alarm); font-size: var(--size-2); }

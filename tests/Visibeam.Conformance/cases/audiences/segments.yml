@@ -1,0 +1,17 @@
+description: A segment is a saved set of filters and gives the same numbers as the filters themselves.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: /a }
+reports:
+  - { name: plain, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: Browser, values: [Chrome] }, { field: Path, operator: Contains, values: [/a] }] }
+  - { name: saved, days: 2026-03-10..2026-03-10, show: [headline, pages], segment: true, filters: [{ field: Browser, values: [Chrome] }, { field: Path, operator: Contains, values: [/a] }] }
+expected:
+  plain/headline.visitors: "1"
+  plain/headline.views: "1"
+  saved/headline.visitors: "1"
+  saved/headline.views: "1"
+  saved/pages[/a]: "1"

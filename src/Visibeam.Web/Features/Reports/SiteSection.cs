@@ -4,6 +4,10 @@ public sealed record SiteSection(string TextKey, string Segment)
 {
     public static SiteSection Overview { get; } = new("Overview", "");
 
+    public static SiteSection Audiences { get; } = new("Audiences", "audiences");
+
+    public static SiteSection Settings { get; } = new("Settings", "settings");
+
     public static SiteSection Events { get; } = new("Events", "events");
 
     public static SiteSection Breakdown { get; } = new("Breakdown", "breakdown");

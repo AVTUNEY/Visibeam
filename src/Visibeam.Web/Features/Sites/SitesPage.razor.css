@@ -1,9 +1,5 @@
 .head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s6) 0 var(--s4); }
 
-.sites { border-top: 1px solid var(--rule); }
+.search { max-width: 460px; padding-bottom: var(--s5); }
 
-.sites a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding: var(--s4) 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-
-.sites a:hover { border-bottom-color: var(--beam); }
-
-.name { font-size: var(--size-4); font-weight: 500; overflow-wrap: anywhere; }
+.failed { display: flex; align-items: center; gap: var(--s2); padding-bottom: var(--s4); color: var(--alarm); font-size: var(--size-2); }

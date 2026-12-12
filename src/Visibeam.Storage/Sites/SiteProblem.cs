@@ -6,4 +6,6 @@ public enum SiteProblem
     NotAllowed,
     NameRequired,
     InvalidDomain,
+    NotFound,
+    NameDoesNotMatch,
 }

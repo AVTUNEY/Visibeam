@@ -45,7 +45,7 @@ once; both test classes read the same run.
 | `visitors` | Name to `ip`, `agent` (a name from `fixtures/agents.yml`), `screen`, `language` |
 | `events` | In sending order. `at` is a time, `now-3m` or `hour-2h`; `after` counts from the event before. `name` makes a custom event, `identify: true` an identify call, `identity` is sent with any event, `sends` repeats the delivery, `ip`, `host`, `screen`, `language` override |
 | `traffic` | Instead of events: seeded random visits, each inside one clock hour, so visit rules do not matter |
-| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `lists`, `events` or names of single lists. `events` also takes `event` (a name) and `properties` such as `number.price`. `full.<list>` gives all headline numbers per value, and `breakdown: [Path, Browser]` those of combinations |
+| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `trend`, `lists`, `events` or names of single lists; `events` also takes `event` (a name) and `properties` such as `number.price`; `full.<list>` gives all headline numbers per value, and `breakdown: [Path, Browser]` those of combinations; `segment: true` saves the filters as a segment first; `cohort` has `days`, `page` or `event`, and `filters` |
 | `carryToken` | See below |
 | `expected` | Facts worked out by hand from the events and `docs/metrics.md`. Required in every case |
 | `deviations` | Id of the row in `docs/DEVIATIONS.md` and the facts that differ |
@@ -73,4 +73,4 @@ rule, 30 minutes from the visit's start by its own clock, applies only to live e
 - The reference runs with a fixed secret and without telemetry and update checks. Its source folder is only read.
 
 **Not covered.** Events sent at the same second in one visit (the reference picks its entry page at random), the search box and paging of lists,
-comparison series, segments and cohorts (M2).
+comparison series.

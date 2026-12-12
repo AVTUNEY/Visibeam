@@ -10,6 +10,10 @@
                 {
                     <span class="now" data-active="@(activity.ActiveVisitors > 0 ? "true" : null)">@Text["ActiveNow", Context.Format.Number(activity.ActiveVisitors)]</span>
                 }
+                @if (Context.Access.CanManageSites)
+                {
+                    <a href="@SiteSection.Settings.Path(Context)" aria-current="@(Section == SiteSection.Settings ? "page" : null)">@Text["Settings"]</a>
+                }
             </p>
         </div>
         <div class="controls">
@@ -23,7 +27,7 @@
             }
         </div>
     </div>
-    @if (SiteSection.All.Count > 1)
+    @if (SiteSection.All.Count > 1 || !SiteSection.All.Contains(Section))
     {
         <nav class="sections" aria-label="@Text["Reports"]">
             @foreach (var section in SiteSection.All)
@@ -101,6 +105,8 @@
     [
         .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
         .. Enum.GetValues<ListKind>().Select(kind => new MenuItem(Text[kind.ToString()], Address.On(Paths.List(Context.Access.Slug, Context.Site.Id, kind)).Url, Detail: Text["List"])),
+        new MenuItem(Text["Audiences"], Address.On(SiteSection.Audiences.Path(Context)).Url, Detail: Context.Site.Name),
+        .. Context.Access.CanManageSites ? [new MenuItem(Text["Settings"], SiteSection.Settings.Path(Context), Detail: Context.Site.Name)] : Array.Empty<MenuItem>(),
         .. Enum.GetValues<RangePreset>().Select(preset =>
             new MenuItem(Text[$"Range{preset}"], (Address with { Range = RangeSelection.Of(preset) }).Url, Detail: Text["Period"])),
     ];

@@ -20,6 +20,7 @@ internal sealed class WebHost(TestDatabase database) : WebApplicationFactory<Res
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.UseSetting("Icons:Enabled", "false");
         builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.OwnerConnection)}", database.Options.OwnerConnection);
         builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.WebConnection)}", database.Options.WebConnection);
         builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.CollectorConnection)}", database.Options.CollectorConnection);

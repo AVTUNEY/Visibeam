@@ -2,7 +2,9 @@
 @attribute [Authorize]
 @inject CurrentWorkspace Workspaces
 @inject SiteService SiteService
+@inject SiteTrends Trends
 @inject NavigationManager Navigation
+@inject IHttpContextAccessor Http
 @inject IStringLocalizer<Text> Text
 
 <PageTitle>@Text["Sites"]</PageTitle>
@@ -28,32 +30,68 @@
         }
         else
         {
-            <ul class="sites">
-                @foreach (var site in _sites)
-                {
-                    <li><a href="@Paths.Overview(access.Slug, site.Id)"><span class="name">@site.Name</span><span class="quiet small">@site.Domain</span></a></li>
-                }
-            </ul>
+            @if (_sites.Count > SearchFrom)
+            {
+                <div class="search">
+                    <VbField Id="find-site" Name="q" Type="search" Label="@Text["FindSite"]" Value="@Search" @oninput="Find" autocomplete="off" spellcheck="false" />
+                </div>
+            }
+            @if (State is { Trends: null })
+            {
+                <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["TrendsFailed"]</p>
+            }
+            @if (Found is { Length: > 0 } found)
+            {
+                <SiteList Slug="@Slug" Sites="found" Trends="State?.Trends" />
+            }
+            else
+            {
+                <p role="status" class="quiet">@Text["NoSiteFound", Search!]</p>
+            }
         }
     </Frame>
 }
 
 @code {
+    private const int SearchFrom = 10;
+
     private WorkspaceAccess? _access;
     private IReadOnlyList<Storage.Configuration.Site> _sites = [];
 
     [Parameter]
     public required string Slug { get; set; }
 
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Search { get; set; }
+
+    [PersistentState]
+    public SiteTrendState? State { get; set; }
+
+    private Storage.Configuration.Site[] Found => string.IsNullOrWhiteSpace(Search) || _sites.Count <= SearchFrom
+        ? [.. _sites]
+        : [.. _sites.Where(site => $"{site.Name} {site.Domain}".Contains(Search.Trim(), StringComparison.CurrentCultureIgnoreCase))];
+
     protected override async Task OnParametersSetAsync()
     {
+        if (_access?.Slug == Slug)
+        {
+            return;
+        }
+
         _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
-        if (_access is null)
+        if (_access is not { } access)
         {
             Navigation.NotFound();
             return;
         }
 
-        _sites = await SiteService.ListAsync(_access, CancellationToken.None);
+        _sites = await SiteService.ListAsync(access, CancellationToken.None);
+        if (State?.Slug != Slug)
+        {
+            State = new(Slug, await Trends.LoadAsync(access, _sites, ViewerPreferences.Read(Http.HttpContext).TimeZoneId, CancellationToken.None));
+        }
     }
+
+    private void Find(ChangeEventArgs change) =>
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("q", change.Value?.ToString() is { Length: > 0 } text ? text : null), replace: true);
 }

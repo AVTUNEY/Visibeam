@@ -1,0 +1,11 @@
+.wide { grid-column: 1 / -1; min-width: 0; }
+
+dl div { display: grid; gap: 0 var(--s5); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); font-size: var(--size-2); }
+
+dt { overflow-wrap: anywhere; }
+
+dd { color: var(--ink-2); }
+
+@media (width >= 720px) {
+  dl div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; }
+}

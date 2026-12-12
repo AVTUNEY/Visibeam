@@ -6,6 +6,7 @@ using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
+using Visibeam.Analytics.Sites;
 using Visibeam.Conformance.Comparing;
 using Visibeam.Conformance.Scenarios;
 using Visibeam.Domain.Events;
@@ -44,7 +45,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
     public async Task<ReportAnswer> ReadAsync(ReportRequest request, CancellationToken cancellationToken)
     {
         await using var session = await database.Sessions.OpenAsync(tenant.Access, cancellationToken);
-        var scope = new ReportScope(tenant.SiteId, request.Range, request.Zone, new() { Fields = request.Filters });
+        var scope = new ReportScope(tenant.SiteId, request.Range, request.Zone, Filters(request));
         var now = TimeProvider.System.GetUtcNow();
         var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
         foreach (var kind in request.Lists)
@@ -68,6 +69,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 : null,
             Series = request.WantsSeries ? await ReadSeriesAsync(session, scope, request.Unit, cancellationToken) : [],
             Lists = lists,
+            Trend = request.WantsTrend
+                ? (await SiteTrendQuery.RunAsync(session, [tenant.SiteId], request.Range, request.Zone, cancellationToken))[tenant.SiteId]
+                : null,
             Activity = request.WantsActivity ? await SiteActivityQuery.RunAsync(session, tenant.SiteId, now, cancellationToken) : null,
             Events = request.Events is { } events
                 ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
@@ -82,6 +86,12 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
         return fields is [FilterField.Channel]
             ? [.. result.Rows.Select(static row => row with { Key = new([$"{Enum.Parse<Channel>(row.Key.Values[0])}"], null) })]
             : result.Rows;
+    }
+
+    private static FilterSet Filters(ReportRequest request)
+    {
+        var filters = new FilterSet { Fields = request.Filters };
+        return (request.AsSegment ? new() { Segment = filters } : filters) with { Cohort = request.Cohort };
     }
 
     private async Task<IReadOnlyList<SeriesBucket>> ReadSeriesAsync(

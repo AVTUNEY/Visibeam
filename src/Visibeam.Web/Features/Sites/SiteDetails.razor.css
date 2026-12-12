@@ -1,0 +1,5 @@
+.wide { grid-column: 1 / -1; max-width: 460px; }
+
+.actions { display: flex; align-items: center; gap: var(--s3); }
+
+.actions span { color: var(--ink-2); font-size: var(--size-2); }

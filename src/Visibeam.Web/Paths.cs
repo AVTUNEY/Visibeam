@@ -18,7 +18,11 @@ public static class Paths
 
     public static string Overview(string slug, Guid siteId) => $"/w/{slug}/{siteId}";
 
-    public static string Install(string slug, Guid siteId) => $"/w/{slug}/{siteId}/install";
+    public static string Settings(string slug, Guid siteId) => $"{Overview(slug, siteId)}/settings";
+
+    public static string Audiences(string slug, Guid siteId) => $"{Overview(slug, siteId)}/audiences";
+
+    public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 
     public static string List(string slug, Guid siteId, ListKind kind) => $"/w/{slug}/{siteId}/lists/{Code(kind)}";
 

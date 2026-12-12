@@ -1,0 +1,52 @@
+@implements IDisposable
+@inject Icons.IconStore Store
+
+@if (_hasIcon)
+{
+    <img src="@Paths.Icon(Slug, Site.Id)" alt="" width="20" height="20" class="icon" />
+}
+else
+{
+    <VbIcon Name="IconName.Globe" Size="20" />
+}
+
+@code {
+    private readonly CancellationTokenSource _closing = new();
+
+    private bool _hasIcon;
+
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override void OnInitialized() => _hasIcon = Store.IsKnown(Site.Domain);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _hasIcon)
+        {
+            return;
+        }
+
+        try
+        {
+            _hasIcon = await Store.FindAsync(Site.Domain, _closing.Token) is not null;
+            if (_hasIcon)
+            {
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            _hasIcon = false;
+        }
+    }
+}

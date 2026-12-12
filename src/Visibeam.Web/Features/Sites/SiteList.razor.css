@@ -1,0 +1,27 @@
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: middle; }
+
+thead th { padding: var(--s1) 0; color: var(--ink-3); font-size: var(--size-2); }
+
+tbody tr { position: relative; }
+
+tbody tr:hover > * { border-bottom-color: var(--beam); }
+
+.entry { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+
+.names { display: grid; min-width: 0; }
+
+.names a { font-size: var(--size-4); font-weight: 500; overflow-wrap: anywhere; text-decoration: none; }
+
+.names a::after { content: ''; position: absolute; inset: 0; }
+
+.domain { color: var(--ink-3); font-size: var(--size-2); overflow-wrap: anywhere; }
+
+.trend { width: 30%; max-width: 280px; padding-inline: var(--s4); }
+
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+tbody .number { width: 1%; font-size: var(--size-4); }
+
+thead .number { white-space: normal; }
