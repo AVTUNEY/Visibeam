@@ -3,7 +3,7 @@
 Each entry says what differs, why, and the test that pins our behaviour. New entries are **proposed** until the owner approves them;
 work continues meanwhile. Capability decisions (dropped rows) are in `docs/parity/`.
 
-| # | Area | the reference, version 3.5.1 | Visibeam | Why | Pinned by | Status |
+| # | Area | Reference 3.5.1 | Visibeam | Why | Pinned by | Status |
 |---|---|---|---|---|---|---|
 | D1 | Visit boundary | A visit is tied to the clock hour of the request. The 30-minute limit counts from the visit's start, needs a token held by the open page, and is not applied to events sent with a timestamp | 30 minutes without activity, applied by the server to every event | A person reading from 10:55 to 11:05 makes one visit, not two; a person active for 40 minutes makes one visit | `VisitAssignerTests`, cases `visits/` | approved by the owner, 2026-12-13 |
 | D2 | Session after identify | Needs the client token; without it the same person counts as two visitors | Applied by the server to every event (ADR-0003) | The same traffic gives the same numbers whichever client sends it | `SessionResolverTests`, case `identity/mid-visit-no-token` | approved by the owner, 2026-12-13 |
@@ -29,3 +29,4 @@ work continues meanwhile. Capability decisions (dropped rows) are in `docs/parit
 | D22 | Custom event without a name | Counted as a page view | Refused with a message | A mistake in a script must not raise the number of views | `EventFactoryTests`, case `delivery/empty-name` | approved by the owner, 2026-12-13 |
 | D23 | No user agent | Counted as a visitor | Ignored like a bot | Every browser sends one | `UserAgentReaderTests`, case `agents/no-user-agent` | approved by the owner, 2026-12-13 |
 | D24 | Filter by language | Compares the full code, so "en" from the list does not find "en-GB" | Compares the two letters that the list shows | A click on a row must show the visitors of that row | case `filters/language` | approved by the owner, 2026-12-13 |
+| D25 | Known sites | Shorter lists; mail.google.com counts as search | Our own, longer lists, with mail services checked before search engines | More visits get the right channel, such as Yahoo search, Vimeo, Telegram or Grok | `ChannelClassifierTests` | proposed |

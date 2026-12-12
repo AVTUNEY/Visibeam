@@ -1,6 +1,6 @@
 # Visibeam.Conformance
 
-**Purpose.** Differential harness. The same events go to the reference, version 3.5.1 and to Visibeam through their collection endpoints, the same reports are
+**Purpose.** Differential harness. The same events go to the reference, version 3.5.1, and to Visibeam through their collection endpoints, the same reports are
 read from both, and every number is compared as a named fact. `HarnessSelfTests` compares the reference with a second copy of itself and must
 always report zero differences.
 
@@ -9,7 +9,7 @@ always report zero differences.
 ## Running
 
 ```bash
-REFERENCE_SOURCE=../reference-source scripts/build-reference-image.sh
+scripts/build-reference-image.sh
 dotnet test --project tests/Visibeam.Conformance -c Release
 dotnet test --project tests/Visibeam.Conformance -c Release -- --filter-trait "Category=HarnessSelfTest"
 ```

@@ -10,7 +10,6 @@ namespace Visibeam.Conformance.Products;
 
 internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToken, ReferenceReports reports) : ISite
 {
-    private const string CacheHeader = "x-reference-cache";
 
     private static readonly JsonSerializerOptions _json = new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
@@ -26,7 +25,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/send") { Content = JsonContent.Create(Body(item), options: _json) };
         if (carriesToken && _tokens.TryGetValue(item.VisitorKey, out var token))
         {
-            request.Headers.Add(CacheHeader, token);
+            request.Headers.Add(ReferenceSecrets.CacheHeader, token);
         }
 
         using var response = await http.SendAsync(request, cancellationToken);

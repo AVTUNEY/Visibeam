@@ -13,7 +13,6 @@ Parts of other projects that are distributed with this product. Package licences
 | Natural Earth, through world-atlas (ISC, copyright Michael Bostock) | `src/Visibeam.Components/wwwroot/js/world.json` | Public domain |
 | Unicode CLDR names | `src/Visibeam.Web/Resources/names.*.json` | Unicode License v3 |
 
-
 ## MaxMind DB test database
 
 `tests/Visibeam.Conformance/fixtures/GeoIP2-City-Test.mmdb` is an unchanged copy of `test-data/GeoIP2-City-Test.mmdb` from

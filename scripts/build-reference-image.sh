@@ -3,7 +3,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 image="visibeam-reference:3.5.1"
-source="${REFERENCE_SOURCE:-../reference-source}"
+if [ -f .local/reference.env ]; then
+  set -a
+  . .local/reference.env
+  set +a
+fi
+source="${REFERENCE_SOURCE:-}"
 
 if [ "${1:-}" != "--force" ] && docker image inspect "$image" > /dev/null 2>&1; then
   echo "$image exists. Rebuild it with $0 --force."
@@ -11,7 +16,7 @@ if [ "${1:-}" != "--force" ] && docker image inspect "$image" > /dev/null 2>&1; 
 fi
 
 if [ ! -f "$source/Dockerfile" ]; then
-  echo "The reference source is not at $source. Set REFERENCE_SOURCE."
+  echo "The reference source was not found. Set REFERENCE_SOURCE, or write .local/reference.env."
   exit 1
 fi
 

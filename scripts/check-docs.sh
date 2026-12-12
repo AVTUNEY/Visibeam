@@ -2,7 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-reference="${REFERENCE_SOURCE:-../reference-source}/src/app"
+if [ -f .local/reference.env ]; then
+  set -a
+  . .local/reference.env
+  set +a
+fi
+reference="${REFERENCE_SOURCE:-missing}/src/app"
 if [ ! -d "$reference" ]; then
   echo "Docs check skipped: $reference not found."
   exit 0

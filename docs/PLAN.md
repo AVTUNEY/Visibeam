@@ -44,7 +44,7 @@ Design system, architecture and M1 are done in the main session; from M2 indepen
 ## Out of bounds without asking the owner
 
 Pushing anywhere except the private `origin` repository, making it public, publishing, deploying, buying, creating accounts, real email, real credentials, and changes in the read-only folders
-(`../reference-source`, `../Kong.NET`). The reference product runs only from a scratch copy.
+(the reference source, `../Kong.NET`). The reference product runs only from a scratch copy.
 
 ## Local ports
 

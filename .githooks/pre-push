@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+words=".local/blocked-words"
+if [ ! -s "$words" ]; then
+  echo "Push stopped: $words is missing. List one word per line that must never be published."
+  exit 1
+fi
+
+empty="0000000000000000000000000000000000000000"
+fail=0
+
+refuse() {
+  echo "Push stopped: $1"
+  fail=1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$empty" ] && continue
+  range="$local_sha"
+  if [ "$remote_sha" != "$empty" ] && git cat-file -e "$remote_sha" 2> /dev/null; then
+    range="$remote_sha..$local_sha"
+  fi
+
+  grep -qiFf "$words" <<< "$remote_ref" && refuse "a blocked word is in the name $remote_ref"
+  git log --format='%an %ae %cn %ce %B' "$range" | grep -qiFf "$words" && refuse "a blocked word is in a commit message or author"
+  git log --format='%an %ae %cn %ce %B' "$range" | grep -qiE 'claude|anthropic|co-authored-by|generated with' && refuse "a commit carries an attribution"
+  git log -p --format= "$range" | grep -qiFf "$words" && refuse "a blocked word is in the content of a pushed commit"
+done
+
+exit "$fail"

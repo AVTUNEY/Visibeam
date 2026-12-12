@@ -13,7 +13,8 @@ Read `docs/PLAN.md` before starting any task. Details and examples are in `docs/
 7. Code style
 
 ## Reference product
-- the reference, version 3.5.1 at `../reference-source` is read-only and is the reference for capabilities and metric definitions only.
+- "The reference" is the product we compare with, for capabilities and metric definitions only. `.local/REFERENCE.md`, which is never committed,
+  says what it is and where its source lies. That source is read-only.
 - Never copy its code, API shapes, names or mistakes. Anything substantial that is adapted goes into `THIRD-PARTY-NOTICES.md`.
 - Never use its name, logo, icons or copy in the product. Exceptions: the importer and its docs, `docs/`, and the conformance harness.
 - The product name, logo, domain and tracker global come from `Branding` configuration. Never hardcode them in UI strings.
@@ -74,7 +75,7 @@ Never weaken, skip or delete an assertion to make something pass.
 
 ## Git
 - Commits and branches read as written by a human engineer. Never mention AI, assistants or agents. No attribution lines.
-- Commits, branches, tags and pull requests never name the reference. Write "the reference" where it is needed at all.
+- Nothing that reaches GitHub names the reference product: no file, commit, branch, tag or pull request. `.githooks/pre-push` checks this.
 - Small commits in the imperative. Branches: `m2/funnels`, `fix/visit-boundary`.
 - Push finished, checked work to the private `origin`. Commit with the repository's configured identity. Never make it public.
 

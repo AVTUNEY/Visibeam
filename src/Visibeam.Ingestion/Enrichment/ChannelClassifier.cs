@@ -42,6 +42,11 @@ internal static class ChannelClassifier
             return Channel.Assistant;
         }
 
+        if (ChannelRules.MailServices.Contains(referrer))
+        {
+            return Channel.Email;
+        }
+
         if (ChannelRules.SearchEngines.Contains(referrer) || Has(medium, "organic"))
         {
             return isPaid ? Channel.PaidSearch : Channel.OrganicSearch;
@@ -52,7 +57,7 @@ internal static class ChannelClassifier
             return isPaid ? Channel.PaidSocial : Channel.OrganicSocial;
         }
 
-        if (ChannelRules.MailServices.Contains(referrer) || Has(medium, "mail"))
+        if (Has(medium, "mail"))
         {
             return Channel.Email;
         }

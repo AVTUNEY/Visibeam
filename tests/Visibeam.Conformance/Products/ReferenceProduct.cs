@@ -9,7 +9,6 @@ namespace Visibeam.Conformance.Products;
 internal sealed class ReferenceProduct(string name, TestDatabase database, ReferenceReports reports) : IProduct
 {
     private const string UserName = "admin";
-    private const string Password = "reference";
 
     private readonly ReferenceContainer _container = new(name, database);
     private readonly HttpClient _http = new();
@@ -20,7 +19,7 @@ internal sealed class ReferenceProduct(string name, TestDatabase database, Refer
     {
         await _container.StartAsync(cancellationToken);
         _http.BaseAddress = _container.Address;
-        var signedIn = await PostAsync("/api/auth/login", new { username = UserName, password = Password }, cancellationToken);
+        var signedIn = await PostAsync("/api/auth/login", new { username = UserName, password = ReferenceSecrets.Password }, cancellationToken);
         _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", signedIn.GetProperty("token").GetString());
     }
 

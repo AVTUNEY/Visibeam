@@ -15,9 +15,9 @@ How traffic gets in: tracker, payloads, enrichment and visitor identity.
 | C9 | Option: before-send hook that edits or cancels a payload, sync or async; same-tab link clicks wait for an async hook | `data-before-send` | M1 | partial |
 | C10 | Option: distinct ID set on the script | `data-distinct-id` | M1 | partial |
 | C11 | Option: client salt and salt rotation, mixed into the server salt, honoured only when the server allows it | `data-salt`, `data-salt-rotation`, `lib/collection-session.ts` | M1 | partial |
-| C12 | Options: collector host and fetch credentials; configuration through a global object instead of attributes | `data-host-url`, `data-fetch-credentials`, `referenceConfig` | M1 | partial |
-| C13 | Visitor opt-out through local storage; collector can tell a page to stop sending | `tracker/index.ts` (`reference.disabled`, `disabled`) | M1 | partial |
-| C14 | Custom events by function call and by HTML attributes, with properties | `track()`, `data-reference-event-*` | M1 | partial |
+| C12 | Options: collector host and fetch credentials; configuration through a global object instead of attributes | `data-host-url`, `data-fetch-credentials`, `<brand>Config` | M1 | partial |
+| C13 | Visitor opt-out through local storage; collector can tell a page to stop sending | `tracker/index.ts` (`<brand>.disabled`, `disabled`) | M1 | partial |
+| C14 | Custom events by function call and by HTML attributes, with properties | `track()`, `data-<brand>-event-*` | M1 | partial |
 | C15 | Typed properties: text, number, boolean, date, list; nested objects flattened with dots; depth, size and range limits | `lib/data.ts`, `api/send/request-schema.ts` | M1 | partial |
 | C16 | Identify a visitor with a distinct ID and session properties; the last value of a property wins | `identify()`, `sessions/saveSessionData.ts` | M1 | partial |
 | C17 | Keep the anonymous session when a visitor identifies, unless another identity already owns it | `sessions/tryClaimAnonymousSession.ts` | M1 | partial |

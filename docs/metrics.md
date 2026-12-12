@@ -47,7 +47,7 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
-## Channel rules, version 1
+## Channel rules, version 2
 
 Checked in order on the event's query string, referrer and UTM values, ignoring case. The exact lists of parameters and domains are in
 `src/Visibeam.Ingestion/Enrichment/ChannelRules.cs`; parameters match whole names and domains match whole labels, so `target.com` is not
@@ -60,12 +60,13 @@ contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
 3. Affiliate: medium contains `affiliate`
 4. SMS: medium or source contains `sms`
 5. AI assistant: referrer is a known assistant
-6. Search, paid or organic: referrer is a search engine, or medium contains `organic`
-7. Social, paid or organic: referrer is a social network
-8. Email: referrer is a mail service, or medium contains `mail`
-9. Shopping, paid or organic: referrer is a marketplace, or medium contains `shop`
-10. Video, paid or organic: referrer is a video site, or medium contains `video`
-11. Referral: any other external referrer
+6. Email: referrer is a mail service
+7. Search, paid or organic: referrer is a search engine, or medium contains `organic`
+8. Social, paid or organic: referrer is a social network
+9. Email: medium contains `mail`
+10. Shopping, paid or organic: referrer is a marketplace, or medium contains `shop`
+11. Video, paid or organic: referrer is a video site, or medium contains `video`
+12. Referral: any other external referrer
 
 ## Comparison
 

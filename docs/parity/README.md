@@ -1,7 +1,7 @@
 # Feature inventory
 
 One row per capability of the reference, version 3.5.1, with where it lives in the reference source, the Visibeam milestone and a status.
-Paths are relative to `../reference-source/src` unless they start with another folder.
+Paths are relative to the `src` folder of its source unless they start with another folder.
 
 | Area | File | Rows |
 |---|---|---|
