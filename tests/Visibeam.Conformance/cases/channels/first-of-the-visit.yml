@@ -1,0 +1,25 @@
+description: The visit takes its first known channel, so internal navigation after a campaign changes nothing, and each visit has its own.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { after: 60s, visitor: ada, url: /a, referrer: "https://www.google.com/" }
+  - { after: 60s, visitor: ada, url: /b, referrer: "https://www.facebook.com/" }
+  - { at: 2026-03-10T14:00:00Z, visitor: ada, url: "/?utm_medium=email" }
+  - { after: 60s, visitor: ada, url: /a, referrer: "https://shop.example/" }
+  - { at: 2026-03-10T16:00:00Z, visitor: ada, url: /, referrer: "https://www.bing.com/" }
+  - { after: 10s, visitor: bob, url: /, referrer: "https://shop.example/old" }
+  - { after: 10s, visitor: bob, url: /a, name: open }
+  - { after: 10s, visitor: bob, url: "/b?gclid=1", name: click }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, channels] }
+  - { name: page-b, days: 2026-03-10..2026-03-10, show: [channels], filters: [{ field: Path, values: [/b] }] }
+expected:
+  day/headline.visits: "4"
+  day/channels[OrganicSearch]: "1"
+  day/channels[Email]: "1"
+  day/channels[Direct]: "1"
+  day/channels[OrganicSocial]: <missing>
+  day/channels[PaidAds]: <missing>
+  page-b/channels[OrganicSocial]: "1"

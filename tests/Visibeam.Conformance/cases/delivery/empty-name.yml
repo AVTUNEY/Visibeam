@@ -1,0 +1,15 @@
+description: A script calls the tracker for a custom event with an empty name. That is a mistake in the script, not a page view.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { after: 10s, visitor: ada, url: /a, name: "" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline] }
+deviations:
+  - { id: D22, facts: ["event[1]", day/headline.views, day/headline.bounces, day/headline.seconds] }
+expected:
+  "event[1]": Refused
+  day/headline.views: "1"
+  day/headline.bounces: "1"
+  day/headline.seconds: "0"

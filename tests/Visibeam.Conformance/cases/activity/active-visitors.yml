@@ -1,0 +1,18 @@
+description: Visitors of the last five minutes, the first and the last event. The events are relative to the moment of the test.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+  eve: { ip: 81.2.69.144, agent: chrome-linux }
+events:
+  - { at: 2020-05-01T12:00:00Z, visitor: ada, url: /old }
+  - { at: now-10m, visitor: eve, url: /away }
+  - { at: now-3m, visitor: ada, url: /a }
+  - { at: now-2m, visitor: ada, url: /b }
+  - { at: now-1m, visitor: bob, url: /b, name: click }
+reports:
+  - { name: now, from: now-1h, until: now+1m, show: [pages, activity] }
+expected:
+  now/activity.first: 2020-05-01T12:00:00.000Z
+  now/activity.active: "2"
+  now/pages[/away]: "1"
+  now/pages[/b]: "1"

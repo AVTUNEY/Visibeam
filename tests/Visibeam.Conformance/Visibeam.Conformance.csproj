@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Analytics/Visibeam.Analytics.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Collector/Visibeam.Collector.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
+    <ProjectReference Include="../Visibeam.Testing/Visibeam.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cases/**/*.yml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="rules/*.yml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fixtures/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/DEVIATIONS.md" Link="fixtures/DEVIATIONS.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

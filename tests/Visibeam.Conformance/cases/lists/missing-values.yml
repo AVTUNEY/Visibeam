@@ -1,0 +1,22 @@
+description: Events without title, referrer, screen, language or address. Empty values are left out of the lists, the view still counts.
+visitors:
+  bare: { agent: chrome-linux }
+  local: { ip: 192.168.1.20, agent: firefox-linux, screen: 1280x800, language: KA }
+  odd: { ip: 203.0.113.9, agent: safari-mac, screen: "", language: "" }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: bare }
+  - { after: 10s, visitor: local, url: /a, language: ka_GE }
+  - { after: 10s, visitor: odd, url: /a, title: "", referrer: "" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, lists] }
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "3"
+  day/pages[/]: "1"
+  day/pages[/a]: "2"
+  day/languages[ka]: "1"
+  day/channels[Direct]: "3"
+  day/screens[1280x800]: "1"
+  day/devices[desktop]: "2"
+  day/devices[laptop]: "1"
+  day/operatingSystems[Linux]: "2"

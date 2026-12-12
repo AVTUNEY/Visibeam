@@ -1,0 +1,25 @@
+description: Minutes, months and years as buckets, across the end of a year.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2024-12-31T22:30:00Z, visitor: ada, url: /a }
+  - { at: 2024-12-31T23:30:00Z, visitor: ada, url: /b }
+  - { at: 2025-01-31T23:30:00Z, visitor: ada, url: /c }
+  - { at: 2025-02-01T00:30:00Z, visitor: ada, url: /d }
+  - { at: 2025-02-01T00:30:59Z, visitor: ada, url: /e }
+  - { at: 2025-02-01T00:31:00Z, visitor: ada, url: /f }
+reports:
+  - { name: minutes, from: 2025-02-01T00:00:00Z, until: 2025-02-01T01:00:00Z, unit: minute, show: [series] }
+  - { name: minutes-kolkata, zone: Asia/Kolkata, from: 2025-02-01T00:00:00Z, until: 2025-02-01T01:00:00Z, unit: minute, show: [series] }
+  - { name: months, zone: Europe/Berlin, days: 2024-12-01..2025-02-28, unit: month, show: [headline, series] }
+  - { name: years, zone: Europe/Berlin, days: 2022-01-01..2025-12-31, unit: year, show: [series] }
+expected:
+  minutes/series.views[2025-02-01 00:30]: "2"
+  minutes/series.views[2025-02-01 00:31]: "1"
+  minutes-kolkata/series.views[2025-02-01 06:00]: "2"
+  months/headline.views: "6"
+  months/series.views[2024-12]: "1"
+  months/series.views[2025-01]: "1"
+  months/series.views[2025-02]: "4"
+  years/series.views[2024]: "1"
+  years/series.views[2025]: "5"

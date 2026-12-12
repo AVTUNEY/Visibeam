@@ -1,0 +1,24 @@
+description: The page stays open, the person is away for two hours and comes back. The reference does not end a visit of events that carry a time.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { after: 2h, visitor: ada, url: /b }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages] }
+deviations:
+  - id: D1
+    facts:
+      - day/headline.visits
+      - day/headline.bounces
+      - day/headline.seconds
+      - day/entryPages[/b]
+      - day/exitPages[/a]
+expected:
+  day/headline.visitors: "1"
+  day/headline.visits: "2"
+  day/headline.bounces: "2"
+  day/headline.seconds: "0"
+  day/entryPages[/b]: "1"
+  day/exitPages[/a]: "1"

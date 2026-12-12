@@ -1,0 +1,35 @@
+description: Referrers with www, subdomains, capitals, ports and paths. The site itself is never a referrer.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+  eve: { ip: 81.2.69.144, agent: chrome-linux }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /1, referrer: "https://www.partner.example/a?b=c" }
+  - { after: 1s, visitor: ada, url: /2, referrer: "https://PARTNER.example/" }
+  - { after: 1s, visitor: bob, url: /3, referrer: "http://partner.example:8080/x" }
+  - { after: 1s, visitor: bob, url: /4, referrer: "https://blog.partner.example/" }
+  - { after: 1s, visitor: ada, url: /5, referrer: "https://shop.example/1" }
+  - { after: 1s, visitor: ada, url: /6, referrer: "https://www.shop.example/1" }
+  - { after: 1s, visitor: ada, url: /7, referrer: "https://help.shop.example/1" }
+  - { after: 1s, visitor: ada, url: /8, referrer: "/5" }
+  - { after: 1s, visitor: ada, url: /9, host: www.shop.example, referrer: "https://shop.example/8" }
+  - { after: 1s, visitor: ada, url: /10, host: "SHOP.example:8443", referrer: "https://shop.example/9" }
+  - { after: 1s, visitor: eve, url: /11, referrer: "android-app://com.google.android.gm/" }
+  - { after: 1s, visitor: eve, url: /12, referrer: "https://bücher.example/" }
+  - { after: 1s, visitor: eve, url: /13, referrer: "https://203.0.113.7/x" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, referrers, channels] }
+  - { name: from-partner, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: Referrer, operator: Contains, values: [partner] }] }
+  - { name: not-partner, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: Referrer, operator: IsNot, values: [partner.example] }] }
+expected:
+  day/referrers[partner.example]: "2"
+  day/referrers[blog.partner.example]: "1"
+  day/referrers[help.shop.example]: "1"
+  day/referrers[shop.example]: <missing>
+  day/referrers[www.shop.example]: <missing>
+  day/referrers[203.0.113.7]: "1"
+  day/referrers[xn--bcher-kva.example]: "1"
+  day/channels[Referral]: "2"
+  day/channels[OrganicSearch]: "1"
+  from-partner/headline.views: "4"
+  not-partner/headline.views: "10"

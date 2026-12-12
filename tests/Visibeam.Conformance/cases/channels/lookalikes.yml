@@ -1,0 +1,44 @@
+description: Names that only contain a known name. Domains match whole labels and parameters match whole names.
+visitors:
+  target: { ip: 203.0.113.1, agent: chrome-windows }
+  netflix: { ip: 203.0.113.2, agent: chrome-windows }
+  internet: { ip: 203.0.113.3, agent: chrome-windows }
+  box: { ip: 203.0.113.4, agent: chrome-windows }
+  raid: { ip: 203.0.113.5, agent: chrome-windows }
+  plaid: { ip: 203.0.113.6, agent: chrome-windows }
+  notgoogle: { ip: 203.0.113.7, agent: chrome-windows }
+  capital-paid: { ip: 203.0.113.8, agent: chrome-windows }
+  capital-cpc: { ip: 203.0.113.9, agent: chrome-windows }
+  wordpress: { ip: 203.0.113.10, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: target, url: "/", referrer: "https://target.com/" }
+  - { after: 1s, visitor: netflix, url: "/", referrer: "https://www.netflix.com/" }
+  - { after: 1s, visitor: internet, url: "/", referrer: "https://internet.company.example/" }
+  - { after: 1s, visitor: box, url: "/", referrer: "https://dropbox.com/s/1" }
+  - { after: 1s, visitor: raid, url: "/?raid=1" }
+  - { after: 1s, visitor: plaid, url: "/?plaid=1", referrer: "https://partner.example/" }
+  - { after: 1s, visitor: notgoogle, url: "/", referrer: "https://notgoogle.com/" }
+  - { after: 1s, visitor: capital-paid, url: "/?utm_medium=PPC", referrer: "https://www.bing.com/" }
+  - { after: 1s, visitor: capital-cpc, url: "/?utm_medium=CPC" }
+  - { after: 1s, visitor: wordpress, url: "/?grid=2&paid=no" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, channels] }
+deviations:
+  - id: D7
+    facts:
+      - day/channels[OrganicShopping]
+      - day/channels[OrganicSocial]
+      - day/channels[OrganicSearch]
+      - day/channels[Referral]
+      - day/channels[Direct]
+      - day/channels[PaidSearch]
+      - day/channels[PaidAds]
+expected:
+  day/headline.visitors: "10"
+  day/channels[OrganicShopping]: "1"
+  day/channels[Referral]: "5"
+  day/channels[Direct]: "2"
+  day/channels[PaidSearch]: "1"
+  day/channels[PaidAds]: "1"
+  day/channels[OrganicSocial]: <missing>
+  day/channels[OrganicSearch]: <missing>

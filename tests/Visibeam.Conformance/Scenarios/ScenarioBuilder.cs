@@ -1,0 +1,94 @@
+using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Reporting;
+
+namespace Visibeam.Conformance.Scenarios;
+
+public sealed class ScenarioBuilder
+{
+    private const string Headline = "headline";
+    private const string Series = "series";
+    private const string Activity = "activity";
+    private const string Lists = "lists";
+
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists];
+    private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
+
+    private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
+    private readonly TrafficPools _pools = YamlFile.Load<TrafficPools>("fixtures", "traffic.yml");
+
+    public Scenario Build(ConformanceCase source, DateTimeOffset now)
+    {
+        var clock = new CaseClock(now);
+        return new(source.CarryToken, Events(source, clock), [.. source.Reports.Select(report => Report(report, clock, now))]);
+    }
+
+    private IReadOnlyList<TrafficEvent> Events(ConformanceCase source, CaseClock clock)
+    {
+        if (source.Traffic is { } traffic)
+        {
+            return new TrafficGenerator(traffic, _pools, _agents).Generate(clock.Read(traffic.From), source.Host);
+        }
+
+        var events = new List<TrafficEvent>();
+        foreach (var item in source.Events)
+        {
+            var at = item.At is null ? events[^1].At + CaseClock.Duration(item.After ?? "0s") : clock.Read(item.At);
+            events.Add(Event(source, item, at, events.Count));
+        }
+
+        return events;
+    }
+
+    private TrafficEvent Event(ConformanceCase source, CaseEvent item, DateTimeOffset at, int position)
+    {
+        var visitor = source.Visitors[item.Visitor];
+        return new()
+        {
+            Position = position,
+            At = at,
+            VisitorKey = item.Visitor,
+            Ip = item.Ip ?? visitor.Ip,
+            UserAgent = visitor.Agent is null ? null : _agents[visitor.Agent],
+            Host = item.Host ?? source.Host,
+            Url = item.Url,
+            Referrer = item.Referrer,
+            Title = item.Title,
+            Screen = item.Screen ?? visitor.Screen,
+            Language = item.Language ?? visitor.Language,
+            Name = item.Name,
+            Tag = item.Tag,
+            Identity = item.Identity,
+            IsIdentify = item.Identify,
+            Properties = item.Properties,
+            StartsPage = item.NewPage,
+            Sends = item.Sends,
+        };
+    }
+
+    private static ReportRequest Report(CaseReport report, CaseClock clock, DateTimeOffset now)
+    {
+        var unknown = report.Show.Except([.. _sections, .. _allLists.Select(ListNames.Of)], StringComparer.Ordinal).ToArray();
+        if (unknown.Length > 0)
+        {
+            throw new FormatException($"Report '{report.Name}' asks for unknown sections: {string.Join(", ", unknown)}.");
+        }
+
+        return new(
+            report.Name,
+            Range(report, clock, now),
+            report.Zone,
+            report.Unit,
+            report.Compare,
+            [.. report.Filters.Select(static filter => new ReportFilter(filter.Field, filter.Operator, filter.Values))],
+            Wants(report, Headline),
+            Wants(report, Series),
+            report.Show.Contains(Activity),
+            Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))]);
+    }
+
+    private static DateRange Range(CaseReport report, CaseClock clock, DateTimeOffset now) => report.Days is { } days
+        ? RangeSelection.Parse(days)!.Resolve(now, TimeZoneInfo.FindSystemTimeZoneById(report.Zone), DayOfWeek.Monday, null)
+        : new(clock.Read(report.From!), clock.Read(report.Until!));
+
+    private static bool Wants(CaseReport report, string section) => report.Show.Count == 0 || report.Show.Contains(section);
+}

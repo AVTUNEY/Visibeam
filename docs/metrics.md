@@ -31,6 +31,7 @@ Custom events extend a visit's duration and prevent a bounce.
 ## Series
 
 - **Page views per bucket**: count of matching page views.
+- An hour that the clock repeats in autumn is two buckets, and a skipped hour is none.
 - **Visitors per bucket**: distinct sessions with a matching page view in that bucket. Buckets do not add up to the total.
 
 ## Lists
@@ -43,7 +44,7 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Entry and exit pages | Path of the first and last page view of the visit inside the range |
 | Referrers | Referring domain without `www.`; never the site's own hostname |
 | Channels | First known channel of the visit, otherwise direct. Rules below |
-| Languages | First two letters, lower case |
+| Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
 ## Channel rules, version 1

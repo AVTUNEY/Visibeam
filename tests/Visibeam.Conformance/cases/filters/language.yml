@@ -1,0 +1,22 @@
+description: The list shows languages by two letters. A filter with the value from the list finds every variant of the language.
+visitors:
+  british: { ip: 81.2.69.142, agent: chrome-windows, language: en-GB }
+  plain: { ip: 81.2.69.143, agent: chrome-mac, language: en }
+  georgian: { ip: 81.2.69.144, agent: chrome-linux, language: ka-GE }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: british, url: /a }
+  - { after: 10s, visitor: plain, url: /b }
+  - { after: 10s, visitor: georgian, url: /c }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [languages] }
+  - { name: english, days: 2026-03-10..2026-03-10, show: [pages], filters: [{ field: Language, values: [en] }] }
+  - { name: not-english, days: 2026-03-10..2026-03-10, show: [pages], filters: [{ field: Language, operator: IsNot, values: [en] }] }
+deviations:
+  - { id: D24, facts: ["english/pages[/a]", "not-english/pages[/a]"] }
+expected:
+  day/languages[en]: "2"
+  day/languages[ka]: "1"
+  english/pages[/a]: "1"
+  english/pages[/b]: "1"
+  not-english/pages[/a]: <missing>
+  not-english/pages[/c]: "1"

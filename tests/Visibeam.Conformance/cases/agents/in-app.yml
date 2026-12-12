@@ -1,0 +1,41 @@
+description: Browsers inside apps.
+visitors:
+  webview-android: { ip: 81.2.69.142, agent: webview-android, screen: 390x844 }
+  webview-iphone: { ip: 81.2.69.142, agent: webview-iphone, screen: 390x844 }
+  facebook-iphone: { ip: 81.2.69.142, agent: facebook-iphone, screen: 390x844 }
+  facebook-android: { ip: 81.2.69.142, agent: facebook-android, screen: 390x844 }
+  instagram-iphone: { ip: 81.2.69.142, agent: instagram-iphone, screen: 390x844 }
+  instagram-android: { ip: 81.2.69.142, agent: instagram-android, screen: 390x844 }
+  kakaotalk: { ip: 81.2.69.142, agent: kakaotalk, screen: 390x844 }
+  miui: { ip: 81.2.69.142, agent: miui, screen: 390x844 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: webview-android }
+  - { after: 1s, visitor: webview-iphone }
+  - { after: 1s, visitor: facebook-iphone }
+  - { after: 1s, visitor: facebook-android }
+  - { after: 1s, visitor: instagram-iphone }
+  - { after: 1s, visitor: instagram-android }
+  - { after: 1s, visitor: kakaotalk }
+  - { after: 1s, visitor: miui }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers, operatingSystems, devices] }
+deviations:
+  - id: D15
+    facts:
+      - day/browsers[Chrome WebView]
+      - day/browsers[Chrome]
+      - day/browsers[Facebook]
+      - day/browsers[Instagram]
+      - day/browsers[MIUI]
+expected:
+  day/browsers[Chrome]: <missing>
+  day/headline.visitors: "8"
+  day/browsers[Chrome WebView]: "1"
+  day/browsers[iOS WebView]: "1"
+  day/browsers[Facebook]: "2"
+  day/browsers[Instagram]: "2"
+  day/browsers[KakaoTalk]: "1"
+  day/browsers[MIUI]: "1"
+  day/operatingSystems[Android]: "5"
+  day/operatingSystems[iOS]: "3"
+  day/devices[mobile]: "8"

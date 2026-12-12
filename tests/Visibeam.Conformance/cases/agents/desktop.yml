@@ -1,0 +1,50 @@
+description: Desktop browsers on every common system.
+visitors:
+  chrome-windows: { ip: 81.2.69.142, agent: chrome-windows, screen: 2560x1440 }
+  chrome-mac: { ip: 81.2.69.142, agent: chrome-mac, screen: 2560x1440 }
+  chrome-linux: { ip: 81.2.69.142, agent: chrome-linux, screen: 2560x1440 }
+  chrome-chromeos: { ip: 81.2.69.142, agent: chrome-chromeos, screen: 2560x1440 }
+  chrome-windows7: { ip: 81.2.69.142, agent: chrome-windows7, screen: 2560x1440 }
+  firefox-windows: { ip: 81.2.69.142, agent: firefox-windows, screen: 2560x1440 }
+  firefox-mac: { ip: 81.2.69.142, agent: firefox-mac, screen: 2560x1440 }
+  firefox-linux: { ip: 81.2.69.142, agent: firefox-linux, screen: 2560x1440 }
+  safari-mac: { ip: 81.2.69.142, agent: safari-mac, screen: 2560x1440 }
+  edge-windows: { ip: 81.2.69.142, agent: edge-windows, screen: 2560x1440 }
+  edge-legacy: { ip: 81.2.69.142, agent: edge-legacy, screen: 2560x1440 }
+  opera-windows: { ip: 81.2.69.142, agent: opera-windows, screen: 2560x1440 }
+  yandex-windows: { ip: 81.2.69.142, agent: yandex-windows, screen: 2560x1440 }
+  ie11: { ip: 81.2.69.142, agent: ie11, screen: 2560x1440 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: chrome-windows }
+  - { after: 1s, visitor: chrome-mac }
+  - { after: 1s, visitor: chrome-linux }
+  - { after: 1s, visitor: chrome-chromeos }
+  - { after: 1s, visitor: chrome-windows7 }
+  - { after: 1s, visitor: firefox-windows }
+  - { after: 1s, visitor: firefox-mac }
+  - { after: 1s, visitor: firefox-linux }
+  - { after: 1s, visitor: safari-mac }
+  - { after: 1s, visitor: edge-windows }
+  - { after: 1s, visitor: edge-legacy }
+  - { after: 1s, visitor: opera-windows }
+  - { after: 1s, visitor: yandex-windows }
+  - { after: 1s, visitor: ie11 }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers, operatingSystems, devices] }
+expected:
+  day/headline.visitors: "14"
+  day/browsers[Chrome]: "5"
+  day/browsers[Firefox]: "3"
+  day/browsers[Safari]: "1"
+  day/browsers[Edge]: "1"
+  day/browsers[Edge Legacy]: "1"
+  day/browsers[Opera]: "1"
+  day/browsers[Yandex]: "1"
+  day/browsers[Internet Explorer]: "1"
+  day/operatingSystems[Windows 10/11]: "6"
+  day/operatingSystems[macOS]: "3"
+  day/operatingSystems[Linux]: "2"
+  day/operatingSystems[ChromeOS]: "1"
+  day/operatingSystems[Windows 7]: "1"
+  day/operatingSystems[Windows 8.1]: "1"
+  day/devices[desktop]: "14"

@@ -1,0 +1,33 @@
+description: The same events fall into different hours and days in zones with whole, half and three-quarter hour offsets.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-06-10T18:10:00Z, visitor: ada, url: /a }
+  - { at: 2026-06-10T18:20:00Z, visitor: ada, url: /b }
+  - { at: 2026-06-10T18:40:00Z, visitor: bob, url: /a }
+  - { at: 2026-06-10T23:50:00Z, visitor: ada, url: /c }
+  - { at: 2026-06-11T00:05:00Z, visitor: bob, url: /c }
+reports:
+  - { name: utc, days: 2026-06-10..2026-06-11, unit: hour, show: [headline, series] }
+  - { name: kolkata, zone: Asia/Kolkata, days: 2026-06-10..2026-06-11, unit: hour, show: [headline, series] }
+  - { name: kolkata-days, zone: Asia/Kolkata, days: 2026-06-10..2026-06-11, show: [series] }
+  - { name: kathmandu, zone: Asia/Kathmandu, days: 2026-06-11..2026-06-11, unit: hour, show: [headline, series] }
+  - { name: st-johns, zone: America/St_Johns, days: 2026-06-10..2026-06-10, unit: hour, show: [headline, series] }
+  - { name: auckland, zone: Pacific/Auckland, days: 2026-06-11..2026-06-11, show: [headline, series] }
+  - { name: los-angeles, zone: America/Los_Angeles, days: 2026-06-10..2026-06-10, show: [headline, series] }
+expected:
+  utc/series.views[2026-06-10 18:00]: "3"
+  utc/series.visitors[2026-06-10 18:00]: "2"
+  kolkata/series.views[2026-06-10 23:00]: "2"
+  kolkata/series.views[2026-06-11 00:00]: "1"
+  kolkata/series.views[2026-06-11 05:00]: "2"
+  kolkata-days/series.views[2026-06-10]: "2"
+  kolkata-days/series.views[2026-06-11]: "3"
+  kathmandu/headline.views: "4"
+  kathmandu/series.views[2026-06-11 00:00]: "2"
+  kathmandu/series.views[2026-06-11 05:00]: "2"
+  st-johns/series.views[2026-06-10 15:00]: "2"
+  st-johns/series.views[2026-06-10 16:00]: "1"
+  auckland/series.views[2026-06-11]: "5"
+  los-angeles/series.visitors[2026-06-10]: "2"

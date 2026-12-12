@@ -1,0 +1,19 @@
+description: An event arrives late and fills the gap between two stored visits. It joins the earlier one and both remain.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-10T10:50:00Z, visitor: ada, url: /c }
+  - { at: 2026-03-10T10:25:00Z, visitor: ada, url: /b }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages] }
+deviations:
+  - { id: D1, facts: [day/headline.visits, day/headline.bounces, day/headline.seconds, "day/entryPages[/c]", "day/exitPages[/b]"] }
+expected:
+  day/headline.visits: "2"
+  day/headline.bounces: "1"
+  day/headline.seconds: "1500"
+  day/entryPages[/a]: "1"
+  day/entryPages[/c]: "1"
+  day/exitPages[/b]: "1"
+  day/exitPages[/c]: "1"

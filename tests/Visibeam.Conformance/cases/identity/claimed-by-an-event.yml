@@ -1,0 +1,24 @@
+description: A page view carries the identity, without an identify call. The session is Ada's and the filter finds it.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { after: 60s, visitor: ada, url: /account, identity: ada-1 }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline] }
+  - { name: only-ada, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: DistinctId, values: [ada-1] }] }
+deviations:
+  - id: D18
+    facts:
+      - only-ada/headline.views
+      - only-ada/headline.visitors
+      - only-ada/headline.visits
+      - only-ada/headline.seconds
+expected:
+  only-ada/headline.visits: "1"
+  day/headline.visitors: "1"
+  day/headline.visits: "1"
+  only-ada/headline.views: "2"
+  only-ada/headline.visitors: "1"
+  only-ada/headline.seconds: "60"

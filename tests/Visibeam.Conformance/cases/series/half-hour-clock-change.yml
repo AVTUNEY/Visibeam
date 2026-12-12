@@ -1,0 +1,43 @@
+description: Lord Howe Island moves its clock by half an hour. Every event stays in the series on both days.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-04-04T13:10:00Z, visitor: ada, url: /midnight }
+  - { at: 2026-04-04T14:10:00Z, visitor: ada, url: /one }
+  - { at: 2026-04-04T14:40:00Z, visitor: ada, url: /half-past-one }
+  - { at: 2026-04-04T15:10:00Z, visitor: ada, url: /half-past-one-again }
+  - { at: 2026-04-04T15:40:00Z, visitor: ada, url: /two }
+  - { at: 2026-04-05T05:40:00Z, visitor: ada, url: /afternoon }
+  - { at: 2026-10-03T14:40:00Z, visitor: ada, url: /one }
+  - { at: 2026-10-03T15:40:00Z, visitor: ada, url: /half-past-two }
+  - { at: 2026-10-04T05:10:00Z, visitor: ada, url: /afternoon }
+reports:
+  - { name: back, zone: Australia/Lord_Howe, days: 2026-04-05..2026-04-05, unit: hour, show: [pages, series] }
+  - { name: back-day, zone: Australia/Lord_Howe, days: 2026-04-05..2026-04-05, show: [series] }
+  - { name: forward, zone: Australia/Lord_Howe, days: 2026-10-04..2026-10-04, unit: hour, show: [pages, series] }
+deviations:
+  - id: D13
+    facts:
+      - back/series.views[2026-04-05 01:00]
+      - back/series.views[2026-04-05 01:30]
+      - back/series.visitors[2026-04-05 01:30]
+      - forward/series.views[2026-10-04 02:00]
+      - forward/series.views[2026-10-04 02:30]
+      - forward/series.visitors[2026-10-04 02:00]
+      - forward/series.visitors[2026-10-04 02:30]
+expected:
+  back/pages[/half-past-one-again]: "1"
+  back/series.views[2026-04-05 00:00]: "1"
+  back/series.views[2026-04-05 01:00]: "2"
+  back/series.views[2026-04-05 01:30]: "1"
+  back/series.visitors[2026-04-05 01:30]: "1"
+  back/series.views[2026-04-05 02:00]: "1"
+  back/series.views[2026-04-05 16:00]: "1"
+  back-day/series.views[2026-04-05]: "6"
+  forward/pages[/half-past-two]: "1"
+  forward/series.views[2026-10-04 01:00]: "1"
+  forward/series.views[2026-10-04 02:00]: "<missing>"
+  forward/series.views[2026-10-04 02:30]: "1"
+  forward/series.visitors[2026-10-04 02:00]: "<missing>"
+  forward/series.visitors[2026-10-04 02:30]: "1"
+  forward/series.views[2026-10-04 16:00]: "1"

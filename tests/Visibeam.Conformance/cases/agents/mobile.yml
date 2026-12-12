@@ -1,0 +1,47 @@
+description: Browsers on phones and tablets.
+visitors:
+  chrome-android: { ip: 81.2.69.142, agent: chrome-android, screen: 412x915 }
+  chrome-android-tablet: { ip: 81.2.69.142, agent: chrome-android-tablet, screen: 412x915 }
+  chrome-iphone: { ip: 81.2.69.142, agent: chrome-iphone, screen: 412x915 }
+  chrome-ipad: { ip: 81.2.69.142, agent: chrome-ipad, screen: 412x915 }
+  firefox-android: { ip: 81.2.69.142, agent: firefox-android, screen: 412x915 }
+  firefox-android-tablet: { ip: 81.2.69.142, agent: firefox-android-tablet, screen: 412x915 }
+  firefox-iphone: { ip: 81.2.69.142, agent: firefox-iphone, screen: 412x915 }
+  edge-android: { ip: 81.2.69.142, agent: edge-android, screen: 412x915 }
+  edge-iphone: { ip: 81.2.69.142, agent: edge-iphone, screen: 412x915 }
+  opera-android: { ip: 81.2.69.142, agent: opera-android, screen: 412x915 }
+  samsung: { ip: 81.2.69.142, agent: samsung, screen: 412x915 }
+  silk-tablet: { ip: 81.2.69.142, agent: silk-tablet, screen: 412x915 }
+  android-browser: { ip: 81.2.69.142, agent: android-browser, screen: 412x915 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: chrome-android }
+  - { after: 1s, visitor: chrome-android-tablet }
+  - { after: 1s, visitor: chrome-iphone }
+  - { after: 1s, visitor: chrome-ipad }
+  - { after: 1s, visitor: firefox-android }
+  - { after: 1s, visitor: firefox-android-tablet }
+  - { after: 1s, visitor: firefox-iphone }
+  - { after: 1s, visitor: edge-android }
+  - { after: 1s, visitor: edge-iphone }
+  - { after: 1s, visitor: opera-android }
+  - { after: 1s, visitor: samsung }
+  - { after: 1s, visitor: silk-tablet }
+  - { after: 1s, visitor: android-browser }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers, operatingSystems, devices] }
+expected:
+  day/headline.visitors: "13"
+  day/browsers[Chrome]: "2"
+  day/browsers[Chrome iOS]: "2"
+  day/browsers[Firefox]: "2"
+  day/browsers[Firefox iOS]: "1"
+  day/browsers[Edge]: "1"
+  day/browsers[Edge iOS]: "1"
+  day/browsers[Opera]: "1"
+  day/browsers[Samsung Internet]: "1"
+  day/browsers[Silk]: "1"
+  day/browsers[Android Browser]: "1"
+  day/operatingSystems[Android]: "9"
+  day/operatingSystems[iOS]: "4"
+  day/devices[mobile]: "9"
+  day/devices[tablet]: "4"

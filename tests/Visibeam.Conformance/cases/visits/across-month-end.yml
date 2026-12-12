@@ -1,0 +1,38 @@
+description: The salt changes at the end of the month in UTC, so a visit across it becomes two visits of two sessions.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-01-31T20:05:00Z, visitor: bob, url: /a }
+  - { at: 2026-01-31T20:15:00Z, visitor: bob, url: /b }
+  - { at: 2026-01-31T23:50:00Z, visitor: ada, url: /a }
+  - { at: 2026-02-01T00:10:00Z, visitor: ada, url: /b }
+  - { at: 2026-02-28T23:45:00Z, visitor: ada, url: /c }
+  - { at: 2026-03-01T00:05:00Z, visitor: ada, url: /c }
+reports:
+  - { name: turn-of-january, days: 2026-01-31..2026-02-01, show: [headline, series, entryPages, exitPages] }
+  - { name: february, days: 2026-02-01..2026-02-28, show: [headline] }
+  - { name: tbilisi-february, zone: Asia/Tbilisi, days: 2026-02-01..2026-02-28, show: [headline] }
+  - { name: months, days: 2026-01-01..2026-03-31, unit: month, show: [headline, series] }
+deviations:
+  - { id: D1, facts: [february/headline.visits, february/headline.bounces, february/headline.seconds, months/headline.visits, months/headline.bounces, months/headline.seconds] }
+expected:
+  turn-of-january/headline.visitors: "3"
+  turn-of-january/headline.visits: "3"
+  turn-of-january/headline.bounces: "2"
+  turn-of-january/headline.seconds: "600"
+  turn-of-january/entryPages[/a]: "2"
+  turn-of-january/entryPages[/b]: "1"
+  february/headline.visitors: "1"
+  february/headline.visits: "2"
+  february/headline.bounces: "2"
+  february/headline.seconds: "0"
+  tbilisi-february/headline.visitors: "3"
+  tbilisi-february/headline.visits: "3"
+  tbilisi-february/headline.bounces: "2"
+  months/headline.visitors: "4"
+  months/headline.visits: "5"
+  months/headline.bounces: "4"
+  months/headline.seconds: "600"
+  months/series.visitors[2026-02]: "1"

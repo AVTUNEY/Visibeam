@@ -1,0 +1,36 @@
+description: A visit across midnight counts on both days with the part inside each day, and once over both days.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T19:30:00Z, visitor: bob, url: /tbilisi-evening }
+  - { at: 2026-03-10T19:50:00Z, visitor: bob, url: /tbilisi-late }
+  - { at: 2026-03-10T20:10:00Z, visitor: bob, url: /tbilisi-next-day }
+  - { at: 2026-03-10T23:50:00Z, visitor: ada, url: /before }
+  - { at: 2026-03-11T00:10:00Z, visitor: ada, url: /after }
+  - { at: 2026-03-11T00:15:00Z, visitor: ada, url: /after, name: read }
+reports:
+  - { name: first, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages], compare: PreviousPeriod }
+  - { name: second, days: 2026-03-11..2026-03-11, show: [headline, entryPages, exitPages], compare: PreviousPeriod }
+  - { name: both, days: 2026-03-10..2026-03-11, show: [headline, series, entryPages, exitPages] }
+  - { name: tbilisi-first, zone: Asia/Tbilisi, days: 2026-03-10..2026-03-10, show: [headline, series, exitPages] }
+  - { name: tbilisi-second, zone: Asia/Tbilisi, days: 2026-03-11..2026-03-11, show: [headline, series, entryPages] }
+expected:
+  first/headline.visits: "2"
+  first/headline.seconds: "2400"
+  first/exitPages[/before]: "1"
+  second/headline.views: "1"
+  second/headline.visits: "1"
+  second/headline.bounces: "0"
+  second/headline.seconds: "300"
+  second/comparison.views: "4"
+  second/entryPages[/after]: "1"
+  both/headline.visits: "2"
+  both/headline.seconds: "3900"
+  both/series.visitors[2026-03-10]: "2"
+  both/series.visitors[2026-03-11]: "1"
+  tbilisi-first/headline.seconds: "1200"
+  tbilisi-first/exitPages[/tbilisi-late]: "1"
+  tbilisi-second/headline.visits: "2"
+  tbilisi-second/entryPages[/tbilisi-next-day]: "1"

@@ -1,0 +1,31 @@
+description: The previous period ends where the range starts. The year before covers the same days.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2025-03-09T23:59:59Z, visitor: ada, url: /too-early }
+  - { at: 2025-03-10T00:00:00Z, visitor: ada, url: /year }
+  - { at: 2025-03-12T23:59:59Z, visitor: bob, url: /year }
+  - { at: 2025-03-13T00:00:00Z, visitor: bob, url: /too-late }
+  - { at: 2026-03-06T23:59:59Z, visitor: ada, url: /too-early }
+  - { at: 2026-03-07T00:00:00Z, visitor: ada, url: /before }
+  - { at: 2026-03-07T00:10:00Z, visitor: ada, url: /before }
+  - { at: 2026-03-09T23:59:59Z, visitor: bob, url: /before }
+  - { at: 2026-03-10T00:00:00Z, visitor: ada, url: /now }
+  - { at: 2026-03-12T23:59:59Z, visitor: ada, url: /now }
+reports:
+  - { name: previous, days: 2026-03-10..2026-03-12, show: [headline], compare: PreviousPeriod }
+  - { name: year, days: 2026-03-10..2026-03-12, show: [headline], compare: YearBefore }
+  - { name: filtered, days: 2026-03-10..2026-03-12, show: [headline], compare: PreviousPeriod, filters: [{ field: OperatingSystem, values: [macOS] }] }
+  - { name: new-york, zone: America/New_York, days: 2026-03-08..2026-03-08, show: [headline], compare: PreviousPeriod }
+expected:
+  previous/headline.views: "2"
+  previous/comparison.views: "3"
+  previous/comparison.visits: "2"
+  previous/comparison.bounces: "1"
+  previous/comparison.seconds: "600"
+  year/comparison.views: "2"
+  year/comparison.visitors: "2"
+  filtered/headline.views: "0"
+  filtered/comparison.views: "1"
+  new-york/comparison.views: "0"

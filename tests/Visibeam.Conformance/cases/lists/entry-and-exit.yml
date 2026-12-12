@@ -1,0 +1,33 @@
+description: Several visits with several pages. Custom events are neither entry nor exit, and a page counts once per visitor.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /ad, name: impression }
+  - { at: 2026-03-10T10:00:05Z, visitor: ada, url: /home }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /list }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /item }
+  - { at: 2026-03-10T10:03:00Z, visitor: ada, url: /thanks, name: buy }
+  - { at: 2026-03-10T14:00:00Z, visitor: ada, url: /home }
+  - { at: 2026-03-10T14:01:00Z, visitor: ada, url: /item }
+  - { at: 2026-03-10T15:10:00Z, visitor: bob, url: /item }
+  - { at: 2026-03-10T15:11:00Z, visitor: bob, url: /home }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, pages, entryPages, exitPages] }
+  - { name: lists, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages], filters: [{ field: Path, values: [/list] }] }
+  - { name: windows, days: 2026-03-10..2026-03-10, show: [entryPages, exitPages], filters: [{ field: OperatingSystem, values: [Windows 10/11] }] }
+expected:
+  day/headline.visits: "3"
+  day/headline.seconds: "300"
+  day/pages[/home]: "2"
+  day/pages[/item]: "2"
+  day/pages[/list]: "1"
+  day/entryPages[/home]: "1"
+  day/entryPages[/item]: "1"
+  day/exitPages[/item]: "1"
+  day/exitPages[/home]: "1"
+  lists/headline.visits: "1"
+  lists/headline.bounces: "1"
+  lists/entryPages[/home]: "1"
+  lists/exitPages[/item]: "1"
+  windows/entryPages[/home]: "1"

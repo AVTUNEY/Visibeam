@@ -1,0 +1,47 @@
+description: Crawlers and scripts are ignored by both products. A phone of the brand CUBOT is not a bot.
+visitors:
+  google: { ip: 81.2.69.142, agent: bot-google }
+  google-mobile: { ip: 81.2.69.142, agent: bot-google-mobile }
+  bing: { ip: 81.2.69.142, agent: bot-bing }
+  gpt: { ip: 81.2.69.142, agent: bot-gpt }
+  claude: { ip: 81.2.69.142, agent: bot-claude }
+  chatgpt-user: { ip: 81.2.69.142, agent: bot-chatgpt-user }
+  facebook: { ip: 81.2.69.142, agent: bot-facebook }
+  slack: { ip: 81.2.69.142, agent: bot-slack }
+  lighthouse: { ip: 81.2.69.142, agent: bot-lighthouse }
+  headless: { ip: 81.2.69.142, agent: bot-headless }
+  curl: { ip: 81.2.69.142, agent: bot-curl }
+  python: { ip: 81.2.69.142, agent: bot-python }
+  uptime: { ip: 81.2.69.142, agent: bot-uptime }
+  okhttp: { ip: 81.2.69.142, agent: bot-okhttp }
+  go: { ip: 81.2.69.142, agent: bot-go }
+  postman: { ip: 81.2.69.142, agent: bot-postman }
+  short: { ip: 81.2.69.142, agent: short }
+  cubot: { ip: 81.2.69.142, agent: phone-cubot }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: google }
+  - { after: 1s, visitor: google-mobile }
+  - { after: 1s, visitor: bing }
+  - { after: 1s, visitor: gpt }
+  - { after: 1s, visitor: claude }
+  - { after: 1s, visitor: chatgpt-user }
+  - { after: 1s, visitor: facebook }
+  - { after: 1s, visitor: slack }
+  - { after: 1s, visitor: lighthouse }
+  - { after: 1s, visitor: headless }
+  - { after: 1s, visitor: curl }
+  - { after: 1s, visitor: python }
+  - { after: 1s, visitor: uptime }
+  - { after: 1s, visitor: okhttp }
+  - { after: 1s, visitor: go }
+  - { after: 1s, visitor: postman }
+  - { after: 1s, visitor: short }
+  - { after: 1s, visitor: cubot }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers] }
+expected:
+  "event[0]": Ignored
+  "event[16]": Ignored
+  "event[17]": <missing>
+  day/headline.visitors: "1"
+  day/browsers[Chrome]: "1"

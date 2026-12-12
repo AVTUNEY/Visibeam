@@ -1,0 +1,76 @@
+description: Every channel from its referrer, its medium or a click id.
+visitors:
+  direct: { ip: 203.0.113.1, agent: chrome-windows }
+  internal: { ip: 203.0.113.2, agent: chrome-windows }
+  paid-ads: { ip: 203.0.113.3, agent: chrome-windows }
+  paid-ads-cpc: { ip: 203.0.113.4, agent: chrome-windows }
+  referral: { ip: 203.0.113.5, agent: chrome-windows }
+  referral-medium: { ip: 203.0.113.6, agent: chrome-windows }
+  referral-app: { ip: 203.0.113.7, agent: chrome-windows }
+  affiliate: { ip: 203.0.113.8, agent: chrome-windows }
+  sms-medium: { ip: 203.0.113.9, agent: chrome-windows }
+  sms-source: { ip: 203.0.113.10, agent: chrome-windows }
+  assistant: { ip: 203.0.113.11, agent: chrome-windows }
+  assistant-gemini: { ip: 203.0.113.12, agent: chrome-windows }
+  search: { ip: 203.0.113.13, agent: chrome-windows }
+  search-medium: { ip: 203.0.113.14, agent: chrome-windows }
+  paid-search: { ip: 203.0.113.15, agent: chrome-windows }
+  social: { ip: 203.0.113.16, agent: chrome-windows }
+  social-short: { ip: 203.0.113.17, agent: chrome-windows }
+  paid-social: { ip: 203.0.113.18, agent: chrome-windows }
+  email: { ip: 203.0.113.19, agent: chrome-windows }
+  email-medium: { ip: 203.0.113.20, agent: chrome-windows }
+  shopping: { ip: 203.0.113.21, agent: chrome-windows }
+  shopping-medium: { ip: 203.0.113.22, agent: chrome-windows }
+  paid-shopping: { ip: 203.0.113.23, agent: chrome-windows }
+  video: { ip: 203.0.113.24, agent: chrome-windows }
+  paid-video: { ip: 203.0.113.25, agent: chrome-windows }
+  unknown-campaign: { ip: 203.0.113.26, agent: chrome-windows }
+  plain-query: { ip: 203.0.113.27, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: direct, url: "/" }
+  - { after: 1s, visitor: internal, url: "/a", referrer: "https://shop.example/" }
+  - { after: 1s, visitor: paid-ads, url: "/?gclid=abc" }
+  - { after: 1s, visitor: paid-ads-cpc, url: "/?utm_source=bing&utm_medium=cpc", referrer: "https://www.bing.com/" }
+  - { after: 1s, visitor: referral, url: "/", referrer: "https://partner.example/review" }
+  - { after: 1s, visitor: referral-medium, url: "/?utm_source=x&utm_medium=referral" }
+  - { after: 1s, visitor: referral-app, url: "/?utm_medium=in-app", referrer: "https://www.google.com/" }
+  - { after: 1s, visitor: affiliate, url: "/?utm_medium=affiliate" }
+  - { after: 1s, visitor: sms-medium, url: "/?utm_medium=sms" }
+  - { after: 1s, visitor: sms-source, url: "/?utm_source=mysms&utm_medium=push-it" }
+  - { after: 1s, visitor: assistant, url: "/", referrer: "https://chatgpt.com/" }
+  - { after: 1s, visitor: assistant-gemini, url: "/", referrer: "https://gemini.google.com/app" }
+  - { after: 1s, visitor: search, url: "/", referrer: "https://www.google.co.uk/" }
+  - { after: 1s, visitor: search-medium, url: "/?utm_medium=organic" }
+  - { after: 1s, visitor: paid-search, url: "/?utm_medium=ppc", referrer: "https://duckduckgo.com/" }
+  - { after: 1s, visitor: social, url: "/", referrer: "https://www.linkedin.com/feed" }
+  - { after: 1s, visitor: social-short, url: "/", referrer: "https://t.co/x" }
+  - { after: 1s, visitor: paid-social, url: "/?utm_medium=retargeting", referrer: "https://www.instagram.com/" }
+  - { after: 1s, visitor: email, url: "/", referrer: "https://mail.yahoo.com/d" }
+  - { after: 1s, visitor: email-medium, url: "/?utm_medium=email&utm_campaign=may" }
+  - { after: 1s, visitor: shopping, url: "/", referrer: "https://www.etsy.com/shop/a" }
+  - { after: 1s, visitor: shopping-medium, url: "/?utm_medium=shop" }
+  - { after: 1s, visitor: paid-shopping, url: "/?utm_medium=pla", referrer: "https://www.amazon.de/" }
+  - { after: 1s, visitor: video, url: "/", referrer: "https://www.youtube.com/watch?v=1" }
+  - { after: 1s, visitor: paid-video, url: "/?utm_medium=preroll-video" }
+  - { after: 1s, visitor: unknown-campaign, url: "/?utm_source=poster&utm_medium=print" }
+  - { after: 1s, visitor: plain-query, url: "/?page=2" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, channels] }
+expected:
+  day/headline.visitors: "27"
+  day/channels[Direct]: "4"
+  day/channels[PaidAds]: "2"
+  day/channels[Referral]: "3"
+  day/channels[Affiliate]: "1"
+  day/channels[Sms]: "2"
+  day/channels[Assistant]: "2"
+  day/channels[OrganicSearch]: "2"
+  day/channels[PaidSearch]: "1"
+  day/channels[OrganicSocial]: "2"
+  day/channels[PaidSocial]: "1"
+  day/channels[Email]: "2"
+  day/channels[OrganicShopping]: "2"
+  day/channels[PaidShopping]: "1"
+  day/channels[OrganicVideo]: "1"
+  day/channels[PaidVideo]: "1"

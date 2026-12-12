@@ -36,6 +36,12 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | @playwright/test | 1.66.0 | Apache-2.0 | Browser tests | no |
 | @axe-core/playwright | 4.14.1 | MPL-2.0 | Accessibility checks. Test tool only, never distributed | no |
 
+## Test data
+
+| File | Source | Licence | Purpose | Ships |
+|---|---|---|---|---|
+| `tests/Visibeam.Conformance/fixtures/GeoIP2-City-Test.mmdb` | `test-data/` of github.com/maxmind/MaxMind-DB at `b01eaf5` | Apache-2.0 or MIT; used under MIT | Places in the conformance cases | no |
+
 ## Not used
 
 - ApexCharts: its licence requires a paid OEM licence inside a redistributed product.

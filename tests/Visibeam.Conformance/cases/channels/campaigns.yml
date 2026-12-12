@@ -1,0 +1,28 @@
+description: Campaign parameters, encoded and repeated, read through filters.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+  eve: { ip: 81.2.69.144, agent: chrome-linux }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/?utm_source=News&utm_medium=email&utm_campaign=Spring+sale&utm_content=a%26b&utm_term=%E1%83%A9%E1%83%90%E1%83%98" }
+  - { after: 10s, visitor: ada, url: /cart }
+  - { after: 10s, visitor: bob, url: "/?utm_source=News&utm_source=Other&utm_campaign=spring%20sale" }
+  - { after: 10s, visitor: eve, url: "/?utm_source=&utm_campaign=Autumn" }
+reports:
+  - { name: source, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignSource, values: [News] }] }
+  - { name: other, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignSource, values: [Other] }] }
+  - { name: campaign, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignName, values: [Spring sale] }] }
+  - { name: any-case, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignName, operator: Contains, values: [SPRING] }] }
+  - { name: content, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignContent, values: ["a&b"] }] }
+  - { name: term, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignTerm, values: [ჩაი] }] }
+  - { name: no-source, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: CampaignSource, operator: IsNot, values: [News] }] }
+  - { name: query, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: Query, operator: Contains, values: ["utm_campaign=Autumn"] }] }
+expected:
+  source/headline.views: "2"
+  other/headline.views: "0"
+  campaign/headline.views: "1"
+  any-case/headline.views: "2"
+  content/headline.views: "1"
+  term/headline.views: "1"
+  no-source/headline.views: "2"
+  query/headline.views: "1"

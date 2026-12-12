@@ -1,0 +1,39 @@
+description: Televisions, consoles and a browser for simple phones.
+visitors:
+  tv-samsung: { ip: 81.2.69.142, agent: tv-samsung, screen: 1920x1080 }
+  tv-lg: { ip: 81.2.69.142, agent: tv-lg, screen: 1920x1080 }
+  tv-sony: { ip: 81.2.69.142, agent: tv-sony, screen: 1920x1080 }
+  playstation: { ip: 81.2.69.142, agent: playstation, screen: 1920x1080 }
+  nintendo: { ip: 81.2.69.142, agent: nintendo, screen: 1920x1080 }
+  edge-xbox: { ip: 81.2.69.142, agent: edge-xbox, screen: 1920x1080 }
+  opera-mini: { ip: 81.2.69.142, agent: opera-mini, screen: 1920x1080 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: tv-samsung }
+  - { after: 1s, visitor: tv-lg }
+  - { after: 1s, visitor: tv-sony }
+  - { after: 1s, visitor: playstation }
+  - { after: 1s, visitor: nintendo }
+  - { after: 1s, visitor: edge-xbox }
+  - { after: 1s, visitor: opera-mini }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, browsers, operatingSystems, devices] }
+deviations:
+  - id: D15
+    facts:
+      - day/operatingSystems[Linux]
+      - day/devices[mobile]
+      - day/devices[laptop]
+expected:
+  day/devices[laptop]: <missing>
+  day/headline.visitors: "7"
+  day/browsers[Chrome]: "1"
+  day/browsers[Chrome WebView]: "1"
+  day/browsers[Safari]: "1"
+  day/browsers[Edge Legacy]: "1"
+  day/browsers[Opera Mini]: "1"
+  day/operatingSystems[Linux]: "2"
+  day/operatingSystems[Android]: "2"
+  day/operatingSystems[Windows 10/11]: "1"
+  day/devices[tv]: "3"
+  day/devices[console]: "3"
+  day/devices[mobile]: "1"

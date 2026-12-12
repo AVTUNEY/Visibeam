@@ -1,0 +1,31 @@
+description: The day has 25 hours. The repeated hour is two buckets for us and one for the reference.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-11-01T04:30:00Z, visitor: ada, url: /midnight }
+  - { at: 2026-11-01T05:30:00Z, visitor: ada, url: /first-one }
+  - { at: 2026-11-01T06:10:00Z, visitor: ada, url: /second-one }
+  - { at: 2026-11-01T06:20:00Z, visitor: bob, url: /second-one }
+  - { at: 2026-11-01T07:30:00Z, visitor: ada, url: /two }
+  - { at: 2026-11-02T04:30:00Z, visitor: ada, url: /late }
+reports:
+  - { name: new-york, zone: America/New_York, days: 2026-11-01..2026-11-01, unit: hour, show: [headline, series] }
+  - { name: new-york-day, zone: America/New_York, days: 2026-11-01..2026-11-01, show: [series] }
+deviations:
+  - id: D13
+    facts:
+      - new-york/series.views[2026-11-01 01:00]
+      - "new-york/series.views[2026-11-01 01:00 #2]"
+      - new-york/series.visitors[2026-11-01 01:00]
+      - "new-york/series.visitors[2026-11-01 01:00 #2]"
+expected:
+  new-york/headline.views: "6"
+  new-york/series.views[2026-11-01 00:00]: "1"
+  new-york/series.views[2026-11-01 01:00]: "1"
+  "new-york/series.views[2026-11-01 01:00 #2]": "2"
+  new-york/series.visitors[2026-11-01 01:00]: "1"
+  "new-york/series.visitors[2026-11-01 01:00 #2]": "2"
+  new-york/series.views[2026-11-01 02:00]: "1"
+  new-york/series.views[2026-11-01 23:00]: "1"
+  new-york-day/series.views[2026-11-01]: "6"

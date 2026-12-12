@@ -1,0 +1,23 @@
+description: Titles as the page shows them, with Unicode, without a title, and with a percent sign.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a, title: "მთავარი გვერდი" }
+  - { after: 1s, visitor: ada, url: /b, title: "Über uns | Shop & Café – 日本" }
+  - { after: 1s, visitor: ada, url: /c }
+  - { after: 1s, visitor: ada, url: /c, title: "" }
+  - { after: 1s, visitor: ada, url: /d, title: "Save 50% today" }
+  - { after: 1s, visitor: bob, url: /d, title: "Save 50% today" }
+  - { after: 1s, visitor: bob, url: /e, title: "What does %20 mean?" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, titles] }
+deviations:
+  - { id: D14, facts: ["day/titles[What does %20 mean?]", "day/titles[What does   mean?]"] }
+expected:
+  day/headline.views: "7"
+  day/titles[მთავარი გვერდი]: "1"
+  "day/titles[Über uns | Shop & Café – 日本]": "1"
+  day/titles[Save 50% today]: "2"
+  "day/titles[What does %20 mean?]": "1"
+  "day/titles[What does   mean?]": <missing>

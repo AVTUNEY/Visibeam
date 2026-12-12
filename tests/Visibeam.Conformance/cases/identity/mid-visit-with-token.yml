@@ -1,0 +1,24 @@
+description: A visitor signs in during a visit. Everything before and after belongs to one session and one visit.
+carryToken: true
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { after: 60s, visitor: ada, url: /login }
+  - { after: 30s, visitor: ada, url: /login, identify: true, identity: ada-1, properties: { plan: pro } }
+  - { after: 30s, visitor: ada, url: /account, identity: ada-1 }
+  - { after: 30s, visitor: ada, url: /account, identity: ada-1, name: open }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, unit: hour, show: [headline, series, entryPages, exitPages] }
+  - { name: only-ada, days: 2026-03-10..2026-03-10, show: [headline, pages], filters: [{ field: DistinctId, values: [ada-1] }] }
+  - { name: nobody, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: DistinctId, values: [bob-2] }] }
+expected:
+  day/headline.views: "3"
+  day/headline.visitors: "1"
+  day/headline.visits: "1"
+  day/headline.seconds: "150"
+  day/entryPages[/]: "1"
+  day/exitPages[/account]: "1"
+  only-ada/headline.views: "3"
+  only-ada/pages[/]: "1"
+  nobody/headline.visits: "0"

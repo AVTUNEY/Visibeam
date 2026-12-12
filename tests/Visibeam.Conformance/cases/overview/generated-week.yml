@@ -1,0 +1,19 @@
+description: 120 generated visits of 40 visitors in one week, each inside one clock hour. Read in three time zones and with filters.
+traffic: { seed: 11, visitors: 40, visits: 120, from: 2026-05-04T00:00:00Z, days: 7 }
+reports:
+  - { name: week, days: 2026-05-04..2026-05-10, compare: PreviousPeriod }
+  - { name: new-york, zone: America/New_York, days: 2026-05-05..2026-05-08, unit: hour }
+  - { name: tbilisi, zone: Asia/Tbilisi, days: 2026-05-05..2026-05-08, unit: day }
+  - name: chrome-without-google
+    days: 2026-05-04..2026-05-10
+    filters:
+      - { field: Browser, operator: Is, values: [Chrome, Chrome iOS] }
+      - { field: Referrer, operator: IsNot, values: [google.com] }
+  - name: docs-in-english
+    days: 2026-05-04..2026-05-10
+    filters:
+      - { field: Path, operator: Contains, values: [DOCS] }
+      - { field: Country, operator: Is, values: [GB, US] }
+expected:
+  week/headline.visits: "120"
+  week/comparison.visits: "0"

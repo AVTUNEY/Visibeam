@@ -1,0 +1,28 @@
+description: Exactly 30 minutes without activity keep the visit open, one second more ends it, also inside one clock hour.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { at: 2026-03-10T10:30:00Z, visitor: ada, url: /b }
+  - { at: 2026-03-10T10:00:00Z, visitor: bob, url: /c }
+  - { at: 2026-03-10T10:30:01Z, visitor: bob, url: /d }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, entryPages, exitPages] }
+  - { name: ada, days: 2026-03-10..2026-03-10, show: [headline], filters: [{ field: Browser, values: [Chrome] }, { field: OperatingSystem, values: [Windows 10/11] }] }
+deviations:
+  - id: D1
+    facts:
+      - day/headline.visits
+      - day/headline.bounces
+      - day/headline.seconds
+      - day/entryPages[/d]
+      - day/exitPages[/c]
+expected:
+  ada/headline.visits: "1"
+  ada/headline.seconds: "1800"
+  day/headline.visits: "3"
+  day/headline.bounces: "2"
+  day/headline.seconds: "1800"
+  day/entryPages[/d]: "1"
+  day/exitPages[/c]: "1"

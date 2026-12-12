@@ -1,0 +1,29 @@
+description: Screen and language belong to the session and keep their first value. Languages are grouped by their first two letters.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows, screen: 1920x1080, language: en-GB }
+  bob: { ip: 81.2.69.143, agent: chrome-mac, screen: 1921x1080, language: EN }
+  eve: { ip: 81.2.69.144, agent: chrome-linux, language: zh-Hans-CN }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /a }
+  - { after: 60s, visitor: ada, url: /b, screen: 800x600, language: fr-FR }
+  - { after: 60s, visitor: bob, url: /a }
+  - { after: 60s, visitor: eve, url: /a }
+  - { after: 60s, visitor: eve, url: /b, screen: 390x844 }
+  - { at: 2026-03-12T10:00:00Z, visitor: ada, url: /a, screen: 800x600, language: fr-FR }
+reports:
+  - { name: all, days: 2026-03-10..2026-03-12, show: [headline, screens, languages, devices] }
+  - { name: later, days: 2026-03-12..2026-03-12, show: [screens, languages] }
+  - { name: english, days: 2026-03-10..2026-03-12, show: [headline], filters: [{ field: Device, values: [laptop] }] }
+expected:
+  all/headline.visitors: "3"
+  all/headline.visits: "4"
+  all/screens[1920x1080]: "1"
+  all/screens[1921x1080]: "1"
+  all/screens[390x844]: <missing>
+  all/languages[en]: "2"
+  all/languages[zh]: "1"
+  all/devices[laptop]: "1"
+  all/devices[desktop]: "2"
+  later/screens[1920x1080]: "1"
+  later/languages[en]: "1"
+  english/headline.views: "3"

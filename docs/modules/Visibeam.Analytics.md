@@ -13,3 +13,5 @@
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from
 `FieldSql` and the unit names are written into SQL. The result of a list does not depend on row order: ties are broken by value.
+Minutes and hours are grouped by moment and days, months and years by local date, so that no event misses its bucket when a zone changes its
+clock at midnight or by half an hour (`BucketSql`).

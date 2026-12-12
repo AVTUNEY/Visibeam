@@ -1,0 +1,17 @@
+description: 120 generated visits of 60 visitors in the week when New York sets the clock back and the month ends.
+traffic: { seed: 110, visitors: 60, visits: 120, from: 2026-10-28T00:00:00Z, days: 8 }
+reports:
+  - { name: all, days: 2026-10-28..2026-11-04, compare: YearBefore }
+  - { name: new-york, zone: America/New_York, days: 2026-10-30..2026-11-02 }
+  - { name: st-johns, zone: America/St_Johns, days: 2026-11-02..2026-11-03, unit: hour, compare: PreviousPeriod }
+  - name: small-screens
+    zone: Australia/Adelaide
+    days: 2026-10-29..2026-11-03
+    compare: PreviousPeriod
+    filters:
+      - { field: Device, values: [mobile, laptop] }
+      - { field: Country, operator: IsNot, values: [GB] }
+      - { field: Query, operator: DoesNotContain, values: [gclid] }
+expected:
+  all/headline.visits: "120"
+  all/comparison.visits: "0"

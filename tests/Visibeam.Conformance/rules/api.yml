@@ -1,0 +1,51 @@
+lists:
+  Pages: path
+  EntryPages: entry
+  ExitPages: exit
+  Titles: title
+  Referrers: referrer
+  Channels: channel
+  Browsers: browser
+  OperatingSystems: os
+  Devices: device
+  Screens: screen
+  Languages: language
+  Countries: country
+  Regions: region
+  Cities: city
+filters:
+  Path: path
+  Title: title
+  Query: query
+  Referrer: referrer
+  Hostname: hostname
+  Tag: tag
+  CampaignSource: utmSource
+  CampaignMedium: utmMedium
+  CampaignName: utmCampaign
+  CampaignContent: utmContent
+  CampaignTerm: utmTerm
+  Browser: browser
+  OperatingSystem: os
+  Device: device
+  Language: language
+  Country: country
+  Region: region
+  City: city
+  DistinctId: distinctId
+operators:
+  Is: eq
+  IsNot: neq
+  Contains: c
+  DoesNotContain: dnc
+comparisons:
+  PreviousPeriod: prev
+  YearBefore: yoy
+buckets:
+  reference: "yyyy-MM-dd'T'HH:mm:ss'Z'"
+  labels:
+    Minute: "yyyy-MM-dd HH:mm"
+    Hour: "yyyy-MM-dd HH:mm"
+    Day: "yyyy-MM-dd"
+    Month: "yyyy-MM"
+    Year: "yyyy"

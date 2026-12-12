@@ -1,0 +1,24 @@
+using Visibeam.Domain.Reporting;
+
+namespace Visibeam.Conformance.Scenarios;
+
+public sealed class CaseReport
+{
+    public required string Name { get; set; }
+
+    public string Zone { get; set; } = "UTC";
+
+    public string? Days { get; set; }
+
+    public string? From { get; set; }
+
+    public string? Until { get; set; }
+
+    public BucketUnit Unit { get; set; } = BucketUnit.Day;
+
+    public ComparisonKind Compare { get; set; }
+
+    public List<CaseFilter> Filters { get; set; } = [];
+
+    public List<string> Show { get; set; } = [];
+}
