@@ -19,6 +19,8 @@ public sealed class RangeSelectionTests
     [InlineData("12m", "UTC", "2025-04-01T00:00:00Z", "2026-03-11T00:00:00Z")]
     [InlineData("2026-02-01..2026-02-03", "UTC", "2026-02-01T00:00:00Z", "2026-02-04T00:00:00Z")]
     [InlineData("2026-03-08..2026-03-08", "America/New_York", "2026-03-08T05:00:00Z", "2026-03-09T04:00:00Z")]
+    [InlineData("2024-11-02..2024-11-02", "America/Havana", "2024-11-02T04:00:00Z", "2024-11-03T04:00:00Z")]
+    [InlineData("2024-11-03..2024-11-03", "America/Havana", "2024-11-03T04:00:00Z", "2024-11-04T05:00:00Z")]
     public void Resolve_FollowsTheViewersCalendar(string code, string zone, string from, string until)
     {
         var selection = RangeSelection.Parse(code)!;

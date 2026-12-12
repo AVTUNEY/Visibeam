@@ -89,7 +89,8 @@ public sealed record RangeSelection
             local = local.AddMinutes(15);
         }
 
-        return new DateTimeOffset(local, zone.GetUtcOffset(local)).ToUniversalTime();
+        var offset = zone.IsAmbiguousTime(local) ? zone.GetAmbiguousTimeOffsets(local).Max() : zone.GetUtcOffset(local);
+        return new DateTimeOffset(local, offset).ToUniversalTime();
     }
 
     private static DateRange Days(DateOnly first, DateOnly last, TimeZoneInfo zone) => new(StartOfDay(first, zone), StartOfDay(last.AddDays(1), zone));
