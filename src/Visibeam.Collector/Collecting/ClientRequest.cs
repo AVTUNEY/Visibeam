@@ -14,6 +14,7 @@ internal sealed class ClientRequest(ClientAddressResolver addresses, CollectionO
     public RequestOrigin Origin(HttpContext context)
     {
         var address = addresses.Resolve(context.Connection.RemoteIpAddress, context.Request.Headers[_header]);
-        return new(address ?? IPAddress.None, context.Request.Headers.UserAgent);
+        var place = options.AcceptPlaceHeaders && addresses.IsTrusted(context.Connection.RemoteIpAddress) ? EdgePlaces.Read(context.Request.Headers) : null;
+        return new(address ?? IPAddress.None, context.Request.Headers.UserAgent, place);
     }
 }

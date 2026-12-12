@@ -16,7 +16,7 @@ public sealed partial class ReportRunner(TenantSessions sessions, TimeProvider c
         var activity = await TryAsync(context, session => SiteActivityQuery.RunAsync(session, context.Site.Id, now, cancellationToken), cancellationToken);
         var range = Resolve(address.Range, context, now, activity?.FirstEventAt);
         var scope = new ReportScope(context.Site.Id, range, context.Zone.Id, Filters(context, address, now, activity?.FirstEventAt));
-        var compared = address.Range.Preset == RangePreset.AllTime ? null : Comparison.For(address.Comparison, range, now);
+        var compared = address.Range.Preset == RangePreset.AllTime ? null : Comparison.For(address.Comparison, range, now, context.Zone);
         return new(context, address, now, activity, scope, compared is { } earlier ? scope with { Range = earlier } : null, Buckets.DefaultFor(range));
     }
 

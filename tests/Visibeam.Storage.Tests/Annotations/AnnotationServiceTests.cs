@@ -28,7 +28,7 @@ public sealed class AnnotationServiceTests(TestDatabase database)
             var note = Assert.Single(await OnAsync(tenant, _day, zone));
             Assert.Equal("Launch", note.Note);
             Assert.Equal(_day, AnnotationMoment.Day(note, zone));
-            Assert.Equal(RangeSelection.StartOfDay(_day, zone), AnnotationMoment.Of(note, zone));
+            Assert.Equal(LocalTime.StartOfDay(_day, zone), AnnotationMoment.Of(note, zone));
             Assert.Empty(await OnAsync(tenant, _day.AddDays(-1), zone));
             Assert.Empty(await OnAsync(tenant, _day.AddDays(1), zone));
         }
@@ -72,7 +72,7 @@ public sealed class AnnotationServiceTests(TestDatabase database)
         Assert.Equal("Secret", Assert.Single(await OnAsync(theirs, _day, _tbilisi)).Note);
     }
 
-    private static DateRange RangeOf(DateOnly day, TimeZoneInfo zone) => new(RangeSelection.StartOfDay(day, zone), RangeSelection.StartOfDay(day.AddDays(1), zone));
+    private static DateRange RangeOf(DateOnly day, TimeZoneInfo zone) => new(LocalTime.StartOfDay(day, zone), LocalTime.StartOfDay(day.AddDays(1), zone));
 
     private Task<IReadOnlyList<Annotation>> OnAsync(TestTenant tenant, DateOnly day, TimeZoneInfo zone) =>
         _notes.ListAsync(tenant.Access, tenant.SiteId, RangeOf(day, zone), zone, Token);

@@ -66,7 +66,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
 
         note.Note = text;
         note.IsAllDay = draft.Time is null;
-        note.OccurredAt = draft.Time is { } time ? AnnotationMoment.At(draft.Day, time, zone) : AnnotationMoment.OfDay(draft.Day);
+        note.OccurredAt = draft.Time is { } time ? LocalTime.ToMoment(draft.Day.ToDateTime(time), zone) : AnnotationMoment.OfDay(draft.Day);
         note.UpdatedAt = now;
         await session.CommitAsync(cancellationToken);
         return AnnotationProblem.None;

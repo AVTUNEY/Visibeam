@@ -15,7 +15,7 @@ internal sealed class VisitAssigner
         var moment = placed.Event.OccurredAt;
         var session = placed.Session;
         var candidates = For(session.SiteId, session.Id);
-        var visit = FindEarliest(candidates, moment);
+        var visit = Find(candidates, moment);
         if (visit is null)
         {
             visit = new(Guid.CreateVersion7(moment), session.WorkspaceId, session.SiteId, session.Id, moment, moment);
@@ -27,18 +27,11 @@ internal sealed class VisitAssigner
         placed.Visit = visit;
     }
 
-    private static VisitState? FindEarliest(List<VisitState> candidates, DateTimeOffset moment)
+    private static VisitState? Find(List<VisitState> candidates, DateTimeOffset moment)
     {
-        VisitState? earliest = null;
-        foreach (var candidate in candidates)
-        {
-            if (candidate.IsWithinReach(moment) && (earliest is null || candidate.StartedAt < earliest.StartedAt))
-            {
-                earliest = candidate;
-            }
-        }
-
-        return earliest;
+        var reachable = candidates.Where(candidate => candidate.IsWithinReach(moment)).ToArray();
+        return reachable.Where(candidate => candidate.StartedAt <= moment).MaxBy(static candidate => candidate.StartedAt)
+            ?? reachable.MinBy(static candidate => candidate.StartedAt);
     }
 
     private List<VisitState> For(Guid siteId, Guid sessionId)

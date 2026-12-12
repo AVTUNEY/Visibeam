@@ -58,7 +58,7 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
                     format.Percent(fraction),
                     fraction,
                     row.Country is { } country ? ValueNames.Country(country) : null,
-                    field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])).Url : null,
+                    field is { } known ? Filtered(known, row).Url : null,
                     ValueMarks.Of(kind, row));
             }),
         ];
@@ -74,6 +74,14 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
 
     public static double? Change(double? now, double? before) =>
         now is { } current && before is { } earlier && earlier != 0 ? (current - earlier) / earlier : null;
+
+    private ReportAddress Filtered(FilterField field, ListRow row)
+    {
+        var filtered = address.With(new ReportFilter(field, FilterOperator.Is, [row.Value]));
+        return field == FilterField.City && row.Country is { } country
+            ? filtered.With(new ReportFilter(FilterField.Country, FilterOperator.Is, [country]))
+            : filtered;
+    }
 
     private SeriesChartPoint Point(SeriesPoint point, SeriesPoint? before)
     {

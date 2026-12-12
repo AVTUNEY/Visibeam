@@ -37,7 +37,7 @@ public sealed class SiteTrendQueryTests(TestDatabase database)
     public async Task Trend_FollowsTheClockWhenItChanges()
     {
         var site = await TestSite.CreateAsync(database);
-        var start = RangeSelection.StartOfDay(new(2026, 3, 29), TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin"));
+        var start = LocalTime.StartOfDay(new(2026, 3, 29), TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin"));
         var minutes = (int)(start - EventBuilder.Start).TotalMinutes;
         await site.StoreAsync(site.Events.View(minutes + (10 * 60) + 59), site.Events.View(minutes + (11 * 60), Guid.CreateVersion7()));
 

@@ -7,7 +7,7 @@ Read `CLAUDE.md` first. This file says where the work stands and what comes next
 | | Milestone | Done when | State |
 |---|---|---|---|
 | M0 | Rules, skills, inventory, architecture ADRs, solution skeleton, local check script | Builds clean; the inventory covers every reference page and endpoint | done |
-| M1 | Vertical slice: tracker, collector, storage, sign-in, workspace, one site, overview, design system | A real test page produces correct numbers on a polished overview; differential harness running | in progress |
+| M1 | Vertical slice: tracker, collector, storage, sign-in, workspace, one site, overview, design system | A real test page produces correct numbers on a polished overview; differential harness running | done 2026-12-13 |
 | M2 | Core analytics: events, properties, sessions, realtime, compare, breakdown, filters, segments, cohorts, annotations, export | Shared reports match the reference or the differences are documented | in progress |
 | M3 | Goals, funnels, journeys, retention, UTM, revenue, attribution, links, pixels | Same | not started |
 | M4 | Boards, dashboard, share links, "what changed", alerts, scheduled reports | End-to-end tests pass, including share isolation | not started |
@@ -29,11 +29,7 @@ Done, with tests:
 7. Demo data on `docker compose up`, and a load generator.
 8. `docker compose up` from a fresh clone, `scripts/dev.sh`, README.
 
-Open before M1 is accepted:
-
-1. `independent-review` of the whole milestone in a fresh session.
-
-The speed targets are not met or not measured; see `docs/performance.md`. They are part of M8.
+The independent review of M1 found 15 problems. All were fixed with tests on 2026-12-13; the speed of very large sites moved to M8.
 
 First in M2: one complex report (breakdown) on the same design system, then rename, delete and reset for sites.
 

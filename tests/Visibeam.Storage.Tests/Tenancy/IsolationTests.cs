@@ -1,5 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Events;
+using Visibeam.Storage.Sites;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Tenancy;
@@ -8,7 +11,7 @@ public sealed class IsolationTests(TestDatabase database)
 {
     private const string RowLevelSecurityViolation = "42501";
 
-    private static readonly string[] _tablesOutsideWorkspaces = ["installation", "people", "sign_in_sessions", "schema_migrations"];
+    private static readonly string[] _tablesOutsideWorkspaces = ["installation", "schema_migrations"];
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
@@ -83,6 +86,38 @@ public sealed class IsolationTests(TestDatabase database)
         }
 
         Assert.Equal(0, await CountAsync(single.CreateCommand("select count(*) from sites")));
+    }
+
+    [Fact]
+    public async Task Session_SeesOnlyPeopleOfItsWorkspaceAndNoSignIns()
+    {
+        var mine = await database.CreateTenantAsync();
+        var theirs = await database.CreateTenantAsync();
+        foreach (var personId in new[] { mine.PersonId, theirs.PersonId })
+        {
+            await database.ExecuteAsync(
+                $"insert into sign_in_sessions (id, person_id, token_hash, created_at, last_seen_at, expires_at) values ('{Guid.NewGuid()}', '{personId}', decode(md5('{personId}'), 'hex'), now(), now(), now())");
+        }
+
+        await using var session = await database.Sessions.OpenAsync(mine.Access, Token);
+
+        Assert.Equal(mine.PersonId, Assert.Single(await session.Configuration.People.Select(static person => person.Id).ToListAsync(Token)));
+        Assert.Equal(0, await CountAsync(session.Command("select count(*) from sign_in_sessions")));
+        await using var change = session.Command("update people set display_name = 'x'");
+        Assert.Equal(0, await change.ExecuteNonQueryAsync(Token));
+    }
+
+    [Fact]
+    public async Task Viewer_CannotCreateSites()
+    {
+        var tenant = await database.CreateTenantAsync();
+        await database.ExecuteAsync($"update memberships set role = {(int)WorkspaceRole.Viewer} where person_id = '{tenant.PersonId}'");
+        var access = await database.Workspaces.FindAsync(tenant.PersonId, tenant.Access.Slug, Token);
+
+        var creation = await database.Sites.CreateAsync(access!, "Another", "another.example", Token);
+
+        Assert.Equal(SiteProblem.NotAllowed, creation.Problem);
+        Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from sites where workspace_id = '{tenant.Access.WorkspaceId}'"));
     }
 
     [Fact]

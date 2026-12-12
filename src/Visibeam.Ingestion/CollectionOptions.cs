@@ -26,6 +26,8 @@ public sealed class CollectionOptions
 
     public string? ClientAddressHeader { get; set; }
 
+    public bool AcceptPlaceHeaders { get; set; }
+
     public int QueueCapacity { get; set; } = 20_000;
 
     public int MaxBatchSize { get; set; } = 1_000;
