@@ -4,7 +4,14 @@
     {
         <p id="@($"{Id}-hint")" class="hint">@Hint</p>
     }
-    <input id="@Id" name="@Name" type="@Type" value="@Value" aria-invalid="@(Error is null ? null : "true")" aria-describedby="@DescribedBy" @attributes="Extra" />
+    @if (Lines > 1)
+    {
+        <textarea id="@Id" name="@Name" rows="@Lines" value="@Value" aria-invalid="@(Error is null ? null : "true")" aria-describedby="@DescribedBy" @attributes="Extra"></textarea>
+    }
+    else
+    {
+        <input id="@Id" name="@Name" type="@Type" value="@Value" aria-invalid="@(Error is null ? null : "true")" aria-describedby="@DescribedBy" @attributes="Extra" />
+    }
     @if (Error is not null)
     {
         <p id="@($"{Id}-error")" class="error"><VbIcon Name="IconName.Warning" /> @Error</p>
@@ -23,6 +30,9 @@
 
     [Parameter]
     public string Type { get; set; } = "text";
+
+    [Parameter]
+    public int Lines { get; set; } = 1;
 
     [Parameter]
     public string? Value { get; set; }
