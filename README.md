@@ -18,6 +18,9 @@ With the .NET 10 SDK, and Docker for the database:
 scripts/dev.sh
 ```
 
+Docker also fills a workspace named Demo with three sites and a year of made-up traffic, which takes about a minute. It appears in the
+workspace menu after the set-up page. For `scripts/dev.sh`, see `docs/modules/Visibeam.DataSeeder.md`.
+
 Open http://localhost:5180 and enter the one-time code from the log. Create a site, and place the line of code it shows on a page. The collector
 listens on http://localhost:5181. To use your own PostgreSQL 17, set `Database__OwnerConnection`, `Database__WebConnection` and
 `Database__CollectorConnection`; the first one needs the right to create roles.

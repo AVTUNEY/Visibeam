@@ -19,6 +19,7 @@ internal sealed class SeederSettings
         ["--workspace"] = nameof(Workspace),
         ["--sites"] = nameof(Sites),
         ["--create"] = nameof(Create),
+        ["--share"] = nameof(Share),
     };
 
     public int Seed { get; set; } = 1;
@@ -36,6 +37,8 @@ internal sealed class SeederSettings
     public string? Sites { get; set; }
 
     public bool Create { get; set; }
+
+    public bool Share { get; set; }
 
     public DatabaseOptions Database { get; set; } = new();
 

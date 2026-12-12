@@ -45,6 +45,14 @@ services:
     depends_on:
       web: { condition: service_healthy }
 
+  demo:
+    build: { context: ., args: { HOST: Visibeam.DataSeeder } }
+    command: ["demo", "--workspace", "Demo", "--create", "true", "--share", "true"]
+    environment: *connections
+    restart: "no"
+    depends_on:
+      web: { condition: service_healthy }
+
 volumes:
   database:
   spool:

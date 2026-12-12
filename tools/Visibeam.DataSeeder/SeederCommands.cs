@@ -24,7 +24,15 @@ internal sealed class SeederCommands(SeederSettings settings, TimeProvider clock
         await using var collector = NpgsqlDataSource.Create(settings.Database.CollectorConnection);
         var targets = await TargetsAsync(collector, cancellationToken);
         var seeder = new DemoSeeder(services.GetRequiredService<IEventStore>(), collector, clock, output);
-        return await seeder.RunAsync(targets, settings.Demo(clock.GetUtcNow()), cancellationToken);
+        var isSeeded = await seeder.RunAsync(targets, settings.Demo(clock.GetUtcNow()), cancellationToken);
+        if (!settings.Share)
+        {
+            return isSeeded;
+        }
+
+        await using var owner = NpgsqlDataSource.Create(Database(settings.Database.OwnerConnection).OwnerConnection);
+        await new DemoMembership(owner, clock, output).GiveToOwnerAsync(targets[0].WorkspaceId, cancellationToken);
+        return true;
     }
 
     private async Task<IReadOnlyList<DemoTarget>> TargetsAsync(NpgsqlDataSource collector, CancellationToken cancellationToken)
