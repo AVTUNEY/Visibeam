@@ -1,0 +1,58 @@
+description: Revenue in two currencies. Text amounts and lower-case currencies count; an amount that is missing, zero or negative is no order.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: safari-iphone }
+events:
+  - { at: 2026-03-08T10:00:00Z, visitor: eve, url: /, name: purchase, properties: { revenue: 40, currency: USD } }
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: 19.99, currency: usd } }
+  - { at: 2026-03-10T10:06:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: "0.1", currency: USD } }
+  - { at: 2026-03-10T10:07:00Z, visitor: ada, url: /thanks, name: donation, properties: { revenue: 5, currency: EUR } }
+  - { at: 2026-03-10T10:08:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: free, currency: USD } }
+  - { at: 2026-03-10T10:09:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: 0, currency: USD } }
+  - { at: 2026-03-10T10:10:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: -5, currency: USD } }
+  - { at: 2026-03-10T10:11:00Z, visitor: ada, url: /thanks, name: purchase, properties: { revenue: 7 } }
+  - { at: 2026-03-10T14:00:00Z, visitor: bob, url: "/?utm_source=letter&utm_medium=email" }
+  - { at: 2026-03-10T14:10:00Z, visitor: bob, url: /thanks, name: purchase, properties: { revenue: 100.5, currency: USD } }
+  - { at: 2026-03-10T15:00:00Z, visitor: eve, url: /, referrer: "https://partner.example/" }
+  - { at: 2026-03-11T21:00:00Z, visitor: bob, url: /account, referrer: "https://partner.example/" }
+  - { at: 2026-03-11T21:05:00Z, visitor: bob, url: /account, name: renewal, properties: { revenue: 30, currency: USD } }
+reports:
+  - { name: usd, days: 2026-03-10..2026-03-11, compare: PreviousPeriod, currency: USD, show: [revenue] }
+  - { name: tbilisi, days: 2026-03-10..2026-03-12, zone: Asia/Tbilisi, currency: USD, show: [revenue] }
+  - { name: eur, days: 2026-03-10..2026-03-11, currency: EUR, show: [revenue] }
+  - { name: partner, days: 2026-03-10..2026-03-11, currency: USD, show: [revenue], filters: [{ field: Referrer, values: [partner.example] }] }
+  - { name: page, days: 2026-03-10..2026-03-11, currency: USD, show: [revenue], filters: [{ field: Path, values: [/account] }] }
+  - { name: britain, days: 2026-03-10..2026-03-11, currency: USD, show: [revenue], filters: [{ field: Country, values: [GB] }] }
+  - { name: none, days: 2026-03-10..2026-03-11, currency: GEL, show: [revenue] }
+expected:
+  usd/revenue.sum: "150.59"
+  usd/revenue.orders: "4"
+  usd/revenue.buyers: "2"
+  usd/revenue.average: "37.6475"
+  usd/revenue.perVisitor: "50.19666667"
+  usd/revenue.before.sum: "40"
+  usd/revenue[purchase, 2026-03-10].sum: "120.59"
+  usd/revenue[purchase, 2026-03-10].orders: "3"
+  usd/revenue[renewal, 2026-03-11].sum: "30"
+  usd/revenue.Referrer[google.com]: "20.09"
+  usd/revenue.Referrer[]: "130.5"
+  usd/revenue.Channel[OrganicSearch]: "20.09"
+  usd/revenue.Channel[Email]: "130.5"
+  usd/revenue.Country[GB]: "20.09"
+  usd/revenue.Country[US]: "130.5"
+  usd/revenue.listed: "2"
+  usd/revenue.buyer[1]: Firefox, US
+  tbilisi/revenue[renewal, 2026-03-12].sum: "30"
+  eur/revenue.sum: "5"
+  eur/revenue.orders: "1"
+  partner/revenue.sum: "130.5"
+  partner/revenue.perVisitor: "65.25"
+  partner/revenue.Referrer[partner.example]: "130.5"
+  partner/revenue.Channel[Referral]: "130.5"
+  page/revenue.sum: "130.5"
+  page/revenue.Referrer[]: "130.5"
+  britain/revenue.sum: "20.09"
+  britain/revenue.perVisitor: "20.09"
+  none/revenue.sum: <missing>

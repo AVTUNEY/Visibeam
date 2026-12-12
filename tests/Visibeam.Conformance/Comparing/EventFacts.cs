@@ -5,6 +5,8 @@ namespace Visibeam.Conformance.Comparing;
 
 public sealed class EventFacts
 {
+    public const int ComparedDecimals = 8;
+
     private readonly SortedDictionary<string, string> _facts = new(StringComparer.Ordinal);
 
     public IReadOnlyDictionary<string, string> Values => _facts;

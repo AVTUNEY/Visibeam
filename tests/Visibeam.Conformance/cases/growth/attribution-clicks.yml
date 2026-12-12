@@ -1,0 +1,30 @@
+description: The credited moment has to be a click from outside. Reading more pages, landing on the goal or coming directly first must not lose it.
+visitors:
+  ivy: { ip: 81.2.69.142, agent: chrome-windows }
+  joe: { ip: 216.160.83.56, agent: firefox-mac }
+  lee: { ip: 89.160.20.112, agent: safari-iphone }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ivy, url: /, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:01:00Z, visitor: ivy, url: /pricing, referrer: "https://shop.example/" }
+  - { at: 2026-03-10T10:02:00Z, visitor: ivy, url: /goal, referrer: "https://shop.example/pricing" }
+  - { at: 2026-03-10T11:00:00Z, visitor: joe, url: / }
+  - { at: 2026-03-10T15:00:00Z, visitor: joe, url: "/?utm_source=partner", referrer: "https://partner.example/" }
+  - { at: 2026-03-10T15:01:00Z, visitor: joe, url: /goal }
+  - { at: 2026-03-10T15:02:00Z, visitor: joe, url: /, referrer: "https://late.example/" }
+  - { at: 2026-03-10T16:00:00Z, visitor: lee, url: /goal, referrer: "https://news.ycombinator.com/" }
+deviations:
+  - { id: D60, facts: ["goal/Last.Referrer[google.com]", "goal/Last.Referrer[news.ycombinator.com]"] }
+  - { id: D61, facts: ["goal/First.Referrer[partner.example]", "goal/First.CampaignSource[partner]"] }
+reports:
+  - { name: goal, days: 2026-03-10..2026-03-10, page: /goal, show: [attribution] }
+expected:
+  goal/First.visitors: "3"
+  goal/First.Referrer[google.com]: "1"
+  goal/First.Referrer[partner.example]: "1"
+  goal/First.CampaignSource[partner]: "1"
+  goal/First.Referrer[news.ycombinator.com]: "1"
+  goal/Last.Referrer[google.com]: "1"
+  goal/Last.Referrer[partner.example]: "1"
+  goal/Last.CampaignSource[partner]: "1"
+  goal/Last.Referrer[news.ycombinator.com]: "1"
+  goal/Last.Referrer[late.example]: <missing>
