@@ -27,6 +27,7 @@ internal static class FieldSql
         FilterField.City => $"{table}.city",
         FilterField.DistinctId =>
             $"(select sessions.distinct_id from sessions where sessions.site_id = {table}.site_id and sessions.id = {table}.session_id)",
+        FilterField.ReferrerBrand => ReferrerBrandSql.Expression($"{table}.referrer_domain"),
         _ => throw new ArgumentOutOfRangeException(nameof(field), field, "The field has no column."),
     };
 }

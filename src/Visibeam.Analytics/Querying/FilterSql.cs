@@ -1,4 +1,3 @@
-using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 
 namespace Visibeam.Analytics.Querying;
@@ -26,25 +25,15 @@ internal sealed class FilterSql(ReportSql sql, string site, string from, string 
 
     private string Field(ReportFilter filter) => filter.Field switch
     {
-        FilterField.EntryPage => VisitValue(filter, "inside.path", "inside.occurred_at, inside.id"),
-        FilterField.ExitPage => VisitValue(filter, "inside.path", "inside.occurred_at desc, inside.id desc"),
-        FilterField.Channel => VisitValue(
-            filter,
-            $"(case when inside.channel = {(short)Channel.Unknown} then {(short)Channel.Direct} else inside.channel end)::text",
-            $"(inside.channel = {(short)Channel.Unknown}), inside.occurred_at, inside.id"),
+        FilterField.EntryPage or FilterField.ExitPage or FilterField.Channel => VisitValue(filter),
         FilterField.Event => VisitHasEvent(filter),
         _ => TextSql.Condition(FieldSql.Expression(filter.Field), filter.Operator, filter.Values, sql),
     };
 
-    private string VisitValue(ReportFilter filter, string expression, string order) =>
+    private string VisitValue(ReportFilter filter) =>
         $"""
         events.visit_id in (
-            select visit.visit_id
-            from (
-                select distinct on (inside.visit_id) inside.visit_id, {expression} as value
-                from events as inside where {InRange} and {_isView}
-                order by inside.visit_id, {order}
-            ) as visit
+            select visit.visit_id from ({VisitSql.Values(filter.Field, InRange)}) as visit
             where {TextSql.Condition("visit.value", filter.Operator, filter.Values, sql)})
         """;
 

@@ -12,26 +12,18 @@ public static class HeadlineQuery
         await using var command = sql.Command(
             session,
             $"""
-            select
-                count(distinct session_id),
-                count(*),
-                coalesce(sum(views), 0)::bigint,
-                count(*) filter (where views = 1 and customs = 0),
-                coalesce(sum(floor(extract(epoch from ended_at - started_at))), 0)::bigint
+            select {HeadlineSql.Totals(scope.Filters)}
             from (
                 select events.session_id, events.visit_id,
-                    count(*) filter (where events.kind <> {ReportSql.CustomEvent}) as views,
-                    count(*) filter (where events.kind = {ReportSql.CustomEvent}) as customs,
-                    min(events.occurred_at) as started_at,
-                    max(events.occurred_at) as ended_at
+                    {HeadlineSql.OfVisit}
                 from events
                 where {sql.Matching}
                 group by events.session_id, events.visit_id
             ) as visit
-            where views > 0
+            where {HeadlineSql.VisitCounts}
             """);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         await reader.ReadAsync(cancellationToken);
-        return new(reader.GetInt64(0), reader.GetInt64(1), reader.GetInt64(2), scope.Filters.ExcludeBounces ? 0 : reader.GetInt64(3), reader.GetInt64(4));
+        return HeadlineSql.Read(reader, 0);
     }
 }

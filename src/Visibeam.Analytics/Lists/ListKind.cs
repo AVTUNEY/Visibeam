@@ -16,4 +16,8 @@ public enum ListKind
     Countries,
     Regions,
     Cities,
+    Hostnames,
+    Tags,
+    Queries,
+    ReferrerBrands,
 }

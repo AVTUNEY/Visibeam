@@ -8,13 +8,14 @@ internal sealed class ReportSql
 {
     public const short CustomEvent = (short)Domain.Events.EventKind.Custom;
 
-    private readonly List<NpgsqlParameter> _parameters = [];
+    private readonly List<NpgsqlParameter> _parameters;
     private readonly string _timeZone;
 
     private string? _zone;
 
-    private ReportSql(ReportScope scope)
+    private ReportSql(ReportScope scope, List<NpgsqlParameter> parameters)
     {
+        _parameters = parameters;
         Site = Add(scope.SiteId);
         From = Add(scope.Range.From.UtcDateTime);
         Until = Add(scope.Range.Until.UtcDateTime);
@@ -34,9 +35,13 @@ internal sealed class ReportSql
 
     public string InRange => $"events.site_id = {Site} and events.occurred_at >= {From} and events.occurred_at < {Until}";
 
+    public string InsideRange => $"inside.site_id = {Site} and inside.occurred_at >= {From} and inside.occurred_at < {Until}";
+
     public string Matching => $"{InRange}{Filters}";
 
-    public static ReportSql For(ReportScope scope) => new(scope);
+    public static ReportSql For(ReportScope scope) => new(scope, []);
+
+    public ReportSql Beside(ReportScope scope) => new(scope, _parameters);
 
     public string Add(object value)
     {
