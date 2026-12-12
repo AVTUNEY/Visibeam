@@ -3,9 +3,11 @@ using System.Globalization;
 using System.Resources;
 using System.Text.RegularExpressions;
 using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Audiences;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Resources;
 
@@ -40,6 +42,9 @@ public sealed partial class TextTests
             .. Enum.GetNames<FilterOperator>(),
             .. Enum.GetNames<HeadlineMetric>(),
             .. Enum.GetNames<ListKind>(),
+            .. Enum.GetNames<CohortActionKind>().SelectMany(static name => new[] { $"Action{name}", $"Action{name}Words", $"Action{name}Value" }),
+            .. Enum.GetNames<AudienceKind>().SelectMany(static name => new[] { name, $"{name}s", $"{name}sHelp", $"No{name}s", $"New{name}", $"Edit{name}", $"{name}Filters" }),
+            .. Enum.GetNames<AudienceProblem>().Where(static name => name != nameof(AudienceProblem.None)).Select(static name => $"Audience{name}"),
             .. Enum.GetValues<Channel>().Where(static channel => channel != Channel.Unknown).Select(static channel => $"Channel{channel}"),
             .. Enum.GetValues<SetupProblem>().Where(static problem => problem is not (SetupProblem.None or SetupProblem.AlreadyCompleted)).Select(static problem => $"Setup{problem}"),
         ];

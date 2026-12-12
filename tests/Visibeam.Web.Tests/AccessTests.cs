@@ -28,12 +28,32 @@ public sealed class AccessTests(TestDatabase database)
             Paths.NewSite(theirs.Tenant.Access.Slug),
             Paths.Overview(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
             Paths.Overview(mine.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Settings(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Settings(mine.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Audiences(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Audiences(mine.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Icon(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Icon(mine.Access.Slug, theirs.Tenant.SiteId),
         })
         {
             using var response = await client.GetAsync(path, Token);
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
             Assert.DoesNotContain("their-secret", await response.Content.ReadAsStringAsync(Token), StringComparison.Ordinal);
         }
+    }
+
+    [Fact]
+    public async Task Settings_AreHiddenFromViewers()
+    {
+        await using var host = new WebHost(database);
+        var tenant = await database.CreateTenantAsync();
+        var client = host.CreateVisitor(await SignInAsync(tenant));
+        var settings = Paths.Settings(tenant.Access.Slug, tenant.SiteId);
+
+        Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, settings));
+        await database.ExecuteAsync($"update memberships set role = 1 where person_id = '{tenant.PersonId}'");
+        Assert.Equal(HttpStatusCode.NotFound, await StatusAsync(client, settings));
+        Assert.DoesNotContain(settings, await client.GetStringAsync(Paths.Overview(tenant.Access.Slug, tenant.SiteId), Token), StringComparison.Ordinal);
     }
 
     [Fact]
