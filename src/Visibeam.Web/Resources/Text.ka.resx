@@ -167,6 +167,9 @@
   <data name="FirstDay" xml:space="preserve"><value>პირველი დღე</value></data>
   <data name="GoTo" xml:space="preserve"><value>გადასვლა</value></data>
   <data name="GoToHint" xml:space="preserve"><value>საიტი, ანგარიში ან პერიოდი</value></data>
+  <data name="GroupBehaviour" xml:space="preserve"><value>ქცევა</value></data>
+  <data name="GroupGrowth" xml:space="preserve"><value>ზრდა</value></data>
+  <data name="GroupTraffic" xml:space="preserve"><value>ტრაფიკი</value></data>
   <data name="HideBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Hostnames" xml:space="preserve"><value>ჰოსტები</value></data>
   <data name="Install" xml:space="preserve"><value>თვალთვალის კოდი</value></data>

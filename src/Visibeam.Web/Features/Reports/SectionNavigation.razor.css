@@ -1,0 +1,21 @@
+.groups { display: flex; gap: var(--s5); overflow-x: auto; scrollbar-width: none; }
+
+.groups a { flex: none; padding: var(--s2) 0; color: var(--ink-2); font-size: var(--size-2); text-decoration: none; }
+
+.groups a:hover { color: var(--ink); }
+
+.groups a[aria-current] { color: var(--ink); font-weight: 500; }
+
+.groups:last-child { margin-bottom: var(--s5); }
+
+.sections { display: flex; gap: var(--s5); margin-bottom: var(--s5); overflow-x: auto; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+
+.sections a { flex: none; padding: var(--s2) 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); font-size: var(--size-3); text-decoration: none; }
+
+.sections a:hover { color: var(--ink); }
+
+.sections a[aria-current] { color: var(--ink); font-weight: 500; border-bottom-color: var(--beam); }
+
+@media (pointer: coarse) {
+  .groups a, .sections a { padding-block: var(--s3); }
+}

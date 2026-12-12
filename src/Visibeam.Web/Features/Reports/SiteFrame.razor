@@ -27,15 +27,7 @@
             }
         </div>
     </div>
-    @if (SiteSection.All.Count > 1 || !SiteSection.All.Contains(Section))
-    {
-        <nav class="sections" aria-label="@Text["Reports"]">
-            @foreach (var section in SiteSection.All)
-            {
-                <a href="@Address.On(section.Path(Context)).Url" aria-current="@(section == Section ? "page" : null)">@Text[section.TextKey]</a>
-            }
-        </nav>
-    }
+    <SectionNavigation Context="Context" Address="Address" Section="Section" />
     @if (Activity is { FirstEventAt: null })
     {
         <VbNotice Title="@Text["WaitingForData"]">

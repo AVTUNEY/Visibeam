@@ -18,14 +18,6 @@
 
 .report[aria-busy='true'] { opacity: 0.6; }
 
-.sections { display: flex; gap: var(--s5); margin-bottom: var(--s5); overflow-x: auto; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
-
-.sections a { flex: none; padding: var(--s2) 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); font-size: var(--size-3); text-decoration: none; }
-
-.sections a:hover { color: var(--ink); }
-
-.sections a[aria-current] { color: var(--ink); font-weight: 500; border-bottom-color: var(--beam); }
-
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
 
 .export { display: inline-flex; align-items: center; gap: var(--s1); min-height: 28px; color: var(--ink-2); font-size: var(--size-2); text-decoration: none; }
@@ -34,6 +26,4 @@
 
 @media (pointer: coarse) {
   .export { min-height: 44px; }
-
-  .sections a { padding-block: var(--s3); }
 }

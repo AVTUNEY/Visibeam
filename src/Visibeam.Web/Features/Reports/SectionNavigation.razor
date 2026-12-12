@@ -1,0 +1,32 @@
+@inject IStringLocalizer<Text> Text
+
+<nav class="groups" aria-label="@Text["Reports"]">
+    @foreach (var group in SectionGroup.All)
+    {
+        <a href="@Address.On(group.Sections[0].Path(Context)).Url" aria-current="@(group == _group ? "true" : null)">@Text[group.TextKey]</a>
+    }
+</nav>
+@if (_group is { } current)
+{
+    <nav class="sections" aria-label="@Text[current.TextKey]">
+        @foreach (var section in current.Sections)
+        {
+            <a href="@Address.On(section.Path(Context)).Url" aria-current="@(section == Section ? "page" : null)">@Text[section.TextKey]</a>
+        }
+    </nav>
+}
+
+@code {
+    private SectionGroup? _group;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteSection Section { get; set; }
+
+    protected override void OnParametersSet() => _group = SectionGroup.Of(Section);
+}

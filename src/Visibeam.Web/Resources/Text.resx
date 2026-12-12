@@ -167,6 +167,9 @@
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
   <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
+  <data name="GroupBehaviour" xml:space="preserve"><value>Behaviour</value></data>
+  <data name="GroupGrowth" xml:space="preserve"><value>Growth</value></data>
+  <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
   <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Hostnames" xml:space="preserve"><value>Hostnames</value></data>
   <data name="Install" xml:space="preserve"><value>Tracking code</value></data>

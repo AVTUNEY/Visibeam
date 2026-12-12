@@ -21,7 +21,7 @@ files; run it after every change and after merging. Each feature has its own fil
 
 **Adding a report page.**
 
-1. Add a `SiteSection` to `SiteSection.All`. It appears in the navigation and the command palette.
+1. Add a `SiteSection` and put it into its `SectionGroup`. It appears in the navigation and the command palette.
 2. Create `Features/<Name>/<Name>Page.razor` with `@inherits ReportPage<TData>`: route, `LoadAsync`, and a `SiteFrame` around the view. The base
    class opens the site, reads the address, loads, refreshes, hands the prerendered data over, and answers 404 for strangers.
 3. `<Name>Loader` runs the queries through `ReportRunner.TryAsync`, one tenant session each; a part that fails is null and shown as failed.

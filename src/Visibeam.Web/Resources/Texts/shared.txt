@@ -221,3 +221,6 @@ Segment|Segment|სეგმენტი
 Cohort|Cohort|კოჰორტა
 SaveSegment|Save filters as a segment|ფილტრების სეგმენტად შენახვა
 SegmentName|Segment name|სეგმენტის სახელი
+GroupTraffic|Traffic|ტრაფიკი
+GroupBehaviour|Behaviour|ქცევა
+GroupGrowth|Growth|ზრდა
