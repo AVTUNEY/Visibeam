@@ -45,6 +45,11 @@ public sealed class FactSet
         }
 
         AddNumbers($"{report}/breakdown", answer.Breakdown);
+        foreach (var (name, value) in answer.Events?.Values ?? new Dictionary<string, string>())
+        {
+            _facts.Add($"{report}/{name}", value);
+        }
+
         if (answer.Activity is { } activity)
         {
             _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));

@@ -1,0 +1,108 @@
+@inject IStringLocalizer<Text> Text
+
+@if (_choices.Event is { } name)
+{
+    <p class="chosen"><span class="quiet">@Text["EventColumn"]</span> <strong title="@name">@name</strong> <a href="@_choices.Of((string?)null).Url">@Text["AllEvents"]</a></p>
+}
+@if (Data.Totals is { } totals)
+{
+    <div class="readouts" data-count="@(_choices.Event is null ? 4 : 3)">
+        @foreach (var figure in Figures(totals))
+        {
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@Format.Compact(figure.Value)" Change="@Format.Change(figure.Change)" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@_choices.Of(figure.Shows).Url" IsCurrent="figure.IsCurrent" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+@if (_chart is { } chart)
+{
+    <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+}
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+<Question Id="names" Title="@Text["QuestionEvents"]">
+    <EventNameList Names="Data.Names" Choices="_choices" Format="Format" />
+    @if (Data.Properties is { } named)
+    {
+        <PropertyNames Data="named" Address="Address" Format="Format" />
+    }
+    else if (Data.Names is { Count: > 0 })
+    {
+        <p class="quiet small hint">@Text["ChooseEvent"]</p>
+    }
+    else if (Data.Names is { Count: 0 })
+    {
+        <p class="quiet small hint">@Text["NoEventsHelp"] <code>data-track="sign-up"</code></p>
+    }
+</Question>
+@if (Data.Properties is { Selected: not null } properties)
+{
+    <Question Id="values" Title="@Text["QuestionValues"]" IsWide="true">
+        <PropertyValues Data="properties" Address="Address" Context="Context" LoadedAt="State.LoadedAt" Range="State.Range" Unit="State.Unit" />
+    </Question>
+    <Question Id="rows" Title="@Text["QuestionEventRows"]" IsWide="true">
+        <PropertyRows Caption="@Text["EventsWithProperties"]" Data="properties" Address="Address" Format="Format" />
+    </Question>
+}
+<Question Id="log" Title="@Text["QuestionLog"]" IsWide="true">
+    <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" />
+</Question>
+
+@code {
+    private EventChoices _choices = null!;
+    private SeriesChartModel? _chart;
+    private EventsData? _shown;
+
+    [Parameter, EditorRequired]
+    public required EventsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<EventsData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = new SeriesCharts(Format, Address, Text, Context.Zone, State.LoadedAt, State.Range)
+                .OverRange(Text[$"{_choices.Figure}"], Values(Data.Series), Values(Data.SeriesBefore), State.Unit);
+            _shown = Data;
+        }
+    }
+
+    private ChartValue[]? Values(IReadOnlyList<EventSeriesPoint>? points) =>
+        points?.Select(point => new ChartValue(point.At, _choices.Figure == EventFigure.Visitors ? point.Visitors : point.Events)).ToArray();
+
+    private IEnumerable<EventReadout> Figures(EventTotals now)
+    {
+        var before = Data.TotalsBefore;
+        yield return Figure("Events", now.Events, before?.Events, EventFigure.Events);
+        yield return Figure("Visitors", now.Visitors, before?.Visitors, EventFigure.Visitors);
+        yield return Figure("Visits", now.Visits, before?.Visits);
+        if (_choices.Event is null)
+        {
+            yield return Figure("EventNames", now.Names, before?.Names);
+        }
+    }
+
+    private EventReadout Figure(string name, long now, long? before, EventFigure? shows = null) => new(
+        Text[name],
+        now,
+        before is null or 0 ? null : (double)(now - before.Value) / before.Value,
+        State.ComparedRange is null ? null : (before is null or 0 ? Text["NoComparison"] : Text["ChangeFrom", Format.Compact(before.Value)]).Value,
+        shows ?? _choices.Figure,
+        shows == _choices.Figure);
+}

@@ -26,6 +26,13 @@ files; run it after every change and after merging. Each feature has its own fil
 3. `<Name>Loader` runs the queries through `ReportRunner.TryAsync`, one tenant session each; a part that fails is null and shown as failed.
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
+6. `SeriesCharts` and `SeriesEvidence` draw a series with its comparison, `ReportPager` the pages of a table.
+
+**Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
+`PropertyValues` and `PropertyRows` show the result. What is chosen lives in the address through `PropertyChoices`.
+
+**State handed to the circuit.** The prerendered data travels back in the first message of the circuit. `LimitedStateSerializer` leaves out data that
+is too large for it; the page then loads it again.
 
 **Tables.** `TableChoices` keeps search, sorting and page in the address; `BreakdownTable` shows any `BreakdownResult`. Full lists live at
 `lists/{kind}` and are reached from the overview and the command palette.
@@ -33,9 +40,6 @@ files; run it after every change and after merging. Each feature has its own fil
 **Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
 range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
 through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.
-
-**Message size.** A prerendered page sends its data back when it becomes live. `PageMessages` sets the largest size; a page of 50 rows with long texts
-does not fit into the standard 32 KB.
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 

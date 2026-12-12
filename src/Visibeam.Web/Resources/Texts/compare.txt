@@ -6,16 +6,13 @@ Tags|Tags|ტეგები
 Queries|Query strings|მისამართის პარამეტრები
 ReferrerBrands|Referrer brands|წყარო ბრენდები
 FieldReferrerBrand|Referrer brand|წყარო ბრენდი
-ShowAll|Show all|ყველას ჩვენება
+ShowWholeList|Show all|ყველას ჩვენება
 ShowAllOf|Show all: {0}|ყველას ჩვენება: {0}
 AnotherList|Another list|სხვა სია
 BackToOverview|Back to overview|მიმოხილვაზე დაბრუნება
 DownloadCsv|Download CSV|CSV-ის ჩამოტვირთვა
 SearchRows|Search this table|ძებნა ამ ცხრილში
 Paging|Pages of the table|ცხრილის გვერდები
-PreviousPage|Previous|წინა
-NextPage|Next|შემდეგი
-RowsShown|{0} to {1} of {2}|{0}-დან {1}-მდე, სულ {2}
 NotSet|not set|არ არის
 TableFailed|The table did not load|ცხრილი ვერ ჩაიტვირთა
 TableFailedHelp|A shorter period or fewer fields may help.|შეიძლება უფრო მოკლე პერიოდმა ან ნაკლებმა ველმა უშველოს.

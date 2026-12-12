@@ -1,16 +1,13 @@
-@implements IDisposable
-
-<form role="search" class="search" @onsubmit="SearchAsync">
-    <VbIcon Name="IconName.Search" Size="16" />
-    <input type="search" id="@Id" aria-label="@Label" placeholder="@Label" value="@_typed" @oninput="TypeAsync" maxlength="200" autocomplete="off" spellcheck="false" />
+<form class="search" role="search" @onsubmit="() => OnSearch.InvokeAsync(_typed)">
+    <label for="@Id" class="hidden-text">@Label</label>
+    <VbIcon Name="IconName.Search" Size="14" />
+    <input id="@Id" name="search" type="search" value="@_typed" placeholder="@Label" autocomplete="off" maxlength="200" @oninput="change => _typed = change.Value?.ToString() ?? string.Empty" />
+    <button type="submit">@SubmitText</button>
 </form>
 
 @code {
-    private static readonly TimeSpan _pause = TimeSpan.FromMilliseconds(300);
-
     private string _typed = "";
-    private string _shown = "";
-    private CancellationTokenSource _waiting = new();
+    private string? _shown;
 
     [Parameter, EditorRequired]
     public required string Id { get; set; }
@@ -18,46 +15,21 @@
     [Parameter, EditorRequired]
     public required string Label { get; set; }
 
-    [Parameter]
-    public string Value { get; set; } = "";
+    [Parameter, EditorRequired]
+    public required string SubmitText { get; set; }
 
     [Parameter]
-    public EventCallback<string> ValueChanged { get; set; }
+    public string? Value { get; set; }
 
-    public void Dispose()
-    {
-        _waiting.Cancel();
-        _waiting.Dispose();
-    }
+    [Parameter]
+    public EventCallback<string> OnSearch { get; set; }
 
     protected override void OnParametersSet()
     {
-        if (Value != _shown)
+        if (_shown != Value)
         {
-            _typed = _shown = Value;
+            _shown = Value;
+            _typed = Value ?? "";
         }
-    }
-
-    private async Task TypeAsync(ChangeEventArgs change)
-    {
-        _typed = change.Value?.ToString() ?? "";
-        await _waiting.CancelAsync();
-        _waiting.Dispose();
-        _waiting = new();
-        try
-        {
-            await Task.Delay(_pause, _waiting.Token);
-            await SearchAsync();
-        }
-        catch (OperationCanceledException)
-        {
-            return;
-        }
-    }
-
-    private async Task SearchAsync()
-    {
-        _shown = _typed.Trim();
-        await ValueChanged.InvokeAsync(_shown);
     }
 }

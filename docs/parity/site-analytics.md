@@ -20,11 +20,11 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 | S14 | Weekly traffic by weekday and hour | `getWeeklyTraffic.ts` | M2 | planned |
 | S15 | Active visitors in the last five minutes | `getActiveVisitors.ts` | M1 | planned |
 | S16 | Realtime: last 30 minutes with live activity, pages, referrers, countries, refreshed every ten seconds | `getRealtimeData.ts`, `api/realtime` | M2 | planned |
-| S17 | Event totals, unique event names, events over time by name | `events/getWebsiteEventStats.ts`, `events/getEventStats.ts` | M2 | planned |
-| S18 | Event log with search and paging | `events/getWebsiteEvents.ts` | M2 | planned |
-| S19 | Event properties: names, fields, values, totals | `events/getEventDataProperties.ts`, `getEventDataFields.ts`, `getEventDataValues.ts`, `getEventDataStats.ts` | M2 | planned |
-| S20 | Property charts by type: values over time, numeric statistics, dates, list items | `events/getEventData{Property,Numeric,Date,Array}Series.ts`, `getEventDataNumericStats.ts` | M2 | planned |
-| S21 | Event property pivot table | `events/getEventDataPivot.ts` | M2 | planned |
+| S17 | Event totals, unique event names, events over time by name | `events/getWebsiteEventStats.ts`, `events/getEventStats.ts` | M2 | done |
+| S18 | Event log with search and paging | `events/getWebsiteEvents.ts` | M2 | done |
+| S19 | Event properties: names, fields, values, totals | `events/getEventDataProperties.ts`, `getEventDataFields.ts`, `getEventDataValues.ts`, `getEventDataStats.ts` | M2 | done |
+| S20 | Property charts by type: values over time, numeric statistics, dates, list items | `events/getEventData{Property,Numeric,Date,Array}Series.ts`, `getEventDataNumericStats.ts` | M2 | done |
+| S21 | Event property pivot table | `events/getEventDataPivot.ts` | M2 | done |
 | S22 | Sessions list with search, and session totals | `sessions/getWebsiteSessions.ts`, `getWebsiteSessionStats.ts` | M2 | planned |
 | S23 | Session profile: device, place, first referrer, visits, views, events, time, activity and properties | `sessions/getWebsiteSession.ts`, `getSessionActivity.ts`, `getSessionData.ts` | M2 | planned |
 | S24 | Link sessions of the same distinct ID | `sessions/getLinkedSessionIds.ts`, `getLinkedDistinctIds.ts` | M2 | planned |

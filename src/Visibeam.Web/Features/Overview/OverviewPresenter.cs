@@ -1,13 +1,20 @@
+using Microsoft.Extensions.Localization;
 using Visibeam.Analytics.Lists;
 using Visibeam.Components.Charts;
 using Visibeam.Components.Figures;
 using Visibeam.Components.Formatting;
 using Visibeam.Web.Features.Reports;
+using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Overview;
 
-public sealed class OverviewPresenter(OverviewData data, ReportAddress address, ReportFormat format, ValueNames names)
+public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewData> state, ReportAddress address, ReportFormat format, ValueNames names, IStringLocalizer<Text> text, TimeZoneInfo zone)
 {
+    private readonly OverviewChoices _choices = new(address);
+
+    public SeriesChartModel? Chart() => new SeriesCharts(format, address, text, zone, state.LoadedAt, state.Range).OverRange(
+        text[_choices.Metric.ToString()], ChartValue.Of(data.Series, _choices.Metric), ChartValue.Of(data.SeriesBefore, _choices.Metric), state.Unit);
+
     public IReadOnlyList<RankItem>? Rows(ListKind kind)
     {
         if (data.Lists.GetValueOrDefault(kind) is not { } rows)

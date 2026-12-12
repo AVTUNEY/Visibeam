@@ -1,7 +1,14 @@
 @inject IStringLocalizer<Text> Text
 
 <HeadlineReadouts Now="Data.Headline" Before="Data.HeadlineBefore" IsCompared="@(State.ComparedRange is not null)" Metric="_choices.Metric" Address="Address" Format="Format" />
-<SeriesEvidence Series="Data.Series" Before="Data.SeriesBefore" Address="Address" Context="Context" Metric="_choices.Metric" LoadedAt="State.LoadedAt" Range="State.Range" ComparedRange="State.ComparedRange" Unit="State.Unit" />
+@if (_chart is { } chart)
+{
+    <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+}
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
 <Question Id="sources" Title="@Text["QuestionSources"]">
     <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" AllHref="@All(ListKind.Channels)" />
     <RankPanel Label="@Text["Referrers"]" ListName="@Text[_choices.Referrers.ToString()]" Rows="_presenter.Rows(_choices.Referrers)" AllHref="@All(_choices.Referrers)" Choices="@Choices(OverviewChoices.ReferrersKey, OverviewChoices.ReferrerLists, _choices.Referrers)" />
@@ -29,6 +36,7 @@
 @code {
     private OverviewPresenter _presenter = null!;
     private OverviewChoices _choices = null!;
+    private SeriesChartModel? _chart;
     private IReadOnlyList<WorldPlace>? _places;
     private OverviewData? _shown;
 
@@ -49,9 +57,10 @@
     protected override void OnParametersSet()
     {
         _choices = new(Address);
-        _presenter = new(Data, Address, Format, new(Text));
+        _presenter = new(Data, State, Address, Format, new(Text), Text, Context.Zone);
         if (!ReferenceEquals(_shown, Data))
         {
+            _chart = _presenter.Chart();
             _places = _presenter.Places();
             _shown = Data;
         }

@@ -1,0 +1,9 @@
+.values { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; }
+
+h3 { overflow-wrap: anywhere; }
+
+h3 span { font-weight: 400; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: var(--s4) 0; border-bottom: 1px solid var(--beam); --size-figure: clamp(1.5rem, 1.25rem + 0.8vw, 2.125rem); }
+
+.span { color: var(--ink-2); font-size: var(--size-2); }

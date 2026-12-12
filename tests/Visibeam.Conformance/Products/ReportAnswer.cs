@@ -2,6 +2,7 @@ using Visibeam.Analytics.Activity;
 using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
+using Visibeam.Conformance.Comparing;
 
 namespace Visibeam.Conformance.Products;
 
@@ -20,4 +21,6 @@ public sealed record ReportAnswer
     public IReadOnlyList<BreakdownRow> Breakdown { get; init; } = [];
 
     public SiteActivity? Activity { get; init; }
+
+    public EventFacts? Events { get; init; }
 }

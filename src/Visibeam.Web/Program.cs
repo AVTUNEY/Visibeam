@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
@@ -12,7 +13,9 @@ using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Export;
+using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Overview;
+using Visibeam.Web.Features.Properties;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Hosting;
@@ -23,7 +26,9 @@ services.AddSingleton(TimeProvider.System);
 services.AddSingleton(builder.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new());
 services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section).Get<CollectorAddress>() ?? new());
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
-services.AddRazorComponents().AddInteractiveServerComponents().AddHubOptions(static options => options.MaximumReceiveMessageSize = PageMessages.LargestBytes);
+services.AddRazorComponents().AddInteractiveServerComponents()
+    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
+services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
 services.AddLocalization();
 services.AddHttpContextAccessor();
 services.AddCascadingAuthenticationState();
@@ -41,6 +46,8 @@ services.AddScoped<BreakdownLoader>();
 services.AddScoped<CompareLoader>();
 services.AddScoped<ExportAccess>();
 services.AddScoped<ExportTables>();
+services.AddScoped<PropertyLoader>();
+services.AddScoped<EventsLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

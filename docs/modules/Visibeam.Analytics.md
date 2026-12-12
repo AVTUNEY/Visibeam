@@ -11,6 +11,8 @@
 | `ListQuery` | Pages, entry and exit pages, referrers, channels, devices, places and more, by visitors |
 | `BreakdownQuery` | All headline numbers for each value of one field, or each combination of several; searched, sorted, paged, or streamed whole |
 | `ChangeQuery` | The same for two periods, joined by value |
+| `Events/*` | Totals, series and names of custom events, for all or one name, and the log of events and views |
+| `Properties/*` | Names, values, values over time, number statistics, date distribution and table of the properties of events or visitors, chosen by `PropertySubject` |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from
@@ -21,3 +23,10 @@ clock at midnight or by half an hour (`BucketSql`).
 `HeadlineSql` holds the one definition of the headline numbers in SQL; `HeadlineQuery`, `BreakdownQuery` and `ChangeQuery` all use it. `DimensionSql`
 gives the expression and join of a field, so that a list, a breakdown and a filter agree about its values. `ValueSelection.Names` passes the
 viewer's names for codes into the query, so that searching and sorting follow what is on the screen.
+
+A query that reads `event_properties` or `revenue` names `events` first. Creating a month of partitions locks the tables in that order, and the
+opposite order can end in a deadlock.
+
+**Properties.** `PropertySource` gives events and visitors the same columns, so every query works for both. A value of an event belongs to the moment
+of the event; a value of a visitor belongs to the visitor's first matching event in the range. `PropertyTableQuery` returns a page of rows with all
+their properties; the page decides which become columns.

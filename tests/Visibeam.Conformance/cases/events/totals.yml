@@ -1,0 +1,36 @@
+description: Totals, names, buckets and log of custom events. Page views appear in the log only.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-09T23:30:00Z, visitor: ada, url: /, name: early }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /shop }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /shop, name: buy }
+  - { at: 2026-03-10T10:03:00Z, visitor: ada, url: /shop, name: buy }
+  - { at: 2026-03-10T14:04:00Z, visitor: bob, url: /shop, name: buy }
+  - { at: 2026-03-10T14:05:00Z, visitor: bob, url: /shop, name: "50% off" }
+  - { at: 2026-03-10T21:06:00Z, visitor: bob, url: /late, name: buy }
+reports:
+  - { name: all, days: 2026-03-10..2026-03-10, zone: Asia/Tbilisi, unit: hour, show: [events] }
+  - { name: buy, days: 2026-03-10..2026-03-11, unit: day, event: buy, show: [events] }
+expected:
+  all/events.total: "5"
+  all/events.visitors: "2"
+  all/events.visits: "3"
+  all/events.names: "3"
+  all/event[buy]: "3"
+  all/event[50% off]: "1"
+  all/event[early]: "1"
+  all/event[buy, 2026-03-10 14:00]: "2"
+  all/event[buy, 2026-03-10 18:00]: "1"
+  all/event[50% off, 2026-03-10 18:00]: "1"
+  all/event[early, 2026-03-10 03:00]: "1"
+  all/log.total: "6"
+  all/log[1]: 50% off
+  all/log[5]: /shop
+  all/log[6]: early
+  buy/events.total: "4"
+  buy/events.visitors: "2"
+  buy/events.visits: "3"
+  buy/events.names: "1"
+  buy/log.total: "4"

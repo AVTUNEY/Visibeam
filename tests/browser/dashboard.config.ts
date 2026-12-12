@@ -14,5 +14,6 @@ export default defineConfig({
     { name: 'first-run', testMatch: 'first-run.spec.ts' },
     { name: 'dashboard', testMatch: 'overview.spec.ts', dependencies: ['first-run'] },
     { name: 'compare', testMatch: 'compare.spec.ts', dependencies: ['first-run'] },
+    { name: 'events', testMatch: 'events.spec.ts', dependencies: ['first-run'] },
   ],
 });

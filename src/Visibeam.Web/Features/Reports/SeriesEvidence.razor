@@ -1,65 +1,30 @@
-@using Visibeam.Analytics.Series
 @inject IStringLocalizer<Text> Text
 
-@if (_chart is { } chart)
-{
-    <div class="evidence">
-        <VbSeriesChart Model="chart" Description="@Text["ChartOver", chart.Name, Context.Format.Span(Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
-        <ul class="key">
-            <li class="now">@chart.Name, @Context.Format.Span(Range)</li>
-            @if (ComparedRange is { } compared && chart.HasComparison)
-            {
-                <li class="then">@chart.ComparisonName, @Context.Format.Span(compared)</li>
-            }
-            @if (chart.PartialFrom >= 0)
-            {
-                <li class="open">@Text["StillRunning"]</li>
-            }
-        </ul>
-    </div>
-}
-else if (Series is null)
-{
-    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
-}
+<div class="evidence">
+    <VbSeriesChart Model="Chart" Description="@Text["ChartOver", Chart.Name, Format.Span(Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
+    <ul class="key">
+        <li class="now">@Chart.Name, @Format.Span(Range)</li>
+        @if (ComparedRange is { } compared && Chart.HasComparison)
+        {
+            <li class="then">@Chart.ComparisonName, @Format.Span(compared)</li>
+        }
+        @if (Chart.PartialFrom >= 0)
+        {
+            <li class="open">@Text["StillRunning"]</li>
+        }
+    </ul>
+</div>
 
 @code {
-    private SeriesChartModel? _chart;
-    private IReadOnlyList<SeriesPoint>? _shown;
+    [Parameter, EditorRequired]
+    public required SeriesChartModel Chart { get; set; }
 
     [Parameter, EditorRequired]
-    public IReadOnlyList<SeriesPoint>? Series { get; set; }
-
-    [Parameter]
-    public IReadOnlyList<SeriesPoint>? Before { get; set; }
-
-    [Parameter, EditorRequired]
-    public required ReportAddress Address { get; set; }
-
-    [Parameter, EditorRequired]
-    public required SiteContext Context { get; set; }
-
-    [Parameter]
-    public HeadlineMetric Metric { get; set; }
-
-    [Parameter, EditorRequired]
-    public DateTimeOffset LoadedAt { get; set; }
-
-    [Parameter, EditorRequired]
-    public DateRange Range { get; set; }
+    public required DateRange Range { get; set; }
 
     [Parameter]
     public DateRange? ComparedRange { get; set; }
 
     [Parameter, EditorRequired]
-    public BucketUnit Unit { get; set; }
-
-    protected override void OnParametersSet()
-    {
-        if (!ReferenceEquals(_shown, Series))
-        {
-            _chart = new SeriesCharts(Address, Metric, LoadedAt, Range, Unit, Context, Text).Chart(Series, Before);
-            _shown = Series;
-        }
-    }
+    public required ReportFormat Format { get; set; }
 }

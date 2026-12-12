@@ -7,6 +7,8 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
 {
     private const string NoValue = "–";
     private const int CompactFrom = 100_000;
+    private const string Fraction = "#,##0.##";
+    private const string LongFraction = "#,##0.####";
     private const int SecondsPerMinute = 60;
     private const int SecondsPerHour = 3600;
 
@@ -19,6 +21,15 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
         >= CompactFrom => Scaled(value, 1_000, units.Thousand),
         _ => Number(value),
     };
+
+    public string Compact(double? value) => value switch
+    {
+        null => NoValue,
+        { } large when Math.Abs(large) >= CompactFrom => Compact((long)large),
+        { } small => Number(small),
+    };
+
+    public string Number(double? value) => value is { } number ? number.ToString(Math.Abs(number) < 1 ? LongFraction : Fraction, culture) : NoValue;
 
     public string Percent(double? value, int decimals = 0) =>
         value is { } share ? (share * 100).ToString($"N{decimals}", culture) + "%" : NoValue;
@@ -75,6 +86,16 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
             _ => local.ToString("yyyy", culture),
         };
     }
+
+    public string Timestamp(DateTimeOffset at)
+    {
+        var local = Local(at);
+        return $"{local.ToString(DayPattern, culture)} {local.ToString("yyyy", culture)}, {local.ToString("t", culture)}";
+    }
+
+    public string Date(DateOnly day) => $"{day.ToString(DayPattern, culture)} {day.ToString("yyyy", culture)}";
+
+    public string Exact(decimal value) => value.ToString("#,0.####", culture);
 
     public string Span(DateRange range)
     {

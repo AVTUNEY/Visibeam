@@ -4,8 +4,8 @@
 @if (Data.Result is { } result)
 {
     <div class="tools">
-        <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" ValueChanged="Search" />
-        <TablePager Choices="_choices.Table" Size="result.Size" Format="Context.Format" />
+        <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" SubmitText="@Text["Search"]" OnSearch="Search" />
+        <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="TableChoices.RowsPerPage" Total="result.Size" Format="Context.Format" />
     </div>
     <VbDataTable Columns="_rows.Columns" Rows="_rows.Rows(Data)" Caption="@Caption" EmptyText="@Text[_choices.Table.Search.Length > 0 ? "NoMatch" : "NothingInPeriod"]" />
     <p class="note">@Text["RowsExplained"]</p>
@@ -37,8 +37,8 @@ else
     protected override void OnParametersSet()
     {
         _choices = new(Address, Data.Fields, KeepsEmpty);
-        _rows = new(Address.Choose("page", null), Data.Fields, _choices, Context.Format, Text);
+        _rows = new(Address.ChoosePage(TableChoices.PageKey, 1), Data.Fields, _choices, Context.Format, Text);
     }
 
-    private void Search(string text) => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url, replace: true);
+    private void Search(string text) => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url);
 }

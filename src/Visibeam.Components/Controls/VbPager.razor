@@ -1,5 +1,5 @@
 <nav class="pager" aria-label="@Label">
-    <span aria-live="polite">@Text</span>
+    <p>@Summary</p>
     @if (PreviousHref is not null)
     {
         <a href="@PreviousHref" rel="prev"><VbIcon Name="IconName.Left" Size="14" /> @PreviousText</a>
@@ -15,7 +15,7 @@
     public required string Label { get; set; }
 
     [Parameter, EditorRequired]
-    public required string Text { get; set; }
+    public required string Summary { get; set; }
 
     [Parameter, EditorRequired]
     public required string PreviousText { get; set; }

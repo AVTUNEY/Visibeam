@@ -26,15 +26,22 @@ else
         <span class="then">@Text["ComparedTo", Format.Span(compared)]</span>
     </p>
     <HeadlineReadouts Now="Data.Now" Before="Data.Before" IsCompared="true" ShowsBefore="true" Metric="Data.Metric" Address="Address" Format="Format" />
-    <SeriesEvidence Series="Data.Series" Before="Data.SeriesBefore" Address="Address" Context="Context" Metric="Data.Metric" LoadedAt="State.LoadedAt" Range="State.Range" ComparedRange="State.ComparedRange" Unit="State.Unit" />
+    @if (_chart is { } chart)
+    {
+        <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+    }
+    else if (Data.Series is null)
+    {
+        <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+    }
     <section class="changes" aria-labelledby="changes-title">
         <h2 id="changes-title">@Text["QuestionChanges", Text[Data.Metric.ToString()]]</h2>
         <div class="tools">
             <div class="field"><VbSelect Id="compare-by" Label="@Text["CompareBy"]" Value="@Data.Field.ToString()" Options="Fields" ValueChanged="@(value => Navigation.NavigateTo(_choices.Choose(Enum.Parse<FilterField>(value)).Url))" /></div>
-            <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" ValueChanged="@(text => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url, replace: true))" />
+            <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@_choices.Table.Search" SubmitText="@Text["Search"]" OnSearch="@(text => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url))" />
             @if (Data.Changes is { } sized)
             {
-                <TablePager Choices="_choices.Table" Size="sized.Size" Format="Format" />
+                <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="TableChoices.RowsPerPage" Total="sized.Size" Format="Format" />
             }
         </div>
         @if (Data.Changes is not null)
@@ -51,6 +58,8 @@ else
 @code {
     private CompareChoices _choices = null!;
     private CompareRows _rows = null!;
+    private SeriesChartModel? _chart;
+    private CompareData? _shown;
 
     [Parameter, EditorRequired]
     public required CompareData Data { get; set; }
@@ -72,5 +81,11 @@ else
     {
         _choices = new(Address);
         _rows = new(Address, Data, Format, Text);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = new SeriesCharts(Format, Address, Text, Context.Zone, State.LoadedAt, State.Range).OverRange(
+                Text[Data.Metric.ToString()], ChartValue.Of(Data.Series, Data.Metric), ChartValue.Of(Data.SeriesBefore, Data.Metric), State.Unit);
+            _shown = Data;
+        }
     }
 }

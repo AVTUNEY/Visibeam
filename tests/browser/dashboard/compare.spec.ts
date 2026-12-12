@@ -15,6 +15,11 @@ const open = async (page: Page, path: string) => {
   await expect(page.locator('main[data-live]')).toBeVisible();
 };
 
+const search = async (page: Page, text: string) => {
+  await page.getByRole('searchbox').fill(text);
+  await page.keyboard.press('Enter');
+};
+
 const download = async (page: Page) => {
   const waiting = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download CSV' }).click();
@@ -66,11 +71,11 @@ test('every list opens in full, and can be searched, sorted and paged', async ({
   await expect(page.locator('tbody tr').first()).toContainText('/article/00');
   await page.getByRole('link', { name: 'Page', exact: true }).click();
   await expect(page.locator('tbody tr').first()).toContainText('/new');
-  await page.getByRole('searchbox').fill('kep');
+  await search(page, 'kep');
   await expect(page.locator('tbody tr')).toHaveCount(1);
   await page.getByRole('link', { name: '/kept' }).click();
   await expect(page.locator('.filters')).toContainText('/kept');
-  await page.getByRole('searchbox').fill('nothing like this');
+  await search(page, 'nothing like this');
   await expect(page.locator('.list').getByText('Nothing matches.')).toBeVisible();
 });
 
@@ -104,9 +109,9 @@ test('compare shows both periods and values of only one of them', async ({ page 
   await expect(page.locator('.readout').filter({ hasText: 'Visitors' })).toContainText('was 2');
   await expect(page.locator('.plot svg')).toBeVisible();
   await expect(page.getByRole('row', { name: /\/kept/ })).toContainText('+2');
-  await page.getByRole('searchbox').fill('gone');
+  await search(page, 'gone');
   await expect(page.locator('tbody tr', { hasText: '/gone' })).toContainText('only before');
-  await page.getByRole('searchbox').fill('new');
+  await search(page, 'new');
   await expect(page.locator('tbody tr', { hasText: '/new' })).toContainText('only now');
   await page.getByLabel('Compare by').selectOption('Browser');
   await expect(page.getByRole('row', { name: /Firefox/ })).toContainText('only now');
@@ -133,7 +138,7 @@ test('downloads follow the view and disarm formulas', async ({ page }) => {
 test('a page full of long Georgian titles stays connected', async ({ page }) => {
   await open(page, '/compare?by=title&range=7d');
   await expect(page.locator('.changes tbody tr')).toHaveCount(50);
-  await page.getByRole('searchbox').fill('გრძელი სათაური 07');
+  await search(page, 'გრძელი სათაური 07');
   await expect(page.locator('.changes tbody tr')).toHaveCount(1);
 });
 

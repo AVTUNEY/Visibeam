@@ -4,11 +4,13 @@ public sealed record SiteSection(string TextKey, string Segment)
 {
     public static SiteSection Overview { get; } = new("Overview", "");
 
+    public static SiteSection Events { get; } = new("Events", "events");
+
     public static SiteSection Breakdown { get; } = new("Breakdown", "breakdown");
 
     public static SiteSection Compare { get; } = new("Compare", "compare");
 
-    public static IReadOnlyList<SiteSection> All { get; } = [Overview, Breakdown, Compare];
+    public static IReadOnlyList<SiteSection> All { get; } = [Overview, Events, Breakdown, Compare];
 
     public string Path(SiteContext context) =>
         Segment.Length == 0 ? Paths.Overview(context.Access.Slug, context.Site.Id) : $"{Paths.Overview(context.Access.Slug, context.Site.Id)}/{Segment}";

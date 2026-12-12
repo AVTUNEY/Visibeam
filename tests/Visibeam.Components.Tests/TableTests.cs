@@ -34,24 +34,10 @@ public sealed class TableTests : BunitContext
     public void Pager_HasNoDeadLinks()
     {
         var pager = Render<VbPager>(parameters => parameters
-            .Add(item => item.Label, "Pages").Add(item => item.Text, "1 to 50 of 60")
+            .Add(item => item.Label, "Pages").Add(item => item.Summary, "1 to 50 of 60")
             .Add(item => item.PreviousText, "Previous").Add(item => item.NextText, "Next").Add(item => item.NextHref, "/2"));
 
         Assert.Equal("/2", Assert.Single(pager.FindAll("a")).GetAttribute("href"));
-    }
-
-    [Fact]
-    public async Task Search_AnswersOnEnterWithTrimmedText()
-    {
-        var found = new List<string>();
-        var search = Render<VbSearch>(parameters => parameters
-            .Add(item => item.Id, "s").Add(item => item.Label, "Search").Add(item => item.ValueChanged, found.Add));
-
-        _ = search.Find("input").InputAsync(new() { Value = " cups " });
-        await search.Find("form").SubmitAsync();
-
-        Assert.Equal("cups", found[0]);
-        Assert.Equal("Search", search.Find("input").GetAttribute("aria-label"));
     }
 
     private IRenderedComponent<VbDataTable> Render(IReadOnlyList<TableColumn> columns, IReadOnlyList<TableRow> rows) =>

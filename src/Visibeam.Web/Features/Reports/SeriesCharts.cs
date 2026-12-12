@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Localization;
-using Visibeam.Analytics.Series;
 using Visibeam.Components.Charts;
 using Visibeam.Components.Formatting;
 using Visibeam.Domain.Reporting;
@@ -7,51 +6,70 @@ using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Reports;
 
-public sealed class SeriesCharts(ReportAddress address, HeadlineMetric metric, DateTimeOffset loadedAt, DateRange range, BucketUnit unit, SiteContext context, IStringLocalizer<Text> text)
+public sealed class SeriesCharts(ReportFormat format, ReportAddress address, IStringLocalizer<Text> text, TimeZoneInfo zone, DateTimeOffset loadedAt, DateRange range)
 {
-    private readonly ReportFormat _format = context.Format;
+    private const string NoValue = "–";
 
-    public SeriesChartModel? Chart(IReadOnlyList<SeriesPoint>? shown, IReadOnlyList<SeriesPoint>? before)
+    public SeriesChartModel? OverRange(string name, IReadOnlyList<ChartValue>? series, IReadOnlyList<ChartValue>? before, BucketUnit unit)
     {
-        if (shown is not { Count: > 0 } series)
+        if (series is not { Count: > 0 })
         {
             return null;
         }
 
-        var points = series.Select((point, index) => Point(point, before is not null && index < before.Count ? before[index] : null)).ToArray();
-        var highest = Math.Max(series.Max(Value), before is { Count: > 0 } ? before.Take(series.Count).Max(Value) : 0);
-        var current = LastStarted(series);
-        var isRunning = loadedAt < range.Until && current >= 0;
+        var current = series.Count(point => point.At <= loadedAt) - 1;
         return new(
-            text[metric.ToString()],
+            name,
             text[address.Comparison == ComparisonKind.YearBefore ? "CompareYearBefore" : "ComparePreviousPeriod"],
-            points,
-            [.. NiceScale.Ticks(highest).Select(tick => new ChartTick(tick, _format.Compact(tick)))],
-            isRunning ? current : -1);
+            [.. series.Select((point, index) => Point(point, before is not null && index < before.Count ? before[index] : null, unit))],
+            Ticks([.. series, .. (before ?? []).Take(series.Count)]),
+            loadedAt < range.Until ? current : -1);
     }
 
-    private SeriesChartPoint Point(SeriesPoint point, SeriesPoint? before)
+    public SeriesChartModel? OverDates(string name, IReadOnlyList<ChartValue> series, BucketUnit unit) => series.Count == 0
+        ? null
+        : new(
+            name,
+            "",
+            [.. series.Select(point => new SeriesChartPoint(format.Bucket(point.At, unit), Moment(point.At, unit), point.Value, format.Number(point.Value)))],
+            Ticks(series),
+            -1);
+
+    private string Moment(DateTimeOffset at, BucketUnit unit) => unit == BucketUnit.Day
+        ? format.Date(DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime))
+        : format.Moment(at, unit);
+
+    private IReadOnlyList<ChartTick> Ticks(IReadOnlyList<ChartValue> points)
+    {
+        var values = points.Select(static point => point.Value ?? 0).ToArray();
+        var ticks = values.All(static value => double.IsInteger(value) && value >= 0)
+            ? NiceScale.Ticks((long)values.Max()).Select(static tick => (double)tick)
+            : NiceScale.Ticks(values.Min(), values.Max());
+        return [.. ticks.Select(tick => new ChartTick(tick, format.Compact(tick)))];
+    }
+
+    private SeriesChartPoint Point(ChartValue point, ChartValue? before, BucketUnit unit)
     {
         var hasStarted = point.At <= loadedAt;
         return new(
-            _format.Bucket(point.At, unit),
-            _format.Moment(point.At, unit),
-            hasStarted ? Value(point) : null,
-            hasStarted ? _format.Number(Value(point)) : "–",
-            before is null ? null : Value(before),
-            before is null ? null : _format.Number(Value(before)),
-            before is null ? null : _format.Moment(before.At, unit),
-            hasStarted ? Zoom(point.At) : null);
+            format.Bucket(point.At, unit),
+            format.Moment(point.At, unit),
+            hasStarted ? point.Value : null,
+            hasStarted ? format.Number(point.Value) : NoValue,
+            before?.Value,
+            before is null ? null : format.Number(before.Value),
+            before is null ? null : format.Moment(before.At, unit),
+            hasStarted ? Zoom(point.At, unit) : null);
     }
 
-    private string? Zoom(DateTimeOffset at)
+    private string? Zoom(DateTimeOffset at, BucketUnit unit)
     {
         if (unit is BucketUnit.Minute or BucketUnit.Hour)
         {
             return null;
         }
 
-        var first = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, context.Zone).DateTime);
+        var first = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime);
         var last = unit switch
         {
             BucketUnit.Month => first.AddMonths(1).AddDays(-1),
@@ -60,17 +78,4 @@ public sealed class SeriesCharts(ReportAddress address, HeadlineMetric metric, D
         };
         return (address with { Range = RangeSelection.Between(first, last) }).Url;
     }
-
-    private int LastStarted(IReadOnlyList<SeriesPoint> series)
-    {
-        var last = -1;
-        for (var index = 0; index < series.Count && series[index].At <= loadedAt; index++)
-        {
-            last = index;
-        }
-
-        return last;
-    }
-
-    private long Value(SeriesPoint point) => metric == HeadlineMetric.Views ? point.Views : point.Visitors;
 }

@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/events"
+@attribute [Authorize]
+@inherits ReportPage<EventsData>
+@inject EventsLoader Loader
+
+<PageTitle>@Text["Events"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Events" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+        <EventsView Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<EventsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

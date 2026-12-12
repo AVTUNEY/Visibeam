@@ -1,0 +1,54 @@
+description: Property names with types, values, numbers, dates and lists of one event, with its table of rows.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, name: buy, properties: { price: 10, colour: red, gift: true, tags: [new, sale], due: "2026-03-20T21:00:00Z", size: { width: 3 } } }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /, name: buy, properties: { price: 20.5, colour: "<b>red</b>", gift: false, tags: [sale], due: "2026-03-21T06:00:00Z" } }
+  - { at: 2026-03-11T12:00:00Z, visitor: bob, url: /, name: buy, properties: { price: -4, colour: red, gift: false, tags: [], due: "2026-03-25T06:00:00Z" } }
+  - { at: 2026-03-11T12:01:00Z, visitor: bob, url: /, name: buy, properties: { price: gratis } }
+  - { at: 2026-03-11T12:02:00Z, visitor: bob, url: /, name: buy }
+  - { at: 2026-03-11T12:03:00Z, visitor: bob, url: /, name: sell, properties: { price: 7, colour: blue } }
+reports:
+  - name: buy
+    days: 2026-03-10..2026-03-11
+    zone: Asia/Tbilisi
+    unit: day
+    event: buy
+    properties: [number.price, text.colour, boolean.gift, list.tags, date.due]
+    show: [events]
+expected:
+  buy/properties.events: "4"
+  buy/properties.names: "6"
+  buy/properties.values: "17"
+  buy/property[price, Number]: "3"
+  buy/property[price, Text]: "1"
+  buy/property[colour, Text]: "3"
+  buy/property[gift, Boolean]: "3"
+  buy/property[tags, List]: "3"
+  buy/property[due, Date]: "3"
+  buy/property[size.width, Number]: "1"
+  buy/price.sum: "26.5"
+  buy/price.average: "8.833333333333"
+  buy/price.median: "10"
+  buy/price.largest: "20.5"
+  buy/price.smallest: "-4"
+  buy/price.sum[2026-03-10]: "30.5"
+  buy/price.average[2026-03-10]: "15.25"
+  buy/price.sum[2026-03-11]: "-4"
+  buy/colour.values: "3"
+  buy/colour.value[red]: "2"
+  buy/colour.value[<b>red</b>]: "1"
+  buy/colour.over[red, 2026-03-10]: "1"
+  buy/colour.over[red, 2026-03-11]: "1"
+  buy/gift.value[false]: "2"
+  buy/tags.values: "3"
+  buy/tags.value[sale]: "2"
+  buy/tags.value[new]: "1"
+  buy/tags.over[sale, 2026-03-10]: "2"
+  buy/due.value[2026-03-21]: "2"
+  buy/due.value[2026-03-25]: "1"
+  buy/rows.total: "4"
+  buy/row1[price]: gratis
+  buy/row3[price]: "20.5"
+  buy/row4[tags]: '["new","sale"]'

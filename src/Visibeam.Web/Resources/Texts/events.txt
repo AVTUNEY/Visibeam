@@ -1,0 +1,47 @@
+Events|Events|ღონისძიებები
+EventNames|Different events|სხვადასხვა ღონისძიება
+EventColumn|Event|ღონისძიება
+AllEvents|All events|ყველა ღონისძიება
+QuestionEvents|What do visitors do?|რას აკეთებენ ვიზიტორები?
+QuestionValues|What are the values?|რა მნიშვნელობებია?
+QuestionEventRows|What came with each event?|რა ახლდა თითოეულს?
+QuestionLog|What happened, one by one?|რა მოხდა, სათითაოდ?
+ChooseEvent|Choose an event to see its properties.|აირჩიეთ ღონისძიება მისი თვისებების სანახავად.
+NoEventsHelp|No events in this period. Record one by adding an attribute to a button:|ამ პერიოდში ღონისძიებები არ არის. ჩასაწერად დაამატეთ ღილაკს ატრიბუტი:
+Properties|Properties|თვისებები
+Occurrences|Times|რაოდენობა
+Values|Values|მნიშვნელობები
+AllValues|All values|ყველა მნიშვნელობა
+EmptyValue|(empty)|(ცარიელი)
+ValueYes|Yes|დიახ
+ValueNo|No|არა
+ShowAll|Show all {0}|ყველას ჩვენება ({0})
+ShowFewer|Show fewer|ნაკლების ჩვენება
+MostFrequentOf|The {0} most frequent of {1} values.|ყველაზე ხშირი {0}, სულ {1}.
+MoreProperties|The {0} most frequent of {1} properties.|ყველაზე ხშირი {0} თვისება, სულ {1}.
+DatesBetween|From {0} to {1}|{0} – {1}
+DatesTooFarApart|The dates are too far apart for a chart.|თარიღები გრაფიკისთვის ერთმანეთისგან მეტისმეტად შორსაა.
+StatisticOf|{0} of {1}|{1}: {0}
+StatisticSum|Sum|ჯამი
+StatisticAverage|Average|საშუალო
+StatisticMedian|Median|მედიანა
+StatisticPercentile95|95th percentile|95-ე პროცენტილი
+StatisticMinimum|Smallest|უმცირესი
+StatisticMaximum|Largest|უდიდესი
+StatisticCount|Count|რაოდენობა
+EventsWithProperties|Events with their properties|ღონისძიებები თვისებებით
+EventLog|Event log|ღონისძიებების ჟურნალი
+EventOrPage|Event or page|ღონისძიება ან გვერდი
+Visitor|Visitor|ვიზიტორი
+Place|Place|ადგილი
+PropertyCount|Properties: {0}|თვისებები: {0}
+LogKind|Show|ჩვენება
+LogKindEverything|Everything|ყველაფერი
+LogKindEvents|Events|ღონისძიებები
+LogKindViews|Page views|ნახვები
+SearchLog|Event or page|ღონისძიება ან გვერდი
+Search|Search|ძიება
+PreviousPage|Previous|წინა
+NextPage|Next|შემდეგი
+PagePosition|{0} to {1} of {2}|{0}–{1}, სულ {2}
+PagePositionMore|{0} to {1} of more than {2}|{0}–{1}, სულ {2}-ზე მეტი

@@ -13,13 +13,17 @@ else
             <tr>
                 <th scope="col" class="title">@Header</th>
                 <th scope="col" class="number">@ValueHeader</th>
+                @if (SecondHeader is not null)
+                {
+                    <th scope="col" class="number">@SecondHeader</th>
+                }
                 <th scope="col" class="number share">@ShareHeader</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var item in Items)
             {
-                <tr style="--fraction: @item.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
+                <tr data-current="@(item.IsCurrent ? "true" : null)" style="--fraction: @item.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
                     <th scope="row">
                         <div class="entry">
                             @if (item.Mark is not null)
@@ -32,7 +36,7 @@ else
                             }
                             else
                             {
-                                <a class="name" href="@item.Href" title="@item.Label">@item.Label</a>
+                                <a class="name" href="@item.Href" title="@item.Label" aria-current="@(item.IsCurrent ? "true" : null)">@item.Label</a>
                             }
                             @if (item.Detail is not null)
                             {
@@ -41,6 +45,10 @@ else
                         </div>
                     </th>
                     <td class="number">@item.Value</td>
+                    @if (SecondHeader is not null)
+                    {
+                        <td class="number">@item.Second</td>
+                    }
                     <td class="number share">@item.Share</td>
                 </tr>
             }
@@ -60,6 +68,9 @@ else
 
     [Parameter, EditorRequired]
     public required string ValueHeader { get; set; }
+
+    [Parameter]
+    public string? SecondHeader { get; set; }
 
     [Parameter, EditorRequired]
     public required string ShareHeader { get; set; }
