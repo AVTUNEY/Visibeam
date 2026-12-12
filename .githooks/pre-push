@@ -24,9 +24,9 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   grep -qiFf "$words" <<< "$remote_ref" && refuse "a blocked word is in the name $remote_ref"
-  git log --format='%an %ae %cn %ce %B' "$range" | grep -qiFf "$words" && refuse "a blocked word is in a commit message or author"
-  git log --format='%an %ae %cn %ce %B' "$range" | grep -qiE 'claude|anthropic|co-authored-by|generated with' && refuse "a commit carries an attribution"
-  git log -p --format= "$range" | grep -qiFf "$words" && refuse "a blocked word is in the content of a pushed commit"
+  git log --format='%an %ae %cn %ce %B' "$range" | grep -iFf "$words" > /dev/null && refuse "a blocked word is in a commit message or author"
+  git log --format='%an %ae %cn %ce %B' "$range" | grep -iE 'claude|anthropic|co-authored-by|generated with' > /dev/null && refuse "a commit carries an attribution"
+  git log -p --format= "$range" | grep -iFf "$words" > /dev/null && refuse "a blocked word is in the content of a pushed commit"
 done
 
 exit "$fail"

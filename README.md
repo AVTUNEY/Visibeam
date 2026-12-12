@@ -22,6 +22,9 @@ Open http://localhost:5180 and enter the one-time code from the log. Create a si
 listens on http://localhost:5181. To use your own PostgreSQL 17, set `Database__OwnerConnection`, `Database__WebConnection` and
 `Database__CollectorConnection`; the first one needs the right to create roles.
 
+Once after cloning, switch on the push guard: `git config core.hooksPath .githooks`, and list words that must never be published in
+`.local/blocked-words`.
+
 ## Check it
 
 ```bash
