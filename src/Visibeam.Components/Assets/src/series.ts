@@ -32,13 +32,13 @@ const running = (model: SeriesModel) => model.values.map((value, index) => (mode
 export const seriesOption = (model: SeriesModel, theme: Theme, width: number): EChartsCoreOption => {
   const top = model.ticks[model.ticks.length - 1]?.value ?? 1;
   const step = model.ticks[1]?.value ?? 1;
-  const line = { type: 'line', symbol: 'circle', symbolSize: 7, showSymbol: model.values.length === 1, silent: true };
+  const line = { type: 'line', symbol: 'circle', symbolSize: 7, showSymbol: model.values.length === 1, silent: true, emphasis: { disabled: true } };
   const label = { color: theme.ink3, fontFamily: theme.font, fontSize: 12 };
   return {
     animation: !prefersStillness(),
     animationDuration: 200,
     animationDurationUpdate: 200,
-    grid: { left: 0, right: 1, top: 26, bottom: 28, containLabel: false },
+    grid: { left: 1, right: 1, top: 24, bottom: 28, containLabel: false },
     xAxis: {
       type: 'category',
       data: model.axis,
@@ -73,8 +73,8 @@ export const seriesOption = (model: SeriesModel, theme: Theme, width: number): E
       extraCssText: 'box-shadow:none',
       axisPointer: { type: 'line', animation: false, lineStyle: { color: theme.beam, width: 1, type: 'solid' } },
       position: (point: number[], _params: unknown, _element: unknown, _rect: unknown, size: { contentSize: number[]; viewSize: number[] }) => {
-        const fitsRight = point[0] + size.contentSize[0] + 12 < size.viewSize[0];
-        return [fitsRight ? point[0] + 10 : point[0] - size.contentSize[0] - 10, 0];
+        const fitsRight = point[0] + size.contentSize[0] < size.viewSize[0];
+        return [fitsRight ? point[0] + 1 : point[0] - size.contentSize[0] - 1, 0];
       },
       formatter: (params: { dataIndex: number }[]) => reading(model, params[0].dataIndex),
     },

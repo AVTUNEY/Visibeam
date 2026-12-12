@@ -2,11 +2,13 @@
 
 th, td { padding: 7px 0 6px; font-weight: 400; text-align: left; vertical-align: baseline; }
 
-thead th { color: var(--ink-3); font-size: var(--size-1); padding-top: 0; }
+thead th { color: var(--ink-3); font-size: var(--size-1); padding: 0 0 var(--s1); line-height: 1.6; vertical-align: bottom; }
 
-.number { width: 5.5em; text-align: right; }
+.title, thead th.title { height: 34px; padding: 0 0 var(--s1); vertical-align: bottom; color: var(--ink); font-size: var(--size-2); font-weight: 500; }
 
-.share { width: 3.6em; color: var(--ink-3); }
+.number { width: 6.6em; text-align: right; }
+
+.share { width: 4.2em; color: var(--ink-3); }
 
 tbody tr { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
 

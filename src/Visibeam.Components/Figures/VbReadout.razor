@@ -1,6 +1,18 @@
 <a class="readout" href="@Href" aria-current="@(IsCurrent ? "true" : null)">
     <span class="label">@Label</span>
-    <span class="figure">@Value</span>
+    <span class="figure">
+        @foreach (var (part, isUnit) in FigureParts.Split(Value))
+        {
+            if (isUnit)
+            {
+                <small>@part</small>
+            }
+            else
+            {
+                @part
+            }
+        }
+    </span>
     <span class="change">
         @if (Change.Length > 0)
         {

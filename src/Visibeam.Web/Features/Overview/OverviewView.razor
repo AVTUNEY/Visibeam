@@ -6,7 +6,7 @@
     <div class="readouts">
         @foreach (var figure in Figures(headline))
         {
-            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@Format.Change(figure.Change)" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@((Address with { Metric = figure.Metric }).Url)" IsCurrent="@(figure.IsCurrent)" />
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@(figure.Difference ?? Format.Change(figure.Change))" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@((Address with { Metric = figure.Metric }).Url)" IsCurrent="@(figure.IsCurrent)" />
         }
     </div>
 }
@@ -18,10 +18,17 @@ else
 {
     <div class="evidence">
         <VbSeriesChart Model="chart" Description="@Text["ChartOver", chart.Name, Format.Span(Data.Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
-        @if (chart.PartialFrom >= 0)
-        {
-            <p class="quiet small running">@Text["StillRunning"]</p>
-        }
+        <ul class="key">
+            <li class="now">@chart.Name, @Format.Span(Data.Range)</li>
+            @if (Data.ComparedRange is { } compared && chart.HasComparison)
+            {
+                <li class="then">@chart.ComparisonName, @Format.Span(compared)</li>
+            }
+            @if (chart.PartialFrom >= 0)
+            {
+                <li class="open">@Text["StillRunning"]</li>
+            }
+        </ul>
     </div>
 }
 <Question Id="sources" Title="@Text["QuestionSources"]">
@@ -29,14 +36,19 @@ else
     <RankPanel Label="@Text["Referrers"]" ListName="@Text["Referrers"]" Rows="_presenter.Rows(ListKind.Referrers)" />
 </Question>
 <Question Id="pages" Title="@Text["QuestionPages"]">
-    <div class="wide">
-        <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[Address.PageList.ToString()]" Rows="_presenter.Rows(Address.PageList)" Choices="@Choices(OverviewAddress.PageLists, Address.PageList, kind => Address with { PageList = kind })" />
-    </div>
+    <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="_presenter.Rows(ListKind.Pages)" />
+    <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[Address.PageList.ToString()]" Rows="_presenter.Rows(Address.PageList)" Choices="@Choices(OverviewAddress.PageLists, Address.PageList, kind => Address with { PageList = kind })" />
 </Question>
 <Question Id="places" Title="@Text["QuestionPeople"]">
-    <div class="wide">
-        <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[Address.PlaceList.ToString()]" Rows="_presenter.Rows(Address.PlaceList)" Choices="@Choices(OverviewAddress.PlaceLists, Address.PlaceList, kind => Address with { PlaceList = kind })" />
-    </div>
+    @if (_places is { } places)
+    {
+        <VbWorldMap Places="places" Description="@Text["MapOf", Text["Visitors"], Format.Span(Data.Range)]" />
+    }
+    else
+    {
+        <div></div>
+    }
+    <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[Address.PlaceList.ToString()]" Rows="_presenter.Rows(Address.PlaceList)" Choices="@Choices(OverviewAddress.PlaceLists, Address.PlaceList, kind => Address with { PlaceList = kind })" />
 </Question>
 <Question Id="devices" Title="@Text["QuestionDevices"]">
     <RankPanel Label="@Text["Devices"]" ListName="@Text["Devices"]" Rows="_presenter.Rows(ListKind.Devices)" />
@@ -47,6 +59,7 @@ else
     private OverviewPresenter _presenter = null!;
     private ValueNames _names = null!;
     private SeriesChartModel? _chart;
+    private IReadOnlyList<WorldPlace>? _places;
     private OverviewData? _shown;
 
     [Parameter, EditorRequired]
@@ -68,6 +81,7 @@ else
         if (!ReferenceEquals(_shown, Data))
         {
             _chart = _presenter.Chart();
+            _places = _presenter.Places();
             _shown = Data;
         }
     }
@@ -78,7 +92,7 @@ else
         yield return Figure("Visitors", now.Visitors, before?.Visitors, Count, HeadlineMetric.Visitors, Address.Metric == HeadlineMetric.Visitors);
         yield return Figure("Views", now.Views, before?.Views, Count, HeadlineMetric.Views, Address.Metric == HeadlineMetric.Views);
         yield return Figure("Visits", now.Visits, before?.Visits, Count);
-        yield return Figure("BounceRate", now.BounceRate, before?.BounceRate, value => Format.Percent(value));
+        yield return Figure("BounceRate", now.BounceRate, before?.BounceRate, value => Format.Percent(value)) with { Difference = Format.Points(now.BounceRate - before?.BounceRate) };
         yield return Figure("VisitDuration", now.AverageVisitSeconds, before?.AverageVisitSeconds, Format.Duration);
     }
 

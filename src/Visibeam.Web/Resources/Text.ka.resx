@@ -89,6 +89,7 @@
   <data name="Languages" xml:space="preserve"><value>ენები</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>შემდეგი პერიოდი</value></data>
   <data name="ListFailed" xml:space="preserve"><value>სია ვერ ჩაიტვირთა.</value></data>
+  <data name="MapOf" xml:space="preserve"><value>{0} მსოფლიო რუკაზე, {1}</value></data>
   <data name="Moment" xml:space="preserve"><value>დრო</value></data>
   <data name="NoComparison" xml:space="preserve"><value>წინა მონაცემები არ არის</value></data>
   <data name="NoMatch" xml:space="preserve"><value>არაფერი მოიძებნა.</value></data>
@@ -149,7 +150,7 @@
   <data name="SiteNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში საიტის დამატებას არ ითვალისწინებს.</value></data>
   <data name="Sites" xml:space="preserve"><value>საიტები</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>შიგთავსზე გადასვლა</value></data>
-  <data name="StillRunning" xml:space="preserve"><value>ბოლო წერტილი ჯერ მიმდინარეა.</value></data>
+  <data name="StillRunning" xml:space="preserve"><value>ჯერ მიმდინარეობს</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>მუქი</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>ნათელი</value></data>
   <data name="ThemeSystem" xml:space="preserve"><value>როგორც მოწყობილობაზე</value></data>
@@ -160,6 +161,7 @@
   <data name="UnitHour" xml:space="preserve"><value>სთ</value></data>
   <data name="UnitMillion" xml:space="preserve"><value>მლნ</value></data>
   <data name="UnitMinute" xml:space="preserve"><value>წთ</value></data>
+  <data name="UnitPoints" xml:space="preserve"><value>პპ</value></data>
   <data name="UnitSecond" xml:space="preserve"><value>წმ</value></data>
   <data name="UnitThousand" xml:space="preserve"><value>ათ.</value></data>
   <data name="Views" xml:space="preserve"><value>ნახვები</value></data>

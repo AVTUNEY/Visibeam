@@ -1,0 +1,17 @@
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: 'dashboard',
+  workers: 1,
+  reporter: 'line',
+  use: {
+    baseURL: process.env.BASE_URL ?? 'http://localhost:5180',
+    timezoneId: 'Asia/Tbilisi',
+    screenshot: 'only-on-failure',
+    ...devices['Desktop Chrome'],
+  },
+  projects: [
+    { name: 'first-run', testMatch: 'first-run.spec.ts' },
+    { name: 'dashboard', testMatch: 'overview.spec.ts', dependencies: ['first-run'] },
+  ],
+});

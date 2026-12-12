@@ -41,7 +41,7 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
         var total = data.Headline?.Visitors ?? 0;
         return
         [
-            .. rows.Select(row =>
+            .. rows.Take(OverviewLoader.RowsPerList).Select(row =>
             {
                 var fraction = total == 0 ? 0 : Math.Min(1, (double)row.Visitors / total);
                 var field = FieldOf(kind);
@@ -54,6 +54,14 @@ public sealed class OverviewPresenter(OverviewData data, OverviewAddress address
                     field is { } known ? address.With(new ReportFilter(known, FilterOperator.Is, [row.Value])) : null);
             }),
         ];
+    }
+
+    public IReadOnlyList<WorldPlace>? Places()
+    {
+        var total = Math.Max(1, data.Headline?.Visitors ?? 1);
+        return data.Lists.GetValueOrDefault(ListKind.Countries)?
+            .Select(row => new WorldPlace(row.Value, ValueNames.Country(row.Value), format.Number(row.Visitors), (double)row.Visitors / total))
+            .ToArray();
     }
 
     public static double? Change(double? now, double? before) =>

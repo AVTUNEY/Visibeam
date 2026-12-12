@@ -1,4 +1,5 @@
-<button type="button" class="opener" data-plain="@(Plain ? "true" : null)" popovertarget="@Id" aria-haspopup="menu" aria-expanded="false" aria-label="@Label">
+<button type="button" class="opener" data-plain="@(Plain ? "true" : null)" popovertarget="@Id" aria-haspopup="menu" aria-expanded="false">
+    <span class="hidden-text">@Label:</span>
     @Opener
     <VbIcon Name="IconName.CaretDown" Size="12" />
 </button>

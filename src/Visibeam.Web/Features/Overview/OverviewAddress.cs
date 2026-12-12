@@ -25,13 +25,13 @@ public sealed record OverviewAddress
 
     public IReadOnlyList<ReportFilter> Filters { get; init; } = [];
 
-    public ListKind PageList { get; init; } = ListKind.Pages;
+    public ListKind PageList { get; init; } = ListKind.EntryPages;
 
     public ListKind PlaceList { get; init; } = ListKind.Countries;
 
     public ListKind DeviceList { get; init; } = ListKind.Browsers;
 
-    public static IReadOnlyList<ListKind> PageLists { get; } = [ListKind.Pages, ListKind.EntryPages, ListKind.ExitPages, ListKind.Titles];
+    public static IReadOnlyList<ListKind> PageLists { get; } = [ListKind.EntryPages, ListKind.ExitPages, ListKind.Titles];
 
     public static IReadOnlyList<ListKind> PlaceLists { get; } = [ListKind.Countries, ListKind.Regions, ListKind.Cities, ListKind.Languages];
 

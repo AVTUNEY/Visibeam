@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "tracker": "playwright test --config tracker.config.ts"
+    "tracker": "playwright test --config tracker.config.ts",
+    "dashboard": "playwright test --config dashboard.config.ts",
+    "shots": "node shots.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -46,6 +46,10 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
         { } value => $"{(value < 0 ? "−" : "+")}{Percent(Math.Abs(value), Math.Abs(value) < 0.1 ? 1 : 0)}",
     };
 
+    public string Points(double? difference) => difference is { } value
+        ? $"{(value < 0 ? "−" : "+")}{Math.Abs(value * 100).ToString("N1", culture)} {units.Points}"
+        : "";
+
     public string Bucket(DateTimeOffset at, BucketUnit unit)
     {
         var local = Local(at);

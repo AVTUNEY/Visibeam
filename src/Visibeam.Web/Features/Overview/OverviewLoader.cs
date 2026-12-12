@@ -12,7 +12,9 @@ namespace Visibeam.Web.Features.Overview;
 
 public sealed partial class OverviewLoader(TenantSessions sessions, TimeProvider clock, ILogger<OverviewLoader> logger)
 {
-    private const int RowsPerList = 9;
+    public const int RowsPerList = 8;
+
+    private const int AllCountries = 300;
 
     public async Task<OverviewData> LoadAsync(
         WorkspaceAccess access, Site site, OverviewAddress address, TimeZoneInfo zone, CancellationToken cancellationToken)
@@ -48,10 +50,13 @@ public sealed partial class OverviewLoader(TenantSessions sessions, TimeProvider
     private async Task<Dictionary<ListKind, IReadOnlyList<ListRow>?>> LoadListsAsync(
         WorkspaceAccess access, ReportScope scope, OverviewAddress address, CancellationToken cancellationToken)
     {
-        ListKind[] kinds = [ListKind.Channels, ListKind.Referrers, address.PageList, address.PlaceList, ListKind.Devices, address.DeviceList];
-        var lists = await Task.WhenAll(kinds.Select(async kind => (
+        ListKind[] kinds =
+        [
+            ListKind.Channels, ListKind.Referrers, ListKind.Pages, address.PageList, ListKind.Countries, address.PlaceList, ListKind.Devices, address.DeviceList,
+        ];
+        var lists = await Task.WhenAll(kinds.Distinct().Select(async kind => (
             kind,
-            rows: await TryAsync(access, session => ListQuery.RunAsync(session, scope, kind, RowsPerList, cancellationToken), cancellationToken))));
+            rows: await TryAsync(access, session => ListQuery.RunAsync(session, scope, kind, kind == ListKind.Countries ? AllCountries : RowsPerList, cancellationToken), cancellationToken))));
         return lists.ToDictionary(static list => list.kind, static list => list.rows);
     }
 

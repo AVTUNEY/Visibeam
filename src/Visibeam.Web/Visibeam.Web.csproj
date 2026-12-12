@@ -5,6 +5,10 @@
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources/names.*.json" WithCulture="false" LogicalName="%(Filename)%(Extension)" />
+    <Content Remove="Resources/names.*.json" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Visibeam.Web.Tests" />
   </ItemGroup>
   <ItemGroup>

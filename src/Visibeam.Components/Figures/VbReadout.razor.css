@@ -1,4 +1,4 @@
-.readout { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 var(--s4) var(--s5) var(--s3); color: var(--ink); text-decoration: none; border-left: 1px solid var(--rule); min-width: 0; }
+.readout { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 var(--s4) var(--s4) var(--s3); color: var(--ink); text-decoration: none; border-left: 1px solid var(--rule); min-width: 0; }
 
 .readout::before { content: ''; position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--beam); transition: height var(--overlay) ease-out; }
 
@@ -13,3 +13,5 @@
 .figure { font: 340 var(--size-figure) / 1.1 var(--figures); letter-spacing: -0.02em; white-space: nowrap; }
 
 .change { display: flex; align-items: center; gap: 2px; min-height: 1.5em; color: var(--ink-2); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+.figure small { margin-left: 0.08em; color: var(--ink-2); font: 400 0.42em / 1 var(--words); letter-spacing: 0; }

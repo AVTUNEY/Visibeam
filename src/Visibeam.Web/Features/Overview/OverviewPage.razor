@@ -76,11 +76,25 @@
 
     public void Dispose()
     {
+        Navigation.LocationChanged -= OnLocationChanged;
         _closing.Cancel();
         _closing.Dispose();
     }
 
-    protected override async Task OnParametersSetAsync()
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    protected override Task OnParametersSetAsync() => ShowAddressAsync();
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs change) => _ = InvokeAsync(async () =>
+    {
+        if (new Uri(change.Location).AbsolutePath == _address?.Path)
+        {
+            await ShowAddressAsync();
+            StateHasChanged();
+        }
+    });
+
+    private async Task ShowAddressAsync()
     {
         _address = OverviewAddress.Parse(new Uri(Navigation.Uri));
         if (_access?.Slug != Slug || _site?.Id != SiteId)
@@ -106,7 +120,7 @@
     {
         ZoneId ??= ViewerPreferences.Read(Request.HttpContext).TimeZoneId;
         _zone = TimeZoneInfo.FindSystemTimeZoneById(ZoneId);
-        _format = new(CultureInfo.CurrentCulture, _zone, new(Text["UnitHour"], Text["UnitMinute"], Text["UnitSecond"], Text["UnitThousand"], Text["UnitMillion"], Text["UnitBillion"]));
+        _format = new(CultureInfo.CurrentCulture, _zone, new(Text["UnitHour"], Text["UnitMinute"], Text["UnitSecond"], Text["UnitThousand"], Text["UnitMillion"], Text["UnitBillion"], Text["UnitPoints"]));
         _access = await Workspaces.FindAsync(Slug, _closing.Token);
         _sites = _access is null ? [] : await SiteService.ListAsync(_access, _closing.Token);
         _site = _sites.FirstOrDefault(site => site.Id == SiteId);
@@ -120,6 +134,7 @@
     {
         var address = _address!;
         _isLoading = true;
+        StateHasChanged();
         var loaded = await Loader.LoadAsync(_access!, _site!, address, _zone, _closing.Token);
         if (_address?.Url == address.Url)
         {

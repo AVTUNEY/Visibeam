@@ -1,20 +1,24 @@
-import { LineChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent } from 'echarts/components';
-import { init, use, type ECharts } from 'echarts/core';
+import { LineChart, MapChart } from 'echarts/charts';
+import { GeoComponent, GridComponent, TooltipComponent } from 'echarts/components';
+import { init, registerMap, use, type ECharts, type EChartsCoreOption } from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { seriesOption, type SeriesModel } from './series';
-import { onThemeChange, readTheme } from './theme';
+import { onThemeChange, readTheme, type Theme } from './theme';
+import { worldOption, type WorldModel } from './world';
 
-use([LineChart, GridComponent, TooltipComponent, SVGRenderer]);
+use([LineChart, MapChart, GeoComponent, GridComponent, TooltipComponent, SVGRenderer]);
 
-class SeriesView {
-  private readonly chart: ECharts;
+type Draw<T> = (model: T, theme: Theme, width: number) => EChartsCoreOption;
+
+class View<T> {
+  protected readonly chart: ECharts;
   private readonly resizer: ResizeObserver;
   private readonly stopWatching: () => void;
 
   constructor(
-    private readonly element: HTMLElement,
-    private model: SeriesModel,
+    protected readonly element: HTMLElement,
+    protected model: T,
+    private readonly option: Draw<T>,
   ) {
     this.chart = init(element, undefined, { renderer: 'svg' });
     this.draw();
@@ -24,10 +28,9 @@ class SeriesView {
     });
     this.resizer.observe(element);
     this.stopWatching = onThemeChange(() => this.draw());
-    this.chart.getZr().on('click', event => this.follow([event.offsetX, event.offsetY]));
   }
 
-  update(model: SeriesModel) {
+  update(model: T) {
     this.model = model;
     this.draw();
   }
@@ -39,18 +42,37 @@ class SeriesView {
   }
 
   private draw() {
-    this.element.style.cursor = this.model.links.some(Boolean) ? 'pointer' : '';
-    this.chart.setOption(seriesOption(this.model, readTheme(this.element), this.element.clientWidth), { notMerge: true });
+    this.chart.setOption(this.option(this.model, readTheme(this.element), this.element.clientWidth), { notMerge: true });
   }
+}
 
-  private follow(point: number[]) {
-    const index = this.chart.convertFromPixel({ gridIndex: 0 }, point)[0];
-    const link = this.model.links[index];
-    const blazor = (window as unknown as { Blazor?: { navigateTo: (url: string) => void } }).Blazor;
-    if (link) {
-      blazor?.navigateTo(link);
-    }
+const navigate = (link: string | null | undefined) => {
+  if (link) {
+    (window as unknown as { Blazor?: { navigateTo: (url: string) => void } }).Blazor?.navigateTo(link);
+  }
+};
+
+class SeriesView extends View<SeriesModel> {
+  constructor(element: HTMLElement, model: SeriesModel) {
+    super(element, model, seriesOption);
+    element.style.cursor = model.links.some(Boolean) ? 'pointer' : '';
+    this.chart.getZr().on('click', event => {
+      const index = this.chart.convertFromPixel({ gridIndex: 0 }, [event.offsetX, event.offsetY])[0];
+      navigate(this.model.links[index]);
+    });
   }
 }
 
 export const createSeries = (element: HTMLElement, model: SeriesModel) => new SeriesView(element, model);
+
+let world: Promise<void> | undefined;
+
+const loadWorld = async () => {
+  const response = await fetch(new URL('./world.json', import.meta.url));
+  registerMap('world', await response.json());
+};
+
+export const createWorld = async (element: HTMLElement, model: WorldModel) => {
+  await (world ??= loadWorld());
+  return new View(element, model, worldOption);
+};

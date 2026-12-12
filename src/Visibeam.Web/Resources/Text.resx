@@ -89,6 +89,7 @@
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
   <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
+  <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
   <data name="Moment" xml:space="preserve"><value>Time</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
@@ -149,7 +150,7 @@
   <data name="SiteNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot add sites.</value></data>
   <data name="Sites" xml:space="preserve"><value>Sites</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
-  <data name="StillRunning" xml:space="preserve"><value>The last point is still running.</value></data>
+  <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
   <data name="ThemeSystem" xml:space="preserve"><value>Like this device</value></data>
@@ -160,6 +161,7 @@
   <data name="UnitHour" xml:space="preserve"><value>h</value></data>
   <data name="UnitMillion" xml:space="preserve"><value>M</value></data>
   <data name="UnitMinute" xml:space="preserve"><value>m</value></data>
+  <data name="UnitPoints" xml:space="preserve"><value>pts</value></data>
   <data name="UnitSecond" xml:space="preserve"><value>s</value></data>
   <data name="UnitThousand" xml:space="preserve"><value>k</value></data>
   <data name="Views" xml:space="preserve"><value>Page views</value></data>

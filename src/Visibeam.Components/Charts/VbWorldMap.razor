@@ -1,0 +1,29 @@
+@implements IAsyncDisposable
+@inject IJSRuntime Script
+
+<div class="world" role="img" aria-label="@Description" @ref="_element"></div>
+
+@code {
+    private ElementReference _element;
+    private ChartScript _chart = null!;
+    private IReadOnlyList<WorldPlace>? _drawn;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<WorldPlace> Places { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Description { get; set; }
+
+    public ValueTask DisposeAsync() => _chart.DisposeAsync();
+
+    protected override void OnInitialized() => _chart = new(Script, "createWorld");
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!ReferenceEquals(_drawn, Places))
+        {
+            _drawn = Places;
+            await _chart.DrawAsync(_element, new { Places });
+        }
+    }
+}

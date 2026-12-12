@@ -52,7 +52,7 @@ dialog { margin: 12vh auto auto; padding: 0; width: min(560px, calc(100vw - 32px
 
 dialog::backdrop { background: rgb(7 15 16 / 45%); }
 
-.reading { min-width: 190px; padding: var(--s1) var(--s2) var(--s2) var(--s3); border-left: 1px solid var(--beam); background: var(--ground); color: var(--ink); font: 400 var(--size-2) / 1.5 var(--words); font-variant-numeric: tabular-nums; }
+.reading { min-width: 190px; padding: var(--s1) var(--s2) var(--s2) var(--s3); background: var(--ground); color: var(--ink); font: 400 var(--size-2) / 1.5 var(--words); font-variant-numeric: tabular-nums; }
 
 .reading > div { display: flex; justify-content: space-between; gap: var(--s4); }
 

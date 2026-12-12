@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+name="visibeam-browser-tests"
+database_port=5434
+web_port=5190
+collector_port=5191
+log="$(mktemp -d)"
+
+stop() {
+  kill $(jobs -p) 2> /dev/null || true
+  docker rm -f "$name" > /dev/null 2>&1 || true
+  rm -rf "$log"
+}
+trap stop EXIT
+
+docker rm -f "$name" > /dev/null 2>&1 || true
+docker run -d --name "$name" -e POSTGRES_DB=visibeam -e POSTGRES_PASSWORD=test-owner -p "127.0.0.1:$database_port:5432" postgres:17 > /dev/null
+until docker exec "$name" pg_isready -h 127.0.0.1 -U postgres -d visibeam > /dev/null 2>&1; do perl -e 'select undef, undef, undef, 0.3'; done
+
+export ASPNETCORE_ENVIRONMENT=Development
+export Database__OwnerConnection="Host=localhost;Port=$database_port;Database=visibeam;Username=postgres;Password=test-owner"
+export Database__WebConnection="Host=localhost;Port=$database_port;Database=visibeam;Username=visibeam_web;Password=test-web"
+export Database__CollectorConnection="Host=localhost;Port=$database_port;Database=visibeam;Username=visibeam_collector;Password=test-collector"
+export Collection__Secret="secret-for-browser-tests-only-0123456789"
+export Collection__SpoolDirectory="$log/spool"
+export Collector__PublicUrl="http://localhost:$collector_port"
+
+dotnet build Visibeam.slnx -c Release -nologo -v quiet
+dotnet run --project src/Visibeam.Web -c Release --no-build --no-launch-profile --urls "http://localhost:$web_port" > "$log/web.log" 2>&1 &
+until curl -sf "http://localhost:$web_port/health/ready" > /dev/null; do perl -e 'select undef, undef, undef, 0.3'; done
+dotnet run --project src/Visibeam.Collector -c Release --no-build --no-launch-profile --urls "http://localhost:$collector_port" > "$log/collector.log" 2>&1 &
+until curl -s "http://localhost:$collector_port/health/live" > /dev/null; do perl -e 'select undef, undef, undef, 0.3'; done
+
+SETUP_CODE="$(sed -nE 's/.*one-time code: ([A-Z0-9]+).*/\1/p' "$log/web.log" | tail -1)"
+export SETUP_CODE BASE_URL="http://localhost:$web_port" COLLECTOR_URL="http://localhost:$collector_port"
+(cd tests/browser && npm ci --silent --no-audit --no-fund && npx playwright test --config dashboard.config.ts)
+
+if grep -qE "^(fail|crit):" "$log/web.log" "$log/collector.log"; then
+  echo "The hosts logged errors:"
+  grep -A4 -hE "^(fail|crit):" "$log/web.log" "$log/collector.log" | head -40
+  exit 1
+fi

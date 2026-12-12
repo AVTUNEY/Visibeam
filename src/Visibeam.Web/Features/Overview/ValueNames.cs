@@ -9,8 +9,6 @@ namespace Visibeam.Web.Features.Overview;
 
 public sealed class ValueNames(IStringLocalizer<Text> text)
 {
-    private const int CountryCodeLength = 2;
-
     public string Of(ListKind kind, string value) => kind switch
     {
         ListKind.Channels => Channel(value),
@@ -28,35 +26,9 @@ public sealed class ValueNames(IStringLocalizer<Text> text)
         _ => value,
     };
 
-    public static string Country(string code)
-    {
-        if (code.Length != CountryCodeLength || !code.All(char.IsAsciiLetterUpper))
-        {
-            return code;
-        }
+    public static string Country(string code) => LocalNames.Current.Regions.GetValueOrDefault(code, code);
 
-        try
-        {
-            return new RegionInfo(code).DisplayName;
-        }
-        catch (ArgumentException)
-        {
-            return code;
-        }
-    }
-
-    private static string Language(string code)
-    {
-        try
-        {
-            var name = CultureInfo.GetCultureInfo(code, predefinedOnly: true).DisplayName;
-            return CultureInfo.CurrentUICulture.TextInfo.ToTitleCase(name[..1]) + name[1..];
-        }
-        catch (CultureNotFoundException)
-        {
-            return code;
-        }
-    }
+    private static string Language(string code) => LocalNames.Current.Languages.GetValueOrDefault(code, code);
 
     private string Channel(string value) =>
         short.TryParse(value, CultureInfo.InvariantCulture, out var number) && Enum.IsDefined((Channel)number) ? text[$"Channel{(Channel)number}"] : value;
