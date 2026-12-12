@@ -200,6 +200,7 @@
   <data name="RemoveFilter" xml:space="preserve"><value>ფილტრის მოხსნა: {0}</value></data>
   <data name="Report" xml:space="preserve"><value>ანგარიში</value></data>
   <data name="Reports" xml:space="preserve"><value>ანგარიშები</value></data>
+  <data name="RowsExplained" xml:space="preserve"><value>თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.</value></data>
   <data name="RowsShown" xml:space="preserve"><value>{0}-დან {1}-მდე, სულ {2}</value></data>
   <data name="Save" xml:space="preserve"><value>შენახვა</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>ფილტრების სეგმენტად შენახვა</value></data>

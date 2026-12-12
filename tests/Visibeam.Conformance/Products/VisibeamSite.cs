@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Visibeam.Analytics.Activity;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
@@ -51,8 +52,16 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             lists[kind] = Named(kind, await ListQuery.RunAsync(session, scope, kind, MostRows, cancellationToken));
         }
 
+        var fullLists = new Dictionary<ListKind, IReadOnlyList<BreakdownRow>>();
+        foreach (var kind in request.FullLists)
+        {
+            fullLists[kind] = await BreakdownAsync(session, scope, [ListFields.Of(kind)], keepsEmpty: false, cancellationToken);
+        }
+
         return new()
         {
+            FullLists = fullLists,
+            Breakdown = request.Breakdown.Count == 0 ? [] : await BreakdownAsync(session, scope, request.Breakdown, keepsEmpty: true, cancellationToken),
             Headline = request.WantsHeadline ? await HeadlineQuery.RunAsync(session, scope, cancellationToken) : null,
             Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now) is { } compared
                 ? await HeadlineQuery.RunAsync(session, scope with { Range = compared }, cancellationToken)
@@ -61,6 +70,15 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             Lists = lists,
             Activity = request.WantsActivity ? await SiteActivityQuery.RunAsync(session, tenant.SiteId, now, cancellationToken) : null,
         };
+    }
+
+    private static async Task<IReadOnlyList<BreakdownRow>> BreakdownAsync(
+        TenantSession session, ReportScope scope, IReadOnlyList<FilterField> fields, bool keepsEmpty, CancellationToken cancellationToken)
+    {
+        var result = await BreakdownQuery.RunAsync(session, scope, new(new(fields) { KeepsEmpty = keepsEmpty }), cancellationToken);
+        return fields is [FilterField.Channel]
+            ? [.. result.Rows.Select(static row => row with { Key = new([$"{Enum.Parse<Channel>(row.Key.Values[0])}"], null) })]
+            : result.Rows;
     }
 
     private async Task<IReadOnlyList<SeriesBucket>> ReadSeriesAsync(

@@ -1,3 +1,9 @@
+referrerBrands:
+  github.com: GitHub
+  google.com: Google
+  facebook.com: Facebook
+  twitter.com: X
+  news.ycombinator.com: Hacker News
 browsers:
   aol: AOL
   android: Android Browser

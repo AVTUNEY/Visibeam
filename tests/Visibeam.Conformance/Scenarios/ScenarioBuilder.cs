@@ -9,9 +9,11 @@ public sealed class ScenarioBuilder
     private const string Series = "series";
     private const string Activity = "activity";
     private const string Lists = "lists";
+    private const string FullPrefix = "full.";
 
     private static readonly string[] _sections = [Headline, Series, Activity, Lists];
-    private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
+    private static readonly ListKind[] _allLists = [.. Enum.GetValues<ListKind>().Where(static kind => kind != ListKind.ReferrerBrands)];
+    private static readonly string[] _fullLists = [.. Enum.GetValues<ListKind>().Select(FullName)];
 
     private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
     private readonly TrafficPools _pools = YamlFile.Load<TrafficPools>("fixtures", "traffic.yml");
@@ -67,7 +69,7 @@ public sealed class ScenarioBuilder
 
     private static ReportRequest Report(CaseReport report, CaseClock clock, DateTimeOffset now)
     {
-        var unknown = report.Show.Except([.. _sections, .. _allLists.Select(ListNames.Of)], StringComparer.Ordinal).ToArray();
+        var unknown = report.Show.Except([.. _sections, .. _allLists.Select(ListNames.Of), .. _fullLists], StringComparer.Ordinal).ToArray();
         if (unknown.Length > 0)
         {
             throw new FormatException($"Report '{report.Name}' asks for unknown sections: {string.Join(", ", unknown)}.");
@@ -83,8 +85,14 @@ public sealed class ScenarioBuilder
             Wants(report, Headline),
             Wants(report, Series),
             report.Show.Contains(Activity),
-            Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))]);
+            Wants(report, Lists) ? _allLists : [.. _allLists.Where(kind => report.Show.Contains(ListNames.Of(kind)))])
+        {
+            FullLists = [.. Enum.GetValues<ListKind>().Where(kind => report.Show.Contains(FullName(kind)))],
+            Breakdown = report.Breakdown,
+        };
     }
+
+    private static string FullName(ListKind kind) => FullPrefix + ListNames.Of(kind);
 
     private static DateRange Range(CaseReport report, CaseClock clock, DateTimeOffset now) => report.Days is { } days
         ? RangeSelection.Parse(days)!.Resolve(now, TimeZoneInfo.FindSystemTimeZoneById(report.Zone), DayOfWeek.Monday, null)

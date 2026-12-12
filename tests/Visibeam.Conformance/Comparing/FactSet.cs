@@ -1,4 +1,5 @@
 using System.Globalization;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Conformance.Products;
@@ -38,6 +39,12 @@ public sealed class FactSet
             AddRows($"{report}/{ListNames.Of(kind)}", rows);
         }
 
+        foreach (var (kind, rows) in answer.FullLists)
+        {
+            AddNumbers($"{report}/full.{ListNames.Of(kind)}", rows);
+        }
+
+        AddNumbers($"{report}/breakdown", answer.Breakdown);
         if (answer.Activity is { } activity)
         {
             _facts.Add($"{report}/activity.first", Text(activity.FirstEventAt));
@@ -51,6 +58,14 @@ public sealed class FactSet
         foreach (var row in rows)
         {
             _facts.Add($"{list}[{(row.Country is null ? row.Value : $"{row.Value}, {row.Country}")}]", Text(row.Visitors));
+        }
+    }
+
+    private void AddNumbers(string table, IReadOnlyList<BreakdownRow> rows)
+    {
+        foreach (var row in rows)
+        {
+            AddNumbers($"{table}[{string.Join(", ", row.Key.Country is { } country ? [.. row.Key.Values, country] : row.Key.Values)}]", row.Numbers);
         }
     }
 

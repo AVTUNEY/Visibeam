@@ -13,4 +13,9 @@ public sealed record ReportRequest(
     bool WantsHeadline,
     bool WantsSeries,
     bool WantsActivity,
-    IReadOnlyList<ListKind> Lists);
+    IReadOnlyList<ListKind> Lists)
+{
+    public IReadOnlyList<ListKind> FullLists { get; init; } = [];
+
+    public IReadOnlyList<FilterField> Breakdown { get; init; } = [];
+}

@@ -200,6 +200,7 @@
   <data name="RemoveFilter" xml:space="preserve"><value>Remove filter {0}</value></data>
   <data name="Report" xml:space="preserve"><value>Report</value></data>
   <data name="Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="RowsExplained" xml:space="preserve"><value>Each row shows the overview as it looks when filtered by that row.</value></data>
   <data name="RowsShown" xml:space="preserve"><value>{0} to {1} of {2}</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Visibeam.Analytics.Activity;
+using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Lists;
 using Visibeam.Conformance.Scenarios;
 
@@ -55,8 +56,18 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             lists[kind] = reports.Rows(kind, await GetAsync($"metrics?{query}&{reports.Type(kind)}", cancellationToken));
         }
 
+        var fullLists = new Dictionary<ListKind, IReadOnlyList<BreakdownRow>>();
+        foreach (var kind in request.FullLists)
+        {
+            fullLists[kind] = reports.FullRows(kind, await GetAsync($"metrics/expanded?{query}&{reports.Type(kind)}", cancellationToken));
+        }
+
         return new()
         {
+            FullLists = fullLists,
+            Breakdown = request.Breakdown.Count == 0
+                ? []
+                : reports.Breakdown(request.Breakdown, await GetAsync($"breakdown?{query}&{reports.Fields(request.Breakdown)}", cancellationToken)),
             Headline = request.WantsHeadline ? ReferenceReports.Headline(stats) : null,
             Comparison = request is { WantsHeadline: true, Compare: not Domain.Reporting.ComparisonKind.None } ? ReferenceReports.Headline(stats.GetProperty("comparison")) : null,
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],

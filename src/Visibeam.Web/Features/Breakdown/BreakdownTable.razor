@@ -8,6 +8,7 @@
         <TablePager Choices="_choices.Table" Size="result.Size" Format="Context.Format" />
     </div>
     <VbDataTable Columns="_rows.Columns" Rows="_rows.Rows(Data)" Caption="@Caption" EmptyText="@Text[_choices.Table.Search.Length > 0 ? "NoMatch" : "NothingInPeriod"]" />
+    <p class="note">@Text["RowsExplained"]</p>
 }
 else
 {
