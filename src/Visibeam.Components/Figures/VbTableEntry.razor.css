@@ -1,0 +1,17 @@
+.entry { display: flex; align-items: center; gap: var(--s2); }
+
+.entry[data-number] { justify-content: end; }
+
+.entry[data-quiet] { color: var(--ink-3); }
+
+.name { overflow: hidden; text-overflow: ellipsis; max-width: 60ch; }
+
+a.name { text-decoration: none; }
+
+a.name:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+
+.detail { color: var(--ink-3); }
+
+@media (width < 720px) {
+  .name { max-width: 44vw; }
+}

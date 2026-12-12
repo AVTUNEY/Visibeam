@@ -27,6 +27,16 @@ files; run it after every change and after merging. Each feature has its own fil
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
 
+**Tables.** `TableChoices` keeps search, sorting and page in the address; `BreakdownTable` shows any `BreakdownResult`. Full lists live at
+`lists/{kind}` and are reached from the overview and the command palette.
+
+**Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
+range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
+through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.
+
+**Message size.** A prerendered page sends its data back when it becomes live. `PageMessages` sets the largest size; a page of 50 rows with long texts
+does not fit into the standard 32 KB.
+
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
 **Log events.** 3001 to 3099 pages.

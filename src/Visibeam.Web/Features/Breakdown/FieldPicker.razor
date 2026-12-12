@@ -1,8 +1,8 @@
 @inject IStringLocalizer<Text> Text
 @inject NavigationManager Navigation
 
-<div class="picker" role="group" aria-label="@Text["BreakdownBy"]">
-    @for (var index = 0; index < Math.Min(Fields.Count + 1, BreakdownFields.Most); index++)
+<div class="picker" role="group" aria-label="@Text["BreakdownFields"]">
+    @for (var index = 0; index < Math.Min(_chosen.Count + 1, BreakdownFields.Most); index++)
     {
         var position = index;
         <VbSelect @key="position" Id="@($"by-{position}")" Label="@Text[position == 0 ? "BreakdownBy" : "BreakdownThen"]" Value="@Chosen(position)" Options="@Options(position)" ValueChanged="@(value => Change(position, value))" />
@@ -10,25 +10,36 @@
 </div>
 
 @code {
+    private IReadOnlyList<FilterField> _shown = [];
+    private IReadOnlyList<FilterField> _chosen = [];
+
     [Parameter, EditorRequired]
     public required ReportAddress Address { get; set; }
 
     [Parameter, EditorRequired]
     public required IReadOnlyList<FilterField> Fields { get; set; }
 
-    private string Chosen(int position) => position < Fields.Count ? BreakdownFields.Code(Fields[position]) : "";
+    protected override void OnParametersSet()
+    {
+        if (!_shown.SequenceEqual(Fields))
+        {
+            _shown = _chosen = Fields;
+        }
+    }
+
+    private string Chosen(int position) => position < _chosen.Count ? BreakdownFields.Code(_chosen[position]) : "";
 
     private IReadOnlyList<SelectOption> Options(int position) =>
     [
-        .. position == 0 && Fields.Count == 1 ? Array.Empty<SelectOption>() : [new("", Text[position < Fields.Count ? "BreakdownRemove" : "BreakdownAdd"])],
+        .. position == 0 && _chosen.Count == 1 ? Array.Empty<SelectOption>() : [new("", Text[position < _chosen.Count ? "BreakdownRemove" : "BreakdownAdd"])],
         .. Enum.GetValues<FilterField>()
-            .Where(field => !Fields.Contains(field) || (position < Fields.Count && Fields[position] == field))
+            .Where(field => !_chosen.Contains(field) || (position < _chosen.Count && _chosen[position] == field))
             .Select(field => new SelectOption(BreakdownFields.Code(field), Text[$"Field{field}"])),
     ];
 
     private void Change(int position, string? value)
     {
-        List<FilterField> fields = [.. Fields];
+        List<FilterField> fields = [.. _chosen];
         if (position < fields.Count)
         {
             fields.RemoveAt(position);
@@ -39,6 +50,7 @@
             fields.Insert(position, field);
         }
 
+        _chosen = fields;
         Navigation.NavigateTo(BreakdownFields.Choose(Address, fields).Choose("page", null).Choose("sort", null).Choose("order", null).Url);
     }
 }

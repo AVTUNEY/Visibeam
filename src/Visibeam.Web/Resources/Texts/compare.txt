@@ -41,3 +41,4 @@ CodeHeader|{0}, code|{0}, კოდი
 ColumnBefore|{0}, period before|{0}, წინა პერიოდი
 ColumnDifference|{0}, difference|{0}, სხვაობა
 RowsExplained|Each row shows the overview as it looks when filtered by that row.|თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.
+BreakdownFields|Fields of the table|ცხრილის ველები

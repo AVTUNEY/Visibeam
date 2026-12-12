@@ -21,6 +21,7 @@
   <data name="Breakdown" xml:space="preserve"><value>Breakdown</value></data>
   <data name="BreakdownAdd" xml:space="preserve"><value>Add a field</value></data>
   <data name="BreakdownBy" xml:space="preserve"><value>Break down by</value></data>
+  <data name="BreakdownFields" xml:space="preserve"><value>Fields of the table</value></data>
   <data name="BreakdownRemove" xml:space="preserve"><value>Remove this field</value></data>
   <data name="BreakdownThen" xml:space="preserve"><value>then by</value></data>
   <data name="Browsers" xml:space="preserve"><value>Browsers</value></data>

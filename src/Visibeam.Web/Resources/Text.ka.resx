@@ -21,6 +21,7 @@
   <data name="Breakdown" xml:space="preserve"><value>ჭრილი</value></data>
   <data name="BreakdownAdd" xml:space="preserve"><value>ველის დამატება</value></data>
   <data name="BreakdownBy" xml:space="preserve"><value>დაყოფა</value></data>
+  <data name="BreakdownFields" xml:space="preserve"><value>ცხრილის ველები</value></data>
   <data name="BreakdownRemove" xml:space="preserve"><value>ამ ველის მოხსნა</value></data>
   <data name="BreakdownThen" xml:space="preserve"><value>შემდეგ</value></data>
   <data name="Browsers" xml:space="preserve"><value>ბრაუზერები</value></data>

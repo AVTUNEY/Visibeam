@@ -16,31 +16,15 @@ thead [aria-sort] a { text-decoration: underline; text-decoration-color: var(--b
 
 .number { width: 1%; min-width: 7.5em; padding: 8px 0 7px var(--s5); text-align: right; }
 
-.number .entry { justify-content: end; }
-
 tbody tr { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
 
 tbody tr:hover { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 2px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
 
 tbody th:first-child { background: none; }
 
-.entry { display: flex; align-items: center; gap: var(--s2); }
-
-.entry[data-quiet] { color: var(--ink-3); }
-
-.name { overflow: hidden; text-overflow: ellipsis; max-width: 60ch; }
-
-a.name { text-decoration: none; }
-
-a.name:hover { text-decoration: underline; text-decoration-color: var(--beam); }
-
-.detail { color: var(--ink-3); }
-
 .none { padding: var(--s4) 0; color: var(--ink-3); font-size: var(--size-2); }
 
 @media (width < 720px) {
-  .name { max-width: 44vw; }
-
   tbody th:first-child { background: linear-gradient(90deg, var(--ground) 94%, transparent) 0 0 / 100% calc(100% - 2px) no-repeat; }
 }
 

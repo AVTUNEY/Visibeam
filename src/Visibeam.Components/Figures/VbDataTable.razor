@@ -30,15 +30,15 @@
                         var cell = row.Cells[index];
                         if (index == 0)
                         {
-                            <th scope="row">@Entry(cell)</th>
+                            <th scope="row"><VbTableEntry Cell="cell" /></th>
                         }
                         else if (Columns[index].IsNumber)
                         {
-                            <td class="number">@Entry(cell)</td>
+                            <td class="number"><VbTableEntry Cell="cell" IsNumber="true" /></td>
                         }
                         else
                         {
-                            <td>@Entry(cell)</td>
+                            <td><VbTableEntry Cell="cell" /></td>
                         }
                     }
                 </tr>
@@ -65,28 +65,4 @@
     public required string EmptyText { get; set; }
 
     private static string? SortName(TableSort sort) => sort == TableSort.None ? null : sort.ToString().ToLowerInvariant();
-
-    private static RenderFragment Entry(TableCell cell) =>
-        @<div class="entry" data-quiet="@(cell.IsQuiet ? "true" : null)">
-            @if (cell.Mark is not null)
-            {
-                <VbMark Value="cell.Mark" />
-            }
-            @if (cell.Trend != TableTrend.None)
-            {
-                <VbIcon Name="@(cell.Trend == TableTrend.Up ? IconName.Up : IconName.Down)" Size="12" />
-            }
-            @if (cell.Href is null)
-            {
-                <span class="name" title="@cell.Text">@cell.Text</span>
-            }
-            else
-            {
-                <a class="name" href="@cell.Href" title="@cell.Text">@cell.Text</a>
-            }
-            @if (cell.Detail is not null)
-            {
-                <span class="detail">@cell.Detail</span>
-            }
-        </div>;
 }

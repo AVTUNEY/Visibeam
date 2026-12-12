@@ -46,6 +46,27 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Channels | First known channel among the matching page views of the visit, otherwise direct. Rules below |
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
+| Hostnames, tags, query strings | As collected with the page view |
+| Referrer brands | Brand of the referring domain, from `src/Visibeam.Domain/Events/ReferrerBrands.cs`, matched by whole labels; otherwise the domain itself |
+
+## Numbers per value: full lists and breakdown
+
+Each row holds the headline numbers of the events that have the value, or the combination of up to four values: the same numbers the overview shows
+when it is filtered by them. So the bounce rate of a page is the share of its visits with one view of that page and no event on it, and its time
+runs between the first and last event on it. Rows do not add up to the total, because a visitor can be in several rows.
+
+- Channels are the exception while other filters apply: the list takes them from the matching page views, the filter from the whole visit.
+- Full lists leave out empty values. The breakdown keeps them as "not set", which cannot be clicked.
+- "Visit with event" as a field repeats a visit for each of its event names.
+
+## Comparison by value
+
+Both periods are computed as above and joined by value. A value that exists in only one period has zero in the other, and shows "only now" or
+"only before" instead of a percentage. The difference is now minus before, in visitors or page views.
+
+## Exports
+
+The same queries without paging. Rates are fractions, time is seconds, and numbers do not depend on the language. Codes stand beside their names.
 
 ## Channel rules, version 2
 

@@ -23,7 +23,7 @@ services.AddSingleton(TimeProvider.System);
 services.AddSingleton(builder.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new());
 services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section).Get<CollectorAddress>() ?? new());
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
-services.AddRazorComponents().AddInteractiveServerComponents();
+services.AddRazorComponents().AddInteractiveServerComponents().AddHubOptions(static options => options.MaximumReceiveMessageSize = PageMessages.LargestBytes);
 services.AddLocalization();
 services.AddHttpContextAccessor();
 services.AddCascadingAuthenticationState();

@@ -1,0 +1,30 @@
+<div class="entry" data-quiet="@(Cell.IsQuiet ? "true" : null)" data-number="@(IsNumber ? "true" : null)">
+    @if (Cell.Mark is not null)
+    {
+        <VbMark Value="Cell.Mark" />
+    }
+    @if (Cell.Trend != TableTrend.None)
+    {
+        <VbIcon Name="@(Cell.Trend == TableTrend.Up ? IconName.Up : IconName.Down)" Size="12" />
+    }
+    @if (Cell.Href is null)
+    {
+        <span class="name" title="@Cell.Text">@Cell.Text</span>
+    }
+    else
+    {
+        <a class="name" href="@Cell.Href" title="@Cell.Text">@Cell.Text</a>
+    }
+    @if (Cell.Detail is not null)
+    {
+        <span class="detail">@Cell.Detail</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required TableCell Cell { get; set; }
+
+    [Parameter]
+    public bool IsNumber { get; set; }
+}

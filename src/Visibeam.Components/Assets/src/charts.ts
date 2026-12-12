@@ -23,8 +23,10 @@ class View<T> {
     this.chart = init(element, undefined, { renderer: 'svg' });
     this.draw();
     this.resizer = new ResizeObserver(() => {
-      this.chart.resize();
-      this.draw();
+      if (this.hasRoom()) {
+        this.chart.resize();
+        this.draw();
+      }
     });
     this.resizer.observe(element);
     this.stopWatching = onThemeChange(() => this.draw());
@@ -41,10 +43,18 @@ class View<T> {
     this.chart.dispose();
   }
 
+  private hasRoom() {
+    return this.element.clientWidth > 0 && this.element.clientHeight > 0;
+  }
+
   private draw() {
-    this.chart.setOption(this.option(this.model, readTheme(this.element), this.element.clientWidth), { notMerge: true });
+    if (this.hasRoom()) {
+      this.chart.setOption(this.option(this.model, readTheme(this.element), this.element.clientWidth), { notMerge: true });
+    }
   }
 }
+
+const nothing = { update: () => undefined, dispose: () => undefined };
 
 const navigate = (link: string | null | undefined) => {
   if (link) {
@@ -63,7 +73,7 @@ class SeriesView extends View<SeriesModel> {
   }
 }
 
-export const createSeries = (element: HTMLElement, model: SeriesModel) => new SeriesView(element, model);
+export const createSeries = (element: HTMLElement, model: SeriesModel) => (element?.isConnected ? new SeriesView(element, model) : nothing);
 
 let world: Promise<void> | undefined;
 
@@ -74,5 +84,5 @@ const loadWorld = async () => {
 
 export const createWorld = async (element: HTMLElement, model: WorldModel) => {
   await (world ??= loadWorld());
-  return new View(element, model, worldOption);
+  return element?.isConnected ? new View(element, model, worldOption) : nothing;
 };

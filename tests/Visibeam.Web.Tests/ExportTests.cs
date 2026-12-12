@@ -91,7 +91,7 @@ public sealed class ExportTests(TestDatabase database)
     }
 
     [Fact]
-    public async Task Exports_OfAnotherWorkspaceDoNotExist()
+    public async Task ReportsAndExports_OfAnotherWorkspaceDoNotExist()
     {
         await using var host = new WebHost(database);
         var mine = await database.CreateTenantAsync("Mine");
@@ -100,7 +100,7 @@ public sealed class ExportTests(TestDatabase database)
 
         foreach (var (slug, id) in new[] { (theirs.Tenant.Access.Slug, theirs.Tenant.SiteId), (mine.Access.Slug, theirs.Tenant.SiteId) })
         {
-            foreach (var path in Exports(slug, id))
+            foreach (var path in ReportsAndExports(slug, id))
             {
                 using var response = await client.GetAsync($"{path}?{Days}", Token);
                 Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -108,7 +108,7 @@ public sealed class ExportTests(TestDatabase database)
             }
         }
 
-        foreach (var path in Exports(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId))
+        foreach (var path in ReportsAndExports(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId))
         {
             using var response = await host.CreateVisitor().GetAsync(path, Token);
             Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
@@ -142,8 +142,16 @@ public sealed class ExportTests(TestDatabase database)
         Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, Paths.List(tenant.Access.Slug, tenant.SiteId, ListKind.Tags)));
     }
 
-    private static IEnumerable<string> Exports(string slug, Guid id) =>
-        [Paths.ExportAll(slug, id), Paths.ExportList(slug, id, ListKind.Pages), Paths.ExportBreakdown(slug, id), Paths.ExportComparison(slug, id)];
+    private static IEnumerable<string> ReportsAndExports(string slug, Guid id) =>
+    [
+        Paths.ExportAll(slug, id),
+        Paths.ExportList(slug, id, ListKind.Pages),
+        Paths.ExportBreakdown(slug, id),
+        Paths.ExportComparison(slug, id),
+        Paths.List(slug, id, ListKind.Pages),
+        $"{Paths.Overview(slug, id)}/breakdown",
+        $"{Paths.Overview(slug, id)}/compare",
+    ];
 
     private static async Task<(string Text, HttpResponseMessage Response)> ReadAsync(HttpClient client, string path)
     {
