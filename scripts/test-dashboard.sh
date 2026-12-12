@@ -2,10 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-name="visibeam-browser-tests"
-database_port=5434
-web_port=5190
-collector_port=5191
+web_port="${TEST_PORT:-5190}"
+collector_port=$((web_port + 1))
+database_port=$((web_port + 2))
+name="visibeam-browser-tests-$web_port"
 log="$(mktemp -d)"
 
 stop() {
