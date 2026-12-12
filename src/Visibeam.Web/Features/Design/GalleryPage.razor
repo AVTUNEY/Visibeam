@@ -1,0 +1,109 @@
+@page "/design"
+@layout BareLayout
+@inject IWebHostEnvironment Environment
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>Design</PageTitle>
+@if (Environment.IsDevelopment())
+{
+    <div class="gallery">
+        <h1 data-page-title tabindex="-1">Design</h1>
+        <GallerySection Title="Colour">
+            <div class="swatches">
+                @foreach (var token in _colours)
+                {
+                    <div><span style="background: var(@token)"></span><code>@token</code></div>
+                }
+            </div>
+        </GallerySection>
+        <GallerySection Title="Type">
+            <p class="specimen">0123456789 48% 2m 39s</p>
+            <h1>Heading one, სათაური ერთი</h1>
+            <h2>Heading two, სათაური ორი</h2>
+            <p>Body text. ტექსტი ქართულად იგივე ხელით არის დახატული.</p>
+            <p class="small quiet tabular">Small and quiet, 1,234.56</p>
+        </GallerySection>
+        <GallerySection Title="Buttons">
+            <div class="row">
+                <VbButton Tone="ButtonTone.Strong">Strong</VbButton>
+                <VbButton>Plain</VbButton>
+                <VbButton Tone="ButtonTone.Quiet">Quiet</VbButton>
+                <VbButton Href="/design">Link</VbButton>
+                <VbButton disabled>Disabled</VbButton>
+                <VbButton><VbIcon Name="IconName.Plus" /> With icon</VbButton>
+            </div>
+        </GallerySection>
+        <GallerySection Title="Menu and choice">
+            <div class="row">
+                <VbMenu Id="gallery-menu" Label="Example" Items="_items"><Opener>Menu</Opener></VbMenu>
+                <VbMenu Id="gallery-plain" Label="Example" Plain="true" Items="_items"><Opener>Plain menu</Opener></VbMenu>
+                <VbChoice Label="Example" Items="_items" />
+            </div>
+        </GallerySection>
+        <GallerySection Title="Fields">
+            <div class="fields">
+                <VbField Id="g1" Name="g1" Label="Empty" Hint="With a hint." />
+                <VbField Id="g2" Name="g2" Label="Filled" Value="A value" />
+                <VbField Id="g3" Name="g3" Label="Wrong" Value="Nope" Error="Says what to change." />
+                <VbField Id="g4" Name="g4" Label="Disabled" Value="Fixed" disabled />
+            </div>
+        </GallerySection>
+        <GallerySection Title="Readouts">
+            <div class="readouts">
+                <VbReadout Label="Current" Value="8,939" Change="+12%" Rose="true" ChangeDescription="was 7,981" Href="/design" IsCurrent="true" />
+                <VbReadout Label="Falling" Value="40%" Change="−0.3 pts" ChangeDescription="was 40.3%" Href="/design" />
+                <VbReadout Label="No comparison" Value="2m 39s" ChangeDescription="no earlier data" Href="/design" />
+                <VbReadout Label="ძალიან გრძელი დასახელება ქართულად" Value="12.4M" Change="+1%" Rose="true" ChangeDescription="" Href="/design" />
+            </div>
+        </GallerySection>
+        <GallerySection Title="Rank list">
+            <div class="pair">
+                <VbRankList Items="_ranks" Caption="Example" ValueHeader="Visitors" ShareHeader="Share" EmptyText="Nothing in this period."><Header>Pages</Header></VbRankList>
+                <VbRankList Items="[]" Caption="Example" ValueHeader="Visitors" ShareHeader="Share" EmptyText="Nothing in this period."><Header>Empty</Header></VbRankList>
+            </div>
+        </GallerySection>
+        <GallerySection Title="Series chart">
+            <VbSeriesChart Model="_series" Description="Example" TableLabel="Show as a table" MomentHeader="Time" />
+        </GallerySection>
+        <GallerySection Title="World map">
+            <div class="map"><VbWorldMap Places="_places" Description="Example" /></div>
+        </GallerySection>
+        <GallerySection Title="Feedback">
+            <VbNotice Title="Nothing here yet"><p>Says what to do next.</p><p><VbButton>Do it</VbButton></p></VbNotice>
+            <VbNotice Title="It did not work" IsProblem="true"><p>Says what happened and what to try.</p></VbNotice>
+            <VbPlaceholder Rows="3" />
+        </GallerySection>
+    </div>
+}
+
+@code {
+    private static readonly string[] _colours =
+        ["--ground", "--raised", "--sunk", "--ink", "--ink-2", "--ink-3", "--rule", "--rule-2", "--beam", "--beam-wash", "--alarm"];
+
+    private static readonly MenuItem[] _items = [new("First", "/design", true), new("Second", "/design", Detail: "Detail"), new("მესამე", "/design")];
+
+    private static readonly RankItem[] _ranks =
+    [
+        new("/", "4,348", "49%", 0.49, Href: "/design"),
+        new("/a/very/long/path/that/does/not/fit/in/the/column/and/has/to/be/cut/somewhere", "3,642", "41%", 0.41, Href: "/design"),
+        new("Batumi", "12", "0%", 0.002, "Georgia"),
+    ];
+
+    private static readonly WorldPlace[] _places = [new("GE", "Georgia", "3,624", 0.41), new("DE", "Germany", "1,816", 0.2), new("BR", "Brazil", "120", 0.01)];
+
+    private static readonly SeriesChartModel _series = new(
+        "Visitors",
+        "Period before",
+        [.. Enumerable.Range(0, 14).Select(static day => new SeriesChartPoint($"{day + 1}", $"Day {day + 1}", 60 + (day * 7 % 40), $"{60 + (day * 7 % 40)}", 50 + (day * 11 % 35), $"{50 + (day * 11 % 35)}", $"Day {day + 1} before"))],
+        [new(0, "0"), new(50, "50"), new(100, "100")],
+        13);
+
+    protected override void OnInitialized()
+    {
+        if (!Environment.IsDevelopment())
+        {
+            Navigation.NotFound();
+        }
+    }
+}

@@ -1,0 +1,19 @@
+.gallery { max-width: var(--measure); margin: 0 auto; padding: var(--s6) var(--gutter); }
+
+.gallery > h1 { padding-bottom: var(--s5); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--s3); font-size: var(--size-2); }
+
+.swatches span { display: block; height: 56px; border: 1px solid var(--rule); }
+
+.specimen { font: 340 var(--size-figure) / 1.1 var(--figures); }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+
+.fields { display: grid; gap: var(--s4); max-width: 420px; }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-bottom: 1px solid var(--beam); }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s7); }
+
+.map { max-width: 620px; }

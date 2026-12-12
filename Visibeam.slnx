@@ -10,6 +10,8 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Visibeam.Analytics.Tests/Visibeam.Analytics.Tests.csproj" />
+    <Project Path="tests/Visibeam.Components.Tests/Visibeam.Components.Tests.csproj" />
+    <Project Path="tests/Visibeam.Web.Tests/Visibeam.Web.Tests.csproj" />
     <Project Path="tests/Visibeam.Domain.Tests/Visibeam.Domain.Tests.csproj" />
     <Project Path="tests/Visibeam.Collector.Tests/Visibeam.Collector.Tests.csproj" />
     <Project Path="tests/Visibeam.Ingestion.Tests/Visibeam.Ingestion.Tests.csproj" />

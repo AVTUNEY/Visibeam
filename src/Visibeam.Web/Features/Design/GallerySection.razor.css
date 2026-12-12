@@ -1,0 +1,7 @@
+section { display: grid; gap: var(--s4); padding: var(--s5) 0 var(--s7); border-top: 1px solid var(--ink); }
+
+section > div { display: grid; gap: var(--s4); min-width: 0; }
+
+@media (width >= 1080px) {
+  section { grid-template-columns: 220px minmax(0, 1fr); gap: var(--s7); }
+}

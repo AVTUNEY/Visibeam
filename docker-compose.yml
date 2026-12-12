@@ -1,20 +1,50 @@
 name: visibeam
 
+x-connections: &connections
+  ASPNETCORE_ENVIRONMENT: Development
+  Database__OwnerConnection: Host=database;Database=visibeam;Username=postgres;Password=local-owner
+  Database__WebConnection: Host=database;Database=visibeam;Username=visibeam_web;Password=local-web
+  Database__CollectorConnection: Host=database;Database=visibeam;Username=visibeam_collector;Password=local-collector
+
 services:
   database:
     image: postgres:17
     environment:
       POSTGRES_DB: visibeam
       POSTGRES_PASSWORD: local-owner
-    ports:
-      - "127.0.0.1:5433:5432"
-    volumes:
-      - database:/var/lib/postgresql/data
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["database:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "visibeam"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "visibeam"]
       interval: 2s
       timeout: 3s
       retries: 30
 
+  web:
+    build: { context: ., args: { HOST: Visibeam.Web } }
+    environment:
+      <<: *connections
+      Collector__PublicUrl: http://localhost:5181
+    ports: ["127.0.0.1:5180:8080"]
+    depends_on:
+      database: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q Healthy <&3"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  collector:
+    build: { context: ., args: { HOST: Visibeam.Collector } }
+    environment:
+      <<: *connections
+      Collection__Secret: local-development-secret-not-for-production
+      Collection__SpoolDirectory: /spool
+    ports: ["127.0.0.1:5181:8080"]
+    volumes: ["spool:/spool"]
+    depends_on:
+      web: { condition: service_healthy }
+
 volumes:
   database:
+  spool:

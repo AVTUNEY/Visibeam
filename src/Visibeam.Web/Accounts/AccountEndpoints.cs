@@ -14,7 +14,7 @@ internal static class AccountEndpoints
         routes.MapPost(Paths.Language, SetLanguage);
     }
 
-    private static async Task<IResult> SignOutAsync(HttpContext context, SignInService signIn)
+    private static async Task<IResult> SignOutAsync(HttpContext context, SignInService signIn, [FromForm] string? to)
     {
         if (context.Request.Cookies[SignInCookie.Name] is { Length: > 0 } token)
         {
@@ -22,7 +22,7 @@ internal static class AccountEndpoints
         }
 
         SignInCookie.Clear(context);
-        return Results.LocalRedirect(Paths.SignIn);
+        return Results.LocalRedirect(to is null ? Paths.SignIn : Paths.Local(to));
     }
 
     private static IResult SetAppearance(HttpContext context, [FromForm] string theme, [FromForm] string? to)

@@ -1,0 +1,76 @@
+using System.Collections;
+using System.Globalization;
+using System.Resources;
+using System.Text.RegularExpressions;
+using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Events;
+using Visibeam.Domain.Reporting;
+using Visibeam.Storage.Accounts;
+using Visibeam.Web.Hosting;
+using Visibeam.Web.Resources;
+
+namespace Visibeam.Web.Tests;
+
+public sealed partial class TextTests
+{
+    private static readonly ResourceManager _texts = new("Visibeam.Web.Resources.Text", typeof(Text).Assembly);
+    private static readonly Dictionary<string, string> _english = Load(CultureInfo.InvariantCulture);
+
+    public static TheoryData<string> Translations() => [.. Languages.All.Skip(1).Select(static culture => culture.Name)];
+
+    [Theory]
+    [MemberData(nameof(Translations))]
+    public void EveryLanguage_IsCompleteAndKeepsThePlaceholders(string language)
+    {
+        var translated = Load(CultureInfo.GetCultureInfo(language));
+
+        Assert.Equal(_english.Keys.Order(), translated.Keys.Order());
+        Assert.DoesNotContain(_english.Keys, key => Placeholders(_english[key]) != Placeholders(translated[key]));
+        Assert.DoesNotContain(translated, static text => string.IsNullOrWhiteSpace(text.Value));
+    }
+
+    [Fact]
+    public void EveryTextNamedByCode_Exists()
+    {
+        string[] names =
+        [
+            .. Enum.GetNames<RangePreset>().Select(static name => $"Range{name}"),
+            .. Enum.GetNames<ComparisonKind>().Select(static name => $"Compare{name}"),
+            .. Enum.GetNames<FilterField>().Select(static name => $"Field{name}"),
+            .. Enum.GetNames<FilterOperator>(),
+            .. Enum.GetNames<HeadlineMetric>(),
+            .. Enum.GetNames<ListKind>(),
+            .. Enum.GetValues<Channel>().Where(static channel => channel != Channel.Unknown).Select(static channel => $"Channel{channel}"),
+            .. Enum.GetValues<SetupProblem>().Where(static problem => problem is not (SetupProblem.None or SetupProblem.AlreadyCompleted)).Select(static problem => $"Setup{problem}"),
+        ];
+
+        Assert.Empty(names.Except(_english.Keys));
+    }
+
+    [Theory]
+    [InlineData("en", "Germany")]
+    [InlineData("ka", "გერმანია")]
+    [InlineData("fr", "Germany")]
+    public void Countries_AreNamedInTheViewersLanguage(string language, string expected)
+    {
+        var before = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+        try
+        {
+            Assert.Equal(expected, LocalNames.Current.Regions["DE"]);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
+        }
+    }
+
+    private static Dictionary<string, string> Load(CultureInfo culture) =>
+        _texts.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!
+            .Cast<DictionaryEntry>().ToDictionary(static entry => (string)entry.Key, static entry => (string)entry.Value!, StringComparer.Ordinal);
+
+    private static string Placeholders(string text) => string.Concat(Placeholder().Matches(text).Select(static match => match.Value).Order());
+
+    [GeneratedRegex(@"\{\d\}")]
+    private static partial Regex Placeholder();
+}

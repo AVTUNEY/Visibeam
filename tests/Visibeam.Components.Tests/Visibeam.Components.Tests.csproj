@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="bunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Components/Visibeam.Components.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
+  </ItemGroup>
+</Project>

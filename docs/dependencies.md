@@ -16,7 +16,6 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.21.0 | Apache-2.0 | Export to a collector | yes |
 | OpenTelemetry.Instrumentation.AspNetCore | 1.21.0 | Apache-2.0 | Request telemetry | yes |
 | Npgsql.OpenTelemetry | 10.0.4 | PostgreSQL | Database traces | yes |
-| BlazorBlueprint.Primitives | 4.2.0 | Apache-2.0 | Accessible overlays, under evaluation (ADR-0007) | pending |
 | Microsoft.CodeAnalysis.CSharp | 5.0.0 | MIT | Architecture tests read source with it | no |
 | xunit.v3 | 4.0.4 | Apache-2.0 | Tests | no |
 | xunit.v3.extensibility.core | 4.0.4 | Apache-2.0 | Shared test fixtures | no |
@@ -38,5 +37,6 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 
 ## Not used
 
+- BlazorBlueprint.Primitives 4.2.0: evaluated and replaced by platform features (ADR-0007).
 - ApexCharts: its licence requires a paid OEM licence inside a redistributed product.
 - A user-agent parser package: the regular-expression sets are slow on the ingestion path. We keep a small ordered rule table.

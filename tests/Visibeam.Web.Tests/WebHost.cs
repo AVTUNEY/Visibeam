@@ -1,0 +1,27 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Visibeam.Storage;
+using Visibeam.Testing;
+
+namespace Visibeam.Web.Tests;
+
+internal sealed class WebHost(TestDatabase database) : WebApplicationFactory<Resources.Text>
+{
+    public HttpClient CreateVisitor(string? token = null)
+    {
+        var client = CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+        if (token is not null)
+        {
+            client.DefaultRequestHeaders.Add("Cookie", $"session={token}");
+        }
+
+        return client;
+    }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.OwnerConnection)}", database.Options.OwnerConnection);
+        builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.WebConnection)}", database.Options.WebConnection);
+        builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.CollectorConnection)}", database.Options.CollectorConnection);
+    }
+}

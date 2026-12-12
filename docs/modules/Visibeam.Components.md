@@ -1,0 +1,20 @@
+# Visibeam.Components
+
+**Purpose.** The design system: tokens, controls, figures, charts, feedback, and formatting of numbers and dates. No data access, no texts.
+
+**Depends on.** `Visibeam.Domain`.
+
+| Folder | Holds |
+|---|---|
+| `wwwroot/css` | `tokens.css` (fonts, colour, size, space, both themes) and `base.css` |
+| `Controls` | Button, field, menu, choice, icon |
+| `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines) |
+| `Charts` | `VbSeriesChart`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript` |
+| `Feedback` | Notice, placeholder |
+| `Formatting` | `ReportFormat` for one culture and time zone; `NiceScale` for axes |
+| `Assets` | TypeScript for charts and overlays. `npm run build` writes `wwwroot/js`, which is committed |
+
+**Invariants.** Values reach a chart already formatted, so the page, the chart and its table cannot disagree. Menus and dialogs open in the
+browser without the server (ADR-0007). Every component is shown in all its states at `/design` in development.
+
+`wwwroot/js/world.json` is Natural Earth 1:110m (public domain) in the Equal Earth projection, keyed by ISO country code.
