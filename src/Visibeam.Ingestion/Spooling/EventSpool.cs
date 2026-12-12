@@ -15,6 +15,9 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
     private readonly string _pending = Path.Combine(options.SpoolDirectory, "pending");
     private readonly string _rejected = Path.Combine(options.SpoolDirectory, "rejected");
     private readonly string _expired = Path.Combine(options.SpoolDirectory, "expired");
+    private readonly Lock _counting = new();
+
+    private long? _pendingBytes;
 
     public string[] PendingFiles()
     {
@@ -32,13 +35,13 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
     {
         try
         {
-            if (PendingBytes() >= options.MaxSpoolBytes)
+            if (CountBytes(0) >= options.MaxSpoolBytes)
             {
                 SpoolFull(options.MaxSpoolBytes);
                 return false;
             }
 
-            await WriteFileAsync(_pending, events);
+            CountBytes(await WriteFileAsync(_pending, $"{Guid.CreateVersion7(clock.GetUtcNow()):N}.jsonl", events));
             return true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
@@ -48,15 +51,17 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
         }
     }
 
-    public async Task TryKeepRejectedAsync(CollectedEvent collected)
+    public async Task<bool> TryKeepRejectedAsync(CollectedEvent collected)
     {
         try
         {
-            await WriteFileAsync(_rejected, [collected]);
+            await WriteFileAsync(_rejected, $"{collected.SiteId:N}-{collected.Id:N}.jsonl", [collected]);
+            return true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             SpoolFailed(exception);
+            return false;
         }
     }
 
@@ -74,26 +79,54 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
         return events;
     }
 
-    public static void Remove(string file) => File.Delete(file);
+    public void Remove(string file)
+    {
+        var length = new FileInfo(file).Length;
+        File.Delete(file);
+        CountBytes(-length);
+    }
 
     public void SetAsideExpired(string file) => Move(file, _expired);
 
     public void SetAsideRejected(string file) => Move(file, _rejected);
 
-    private static void Move(string file, string directory)
+    private void Move(string file, string directory)
     {
+        var length = new FileInfo(file).Length;
         Directory.CreateDirectory(directory);
         File.Move(file, Path.Combine(directory, Path.GetFileName(file)), overwrite: true);
+        CountBytes(-length);
     }
 
-    private long PendingBytes() => PendingFiles().Sum(static file => new FileInfo(file).Length);
+    private long CountBytes(long change)
+    {
+        lock (_counting)
+        {
+            _pendingBytes = _pendingBytes is { } known ? known + change : PendingFiles().Sum(Length);
+            return _pendingBytes.Value;
+        }
+    }
 
-    private async Task WriteFileAsync(string directory, IReadOnlyList<CollectedEvent> events)
+    private static long Length(string file)
+    {
+        var info = new FileInfo(file);
+        try
+        {
+            return info.Length;
+        }
+        catch (FileNotFoundException)
+        {
+            return 0;
+        }
+    }
+
+    private static async Task<long> WriteFileAsync(string directory, string name, IReadOnlyList<CollectedEvent> events)
     {
         Directory.CreateDirectory(directory);
-        var target = Path.Combine(directory, $"{Guid.CreateVersion7(clock.GetUtcNow()):N}.jsonl");
+        var target = Path.Combine(directory, name);
         var unfinished = target + UnfinishedSuffix;
-        await using (var stream = new FileStream(unfinished, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        long length;
+        await using (var stream = new FileStream(unfinished, FileMode.Create, FileAccess.Write, FileShare.None))
         {
             foreach (var collected in events)
             {
@@ -102,9 +135,11 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
             }
 
             stream.Flush(flushToDisk: true);
+            length = stream.Length;
         }
 
-        File.Move(unfinished, target);
+        File.Move(unfinished, target, overwrite: true);
+        return length;
     }
 
     [LoggerMessage(1101, LogLevel.Critical, "The spool has reached its limit of {Limit} bytes. Events are refused.")]

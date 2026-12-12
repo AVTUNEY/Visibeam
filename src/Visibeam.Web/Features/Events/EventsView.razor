@@ -21,6 +21,10 @@ else
 {
     <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
 }
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
 <Question Id="names" Title="@Text["QuestionEvents"]">
     <EventNameList Names="Data.Names" Choices="_choices" Format="Format" />
     @if (Data.Properties is { } named)

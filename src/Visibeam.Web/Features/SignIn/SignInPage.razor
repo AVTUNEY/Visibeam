@@ -3,6 +3,7 @@
 @layout EntryLayout
 @inject SignInService SignIn
 @inject SetupService Setup
+@inject SignInAttempts Attempts
 @inject NavigationManager Navigation
 @inject IStringLocalizer<Text> Text
 
@@ -10,7 +11,11 @@
 <form method="post" @formname="sign-in" @onsubmit="SubmitAsync" class="stack">
     <AntiforgeryToken />
     <h1>@Text["SignIn"]</h1>
-    @if (_failed)
+    @if (_limited)
+    {
+        <VbNotice IsProblem="true" Title="@Text["SignInLimited"]"><p>@Text["SignInLimitedHelp"]</p></VbNotice>
+    }
+    else if (_failed)
     {
         <VbNotice IsProblem="true" Title="@Text["SignInFailed"]" />
     }
@@ -21,6 +26,7 @@
 
 @code {
     private bool _failed;
+    private bool _limited;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = null!;
@@ -41,6 +47,13 @@
 
     private async Task SubmitAsync()
     {
+        if (!Attempts.TryTake(HttpContext.Connection.RemoteIpAddress, Form?.Email))
+        {
+            _limited = true;
+            HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return;
+        }
+
         var token = await SignIn.SignInAsync(Form?.Email ?? "", Form?.Password ?? "", HttpContext.RequestAborted);
         if (token is null)
         {

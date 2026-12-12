@@ -1,4 +1,4 @@
-import { expect, owner, test, violations } from './support';
+import { expect, isLive, owner, test, violations } from './support';
 
 test.use({ storageState: owner.state });
 
@@ -96,4 +96,23 @@ test('refuses to open what is not yours and to redirect elsewhere', async ({ pag
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/^http:\/\/localhost:\d+\/w\//);
   problems.length = 0;
+});
+
+test('signing out ends the other open tabs', async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto('/sign-in');
+  await page.getByLabel('Email').fill(owner.email);
+  await page.getByLabel('Password').fill(owner.password);
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: /Test shop/ }).click();
+  await expect(page.locator('.readout').first()).toBeVisible();
+
+  const other = await page.context().newPage();
+  await other.goto(page.url());
+  await isLive(other);
+  await other.getByRole('button', { name: 'Account' }).click();
+  await other.getByRole('button', { name: 'Sign out' }).click();
+  await expect(other).toHaveURL(/\/sign-in/);
+
+  await expect(page).toHaveURL(/\/sign-in/, { timeout: 25_000 });
 });

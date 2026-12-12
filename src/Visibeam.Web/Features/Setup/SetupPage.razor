@@ -3,6 +3,7 @@
 @layout EntryLayout
 @inject SignInService SignIn
 @inject SetupService Setup
+@inject SignInAttempts Attempts
 @inject NavigationManager Navigation
 @inject IStringLocalizer<Text> Text
 
@@ -11,6 +12,10 @@
     <AntiforgeryToken />
     <h1>@Text["SetupTitle"]</h1>
     <p>@Text["SetupIntro"]</p>
+    @if (_limited)
+    {
+        <VbNotice IsProblem="true" Title="@Text["SignInLimited"]"><p>@Text["SignInLimitedHelp"]</p></VbNotice>
+    }
     <VbField Id="code" Name="Form.Code" Label="@Text["SetupCode"]" Hint="@Text["SetupCodeHint"]" Value="@Form?.Code" Error="@ErrorFor(SetupProblem.WrongCode)" autocomplete="off" required autofocus />
     <VbField Id="name" Name="Form.Name" Label="@Text["YourName"]" Value="@Form?.Name" Error="@ErrorFor(SetupProblem.NameRequired)" autocomplete="name" required />
     <VbField Id="email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" Error="@ErrorFor(SetupProblem.InvalidEmail)" autocomplete="username" required />
@@ -21,6 +26,7 @@
 
 @code {
     private SetupProblem _problem;
+    private bool _limited;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = null!;
@@ -38,6 +44,13 @@
 
     private async Task SubmitAsync()
     {
+        if (!Attempts.TryTake(HttpContext.Connection.RemoteIpAddress))
+        {
+            _limited = true;
+            HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return;
+        }
+
         var request = (Form ?? new()).ToRequest();
         _problem = await Setup.CompleteAsync(request, HttpContext.RequestAborted);
         if (_problem != SetupProblem.None)

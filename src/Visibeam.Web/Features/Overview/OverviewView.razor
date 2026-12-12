@@ -5,7 +5,7 @@
     <div class="readouts">
         @foreach (var figure in Figures(headline))
         {
-            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@(figure.Difference ?? Format.Change(figure.Change))" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@(Address.Choose(OverviewChoices.MetricKey, figure.Metric, OverviewChoices.Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@figure.Change" Rose="@figure.Rose" ChangeDescription="@figure.Before" Href="@(Address.Choose(OverviewChoices.MetricKey, figure.Metric, OverviewChoices.Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
         }
     </div>
 }
@@ -16,6 +16,10 @@ else
 @if (_chart is { } chart)
 {
     <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+}
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
 }
 <Question Id="sources" Title="@Text["QuestionSources"]">
     <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" />
@@ -80,15 +84,16 @@ else
         yield return Figure("Visitors", now.Visitors, before?.Visitors, Count, HeadlineMetric.Visitors, _choices.Metric == HeadlineMetric.Visitors);
         yield return Figure("Views", now.Views, before?.Views, Count, HeadlineMetric.Views, _choices.Metric == HeadlineMetric.Views);
         yield return Figure("Visits", now.Visits, before?.Visits, Count);
-        yield return Figure("BounceRate", now.BounceRate, before?.BounceRate, value => Format.Percent(value)) with { Difference = Format.Points(now.BounceRate - before?.BounceRate) };
+        yield return Figure("BounceRate", now.BounceRate, before?.BounceRate, value => Format.Percent(value), inPoints: true);
         yield return Figure("VisitDuration", now.AverageVisitSeconds, before?.AverageVisitSeconds, Format.Duration);
     }
 
-    private OverviewFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false) =>
-        new(Text[name], format(now), OverviewPresenter.Change(now, before), Before(before, format), metric ?? _choices.Metric, isCurrent);
-
-    private string? Before(double? before, Func<double?, string> format) =>
-        State.ComparedRange is null ? null : (before is null or 0 ? Text["NoComparison"] : Text["ChangeFrom", format(before)]).Value;
+    private OverviewFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false, bool inPoints = false)
+    {
+        var change = inPoints ? Format.Points(now - before) : Format.Change(OverviewPresenter.Change(now, before));
+        var description = change.Length == 0 ? Text["NoComparison"].Value : Text["ChangeFrom", format(before)].Value;
+        return new(Text[name], format(now), change, now >= before, State.ComparedRange is null ? null : description, metric ?? _choices.Metric, isCurrent);
+    }
 
     private string Count(double? value) => Format.Compact((long)(value ?? 0));
 
