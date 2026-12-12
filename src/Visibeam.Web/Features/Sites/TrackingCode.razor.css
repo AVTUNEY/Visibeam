@@ -1,0 +1,13 @@
+.code { display: flex; align-items: start; gap: var(--s4); padding: var(--s3) var(--s4); border-left: 2px solid var(--beam); background: var(--sunk); }
+
+code { flex: 1; min-width: 0; font-size: var(--size-2); overflow-wrap: anywhere; }
+
+button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: var(--size-2); cursor: pointer; white-space: nowrap; }
+
+button:hover { color: var(--ink); text-decoration: underline; }
+
+.done { display: none; }
+
+button[data-copied] .idle { display: none; }
+
+button[data-copied] .done { display: inline; }

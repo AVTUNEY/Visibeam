@@ -1,0 +1,11 @@
+.languages { display: flex; gap: var(--s3); }
+
+button { min-height: 32px; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--ink-3); font-size: var(--size-2); cursor: pointer; }
+
+button:hover { color: var(--ink); }
+
+button[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--beam); }
+
+@media (pointer: coarse) {
+  button { min-height: 44px; }
+}

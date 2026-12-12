@@ -1,0 +1,11 @@
+@page "/error"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["ErrorTitle"]</PageTitle>
+<div class="stack">
+    <h1>@Text["ErrorTitle"]</h1>
+    <p>@Text["ErrorHelp"]</p>
+    <p><VbButton Href="@Paths.Home">@Text["BackHome"]</VbButton></p>
+</div>

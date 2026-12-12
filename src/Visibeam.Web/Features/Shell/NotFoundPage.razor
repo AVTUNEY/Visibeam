@@ -1,0 +1,10 @@
+@page "/not-found"
+@layout EntryLayout
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["NotFoundTitle"]</PageTitle>
+<div class="stack">
+    <h1 data-page-title tabindex="-1">@Text["NotFoundTitle"]</h1>
+    <p>@Text["NotFoundHelp"]</p>
+    <p><VbButton Href="@Paths.Home">@Text["BackHome"]</VbButton></p>
+</div>

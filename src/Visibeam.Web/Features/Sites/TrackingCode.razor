@@ -1,0 +1,18 @@
+@inject BrandingOptions Branding
+@inject CollectorAddress Collector
+@inject IStringLocalizer<Text> Text
+
+<div class="code">
+    <code id="tracking-code">@Snippet</code>
+    <button type="button" data-copy="tracking-code">
+        <span class="idle"><VbIcon Name="IconName.Copy" /> @Text["Copy"]</span>
+        <span class="done" role="status"><VbIcon Name="IconName.Check" /> @Text["Copied"]</span>
+    </button>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Guid SiteId { get; set; }
+
+    private string Snippet => $"<script defer src=\"{Collector.PublicUrl.TrimEnd('/')}/{Branding.TrackerFile}\" data-site=\"{SiteId}\"></script>";
+}

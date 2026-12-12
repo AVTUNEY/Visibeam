@@ -1,0 +1,37 @@
+@inject IStringLocalizer<Text> Text
+
+<dialog id="command" data-command aria-label="@Text["GoTo"]">
+    <div data-roving>
+        <div class="ask">
+            <VbIcon Name="IconName.Search" Size="18" />
+            <input type="text" data-filter autofocus role="combobox" aria-expanded="true" aria-controls="command-list" aria-label="@Text["GoTo"]" placeholder="@Text["GoToHint"]" autocomplete="off" spellcheck="false" />
+        </div>
+        <div id="command-list" role="listbox" aria-label="@Text["GoTo"]" class="list">
+            @foreach (var site in Sites)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Overview(Access.Slug, site.Id)"><span>@site.Name</span><span class="detail">@site.Domain</span></a>
+            }
+            @foreach (var command in Commands)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" href="@command.Href"><span>@command.Text</span><span class="detail">@command.Detail</span></a>
+            }
+            <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Workspace(Access.Slug)"><span>@Text["AllSites"]</span></a>
+            @if (Access.CanManageSites)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" href="@Paths.NewSite(Access.Slug)"><span>@Text["AddSite"]</span></a>
+            }
+        </div>
+        <p data-no-match hidden class="none">@Text["NoMatch"]</p>
+    </div>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Site> Sites { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<MenuItem> Commands { get; set; }
+}

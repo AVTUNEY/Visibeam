@@ -1,0 +1,26 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Address.Filters.Count > 0)
+{
+    <ul class="filters" aria-label="@Text["Filters"]">
+        @foreach (var filter in Address.Filters)
+        {
+            <li>
+                <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
+                <strong>@Values(filter)</strong>
+                <a href="@Address.Without(filter)" aria-label="@Text["RemoveFilter", Values(filter)]"><VbIcon Name="IconName.Close" Size="12" /></a>
+            </li>
+        }
+        <li class="clear"><a href="@((Address with { Filters = [] }).Url)">@Text["ClearFilters"]</a></li>
+    </ul>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required OverviewAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ValueNames Names { get; set; }
+
+    private string Values(ReportFilter filter) => string.Join(", ", filter.Values.Select(value => Names.Of(filter.Field, value)));
+}

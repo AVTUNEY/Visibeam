@@ -1,0 +1,12 @@
+@inherits LayoutComponentBase
+@inject BrandingOptions Branding
+@inject IStringLocalizer<Text> Text
+
+<a class="skip" href="#content">@Text["SkipToContent"]</a>
+<div class="entry">
+    <header>
+        <a href="@Paths.Home" class="brand"><img src="@Branding.LogoPath" alt="" width="28" height="28" /> @Branding.ProductName</a>
+        <LanguageSwitch />
+    </header>
+    <main id="content">@Body</main>
+</div>

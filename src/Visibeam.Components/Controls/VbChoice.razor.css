@@ -1,0 +1,11 @@
+.choice { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+
+.choice a { padding: var(--s1) 0; color: var(--ink-3); font-size: var(--size-2); text-decoration: none; border-bottom: 1px solid transparent; }
+
+.choice a:hover { color: var(--ink); }
+
+.choice a[aria-current] { color: var(--ink); font-weight: 500; border-bottom-color: var(--beam); }
+
+@media (pointer: coarse) {
+  .choice a { padding-block: var(--s3); }
+}

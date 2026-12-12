@@ -1,0 +1,15 @@
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s4); }
+
+.evidence { position: relative; padding-bottom: var(--s6); }
+
+.running { position: absolute; right: 0; bottom: calc(var(--s6) + 2px); }
+
+.wide { grid-column: 1 / -1; min-width: 0; }
+
+@media (width >= 720px) {
+  .readouts { grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; }
+}
+
+@media (width < 720px) {
+  .running { position: static; margin-top: var(--s1); }
+}

@@ -1,0 +1,95 @@
+using System.Globalization;
+using Visibeam.Domain.Reporting;
+
+namespace Visibeam.Components.Formatting;
+
+public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, DurationUnits units)
+{
+    private const string NoValue = "–";
+    private const int CompactFrom = 100_000;
+    private const int SecondsPerMinute = 60;
+    private const int SecondsPerHour = 3600;
+
+    public string Number(long value) => value.ToString("N0", culture);
+
+    public string Compact(long value) => Math.Abs(value) switch
+    {
+        >= 1_000_000_000 => Scaled(value, 1_000_000_000, units.Billion),
+        >= 1_000_000 => Scaled(value, 1_000_000, units.Million),
+        >= CompactFrom => Scaled(value, 1_000, units.Thousand),
+        _ => Number(value),
+    };
+
+    public string Percent(double? value, int decimals = 0) =>
+        value is { } share ? (share * 100).ToString($"N{decimals}", culture) + "%" : NoValue;
+
+    public string Duration(double? seconds)
+    {
+        if (seconds is not { } total)
+        {
+            return NoValue;
+        }
+
+        var whole = (long)Math.Round(total, MidpointRounding.AwayFromZero);
+        return whole switch
+        {
+            < SecondsPerMinute => $"{whole}{units.Second}",
+            < SecondsPerHour => $"{whole / SecondsPerMinute}{units.Minute} {whole % SecondsPerMinute:00}{units.Second}",
+            _ => $"{Number(whole / SecondsPerHour)}{units.Hour} {whole % SecondsPerHour / SecondsPerMinute:00}{units.Minute}",
+        };
+    }
+
+    public string Change(double? change) => change switch
+    {
+        null => "",
+        { } value when double.IsInfinity(value) => "",
+        { } value => $"{(value < 0 ? "−" : "+")}{Percent(Math.Abs(value), Math.Abs(value) < 0.1 ? 1 : 0)}",
+    };
+
+    public string Bucket(DateTimeOffset at, BucketUnit unit)
+    {
+        var local = Local(at);
+        return unit switch
+        {
+            BucketUnit.Minute or BucketUnit.Hour => local.ToString("t", culture),
+            BucketUnit.Day => local.ToString(DayPattern, culture),
+            BucketUnit.Month => local.ToString("MMM", culture),
+            _ => local.ToString("yyyy", culture),
+        };
+    }
+
+    public string Moment(DateTimeOffset at, BucketUnit unit)
+    {
+        var local = Local(at);
+        return unit switch
+        {
+            BucketUnit.Minute or BucketUnit.Hour => $"{local.ToString("ddd", culture)} {local.ToString(DayPattern, culture)}, {local.ToString("t", culture)}",
+            BucketUnit.Day => $"{local.ToString("ddd", culture)} {local.ToString(DayPattern, culture)}",
+            BucketUnit.Month => local.ToString("Y", culture),
+            _ => local.ToString("yyyy", culture),
+        };
+    }
+
+    public string Span(DateRange range)
+    {
+        var first = Local(range.From);
+        var last = Local(range.Until.AddTicks(-1));
+        if (first.Date == last.Date)
+        {
+            return $"{first.ToString(DayPattern, culture)} {first.Year}";
+        }
+
+        var from = first.Year == last.Year ? first.ToString(DayPattern, culture) : $"{first.ToString(DayPattern, culture)} {first.Year}";
+        return $"{from} – {last.ToString(DayPattern, culture)} {last.Year}";
+    }
+
+    private string DayPattern => culture.DateTimeFormat.MonthDayPattern.Replace("MMMM", "MMM", StringComparison.Ordinal);
+
+    private DateTime Local(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, zone).DateTime;
+
+    private string Scaled(long value, long scale, string suffix)
+    {
+        var scaled = (double)value / scale;
+        return scaled.ToString(Math.Abs(scaled) < 100 ? "0.#" : "0", culture) + suffix;
+    }
+}

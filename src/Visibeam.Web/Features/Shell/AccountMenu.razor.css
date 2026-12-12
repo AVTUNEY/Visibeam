@@ -1,0 +1,28 @@
+.who { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule-2); border-radius: 50%; background: none; font-size: var(--size-2); font-weight: 500; cursor: pointer; }
+
+.who:hover { border-color: var(--ink); }
+
+.panel { width: 260px; }
+
+.panel > * { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); }
+
+.panel > *:last-child { border-bottom: 0; }
+
+.person { display: grid; font-size: var(--size-2); }
+
+.person strong { font-weight: 600; }
+
+.person span { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+
+h3 { margin-bottom: var(--s1); color: var(--ink-3); font-weight: 400; }
+
+.themes { display: grid; }
+
+button:not(.who) { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 32px; padding: 0; border: 0; background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
+
+button:not(.who):hover { text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+
+@media (pointer: coarse) {
+  .who { width: 44px; height: 44px; }
+  button:not(.who) { min-height: 44px; }
+}

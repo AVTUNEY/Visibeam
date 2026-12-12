@@ -1,0 +1,3 @@
+.lost { display: none; position: fixed; inset: auto 0 0; z-index: 20; justify-content: center; gap: var(--s4); padding: var(--s3) var(--gutter); border-top: 2px solid var(--beam); background: var(--raised); font-size: var(--size-2); }
+
+.lost.components-reconnect-show, .lost.components-reconnect-failed, .lost.components-reconnect-rejected { display: flex; }

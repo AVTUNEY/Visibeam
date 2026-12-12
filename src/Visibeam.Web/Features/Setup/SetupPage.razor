@@ -1,0 +1,54 @@
+@page "/setup"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inject SignInService SignIn
+@inject SetupService Setup
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["SetupTitle"]</PageTitle>
+<form method="post" @formname="setup" @onsubmit="SubmitAsync" class="stack">
+    <AntiforgeryToken />
+    <h1>@Text["SetupTitle"]</h1>
+    <p>@Text["SetupIntro"]</p>
+    <VbField Id="code" Name="Form.Code" Label="@Text["SetupCode"]" Hint="@Text["SetupCodeHint"]" Value="@Form?.Code" Error="@ErrorFor(SetupProblem.WrongCode)" autocomplete="off" required autofocus />
+    <VbField Id="name" Name="Form.Name" Label="@Text["YourName"]" Value="@Form?.Name" Error="@ErrorFor(SetupProblem.NameRequired)" autocomplete="name" required />
+    <VbField Id="email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" Error="@ErrorFor(SetupProblem.InvalidEmail)" autocomplete="username" required />
+    <VbField Id="password" Name="Form.Password" Type="password" Label="@Text["Password"]" Hint="@Text["PasswordHint"]" Error="@ErrorFor(SetupProblem.PasswordTooShort)" autocomplete="new-password" required />
+    <VbField Id="workspace" Name="Form.Workspace" Label="@Text["WorkspaceName"]" Hint="@Text["WorkspaceHint"]" Value="@Form?.Workspace" Error="@ErrorFor(SetupProblem.WorkspaceRequired)" required />
+    <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["FinishSetup"]</VbButton></div>
+</form>
+
+@code {
+    private SetupProblem _problem;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = null!;
+
+    [SupplyParameterFromForm]
+    private SetupForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await Setup.IsCompletedAsync(HttpContext.RequestAborted))
+        {
+            Navigation.NavigateTo(Paths.SignIn);
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        var request = (Form ?? new()).ToRequest();
+        _problem = await Setup.CompleteAsync(request, HttpContext.RequestAborted);
+        if (_problem != SetupProblem.None)
+        {
+            return;
+        }
+
+        var token = await SignIn.SignInAsync(request.Email, request.Password, HttpContext.RequestAborted);
+        SignInCookie.Set(HttpContext, token!);
+        Navigation.NavigateTo(Paths.Home);
+    }
+
+    private string? ErrorFor(SetupProblem problem) => problem == _problem ? Text[$"Setup{problem}"].Value : null;
+}

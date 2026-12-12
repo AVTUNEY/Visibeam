@@ -1,0 +1,9 @@
+<svg class="icon" width="@Size" height="@Size" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="@IconPaths.For(Name)" /></svg>
+
+@code {
+    [Parameter, EditorRequired]
+    public IconName Name { get; set; }
+
+    [Parameter]
+    public int Size { get; set; } = 16;
+}

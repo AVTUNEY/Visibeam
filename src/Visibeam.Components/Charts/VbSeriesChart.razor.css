@@ -1,0 +1,17 @@
+.plot { height: clamp(220px, 30vw, 340px); }
+
+details { margin-top: var(--s2); font-size: var(--size-2); }
+
+summary { width: fit-content; color: var(--ink-3); cursor: pointer; }
+
+summary:hover { color: var(--ink); }
+
+.scroll { max-height: 320px; margin-top: var(--s2); overflow: auto; }
+
+table { min-width: min(480px, 100%); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+th, td { padding: var(--s1) var(--s5) var(--s1) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: right; }
+
+th:first-child { text-align: left; }
+
+thead th { position: sticky; top: 0; background: var(--ground); color: var(--ink-3); }

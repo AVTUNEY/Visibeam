@@ -1,0 +1,47 @@
+<div class="field" data-invalid="@(Error is null ? null : "true")">
+    <label for="@Id">@Label</label>
+    @if (Hint is not null)
+    {
+        <p id="@($"{Id}-hint")" class="hint">@Hint</p>
+    }
+    <input id="@Id" name="@Name" type="@Type" value="@Value" aria-invalid="@(Error is null ? null : "true")" aria-describedby="@DescribedBy" @attributes="Extra" />
+    @if (Error is not null)
+    {
+        <p id="@($"{Id}-error")" class="error"><VbIcon Name="IconName.Warning" /> @Error</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Name { get; set; }
+
+    [Parameter]
+    public string Type { get; set; } = "text";
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public string? Hint { get; set; }
+
+    [Parameter]
+    public string? Error { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Extra { get; set; }
+
+    private string? DescribedBy
+    {
+        get
+        {
+            var ids = string.Join(' ', new[] { Hint is null ? null : $"{Id}-hint", Error is null ? null : $"{Id}-error" }.Where(static id => id is not null));
+            return ids.Length == 0 ? null : ids;
+        }
+    }
+}

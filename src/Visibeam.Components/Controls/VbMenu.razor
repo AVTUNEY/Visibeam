@@ -1,0 +1,40 @@
+<button type="button" class="opener" data-plain="@(Plain ? "true" : null)" popovertarget="@Id" aria-haspopup="menu" aria-expanded="false" aria-label="@Label">
+    @Opener
+    <VbIcon Name="IconName.CaretDown" Size="12" />
+</button>
+<div popover id="@Id" role="menu" aria-label="@Label" data-roving data-align="@(AlignEnd ? "end" : null)" class="menu">
+    @foreach (var item in Items)
+    {
+        <a href="@item.Href" role="menuitemradio" aria-checked="@(item.IsCurrent ? "true" : "false")" tabindex="-1">
+            <span>@item.Text</span>
+            @if (item.Detail is not null)
+            {
+                <span class="detail">@item.Detail</span>
+            }
+        </a>
+    }
+    @Footer
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment Opener { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<MenuItem> Items { get; set; } = [];
+
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+
+    [Parameter]
+    public bool AlignEnd { get; set; }
+
+    [Parameter]
+    public bool Plain { get; set; }
+}

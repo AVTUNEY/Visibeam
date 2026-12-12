@@ -1,0 +1,23 @@
+namespace Visibeam.Web;
+
+public static class Paths
+{
+    public const string Home = "/";
+    public const string Setup = "/setup";
+    public const string SignIn = "/sign-in";
+    public const string SignOut = "/sign-out";
+    public const string Appearance = "/appearance";
+    public const string Language = "/language";
+    public const string ReturnParameter = "to";
+
+    public static string Workspace(string slug) => $"/w/{slug}";
+
+    public static string NewSite(string slug) => $"/w/{slug}/new-site";
+
+    public static string Overview(string slug, Guid siteId) => $"/w/{slug}/{siteId}";
+
+    public static string Install(string slug, Guid siteId) => $"/w/{slug}/{siteId}/install";
+
+    public static string Local(string? target) =>
+        target is ['/', ..] && target is not ['/', '/' or '\\', ..] && !target.Any(char.IsControl) ? target : Home;
+}

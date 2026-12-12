@@ -1,0 +1,14 @@
+<nav class="choice" aria-label="@Label">
+    @foreach (var item in Items)
+    {
+        <a href="@item.Href" aria-current="@(item.IsCurrent ? "true" : null)">@item.Text</a>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<MenuItem> Items { get; set; }
+}

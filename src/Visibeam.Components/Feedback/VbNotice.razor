@@ -1,0 +1,21 @@
+<div class="notice" data-kind="@(IsProblem ? "problem" : null)" role="@(IsProblem ? "alert" : null)">
+    @if (IsProblem)
+    {
+        <VbIcon Name="IconName.Warning" Size="20" />
+    }
+    <div class="text">
+        <h2>@Title</h2>
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public bool IsProblem { get; set; }
+}

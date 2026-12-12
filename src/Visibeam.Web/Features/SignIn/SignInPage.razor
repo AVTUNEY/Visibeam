@@ -1,0 +1,55 @@
+@page "/sign-in"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inject SignInService SignIn
+@inject SetupService Setup
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["SignIn"]</PageTitle>
+<form method="post" @formname="sign-in" @onsubmit="SubmitAsync" class="stack">
+    <AntiforgeryToken />
+    <h1>@Text["SignIn"]</h1>
+    @if (_failed)
+    {
+        <VbNotice IsProblem="true" Title="@Text["SignInFailed"]" />
+    }
+    <VbField Id="email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="username" required autofocus />
+    <VbField Id="password" Name="Form.Password" Type="password" Label="@Text["Password"]" autocomplete="current-password" required />
+    <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["SignIn"]</VbButton></div>
+</form>
+
+@code {
+    private bool _failed;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = null!;
+
+    [SupplyParameterFromQuery(Name = Paths.ReturnParameter)]
+    private string? ReturnTo { get; set; }
+
+    [SupplyParameterFromForm]
+    private SignInForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!await Setup.IsCompletedAsync(HttpContext.RequestAborted))
+        {
+            Navigation.NavigateTo(Paths.Setup);
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        var token = await SignIn.SignInAsync(Form?.Email ?? "", Form?.Password ?? "", HttpContext.RequestAborted);
+        if (token is null)
+        {
+            _failed = true;
+            HttpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+
+        SignInCookie.Set(HttpContext, token);
+        Navigation.NavigateTo(Paths.Local(ReturnTo));
+    }
+}

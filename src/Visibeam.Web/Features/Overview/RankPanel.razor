@@ -1,0 +1,34 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="panel">
+    @if (Choices.Count > 1)
+    {
+        <VbChoice Label="@Label" Items="Choices" />
+    }
+    else
+    {
+        <h3>@Label</h3>
+    }
+    @if (Rows is { } rows)
+    {
+        <VbRankList Items="rows" Caption="@ListName" NameHeader="@ListName" ValueHeader="@Text["Visitors"]" ShareHeader="@Text["ShareHeader"]" EmptyText="@Text["NothingInPeriod"]" />
+    }
+    else
+    {
+        <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ListName { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<MenuItem> Choices { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<RankItem>? Rows { get; set; }
+}

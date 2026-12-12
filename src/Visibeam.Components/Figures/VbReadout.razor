@@ -1,0 +1,39 @@
+<a class="readout" href="@Href" aria-current="@(IsCurrent ? "true" : null)">
+    <span class="label">@Label</span>
+    <span class="figure">@Value</span>
+    <span class="change">
+        @if (Change.Length > 0)
+        {
+            <VbIcon Name="@(Rose ? IconName.Up : IconName.Down)" Size="12" />
+            <span>@Change</span>
+        }
+        <span class="hidden-text">@ChangeDescription</span>
+        @if (Change.Length == 0)
+        {
+            <span aria-hidden="true">@ChangeDescription</span>
+        }
+    </span>
+</a>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Value { get; set; }
+
+    [Parameter]
+    public string Change { get; set; } = "";
+
+    [Parameter]
+    public bool Rose { get; set; }
+
+    [Parameter]
+    public string? ChangeDescription { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Href { get; set; }
+
+    [Parameter]
+    public bool IsCurrent { get; set; }
+}

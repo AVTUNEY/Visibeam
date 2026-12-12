@@ -1,0 +1,60 @@
+@if (Items.Count == 0)
+{
+    <p class="none">@EmptyText</p>
+}
+else
+{
+    <table class="ranks">
+        <caption class="hidden-text">@Caption</caption>
+        <thead>
+            <tr>
+                <th scope="col">@NameHeader</th>
+                <th scope="col" class="number">@ValueHeader</th>
+                <th scope="col" class="number share">@ShareHeader</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Items)
+            {
+                <tr style="--fraction: @item.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
+                    <th scope="row">
+                        @if (item.Href is null)
+                        {
+                            <span class="name" title="@item.Label">@item.Label</span>
+                        }
+                        else
+                        {
+                            <a class="name" href="@item.Href" title="@item.Label">@item.Label</a>
+                        }
+                        @if (item.Detail is not null)
+                        {
+                            <span class="detail">@item.Detail</span>
+                        }
+                    </th>
+                    <td class="number">@item.Value</td>
+                    <td class="number share">@item.Share</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<RankItem> Items { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string NameHeader { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ValueHeader { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ShareHeader { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string EmptyText { get; set; }
+}

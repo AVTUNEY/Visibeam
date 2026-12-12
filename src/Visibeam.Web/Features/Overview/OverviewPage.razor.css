@@ -1,0 +1,19 @@
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3) var(--s5); padding: var(--s5) 0 var(--s6); }
+
+.title { display: grid; gap: var(--s1); min-width: 0; }
+
+.title h1 { overflow-wrap: anywhere; }
+
+.title p { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+
+.now { position: relative; font-variant-numeric: tabular-nums; }
+
+.now::before { content: ''; display: inline-block; width: 12px; height: 2px; margin-right: var(--s2); vertical-align: middle; background: var(--rule-2); }
+
+.now[data-active]::before { background: var(--beam); }
+
+.now[data-active] { color: var(--ink-2); }
+
+.report { transition: opacity var(--quick); }
+
+.report[aria-busy='true'] { opacity: 0.6; }

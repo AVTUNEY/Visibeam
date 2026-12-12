@@ -1,0 +1,16 @@
+@inject NavigationManager Navigation
+
+<form method="post" action="@Paths.Language" class="languages">
+    <AntiforgeryToken />
+    <input type="hidden" name="to" value="@(new Uri(Navigation.Uri).PathAndQuery)" />
+    @foreach (var culture in Hosting.Languages.All)
+    {
+        <button type="submit" name="language" value="@culture.Name" lang="@culture.Name" aria-pressed="@(IsCurrent(culture) ? "true" : "false")">@Name(culture)</button>
+    }
+</form>
+
+@code {
+    private static bool IsCurrent(CultureInfo culture) => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == culture.Name;
+
+    private static string Name(CultureInfo culture) => culture.NativeName;
+}

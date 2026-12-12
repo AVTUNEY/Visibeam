@@ -1,0 +1,7 @@
+.placeholder { height: calc(var(--rows) * 33px); background: repeating-linear-gradient(to bottom, transparent 0 32px, var(--rule) 32px 33px); animation: breathe 1.6s ease-in-out infinite alternate; }
+
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder { animation: none; }
+}

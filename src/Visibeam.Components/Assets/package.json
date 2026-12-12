@@ -1,0 +1,8 @@
+{
+  "name": "visibeam-components-assets",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc --noEmit && node build.mjs" },
+  "dependencies": { "echarts": "6.1.0" },
+  "devDependencies": { "esbuild": "0.28.2", "typescript": "7.0.2" }
+}

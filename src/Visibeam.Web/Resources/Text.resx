@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account" xml:space="preserve"><value>Account</value></data>
+  <data name="ActiveNow" xml:space="preserve"><value>{0} here now</value></data>
+  <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
+  <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="BackHome" xml:space="preserve"><value>Back to sites</value></data>
+  <data name="BounceRate" xml:space="preserve"><value>Bounce rate</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="ChangeFrom" xml:space="preserve"><value>was {0}</value></data>
+  <data name="ChannelAffiliate" xml:space="preserve"><value>Affiliate</value></data>
+  <data name="ChannelAssistant" xml:space="preserve"><value>AI assistants</value></data>
+  <data name="ChannelDirect" xml:space="preserve"><value>Direct</value></data>
+  <data name="ChannelEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="ChannelOrganicSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="ChannelOrganicShopping" xml:space="preserve"><value>Shopping</value></data>
+  <data name="ChannelOrganicSocial" xml:space="preserve"><value>Social</value></data>
+  <data name="ChannelOrganicVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="ChannelPaidAds" xml:space="preserve"><value>Paid ads</value></data>
+  <data name="ChannelPaidSearch" xml:space="preserve"><value>Paid search</value></data>
+  <data name="ChannelPaidShopping" xml:space="preserve"><value>Paid shopping</value></data>
+  <data name="ChannelPaidSocial" xml:space="preserve"><value>Paid social</value></data>
+  <data name="ChannelPaidVideo" xml:space="preserve"><value>Paid video</value></data>
+  <data name="ChannelReferral" xml:space="preserve"><value>Referral</value></data>
+  <data name="ChannelSms" xml:space="preserve"><value>SMS</value></data>
+  <data name="Channels" xml:space="preserve"><value>Channels</value></data>
+  <data name="ChartOver" xml:space="preserve"><value>{0} over time, {1}</value></data>
+  <data name="Cities" xml:space="preserve"><value>Cities</value></data>
+  <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
+  <data name="CompareNone" xml:space="preserve"><value>No comparison</value></data>
+  <data name="ComparePreviousPeriod" xml:space="preserve"><value>Period before</value></data>
+  <data name="CompareWith" xml:space="preserve"><value>Compare with</value></data>
+  <data name="CompareYearBefore" xml:space="preserve"><value>Year before</value></data>
+  <data name="ConnectionLost" xml:space="preserve"><value>The connection was lost. The numbers on this page may be out of date.</value></data>
+  <data name="Contains" xml:space="preserve"><value>contains</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Countries" xml:space="preserve"><value>Countries</value></data>
+  <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
+  <data name="DeviceConsole" xml:space="preserve"><value>Console</value></data>
+  <data name="DeviceDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="DeviceLaptop" xml:space="preserve"><value>Laptop</value></data>
+  <data name="DeviceMobile" xml:space="preserve"><value>Phone</value></data>
+  <data name="DeviceTablet" xml:space="preserve"><value>Tablet</value></data>
+  <data name="DeviceTv" xml:space="preserve"><value>TV</value></data>
+  <data name="Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="DoesNotContain" xml:space="preserve"><value>does not contain</value></data>
+  <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="EntryPages" xml:space="preserve"><value>Entry pages</value></data>
+  <data name="ErrorHelp" xml:space="preserve"><value>The error was logged. Try again; if it stays, tell the person who runs this installation.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="ExitPages" xml:space="preserve"><value>Exit pages</value></data>
+  <data name="FieldBrowser" xml:space="preserve"><value>Browser</value></data>
+  <data name="FieldCampaignContent" xml:space="preserve"><value>Campaign content</value></data>
+  <data name="FieldCampaignMedium" xml:space="preserve"><value>Campaign medium</value></data>
+  <data name="FieldCampaignName" xml:space="preserve"><value>Campaign</value></data>
+  <data name="FieldCampaignSource" xml:space="preserve"><value>Campaign source</value></data>
+  <data name="FieldCampaignTerm" xml:space="preserve"><value>Campaign term</value></data>
+  <data name="FieldCity" xml:space="preserve"><value>City</value></data>
+  <data name="FieldCountry" xml:space="preserve"><value>Country</value></data>
+  <data name="FieldDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="FieldDistinctId" xml:space="preserve"><value>Identity</value></data>
+  <data name="FieldHostname" xml:space="preserve"><value>Hostname</value></data>
+  <data name="FieldLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="FieldOperatingSystem" xml:space="preserve"><value>System</value></data>
+  <data name="FieldPath" xml:space="preserve"><value>Page</value></data>
+  <data name="FieldQuery" xml:space="preserve"><value>Query</value></data>
+  <data name="FieldReferrer" xml:space="preserve"><value>Referrer</value></data>
+  <data name="FieldRegion" xml:space="preserve"><value>Region</value></data>
+  <data name="FieldScreen" xml:space="preserve"><value>Screen</value></data>
+  <data name="FieldTag" xml:space="preserve"><value>Tag</value></data>
+  <data name="FieldTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
+  <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
+  <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
+  <data name="Install" xml:space="preserve"><value>Tracking code</value></data>
+  <data name="InstallIntro" xml:space="preserve"><value>Place this line in the head of every page of {0}.</value></data>
+  <data name="Is" xml:space="preserve"><value>is</value></data>
+  <data name="IsNot" xml:space="preserve"><value>is not</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageName" xml:space="preserve"><value>English</value></data>
+  <data name="Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
+  <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
+  <data name="Moment" xml:space="preserve"><value>Time</value></data>
+  <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
+  <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
+  <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
+  <data name="NoSitesHelp" xml:space="preserve"><value>Add the first one and place one line of code on it. Numbers appear within seconds.</value></data>
+  <data name="NotFoundHelp" xml:space="preserve"><value>The address is wrong, or it belongs to a workspace you are not a member of.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Nothing here</value></data>
+  <data name="NothingInPeriod" xml:space="preserve"><value>Nothing in this period.</value></data>
+  <data name="NumbersFailed" xml:space="preserve"><value>The numbers did not load</value></data>
+  <data name="OperatingSystems" xml:space="preserve"><value>Systems</value></data>
+  <data name="Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>At least 12 characters.</value></data>
+  <data name="Period" xml:space="preserve"><value>Period</value></data>
+  <data name="PreviousPeriodShort" xml:space="preserve"><value>before</value></data>
+  <data name="QuestionDevices" xml:space="preserve"><value>What do they use?</value></data>
+  <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
+  <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
+  <data name="QuestionSources" xml:space="preserve"><value>Where do visitors come from?</value></data>
+  <data name="RangeAllTime" xml:space="preserve"><value>All time</value></data>
+  <data name="RangeLast12Months" xml:space="preserve"><value>Last 12 months</value></data>
+  <data name="RangeLast24Hours" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="RangeLast30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="RangeLast7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="RangeLast90Days" xml:space="preserve"><value>Last 90 days</value></data>
+  <data name="RangeThisMonth" xml:space="preserve"><value>This month</value></data>
+  <data name="RangeThisWeek" xml:space="preserve"><value>This week</value></data>
+  <data name="RangeThisYear" xml:space="preserve"><value>This year</value></data>
+  <data name="RangeToday" xml:space="preserve"><value>Today</value></data>
+  <data name="RangeYesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Reload</value></data>
+  <data name="Referrers" xml:space="preserve"><value>Referrers</value></data>
+  <data name="Regions" xml:space="preserve"><value>Regions</value></data>
+  <data name="RemoveFilter" xml:space="preserve"><value>Remove filter {0}</value></data>
+  <data name="Screens" xml:space="preserve"><value>Screens</value></data>
+  <data name="SetupCode" xml:space="preserve"><value>One-time code</value></data>
+  <data name="SetupCodeHint" xml:space="preserve"><value>Written to the log when the server starts.</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>You create the owner account and the first workspace. The one-time code is in the server log.</value></data>
+  <data name="SetupInvalidEmail" xml:space="preserve"><value>Enter a complete email address.</value></data>
+  <data name="SetupNameRequired" xml:space="preserve"><value>Enter your name.</value></data>
+  <data name="SetupPasswordTooShort" xml:space="preserve"><value>Use at least 12 characters.</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Set up this installation</value></data>
+  <data name="SetupWorkspaceRequired" xml:space="preserve"><value>Give the workspace a name.</value></data>
+  <data name="SetupWrongCode" xml:space="preserve"><value>This is not the code from the latest start of the server.</value></data>
+  <data name="ShareHeader" xml:space="preserve"><value>Share</value></data>
+  <data name="ShowCode" xml:space="preserve"><value>Show tracking code</value></data>
+  <data name="ShowTable" xml:space="preserve"><value>Show as a table</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>The email or password is not right.</value></data>
+  <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SiteDomain" xml:space="preserve"><value>Domain</value></data>
+  <data name="SiteDomainHint" xml:space="preserve"><value>For example shop.example. A full address works too.</value></data>
+  <data name="SiteDomainInvalid" xml:space="preserve"><value>This is not a domain we can use.</value></data>
+  <data name="SiteName" xml:space="preserve"><value>Site name</value></data>
+  <data name="SiteNameHint" xml:space="preserve"><value>How it appears in reports.</value></data>
+  <data name="SiteNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
+  <data name="SiteNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot add sites.</value></data>
+  <data name="Sites" xml:space="preserve"><value>Sites</value></data>
+  <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="StillRunning" xml:space="preserve"><value>The last point is still running.</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Like this device</value></data>
+  <data name="Titles" xml:space="preserve"><value>Titles</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="TryAgainHelp" xml:space="preserve"><value>The rest of the page is up to date. Try again in a moment.</value></data>
+  <data name="UnitBillion" xml:space="preserve"><value>B</value></data>
+  <data name="UnitHour" xml:space="preserve"><value>h</value></data>
+  <data name="UnitMillion" xml:space="preserve"><value>M</value></data>
+  <data name="UnitMinute" xml:space="preserve"><value>m</value></data>
+  <data name="UnitSecond" xml:space="preserve"><value>s</value></data>
+  <data name="UnitThousand" xml:space="preserve"><value>k</value></data>
+  <data name="Views" xml:space="preserve"><value>Page views</value></data>
+  <data name="VisitDuration" xml:space="preserve"><value>Time per visit</value></data>
+  <data name="Visitors" xml:space="preserve"><value>Visitors</value></data>
+  <data name="Visits" xml:space="preserve"><value>Visits</value></data>
+  <data name="WaitingForData" xml:space="preserve"><value>Waiting for the first visit</value></data>
+  <data name="WaitingHelp" xml:space="preserve"><value>Open {0} in another tab after placing the code. This page updates by itself.</value></data>
+  <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>
+  <data name="WorkspaceName" xml:space="preserve"><value>Workspace name</value></data>
+  <data name="Workspaces" xml:space="preserve"><value>Workspaces</value></data>
+  <data name="YourName" xml:space="preserve"><value>Your name</value></data>
+</root>

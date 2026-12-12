@@ -1,4 +1,65 @@
-var builder = WebApplication.CreateSlimBuilder(args);
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Localization;
+using Npgsql;
+using OpenTelemetry;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Trace;
+using Visibeam.Domain.Branding;
+using Visibeam.Storage;
+using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Overview;
+using Visibeam.Web.Features.Shell;
+using Visibeam.Web.Hosting;
+
+var builder = WebApplication.CreateBuilder(args);
+var services = builder.Services;
+services.AddSingleton(TimeProvider.System);
+services.AddSingleton(builder.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new());
+services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section).Get<CollectorAddress>() ?? new());
+services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
+services.AddRazorComponents().AddInteractiveServerComponents();
+services.AddLocalization();
+services.AddHttpContextAccessor();
+services.AddCascadingAuthenticationState();
+services.AddAuthentication(SignInCookie.Scheme)
+    .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(SignInCookie.Scheme, null);
+services.AddAuthorization();
+services.AddSignInLimits();
+services.AddScoped<CurrentWorkspace>();
+services.AddScoped<OverviewLoader>();
+services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
+services.Configure<RequestLocalizationOptions>(static options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(Languages.All[0]);
+    options.SupportedCultures = [.. Languages.All];
+    options.SupportedUICultures = [.. Languages.All];
+});
+var telemetry = services.AddOpenTelemetry()
+    .WithMetrics(static metrics => metrics.AddAspNetCoreInstrumentation())
+    .WithTracing(static traces => traces.AddAspNetCoreInstrumentation().AddNpgsql());
+if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
+{
+    telemetry.UseOtlpExporter();
+}
+
 var app = builder.Build();
-app.MapGet("/health/live", static () => Results.Ok());
+await app.PrepareDatabaseAsync();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/error");
+    app.UseHsts();
+}
+
+app.UseSecurityHeaders();
+app.UseRequestLocalization();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseAntiforgery();
+app.MapStaticAssets();
+app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static _ => false });
+app.MapHealthChecks("/health/ready");
+app.MapAccountActions();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 await app.RunAsync();

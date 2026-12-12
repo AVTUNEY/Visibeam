@@ -1,0 +1,10 @@
+<Router AppAssembly="typeof(Routes).Assembly" NotFoundPage="typeof(NotFoundPage)">
+    <Found Context="route">
+        <AuthorizeRouteView RouteData="route" DefaultLayout="typeof(BareLayout)">
+            <NotAuthorized>
+                <SignInRedirect />
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="route" Selector="[data-page-title]" />
+    </Found>
+</Router>

@@ -1,0 +1,60 @@
+@page "/w/{Slug}/new-site"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inject CurrentWorkspace Workspaces
+@inject SiteService SiteService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["AddSite"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access">
+        <form method="post" @formname="new-site" @onsubmit="SubmitAsync" class="stack narrow">
+            <AntiforgeryToken />
+            <h1>@Text["AddSite"]</h1>
+            @if (_problem == SiteProblem.NotAllowed)
+            {
+                <VbNotice IsProblem="true" Title="@Text["SiteNotAllowed"]" />
+            }
+            <VbField Id="name" Name="Form.Name" Label="@Text["SiteName"]" Hint="@Text["SiteNameHint"]" Value="@Form?.Name" Error="@(_problem == SiteProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" maxlength="100" required autofocus />
+            <VbField Id="domain" Name="Form.Domain" Label="@Text["SiteDomain"]" Hint="@Text["SiteDomainHint"]" Value="@Form?.Domain" Error="@(_problem == SiteProblem.InvalidDomain ? Text["SiteDomainInvalid"].Value : null)" inputmode="url" autocapitalize="off" spellcheck="false" required />
+            <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["CreateSite"]</VbButton></div>
+        </form>
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private SiteProblem _problem;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    [SupplyParameterFromForm]
+    private NewSiteForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_access is null)
+        {
+            return;
+        }
+
+        var creation = await SiteService.CreateAsync(_access, Form?.Name ?? "", Form?.Domain ?? "", CancellationToken.None);
+        _problem = creation.Problem;
+        if (creation.Site is { } site)
+        {
+            Navigation.NavigateTo(Paths.Overview(_access.Slug, site.Id));
+        }
+    }
+}

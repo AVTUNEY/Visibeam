@@ -1,0 +1,104 @@
+@implements IAsyncDisposable
+@inject IJSRuntime Script
+
+<figure class="chart">
+    <div class="plot" role="img" aria-label="@Description" @ref="_element"></div>
+    <details>
+        <summary>@TableLabel</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="@Description">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">@MomentHeader</th>
+                        <th scope="col">@Model.Name</th>
+                        @if (Model.HasComparison)
+                        {
+                            <th scope="col">@Model.ComparisonName</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var point in Model.Points)
+                    {
+                        <tr>
+                            <th scope="row">@point.Moment</th>
+                            <td>@point.Text</td>
+                            @if (Model.HasComparison)
+                            {
+                                <td>@point.ComparisonText</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+</figure>
+
+@code {
+    private const string ModulePath = "./_content/Visibeam.Components/js/charts.js";
+
+    private ElementReference _element;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _chart;
+    private SeriesChartModel? _drawn;
+
+    [Parameter, EditorRequired]
+    public required SeriesChartModel Model { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Description { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string TableLabel { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string MomentHeader { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (ReferenceEquals(_drawn, Model))
+        {
+            return;
+        }
+
+        _drawn = Model;
+        try
+        {
+            _module ??= await Script.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            if (_chart is null)
+            {
+                _chart = await _module.InvokeAsync<IJSObjectReference>("createSeries", _element, Model.ToScript());
+            }
+            else
+            {
+                await _chart.InvokeVoidAsync("update", Model.ToScript());
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            _drawn = null;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_chart is not null)
+            {
+                await _chart.InvokeVoidAsync("dispose");
+                await _chart.DisposeAsync();
+            }
+
+            if (_module is not null)
+            {
+                await _module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            _chart = null;
+        }
+    }
+}

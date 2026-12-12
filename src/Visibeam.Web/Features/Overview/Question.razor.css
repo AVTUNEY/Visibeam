@@ -1,0 +1,11 @@
+.question { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s5) 0 var(--s7); border-top: 1px solid var(--ink); }
+
+.answers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+
+@media (width >= 720px) {
+  .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s7); }
+}
+
+@media (width >= 1080px) {
+  .question { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s7); }
+}

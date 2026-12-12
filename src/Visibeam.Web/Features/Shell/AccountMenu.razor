@@ -1,0 +1,42 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<button type="button" class="who" popovertarget="account" aria-label="@Text["Account"]" aria-expanded="false"><span aria-hidden="true">@Initial</span></button>
+<div popover id="account" data-align="end" class="panel" role="group" aria-label="@Text["Account"]">
+    <AuthorizeView>
+        <p class="person"><strong>@context.User.Identity?.Name</strong><span>@context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</span></p>
+    </AuthorizeView>
+    <form method="post" action="@Paths.Appearance">
+        <AntiforgeryToken />
+        <input type="hidden" name="to" value="@Here" />
+        <h3>@Text["Appearance"]</h3>
+        <div class="themes">
+            <button type="submit" name="theme" value="system"><VbIcon Name="IconName.ThemeAuto" /> @Text["ThemeSystem"]</button>
+            <button type="submit" name="theme" value="light"><VbIcon Name="IconName.Sun" /> @Text["ThemeLight"]</button>
+            <button type="submit" name="theme" value="dark"><VbIcon Name="IconName.Moon" /> @Text["ThemeDark"]</button>
+        </div>
+    </form>
+    <div class="language">
+        <h3>@Text["Language"]</h3>
+        <LanguageSwitch />
+    </div>
+    <form method="post" action="@Paths.SignOut" class="leave">
+        <AntiforgeryToken />
+        <button type="submit"><VbIcon Name="IconName.SignOut" /> @Text["SignOut"]</button>
+    </form>
+</div>
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState>? Authentication { get; set; }
+
+    private string Initial { get; set; } = "";
+
+    private string Here => new Uri(Navigation.Uri).PathAndQuery;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var name = Authentication is null ? null : (await Authentication).User.Identity?.Name;
+        Initial = string.IsNullOrEmpty(name) ? "" : StringInfo.GetNextTextElement(name);
+    }
+}

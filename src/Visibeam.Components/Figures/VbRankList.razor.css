@@ -1,0 +1,33 @@
+.ranks { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+th, td { padding: 7px 0 6px; font-weight: 400; text-align: left; vertical-align: baseline; }
+
+thead th { color: var(--ink-3); font-size: var(--size-1); padding-top: 0; }
+
+.number { width: 5.5em; text-align: right; }
+
+.share { width: 3.6em; color: var(--ink-3); }
+
+tbody tr { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
+
+tbody tr:hover { background: linear-gradient(var(--beam), var(--beam)) 0 100% / calc(var(--fraction) * 100%) 2px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; }
+
+tbody th { display: flex; gap: var(--s2); min-width: 0; }
+
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+a.name { text-decoration: none; }
+
+a.name:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+
+.detail { flex: none; color: var(--ink-3); }
+
+.none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); border-top: 1px solid var(--rule); }
+
+@media (forced-colors: active) {
+  tbody tr { border-bottom: 1px solid CanvasText; }
+}
+
+@media (pointer: coarse) {
+  tbody th, tbody td { padding-block: 11px 10px; }
+}

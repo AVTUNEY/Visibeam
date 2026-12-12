@@ -1,0 +1,59 @@
+@page "/w/{Slug}"
+@attribute [Authorize]
+@inject CurrentWorkspace Workspaces
+@inject SiteService SiteService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["Sites"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" Sites="_sites">
+        <div class="head">
+            <h1 data-page-title tabindex="-1">@Text["Sites"]</h1>
+            @if (access.CanManageSites && _sites.Count > 0)
+            {
+                <VbButton Href="@Paths.NewSite(access.Slug)"><VbIcon Name="IconName.Plus" /> @Text["AddSite"]</VbButton>
+            }
+        </div>
+        @if (_sites.Count == 0)
+        {
+            <VbNotice Title="@Text["NoSites"]">
+                <p>@Text["NoSitesHelp"]</p>
+                @if (access.CanManageSites)
+                {
+                    <p><VbButton Tone="ButtonTone.Strong" Href="@Paths.NewSite(access.Slug)">@Text["AddSite"]</VbButton></p>
+                }
+            </VbNotice>
+        }
+        else
+        {
+            <ul class="sites">
+                @foreach (var site in _sites)
+                {
+                    <li><a href="@Paths.Overview(access.Slug, site.Id)"><span class="name">@site.Name</span><span class="quiet small">@site.Domain</span></a></li>
+                }
+            </ul>
+        }
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private IReadOnlyList<Storage.Configuration.Site> _sites = [];
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is null)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        _sites = await SiteService.ListAsync(_access, CancellationToken.None);
+    }
+}

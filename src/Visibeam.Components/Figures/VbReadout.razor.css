@@ -1,0 +1,15 @@
+.readout { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 var(--s4) var(--s5) var(--s3); color: var(--ink); text-decoration: none; border-left: 1px solid var(--rule); min-width: 0; }
+
+.readout::before { content: ''; position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--beam); transition: height var(--overlay) ease-out; }
+
+.readout[aria-current]::before { height: 100%; }
+
+.label { color: var(--ink-2); font-size: var(--size-2); line-height: 1.4; }
+
+.readout:hover .label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+
+.readout[aria-current] .label { color: var(--ink); font-weight: 500; }
+
+.figure { font: 340 var(--size-figure) / 1.1 var(--figures); letter-spacing: -0.02em; white-space: nowrap; }
+
+.change { display: flex; align-items: center; gap: 2px; min-height: 1.5em; color: var(--ink-2); font-size: var(--size-2); font-variant-numeric: tabular-nums; }

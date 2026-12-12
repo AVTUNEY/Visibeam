@@ -1,0 +1,32 @@
+@if (Href is null)
+{
+    <button type="@Type" class="button" data-tone="@ToneName" @attributes="Extra">@ChildContent</button>
+}
+else
+{
+    <a href="@Href" class="button" data-tone="@ToneName" @attributes="Extra">@ChildContent</a>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public ButtonTone Tone { get; set; }
+
+    [Parameter]
+    public string Type { get; set; } = "button";
+
+    [Parameter]
+    public string? Href { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Extra { get; set; }
+
+    private string ToneName => Tone switch
+    {
+        ButtonTone.Strong => "strong",
+        ButtonTone.Quiet => "quiet",
+        _ => "plain",
+    };
+}

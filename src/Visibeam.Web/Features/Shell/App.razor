@@ -1,0 +1,33 @@
+@inject BrandingOptions Branding
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@Theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <base href="/" />
+    <link rel="icon" href="@Branding.LogoPath" type="image/svg+xml" />
+    <link rel="stylesheet" href="@Assets["_content/Visibeam.Components/css/tokens.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Visibeam.Components/css/base.css"]" />
+    <link rel="stylesheet" href="@Assets["Visibeam.Web.styles.css"]" />
+    <ImportMap nonce="@HttpContext.ScriptNonce()" />
+    <script nonce="@HttpContext.ScriptNonce()">@((MarkupString)BrowserTimeZone.Script)</script>
+    <HeadOutlet @rendermode="PageMode" />
+</head>
+<body>
+    <Routes @rendermode="PageMode" />
+    <ReconnectNotice />
+    <script type="module" src="@Assets["_content/Visibeam.Components/js/overlays.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = null!;
+
+    private string Theme => ViewerPreferences.Read(HttpContext).Theme;
+
+    private IComponentRenderMode? PageMode => HttpContext.AcceptsInteractiveRouting() ? InteractiveServer : null;
+}
