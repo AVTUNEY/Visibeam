@@ -4,7 +4,7 @@ The single definition of every number Visibeam shows. Names in code follow these
 
 ## Building blocks
 
-- **Range**: from and to are both included. Buckets are calendar units in the viewer's time zone, so a day can have 23 or 25 hours.
+- **Range**: the start is included, the end is not. Buckets are calendar units in the viewer's time zone, so a day can have 23 or 25 hours.
 - **Page view**: an event of kind `view`. Link clicks and pixel views count as views in the reports of their own link or pixel.
 - **Custom event**: an event of kind `custom`. It has a name.
 - **Visitor**: a distinct session. Sessions are pseudonymous and rotate with the salt period (ADR-0003).

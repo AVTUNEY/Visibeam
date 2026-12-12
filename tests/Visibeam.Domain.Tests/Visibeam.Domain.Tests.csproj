@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
+  </ItemGroup>
+</Project>

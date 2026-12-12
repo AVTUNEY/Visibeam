@@ -1,0 +1,49 @@
+using System.Globalization;
+using Visibeam.Domain.Reporting;
+
+namespace Visibeam.Domain.Tests.Reporting;
+
+public sealed class RangeSelectionTests
+{
+    private static readonly DateTimeOffset _now = Moment("2026-03-10T21:30:00Z");
+
+    [Theory]
+    [InlineData("today", "Asia/Tbilisi", "2026-03-10T20:00:00Z", "2026-03-11T20:00:00Z")]
+    [InlineData("today", "UTC", "2026-03-10T00:00:00Z", "2026-03-11T00:00:00Z")]
+    [InlineData("yesterday", "UTC", "2026-03-09T00:00:00Z", "2026-03-10T00:00:00Z")]
+    [InlineData("24h", "UTC", "2026-03-09T22:00:00Z", "2026-03-10T22:00:00Z")]
+    [InlineData("7d", "UTC", "2026-03-04T00:00:00Z", "2026-03-11T00:00:00Z")]
+    [InlineData("week", "UTC", "2026-03-09T00:00:00Z", "2026-03-16T00:00:00Z")]
+    [InlineData("month", "UTC", "2026-03-01T00:00:00Z", "2026-04-01T00:00:00Z")]
+    [InlineData("year", "UTC", "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z")]
+    [InlineData("12m", "UTC", "2025-04-01T00:00:00Z", "2026-03-11T00:00:00Z")]
+    [InlineData("2026-02-01..2026-02-03", "UTC", "2026-02-01T00:00:00Z", "2026-02-04T00:00:00Z")]
+    [InlineData("2026-03-08..2026-03-08", "America/New_York", "2026-03-08T05:00:00Z", "2026-03-09T04:00:00Z")]
+    public void Resolve_FollowsTheViewersCalendar(string code, string zone, string from, string until)
+    {
+        var selection = RangeSelection.Parse(code)!;
+
+        var range = selection.Resolve(_now, TimeZoneInfo.FindSystemTimeZoneById(zone), DayOfWeek.Monday, null);
+
+        Assert.Equal(new DateRange(Moment(from), Moment(until)), range);
+        Assert.Equal(code, selection.Code);
+    }
+
+    [Fact]
+    public void Resolve_StartsTheDayAfterAMissingMidnight()
+    {
+        var range = RangeSelection.Parse("2026-03-29..2026-03-29")!.Resolve(_now, TimeZoneInfo.FindSystemTimeZoneById("Asia/Beirut"), DayOfWeek.Monday, null);
+
+        Assert.Equal(TimeSpan.FromHours(23), range.Length);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("3000d")]
+    [InlineData("2026-02-30..2026-03-01")]
+    [InlineData("2026-02-01")]
+    public void Parse_RefusesWhatItDoesNotKnow(string? code) => Assert.Null(RangeSelection.Parse(code));
+
+    private static DateTimeOffset Moment(string text) => DateTimeOffset.Parse(text, CultureInfo.InvariantCulture);
+}
