@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Identity;
+using Visibeam.Domain.Events;
 using Visibeam.Storage.Accounts;
 using Visibeam.Testing;
 
@@ -18,7 +19,7 @@ public sealed class AccessTests(TestDatabase database)
         await using var host = new WebHost(database);
         var mine = await database.CreateTenantAsync("Mine");
         var theirs = await TestSite.CreateAsync(database);
-        await theirs.StoreAsync(theirs.Events.View(0, path: "/their-secret"));
+        await theirs.StoreAsync(theirs.Events.View(0, path: "/their-secret"), theirs.Events.Custom(1, "buy") with { Properties = [new("their-secret", PropertyKind.Text, "x")] });
         var client = host.CreateVisitor(await SignInAsync(mine));
 
         Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, Paths.Overview(mine.Access.Slug, mine.SiteId)));
@@ -28,6 +29,8 @@ public sealed class AccessTests(TestDatabase database)
             Paths.NewSite(theirs.Tenant.Access.Slug),
             Paths.Overview(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
             Paths.Overview(mine.Access.Slug, theirs.Tenant.SiteId),
+            $"{Paths.Overview(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId)}/events?event=buy",
+            $"{Paths.Overview(mine.Access.Slug, theirs.Tenant.SiteId)}/events?event=buy",
         })
         {
             using var response = await client.GetAsync(path, Token);

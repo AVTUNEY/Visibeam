@@ -1,0 +1,25 @@
+@if (!string.IsNullOrEmpty(Text))
+{
+    <span class="with-mark" title="@Text">
+        @if (Value is { } value && ValueMarks.Of(Field, value) is { } mark)
+        {
+            <VbMark Value="mark" />
+        }
+        <span>@Text</span>
+    </span>
+}
+else
+{
+    <span class="quiet">–</span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public FilterField Field { get; set; }
+
+    [Parameter, EditorRequired]
+    public string? Value { get; set; }
+
+    [Parameter, EditorRequired]
+    public string? Text { get; set; }
+}

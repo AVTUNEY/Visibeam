@@ -6,7 +6,7 @@
 
 .label { color: var(--ink-2); font-size: var(--size-2); line-height: 1.4; }
 
-.readout:hover .label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+a.readout:hover .label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--beam); text-underline-offset: 3px; }
 
 .readout[aria-current] .label { color: var(--ink); font-weight: 500; }
 

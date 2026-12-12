@@ -1,0 +1,30 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="evidence">
+    <VbSeriesChart Model="Chart" Description="@Text["ChartOver", Chart.Name, Format.Span(Range)]" TableLabel="@Text["ShowTable"]" MomentHeader="@Text["Moment"]" />
+    <ul class="key">
+        <li class="now">@Chart.Name, @Format.Span(Range)</li>
+        @if (ComparedRange is { } compared && Chart.HasComparison)
+        {
+            <li class="then">@Chart.ComparisonName, @Format.Span(compared)</li>
+        }
+        @if (Chart.PartialFrom >= 0)
+        {
+            <li class="open">@Text["StillRunning"]</li>
+        }
+    </ul>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required SeriesChartModel Chart { get; set; }
+
+    [Parameter, EditorRequired]
+    public required DateRange Range { get; set; }
+
+    [Parameter]
+    public DateRange? ComparedRange { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+}

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.WebUtilities;
 using Visibeam.Domain.Reporting;
 
@@ -16,7 +17,7 @@ public sealed record ReportAddress
     private const string Any = "any";
     private const string Hidden = "hidden";
     private const int MostFilters = 20;
-    private const int LongestChoice = 500;
+    private const int LongestChoice = 520;
 
     private static readonly string[] _sharedKeys = [RangeKey, CompareKey, FieldKey, PropertyKey, MatchKey, BounceKey, SegmentKey, CohortKey];
 
@@ -67,6 +68,11 @@ public sealed record ReportAddress
 
     public T Choice<T>(string key, IReadOnlyList<T> allowed)
         where T : struct, Enum => allowed.FirstOrDefault(value => Code(value) == Choice(key), allowed[0]);
+
+    public int PageChoice(string key) =>
+        int.TryParse(Choice(key), NumberStyles.None, CultureInfo.InvariantCulture, out var page) && page > 0 ? page : 1;
+
+    public ReportAddress ChoosePage(string key, int page) => Choose(key, page <= 1 ? null : page.ToString(CultureInfo.InvariantCulture));
 
     public ReportAddress Choose(string key, string? value)
     {

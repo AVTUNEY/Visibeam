@@ -13,4 +13,5 @@ public sealed record ReportRequest(
     bool WantsHeadline,
     bool WantsSeries,
     bool WantsActivity,
-    IReadOnlyList<ListKind> Lists);
+    IReadOnlyList<ListKind> Lists,
+    EventRequest? Events);

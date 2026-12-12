@@ -1,0 +1,50 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="names">
+    <RankPanel Label="@Text["Events"]" ListName="@Text["Events"]" ValueHeader="@Text["Occurrences"]" SecondHeader="@Text["Visitors"]" Rows="_rows" />
+    @if (Names?.Count > Few)
+    {
+        <button type="button" aria-expanded="@(_showsAll ? "true" : "false")" @onclick="Toggle">@(_showsAll ? Text["ShowFewer"] : Text["ShowAll", Format.Number(Names.Count)])</button>
+    }
+</div>
+
+@code {
+    private const int Few = 10;
+
+    private IReadOnlyList<RankItem>? _rows;
+    private bool _showsAll;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<EventName>? Names { get; set; }
+
+    [Parameter, EditorRequired]
+    public required EventChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        var total = Math.Max(1, Names?.Sum(static name => name.Events) ?? 1);
+        var chosen = Names?.FirstOrDefault(name => name.Name == Choices.Event);
+        var shown = _showsAll ? Names : Names?.Take(Few).Union(chosen is null ? [] : [chosen]);
+        _rows = shown?.Select(name => Row(name, total)).ToArray();
+    }
+
+    private void Toggle()
+    {
+        _showsAll = !_showsAll;
+        OnParametersSet();
+    }
+
+    private RankItem Row(EventName name, long total)
+    {
+        var share = (double)name.Events / total;
+        var isCurrent = name.Name == Choices.Event;
+        return new(name.Name, Format.Number(name.Events), Format.Percent(share), share, Href: Choices.Of(isCurrent ? null : name.Name).Url)
+        {
+            Second = Format.Number(name.Visitors),
+            IsCurrent = isCurrent,
+        };
+    }
+}

@@ -62,6 +62,9 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
             Lists = lists,
             Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
+            Events = request.Events is { } events
+                ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
+                : null,
         };
     }
 

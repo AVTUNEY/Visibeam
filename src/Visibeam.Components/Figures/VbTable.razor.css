@@ -1,0 +1,31 @@
+table { width: 100%; border-collapse: collapse; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+.frame ::deep th, .frame ::deep td { padding: var(--s2) var(--s4) var(--s2) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+
+.frame ::deep thead th { padding-block: 0 var(--s1); color: var(--ink-3); font-size: var(--size-1); line-height: 1.6; vertical-align: bottom; overflow-wrap: normal; }
+
+.frame ::deep th:last-child, .frame ::deep td:last-child { padding-right: 0; }
+
+.frame ::deep tbody tr:hover > * { border-bottom-color: var(--ink-3); }
+
+.frame ::deep .number { text-align: right; white-space: nowrap; }
+
+.frame ::deep .number + :not(.number) { padding-left: var(--s4); }
+
+.frame ::deep .moment { white-space: nowrap; }
+
+.frame ::deep tbody a { text-decoration: none; }
+
+.frame ::deep tbody a:hover { text-decoration: underline; text-decoration-color: var(--beam); }
+
+@media (width < 1080px) {
+  .frame ::deep .late { display: none; }
+}
+
+@media (width < 720px) {
+  .frame ::deep .later, .frame ::deep .late { display: none; }
+}
+
+@media (pointer: coarse) {
+  .frame ::deep tbody th, .frame ::deep tbody td { padding-block: var(--s3); }
+}

@@ -27,6 +27,14 @@ files; run it after every change and after merging. Each feature has its own fil
 4. `<Name>View.razor` shows it from typed parameters. Page choices (tabs, sorting, pages) live in the address: `Address.Choice`, `Address.Choose`.
 5. Every value that can be filtered links to `Address.With(filter)`. `ValueNames` and `ValueMarks` give its name and its flag or icon.
 
+6. `SeriesCharts` and `SeriesEvidence` draw a series with its comparison, `ReportPager` the pages of a table.
+
+**Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
+`PropertyValues` and `PropertyRows` show the result. What is chosen lives in the address through `PropertyChoices`.
+
+**State handed to the circuit.** The prerendered data travels back in the first message of the circuit. `LimitedStateSerializer` leaves out data that
+is too large for it; the page then loads it again.
+
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
 **Log events.** 3001 to 3099 pages.

@@ -9,6 +9,7 @@
 | `HeadlineQuery` | Visitors, visits, views, bounces, time |
 | `SeriesQuery` | Visitors and views per calendar bucket, with empty buckets filled by PostgreSQL in the viewer's time zone |
 | `ListQuery` | Pages, entry and exit pages, referrers, channels, devices, places and more, by visitors |
+| `Events/*` | Totals, series and names of custom events, for all or one name, and the log of events and views |
 | `Properties/*` | Names, values, values over time, number statistics, date distribution and table of the properties of events or visitors, chosen by `PropertySubject` |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 

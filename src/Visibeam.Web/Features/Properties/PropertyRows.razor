@@ -1,0 +1,93 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Data.Table is not { } table)
+{
+    <PartFailed />
+}
+else if (table.Rows.Count == 0)
+{
+    <p class="quiet small">@Text["NothingInPeriod"]</p>
+}
+else
+{
+    <div class="rows">
+        <VbWideTable Caption="@Caption">
+            <Head>
+                <th scope="col">@Text["Moment"]</th>
+                @if (ShowsEvent)
+                {
+                    <th scope="col">@Text["EventColumn"]</th>
+                }
+                @foreach (var column in _columns)
+                {
+                    <th scope="col" title="@column"><bdi>@column</bdi></th>
+                }
+            </Head>
+            <Body>
+                @foreach (var row in table.Rows)
+                {
+                    <tr @key="row.Id">
+                        <th scope="row">
+                            @if (SessionLink?.Invoke(row.SessionId) is { } link)
+                            {
+                                <a href="@link">@Format.Timestamp(row.At)</a>
+                            }
+                            else
+                            {
+                                @Format.Timestamp(row.At)
+                            }
+                        </th>
+                        @if (ShowsEvent)
+                        {
+                            <td title="@row.EventName">@row.EventName</td>
+                        }
+                        @foreach (var column in _columns)
+                        {
+                            var cell = _presenter.Cell(row, column);
+                            <td title="@cell">@cell</td>
+                        }
+                    </tr>
+                }
+            </Body>
+        </VbWideTable>
+        @if (_hidden > 0)
+        {
+            <p class="quiet small">@Text["MoreProperties", Format.Number(_columns.Count), Format.Number(_columns.Count + _hidden)]</p>
+        }
+        <ReportPager Label="@Caption" Address="Address" PageKey="@PropertyChoices.PageName" Size="PropertyLoader.RowsPerPage" Total="table.Total" Format="Format" />
+    </div>
+}
+
+@code {
+    private const int MostColumns = 30;
+
+    private PropertyPresenter _presenter = null!;
+    private IReadOnlyList<string> _columns = [];
+    private int _hidden;
+
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PropertyData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    [Parameter]
+    public bool ShowsEvent { get; set; }
+
+    [Parameter]
+    public Func<Guid, string>? SessionLink { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _presenter = new(Data, Address, Format, Text);
+        var all = _presenter.Columns();
+        _columns = [.. all.Take(MostColumns)];
+        _hidden = all.Count - _columns.Count;
+    }
+}

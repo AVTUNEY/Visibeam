@@ -4,7 +4,9 @@ public sealed record SiteSection(string TextKey, string Segment)
 {
     public static SiteSection Overview { get; } = new("Overview", "");
 
-    public static IReadOnlyList<SiteSection> All { get; } = [Overview];
+    public static SiteSection Events { get; } = new("Events", "events");
+
+    public static IReadOnlyList<SiteSection> All { get; } = [Overview, Events];
 
     public string Path(SiteContext context) =>
         Segment.Length == 0 ? Paths.Overview(context.Access.Slug, context.Site.Id) : $"{Paths.Overview(context.Access.Slug, context.Site.Id)}/{Segment}";
