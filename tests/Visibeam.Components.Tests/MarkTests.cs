@@ -21,6 +21,10 @@ public sealed class MarkTests
     [InlineData("google.ge", "google")]
     [InlineData("gemini.google.com", "googlegemini")]
     [InlineData("l.instagram.com", "instagram")]
+    [InlineData("mail.google.com", "gmail")]
+    [InlineData("search.yahoo.com", "search")]
+    [InlineData("grok.com", "assistant")]
+    [InlineData("vimeo.com", "vimeo")]
     [InlineData("netflix.com", "site")]
     [InlineData("notgithub.com", "site")]
     public void Referrer_IsMatchedByWholeDomainLabels(string domain, string expected) =>
@@ -33,18 +37,11 @@ public sealed class MarkTests
         string[] browsers = ["Chrome", "Safari", "Firefox", "Opera", "Samsung Internet", "KakaoTalk", "Facebook", "Instagram", "MIUI", "Android Browser", "Edge"];
         string[] systems = ["iOS", "Android", "ChromeOS", "Linux", "Windows 7", "Other"];
         string[] devices = ["desktop", "laptop", "mobile", "tablet", "tv", "console"];
-        string[] domains =
-        [
-            "mail.google.com", "gemini.google.com", "google.com", "duckduckgo.com", "baidu.com", "ecosia.org", "search.brave.com", "bing.com", "facebook.com",
-            "x.com", "linkedin.com", "reddit.com", "pinterest.com", "youtube.com", "tiktok.com", "snapchat.com", "bsky.app", "threads.net",
-            "news.ycombinator.com", "github.com", "whatsapp.com", "t.me", "chatgpt.com", "claude.ai", "perplexity.ai", "outlook.com", "proton.me",
-            "amazon.de", "etsy.com", "ebay.com", "aliexpress.com", "target.com", "twitch.tv", "medium.com", "substack.com", "producthunt.com",
-            "stackoverflow.com", "wikipedia.org", "blog.example",
-        ];
         var marks = browsers.Select(Mark.Browser).Concat(systems.Select(Mark.OperatingSystem)).Concat(devices.Select(Mark.Device))
-            .Concat(domains.Select(Mark.Referrer)).Concat(Enum.GetValues<Channel>().Select(Mark.Channel)).Append(Mark.Flag("GE")!);
+            .Append(Mark.Referrer("blog.example")).Concat(Enum.GetValues<Channel>().Select(Mark.Channel)).Append(Mark.Flag("GE")!);
 
         Assert.DoesNotContain(marks, mark => !File.Exists(Path.Combine(root, mark.Path.Replace("_content/Visibeam.Components/", "", StringComparison.Ordinal))));
+        Assert.DoesNotContain(ReferrerMarks.All, name => !File.Exists(Path.Combine(root, "marks", $"{name}.svg")));
     }
 
     private static string FindRoot()

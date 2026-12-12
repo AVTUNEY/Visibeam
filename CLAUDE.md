@@ -16,7 +16,7 @@ Read `docs/PLAN.md` before starting any task. Details and examples are in `docs/
 - "The reference" is the product we compare with, for capabilities and metric definitions only. `.local/REFERENCE.md`, which is never committed,
   says what it is and where its source lies. That source is read-only.
 - Never copy its code, API shapes, names or mistakes. Anything substantial that is adapted goes into `THIRD-PARTY-NOTICES.md`.
-- Never use its name, logo, icons or copy in the product. Exceptions: the importer and its docs, `docs/`, and the conformance harness.
+- Never use its name, logo, icons or copy, in the product or anywhere else in the repository.
 - The product name, logo, domain and tracker global come from `Branding` configuration. Never hardcode them in UI strings.
 
 ## No comments in code
