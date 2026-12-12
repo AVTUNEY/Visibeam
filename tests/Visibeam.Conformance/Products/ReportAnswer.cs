@@ -1,6 +1,7 @@
 using Visibeam.Analytics.Activity;
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
+using Visibeam.Analytics.Weekly;
 
 namespace Visibeam.Conformance.Products;
 
@@ -15,4 +16,10 @@ public sealed record ReportAnswer
     public IReadOnlyDictionary<ListKind, IReadOnlyList<ListRow>> Lists { get; init; } = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
 
     public SiteActivity? Activity { get; init; }
+
+    public SessionAnswer? Sessions { get; init; }
+
+    public IReadOnlyList<WeeklyHour> Weekly { get; init; } = [];
+
+    public RealtimeAnswer? Realtime { get; init; }
 }

@@ -13,4 +13,13 @@ public sealed record ReportRequest(
     bool WantsHeadline,
     bool WantsSeries,
     bool WantsActivity,
-    IReadOnlyList<ListKind> Lists);
+    IReadOnlyList<ListKind> Lists)
+{
+    public string? Find { get; init; }
+
+    public bool WantsSessions { get; init; }
+
+    public bool WantsWeekly { get; init; }
+
+    public bool WantsRealtime { get; init; }
+}

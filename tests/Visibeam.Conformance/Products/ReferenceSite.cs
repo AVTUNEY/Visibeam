@@ -55,6 +55,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             lists[kind] = reports.Rows(kind, await GetAsync($"metrics?{query}&{reports.Type(kind)}", cancellationToken));
         }
 
+        var sessions = reports.Sessions(GetAsync);
         return new()
         {
             Headline = request.WantsHeadline ? ReferenceReports.Headline(stats) : null,
@@ -62,6 +63,9 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
             Lists = lists,
             Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
+            Sessions = request.WantsSessions ? await sessions.ReadAsync(query, request.Find, cancellationToken) : null,
+            Weekly = request.WantsWeekly ? await sessions.ReadWeeklyAsync(query, cancellationToken) : [],
+            Realtime = request.WantsRealtime ? ReferenceSessions.Realtime(await FetchAsync($"/api/realtime/{id}?timezone=UTC&unit=minute", cancellationToken)) : null,
         };
     }
 
@@ -72,9 +76,11 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         return new(Moment(range, "startDate"), Moment(range, "endDate"), ReferenceReports.Number(active.GetProperty("visitors")));
     }
 
-    private async Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken)
+    private Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken) => FetchAsync($"/api/websites/{id}/{path}", cancellationToken);
+
+    private async Task<JsonElement> FetchAsync(string path, CancellationToken cancellationToken)
     {
-        using var response = await http.GetAsync($"/api/websites/{id}/{path}", cancellationToken);
+        using var response = await http.GetAsync(path, cancellationToken);
         return response.IsSuccessStatusCode
             ? await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)
             : throw new HttpRequestException($"{(int)response.StatusCode} for {path}: {await response.Content.ReadAsStringAsync(cancellationToken)}");

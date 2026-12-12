@@ -35,6 +35,8 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
         return string.Join('&', parameters.Select(static pair => $"{pair.Key}={Uri.EscapeDataString(pair.Value)}"));
     }
 
+    public ReferenceSessions Sessions(Func<string, CancellationToken, Task<JsonElement>> get) => new(get, names);
+
     public string Type(ListKind kind) => $"type={api.Lists[kind]}";
 
     public IReadOnlyList<ListRow> Rows(ListKind kind, JsonElement rows) =>

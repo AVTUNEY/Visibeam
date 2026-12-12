@@ -1,0 +1,43 @@
+description: One visitor reads the site and its shop on another hostname. It is one session, so it is one row.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { after: 60s, visitor: ada, url: /cups, host: shop.example.org }
+  - { after: 60s, visitor: ada, url: /cart, host: shop.example.org }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [sessions] }
+deviations:
+  - id: D35
+    facts:
+      - day/sessions.found
+      - day/sessions[1].first
+      - day/sessions[1].views
+      - day/sessions[2].activity
+      - day/sessions[2].browser
+      - day/sessions[2].country
+      - day/sessions[2].events
+      - day/sessions[2].first
+      - day/sessions[2].identity
+      - day/sessions[2].last
+      - day/sessions[2].referrer
+      - day/sessions[2].seconds
+      - day/sessions[2].views
+      - day/sessions[2].visits
+expected:
+  day/sessions.visitors: "1"
+  day/sessions.found: "1"
+  day/sessions[1].views: "3"
+  day/sessions[1].first: 2026-03-10T10:00:00Z
+  day/sessions[1].last: 2026-03-10T10:02:00Z
+  day/sessions[2].activity: <missing>
+  day/sessions[2].browser: <missing>
+  day/sessions[2].country: <missing>
+  day/sessions[2].events: <missing>
+  day/sessions[2].first: <missing>
+  day/sessions[2].identity: <missing>
+  day/sessions[2].last: <missing>
+  day/sessions[2].referrer: <missing>
+  day/sessions[2].seconds: <missing>
+  day/sessions[2].views: <missing>
+  day/sessions[2].visits: <missing>

@@ -1,0 +1,30 @@
+description: Visitors by weekday and hour of the viewer. 2026-03-10 is a Tuesday. The same visitor a week later counts once, an event without a page view does not count.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: chrome-mac }
+  eve: { ip: 81.2.69.144, agent: chrome-linux }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada }
+  - { at: 2026-03-10T10:20:00Z, visitor: ada }
+  - { at: 2026-03-10T10:40:00Z, visitor: bob }
+  - { at: 2026-03-10T10:45:00Z, visitor: eve, name: ping }
+  - { at: 2026-03-14T21:30:00Z, visitor: bob }
+  - { at: 2026-03-17T10:05:00Z, visitor: ada }
+  - { at: 2026-03-29T00:30:00Z, visitor: eve }
+  - { at: 2026-03-29T01:30:00Z, visitor: eve }
+reports:
+  - { name: utc, days: 2026-03-09..2026-03-30, show: [weekly] }
+  - { name: tbilisi, days: 2026-03-09..2026-03-30, zone: Asia/Tbilisi, show: [weekly] }
+  - { name: berlin, days: 2026-03-09..2026-03-30, zone: Europe/Berlin, show: [weekly] }
+expected:
+  utc/weekly[Tuesday 10]: "2"
+  utc/weekly[Saturday 21]: "1"
+  utc/weekly[Sunday 00]: "1"
+  utc/weekly[Sunday 01]: "1"
+  tbilisi/weekly[Tuesday 14]: "2"
+  tbilisi/weekly[Sunday 01]: "1"
+  tbilisi/weekly[Sunday 04]: "1"
+  berlin/weekly[Tuesday 11]: "2"
+  berlin/weekly[Saturday 22]: "1"
+  berlin/weekly[Sunday 01]: "1"
+  berlin/weekly[Sunday 03]: "1"

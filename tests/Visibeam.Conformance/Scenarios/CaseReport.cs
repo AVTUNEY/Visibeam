@@ -20,5 +20,7 @@ public sealed class CaseReport
 
     public List<CaseFilter> Filters { get; set; } = [];
 
+    public string? Find { get; set; }
+
     public List<string> Show { get; set; } = [];
 }

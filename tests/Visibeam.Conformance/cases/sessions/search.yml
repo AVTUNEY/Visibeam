@@ -1,0 +1,24 @@
+description: Search looks in the identity, the city, the browser, the system and the device, anywhere in the text and ignoring case.
+visitors:
+  london: { ip: 81.2.69.142, agent: chrome-windows }
+  boxford: { ip: 2.125.160.216, agent: firefox-linux }
+  milton: { ip: 216.160.83.56, agent: safari-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: london, identity: Ada Lovelace }
+  - { after: 1s, visitor: boxford }
+  - { after: 1s, visitor: milton }
+reports:
+  - { name: identity, days: 2026-03-10..2026-03-10, show: [sessions], find: lovel }
+  - { name: city, days: 2026-03-10..2026-03-10, show: [sessions], find: BOX }
+  - { name: browser, days: 2026-03-10..2026-03-10, show: [sessions], find: firefox }
+  - { name: system, days: 2026-03-10..2026-03-10, show: [sessions], find: linux }
+  - { name: nothing, days: 2026-03-10..2026-03-10, show: [sessions], find: lisbon }
+expected:
+  identity/sessions.found: "1"
+  identity/sessions.visitors: "3"
+  identity/sessions[1].identity: Ada Lovelace
+  city/sessions.found: "1"
+  city/sessions[1].browser: Firefox
+  browser/sessions.found: "1"
+  system/sessions.found: "1"
+  nothing/sessions.found: "0"

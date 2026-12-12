@@ -1,0 +1,25 @@
+description: One person on two devices. The sessions stay apart, each with its own numbers and its own activity.
+visitors:
+  phone: { ip: 81.2.69.142, agent: safari-mac }
+  laptop: { ip: 81.2.69.143, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: phone, url: /, identity: ada }
+  - { after: 20s, visitor: phone, url: /cups, identity: ada }
+  - { after: 0s, visitor: phone, identify: true, identity: ada }
+  - { at: 2026-03-10T12:00:00Z, visitor: laptop, url: /cart, identity: ada }
+  - { after: 0s, visitor: laptop, identify: true, identity: ada }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [sessions] }
+deviations:
+  - id: D36
+    facts:
+      - day/sessions[1].activity
+      - day/sessions[2].activity
+expected:
+  day/sessions.visitors: "2"
+  day/sessions[1].identity: ada
+  day/sessions[1].views: "1"
+  day/sessions[1].activity: "1"
+  day/sessions[2].identity: ada
+  day/sessions[2].views: "2"
+  day/sessions[2].activity: "2"
