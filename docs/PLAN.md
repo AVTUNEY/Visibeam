@@ -20,22 +20,23 @@ Read `CLAUDE.md` first. This file says where the work stands and what comes next
 
 Done, with tests:
 
-1. Ingestion library: payloads, enrichment, channels, visitor identity, queue, spool (`docs/modules/Visibeam.Ingestion.md`).
-2. Storage: schema, migrations, row-level security, set-up, sign-in, workspaces, sites, event writer (`docs/modules/Visibeam.Storage.md`).
-3. Collector host, tested over HTTP including a database outage (`docs/modules/Visibeam.Collector.md`).
+1. Ingestion library, storage with row-level security, and collector host, tested over HTTP including a database outage.
+2. Ranges, filters and the overview queries.
+3. Tracker, 2.1 KB gzipped, tested in Chromium, WebKit and Firefox.
+4. Design system (`docs/design/`, gallery at `/design`), ADR-0007.
+5. First-run set-up, sign-in, site list, tracking code, and the overview in English and Georgian, both themes, 390 to 2560 px.
+6. `docker compose up` from a fresh clone, `scripts/dev.sh`, README.
 
-Next, in this order:
+Open before M1 is accepted:
 
-1. Reports in `Visibeam.Analytics`: headline numbers with comparison, series, lists, channels, active visitors, and `FilterSql`. The range
-   includes its start and excludes its end; hour buckets are real instants, so a repeated hour in autumn stays two buckets.
-2. Tracker in TypeScript under 3 KB gzipped, served by the collector, with browser tests. Event ids are created once and reused on retry.
-3. Conformance harness: scratch copy of the reference in Docker, self-test, then the M1 reports. Expect differences at visit boundaries
-   (D1), identity (D2), channels (D7) and repeated hours; check each by hand.
-4. Design: `docs/design/`, spike of `BlazorBlueprint.Primitives` (ADR-0007), tokens, gallery at `/design`.
-5. Web host: set-up, sign-in, site list, shell, overview, then one complex report. Screenshots in both themes at three widths.
-6. `docker-compose.yml`, `scripts/dev.sh`, demo data seeder, test page, load test, README.
+1. Branch `m1/conformance`: differential harness against the reference; it has already fixed several date, bot and path defects.
+2. Branch `m1/load`: demo and bulk data seeder, load generator, measurements, and query improvements if targets are missed.
+3. Demo data in `docker compose up`, once the seeder is merged.
+4. `independent-review` of the whole milestone in a fresh session.
 
-Not verified yet: throughput and latency targets, browser and device names against the reference, place lookup with a real database file.
+First in M2: one complex report (breakdown) on the same design system, then rename, delete and reset for sites.
+
+Waiting for the owner: review of the Georgian texts in `src/Visibeam.Web/Resources/Text.ka.resx`.
 
 Finish a milestone before starting the next. Before accepting one, run the `independent-review` skill in a fresh subagent.
 Design system, architecture and M1 are done in the main session; from M2 independent reports may go to subagents with their own files.
