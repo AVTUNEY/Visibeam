@@ -1,0 +1,41 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="currency">
+    @if (_items.Count > MostInARow)
+    {
+        <VbMenu Id="currency-menu" Label="@Text["Currency"]" Items="_items"><Opener>@Currency</Opener></VbMenu>
+    }
+    else if (_items.Count > 1)
+    {
+        <VbChoice Label="@Text["Currency"]" Items="_items" />
+    }
+    <p class="quiet small">@Text[_items.Count > 1 ? "CurrencyExplained" : "CurrencyOnly", Currency]</p>
+</div>
+
+@code {
+    private const int MostInARow = 5;
+
+    private IReadOnlyList<MenuItem> _items = [];
+
+    [Parameter, EditorRequired]
+    public required string Currency { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<RevenueCurrency>? Currencies { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RevenueChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        var known = Currencies ?? [];
+        var chosen = known.Any(item => item.Code == Currency) ? known : [.. known, new(Currency, 0)];
+        _items =
+        [
+            .. chosen.Select(item => new MenuItem(item.Code, Choices.InCurrency(item.Code).Url, item.Code == Currency, Text["CurrencyOrders", Format.Number(item.Orders)])),
+        ];
+    }
+}

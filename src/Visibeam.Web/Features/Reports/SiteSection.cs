@@ -18,6 +18,12 @@ public sealed record SiteSection(string TextKey, string Segment)
 
     public static SiteSection Compare { get; } = new("Compare", "compare");
 
+    public static SiteSection Campaigns { get; } = new("Campaigns", "campaigns");
+
+    public static SiteSection Revenue { get; } = new("Revenue", "revenue");
+
+    public static SiteSection Attribution { get; } = new("Attribution", "attribution");
+
     public static IReadOnlyList<SiteSection> All { get; } = [.. SectionGroup.All.SelectMany(static group => group.Sections)];
 
     public string Path(SiteContext context) =>

@@ -6,6 +6,7 @@ public sealed record SectionGroup(string TextKey, IReadOnlyList<SiteSection> Sec
     [
         new("GroupTraffic", [SiteSection.Overview, SiteSection.Realtime, SiteSection.Breakdown, SiteSection.Compare]),
         new("GroupBehaviour", [SiteSection.Events, SiteSection.Sessions]),
+        new("GroupGrowth", [SiteSection.Campaigns, SiteSection.Revenue, SiteSection.Attribution]),
     ];
 
     public static SectionGroup? Of(SiteSection section) => All.FirstOrDefault(group => group.Sections.Contains(section));

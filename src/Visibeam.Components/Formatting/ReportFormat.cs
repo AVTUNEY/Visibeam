@@ -6,6 +6,7 @@ namespace Visibeam.Components.Formatting;
 public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, DurationUnits units)
 {
     private const string NoValue = "–";
+    private const string NoBreak = "\u00A0";
     private const double SmallestChange = 0.0005;
     private const int CompactFrom = 100_000;
     private const string Fraction = "#,##0.##";
@@ -31,6 +32,14 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     };
 
     public string Number(double? value) => value is { } number ? number.ToString(Math.Abs(number) < 1 ? LongFraction : Fraction, culture) : NoValue;
+
+    public string Money(decimal? amount, string currency) => amount is { } value
+        ? Priced(value.ToString($"N{CurrencyStyle.Of(currency).Decimals}", culture), currency)
+        : NoValue;
+
+    public string CompactMoney(decimal? amount, string currency) => amount is { } value && Math.Abs(value) >= CompactFrom
+        ? Priced(Compact((long)value), currency)
+        : Money(amount, currency);
 
     public string Percent(double? value, int decimals = 0) =>
         value is { } share ? (share * 100).ToString($"N{decimals}", culture) + "%" : NoValue;
@@ -134,6 +143,13 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     private string DayPattern => culture.DateTimeFormat.MonthDayPattern.Replace("MMMM", "MMM", StringComparison.Ordinal);
 
     private DateTime Local(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, zone).DateTime;
+
+    private string Priced(string number, string currency)
+    {
+        var style = CurrencyStyle.Of(currency);
+        var isBefore = culture.NumberFormat.CurrencyPositivePattern is 0 or 2;
+        return isBefore ? $"{style.Symbol}{(style.IsCode ? NoBreak : "")}{number}" : $"{number}{NoBreak}{style.Symbol}";
+    }
 
     private string Scaled(long value, long scale, string suffix)
     {

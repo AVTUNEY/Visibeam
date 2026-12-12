@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/attribution"
+@attribute [Authorize]
+@inherits ReportPage<AttributionData>
+@inject AttributionLoader Loader
+
+<PageTitle>@Text["Attribution"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Attribution" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" OnAudiencesChanged="ReloadContextAsync">
+        <AttributionView Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<AttributionData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

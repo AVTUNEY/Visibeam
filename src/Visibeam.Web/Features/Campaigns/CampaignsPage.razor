@@ -1,0 +1,32 @@
+@page "/w/{Slug}/{SiteId:guid}/campaigns"
+@attribute [Authorize]
+@inherits ReportPage<BreakdownData>
+@using Visibeam.Web.Features.Breakdown
+@inject BreakdownLoader Loader
+
+<PageTitle>@Text["Campaigns"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Campaigns" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" ExportHref="@((address with { Path = Paths.ExportCampaigns(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
+        <Question Id="campaigns" Title="@Text["QuestionCampaigns"]" IsWide="true">
+            <VbChoice Label="@Text["CampaignsBy"]" Items="@Views(address)" />
+            <div>
+                <BreakdownTable Data="State!.Data!" KeepsEmpty="true" Caption="@Text["Campaigns"]" Address="address" Context="context" />
+            </div>
+            @if (State.Data is { Result.Size: 0 } && new TableChoices(address).Search.Length == 0)
+            {
+                <p class="quiet small">@Text["CampaignsHelp"] <code>@($"https://{context.Site.Domain}/{Example}")</code></p>
+            }
+        </Question>
+    </SiteFrame>
+}
+
+@code {
+    private const string Example = "?utm_source=newsletter&utm_medium=email&utm_campaign=spring";
+
+    protected override Task<BreakdownData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        Loader.LoadAsync(request, CampaignViews.Choices(request.Address), cancellationToken);
+
+    private IReadOnlyList<MenuItem> Views(ReportAddress address) =>
+        [.. CampaignViews.All.Select(view => new MenuItem(Text[$"Campaigns{view}"], CampaignViews.Choose(address, view).Url, view == CampaignViews.Of(address)))];
+}
