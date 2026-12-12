@@ -12,6 +12,7 @@ using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Overview;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Shell;
+using Visibeam.Web.Features.Sites;
 using Visibeam.Web.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,6 +35,7 @@ services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
 services.AddScoped<OverviewLoader>();
 services.AddScoped<AudiencesLoader>();
+services.AddScoped<SiteTrends>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

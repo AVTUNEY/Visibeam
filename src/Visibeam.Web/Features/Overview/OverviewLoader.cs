@@ -1,11 +1,12 @@
 using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
+using Visibeam.Storage.Annotations;
 using Visibeam.Web.Features.Reports;
 
 namespace Visibeam.Web.Features.Overview;
 
-public sealed class OverviewLoader(ReportRunner runner)
+public sealed class OverviewLoader(ReportRunner runner, AnnotationService annotations)
 {
     public const int RowsPerList = 8;
 
@@ -18,6 +19,7 @@ public sealed class OverviewLoader(ReportRunner runner)
         var series = runner.TryAsync(context, session => SeriesQuery.RunAsync(session, scope, unit, cancellationToken), cancellationToken);
         var headlineBefore = before is null ? null : runner.TryAsync(context, session => HeadlineQuery.RunAsync(session, before, cancellationToken), cancellationToken);
         var seriesBefore = before is null ? null : runner.TryAsync(context, session => SeriesQuery.RunAsync(session, before, unit, cancellationToken), cancellationToken);
+        var notes = runner.TryAsync(() => annotations.ListAsync(context.Access, context.Site.Id, scope.Range, context.Zone, cancellationToken));
         var lists = LoadListsAsync(request, cancellationToken);
         return new()
         {
@@ -25,6 +27,7 @@ public sealed class OverviewLoader(ReportRunner runner)
             Series = await series,
             HeadlineBefore = headlineBefore is null ? null : await headlineBefore,
             SeriesBefore = seriesBefore is null ? null : await seriesBefore,
+            Notes = await notes,
             Lists = await lists,
         };
     }

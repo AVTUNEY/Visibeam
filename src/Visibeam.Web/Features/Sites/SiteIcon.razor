@@ -1,0 +1,9 @@
+<VbIcon Name="IconName.Globe" Size="20" />
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+}

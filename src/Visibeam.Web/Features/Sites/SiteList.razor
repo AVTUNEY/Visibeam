@@ -1,0 +1,45 @@
+@inject IStringLocalizer<Text> Text
+
+<table>
+    <caption class="hidden-text">@Text["Sites"]</caption>
+    <thead>
+        <tr>
+            <th scope="col">@Text["Site"]</th>
+            <th scope="col" colspan="2" class="number">@Text["VisitorsLast7Days"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var site in Sites)
+        {
+            <tr @key="site.Id">
+                <th scope="row">
+                    <div class="entry">
+                        <SiteIcon Slug="@Slug" Site="site" />
+                        <div class="names">
+                            <a href="@Paths.Overview(Slug, site.Id)">@site.Name</a>
+                            <span class="domain">@site.Domain</span>
+                        </div>
+                    </div>
+                </th>
+                <td class="trend">
+                    @if (Trends?.GetValueOrDefault(site.Id) is { } trend)
+                    {
+                        <VbSparkline Values="trend.HalfDays" />
+                    }
+                </td>
+                <td class="number">@(Trends?.GetValueOrDefault(site.Id)?.Visitors.ToString("N0", CultureInfo.CurrentCulture) ?? "–")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Site> Sites { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyDictionary<Guid, Analytics.Sites.SiteTrend>? Trends { get; set; }
+}

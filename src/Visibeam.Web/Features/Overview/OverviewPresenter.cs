@@ -5,6 +5,7 @@ using Visibeam.Components.Charts;
 using Visibeam.Components.Figures;
 using Visibeam.Components.Formatting;
 using Visibeam.Domain.Reporting;
+using Visibeam.Web.Features.Annotations;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Resources;
 
@@ -31,7 +32,10 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
             text[address.Comparison == ComparisonKind.YearBefore ? "CompareYearBefore" : "ComparePreviousPeriod"],
             points,
             [.. NiceScale.Ticks(highest).Select(tick => new ChartTick(tick, format.Compact(tick)))],
-            isRunning ? current : -1);
+            isRunning ? current : -1)
+        {
+            Markers = NoteMarkers.For(data.Notes ?? [], [.. series.Select(static point => point.At)], zone, format),
+        };
     }
 
     public IReadOnlyList<RankItem>? Rows(ListKind kind)
