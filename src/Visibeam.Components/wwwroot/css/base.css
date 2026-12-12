@@ -24,7 +24,7 @@ code, kbd { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fo
 
 :focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; border-radius: var(--corner); }
 
-:focus:not(:focus-visible) { outline: none; }
+:focus:not(:focus-visible), [data-page-title]:focus { outline: none; }
 
 ::selection { background: var(--beam); color: var(--on-beam); }
 

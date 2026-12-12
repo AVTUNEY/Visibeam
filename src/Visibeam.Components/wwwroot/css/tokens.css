@@ -18,6 +18,7 @@
   --rule-2: #848f8e;
   --beam: #c93c0e;
   --beam-wash: #f9e0d8;
+  --land: #e1e7e4;
   --on-beam: #fbfcfb;
   --alarm: #b4144e;
   --shade: 0 1px 2px rgb(23 36 38 / 8%), 0 12px 32px rgb(23 36 38 / 14%);
@@ -63,6 +64,7 @@
     --rule-2: #5f6c6d;
     --beam: #fa8048;
     --beam-wash: #3e2319;
+    --land: #1c282a;
     --on-beam: #0d1517;
     --alarm: #ef869b;
     --shade: 0 0 0 1px #2b3537, 0 16px 40px rgb(0 0 0 / 55%);
@@ -81,6 +83,7 @@
   --rule-2: #5f6c6d;
   --beam: #fa8048;
   --beam-wash: #3e2319;
+  --land: #1c282a;
   --on-beam: #0d1517;
   --alarm: #ef869b;
   --shade: 0 0 0 1px #2b3537, 0 16px 40px rgb(0 0 0 / 55%);

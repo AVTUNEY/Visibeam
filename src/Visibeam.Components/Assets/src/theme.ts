@@ -4,7 +4,7 @@ export interface Theme {
   ink3: string;
   rule: string;
   ground: string;
-  sunk: string;
+  land: string;
   beam: string;
   wash: string;
   font: string;
@@ -19,7 +19,7 @@ export const readTheme = (element: Element): Theme => {
     ink3: read('--ink-3'),
     rule: read('--rule'),
     ground: read('--ground'),
-    sunk: read('--sunk'),
+    land: read('--land'),
     beam: read('--beam'),
     wash: read('--beam-wash'),
     font: style.fontFamily,

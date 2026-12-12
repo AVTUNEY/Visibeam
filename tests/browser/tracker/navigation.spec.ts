@@ -57,3 +57,10 @@ test('drops the query and the hash on request', async ({ site }) => {
   await site.settle();
   expect(site.urls()).toEqual(['/p']);
 });
+
+test('counts a page that the browser kept in memory', async ({ page, site }) => {
+  await site.open('/');
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await site.settle();
+  expect(site.urls()).toEqual(['/', '/']);
+});

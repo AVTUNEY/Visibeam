@@ -41,6 +41,7 @@ helium-neon laser that instrument makers align with. Contrast on the ground, mea
 | `--rule` hairline, `--rule-2` control edge | `#d1d7d5`, `#848f8e` | 3.0 | `#2b3537`, `#5f6c6d` | 3.4 |
 | `--beam` | `#c93c0e` | 4.6 | `#fa8048` | 7.3 |
 | `--beam-wash` | `#f9e0d8` | | `#3e2319` | |
+| `--land` map without data | `#e1e7e4` | | `#1c282a` | |
 | `--alarm` errors, with icon and text | `#b4144e` | 6.1 | `#ef869b` | 7.5 |
 
 Dark is its own design: a darkroom, with a lighter, less saturated beam and weaker hairlines. A workspace's brand colour replaces `--beam`

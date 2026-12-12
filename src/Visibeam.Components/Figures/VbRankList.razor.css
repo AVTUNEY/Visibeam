@@ -24,6 +24,8 @@ a.name:hover { text-decoration: underline; text-decoration-color: var(--beam); }
 
 .detail { flex: none; color: var(--ink-3); }
 
+div.title { display: flex; align-items: end; }
+
 .none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); border-top: 1px solid var(--rule); }
 
 @media (forced-colors: active) {
