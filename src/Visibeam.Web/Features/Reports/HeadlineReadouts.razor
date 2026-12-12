@@ -5,7 +5,7 @@
     <div class="readouts">
         @foreach (var figure in Figures(now))
         {
-            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@(figure.Difference ?? Format.Change(figure.Change))" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" ShowsBefore="ShowsBefore" Href="@(Address.Choose(MetricKey, figure.Metric, Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@figure.Change" Rose="@figure.Rose" ChangeDescription="@figure.Before" ShowsBefore="ShowsBefore" Href="@(Address.Choose(MetricKey, figure.Metric, Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
         }
     </div>
 }
@@ -48,15 +48,16 @@ else
         yield return Figure("Visitors", now.Visitors, Before?.Visitors, Count, HeadlineMetric.Visitors, Metric == HeadlineMetric.Visitors);
         yield return Figure("Views", now.Views, Before?.Views, Count, HeadlineMetric.Views, Metric == HeadlineMetric.Views);
         yield return Figure("Visits", now.Visits, Before?.Visits, Count);
-        yield return Figure("BounceRate", now.BounceRate, Before?.BounceRate, value => Format.Percent(value)) with { Difference = Format.Points(now.BounceRate - Before?.BounceRate) };
+        yield return Figure("BounceRate", now.BounceRate, Before?.BounceRate, value => Format.Percent(value), inPoints: true);
         yield return Figure("VisitDuration", now.AverageVisitSeconds, Before?.AverageVisitSeconds, Format.Duration);
     }
 
-    private HeadlineFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false) =>
-        new(Text[name], format(now), ChangeOf(now, before), Describe(before, format), metric ?? Metric, isCurrent);
-
-    private string? Describe(double? before, Func<double?, string> format) =>
-        IsCompared ? (before is null or 0 ? Text["NoComparison"] : Text["ChangeFrom", format(before)]).Value : null;
+    private HeadlineFigure Figure(string name, double? now, double? before, Func<double?, string> format, HeadlineMetric? metric = null, bool isCurrent = false, bool inPoints = false)
+    {
+        var change = inPoints ? Format.Points(now - before) : Format.Change(ChangeOf(now, before));
+        var description = change.Length == 0 ? Text["NoComparison"].Value : Text["ChangeFrom", format(before)].Value;
+        return new(Text[name], format(now), change, now >= before, IsCompared ? description : null, metric ?? Metric, isCurrent);
+    }
 
     private string Count(double? value) => Format.Compact((long)(value ?? 0));
 }

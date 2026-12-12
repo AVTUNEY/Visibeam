@@ -43,6 +43,7 @@
   <data name="ChannelReferral" xml:space="preserve"><value>სხვა საიტები</value></data>
   <data name="ChannelSms" xml:space="preserve"><value>SMS</value></data>
   <data name="Channels" xml:space="preserve"><value>არხები</value></data>
+  <data name="ChartFailed" xml:space="preserve"><value>გრაფიკი ვერ ჩაიტვირთა</value></data>
   <data name="ChartOver" xml:space="preserve"><value>{0} დროში, {1}</value></data>
   <data name="ChooseComparison" xml:space="preserve"><value>აირჩიეთ, რომელ წინა პერიოდს შევადაროთ.</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>იმავე ხანგრძლივობის წინა პერიოდი არ არის. აირჩიეთ უფრო მოკლე.</value></data>
@@ -224,6 +225,8 @@
   <data name="ShowTable" xml:space="preserve"><value>ცხრილად ჩვენება</value></data>
   <data name="SignIn" xml:space="preserve"><value>შესვლა</value></data>
   <data name="SignInFailed" xml:space="preserve"><value>ელფოსტა ან პაროლი არასწორია.</value></data>
+  <data name="SignInLimited" xml:space="preserve"><value>მეტისმეტად ბევრი მცდელობა</value></data>
+  <data name="SignInLimitedHelp" xml:space="preserve"><value>დაელოდეთ რამდენიმე წუთი და სცადეთ თავიდან.</value></data>
   <data name="SignOut" xml:space="preserve"><value>გასვლა</value></data>
   <data name="SiteDomain" xml:space="preserve"><value>დომენი</value></data>
   <data name="SiteDomainHint" xml:space="preserve"><value>მაგალითად, shop.example. სრული მისამართიც გამოდგება.</value></data>

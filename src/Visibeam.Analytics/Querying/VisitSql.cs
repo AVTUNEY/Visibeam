@@ -5,24 +5,23 @@ namespace Visibeam.Analytics.Querying;
 
 internal static class VisitSql
 {
-    private static readonly string _noChannel = $"inside.channel = {(short)Channel.Unknown}";
-
-    public static string Values(FilterField field, string inRange)
+    public static string Values(FilterField field, string condition, string table = "inside")
     {
+        var noChannel = $"{table}.channel = {(short)Channel.Unknown}";
         var (value, order) = field switch
         {
-            FilterField.EntryPage => ("inside.path", "inside.occurred_at, inside.id"),
-            FilterField.ExitPage => ("inside.path", "inside.occurred_at desc, inside.id desc"),
+            FilterField.EntryPage => ($"{table}.path", $"{table}.occurred_at, {table}.id"),
+            FilterField.ExitPage => ($"{table}.path", $"{table}.occurred_at desc, {table}.id desc"),
             FilterField.Channel => (
-                $"(case when {_noChannel} then {(short)Channel.Direct} else inside.channel end)::text",
-                $"({_noChannel}), inside.occurred_at, inside.id"),
+                $"(case when {noChannel} then {(short)Channel.Direct} else {table}.channel end)::text",
+                $"({noChannel}), {table}.occurred_at, {table}.id"),
             _ => throw new ArgumentOutOfRangeException(nameof(field), field, "The field does not belong to the visit."),
         };
         return $"""
-            select distinct on (inside.visit_id) inside.visit_id, {value} as value
-            from events as inside
-            where {inRange} and inside.kind <> {ReportSql.CustomEvent}
-            order by inside.visit_id, {order}
+            select distinct on ({table}.visit_id) {table}.visit_id, {value} as value
+            from events as {table}
+            where {condition} and {table}.kind <> {ReportSql.CustomEvent}
+            order by {table}.visit_id, {order}
             """;
     }
 

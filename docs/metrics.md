@@ -9,7 +9,7 @@ The single definition of every number Visibeam shows. Names in code follow these
 - **Custom event**: an event of kind `custom`. It has a name.
 - **Visitor**: a distinct session. Sessions are pseudonymous and rotate with the salt period (ADR-0003).
 - **Visit**: activity of one session without a gap of more than 30 minutes (ADR-0003). Visits are never merged afterwards: if a late event
-  fills the gap between two stored visits, it joins the earlier one and both remain.
+  fills the gap between two stored visits, it joins the earlier one and both remain. Later events continue the visit that started last.
 - **Active visitors**: distinct sessions with any event, of any kind, in the last five minutes. Filters do not apply.
 
 ## Headline numbers
@@ -43,7 +43,7 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Pages | Path including the hash |
 | Entry and exit pages | Path of the first and last page view of the visit inside the range |
 | Referrers | Referring domain without `www.`; never the site's own hostname |
-| Channels | First known channel of the visit, otherwise direct. Rules below |
+| Channels | First known channel among the matching page views of the visit, otherwise direct. Rules below |
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
@@ -70,5 +70,5 @@ contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
 
 ## Comparison
 
-The previous period has the same length and ends right before the range. While the range is still running, only the elapsed whole
-hours are compared. "Year before" moves both ends back one year and compares the same calendar days: February 28 with February 28, also around a leap year.
+The previous period covers as many calendar days in the viewer's time zone and ends right before the range. While the range is still running,
+both periods end at the same moment: today until 14:20 is compared with yesterday until 14:20. "Year before" moves both ends back one year and compares the same calendar days: February 28 with February 28, also around a leap year.

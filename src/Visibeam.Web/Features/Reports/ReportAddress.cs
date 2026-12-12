@@ -92,7 +92,7 @@ public sealed record ReportAddress
     public ReportAddress Narrow(FilterField field, string value, string? country)
     {
         var narrowed = With(new(field, FilterOperator.Is, [value]));
-        return country is null ? narrowed : narrowed.With(new(FilterField.Country, FilterOperator.Is, [country]));
+        return field == FilterField.City && country is not null ? narrowed.With(new(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
     }
 
     public ReportAddress Without(ReportFilter filter) =>

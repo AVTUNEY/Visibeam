@@ -9,7 +9,8 @@ internal sealed record DimensionSql(string Value, string Join = "")
         var table = $"dimension{position}";
         return field switch
         {
-            FilterField.EntryPage or FilterField.ExitPage or FilterField.Channel => OfVisit(table, VisitSql.Values(field, sql.InsideRange)),
+            FilterField.EntryPage or FilterField.ExitPage => OfVisit(table, VisitSql.Values(field, sql.InsideRange)),
+            FilterField.Channel => OfVisit(table, VisitSql.Values(field, sql.Matching, "events")),
             FilterField.Event => OfVisit(table, VisitSql.Events(sql.InsideRange)),
             FilterField.DistinctId => new(
                 $"coalesce({table}.distinct_id, '')",

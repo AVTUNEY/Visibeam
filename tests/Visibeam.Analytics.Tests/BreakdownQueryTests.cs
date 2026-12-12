@@ -54,7 +54,7 @@ public sealed class BreakdownQueryTests(TestDatabase database)
 
         foreach (var filters in sets)
         {
-            foreach (var field in Enum.GetValues<FilterField>())
+            foreach (var field in Enum.GetValues<FilterField>().Where(field => field != FilterField.Channel || filters.Fields.Count == 0))
             {
                 var rows = (await RunAsync(site, new(Values(field)), filters)).Rows;
                 foreach (var row in rows)
@@ -95,14 +95,15 @@ public sealed class BreakdownQueryTests(TestDatabase database)
     }
 
     [Fact]
-    public async Task Channels_OfAFilteredViewAreThoseOfTheWholeVisit()
+    public async Task Channels_OfAFilteredViewAreThoseOfTheMatchingPageViews()
     {
         var site = await BreakdownTraffic.CreateAsync(database);
         var filters = FilterSet.Of(new ReportFilter(FilterField.Path, FilterOperator.Is, ["/b"]));
 
-        var rows = await site.QueryAsync(session => ListQuery.RunAsync(session, site.Scope(filters), ListKind.Channels, Everything, Token));
+        var row = Assert.Single((await RunAsync(site, new(Values(FilterField.Channel)), filters)).Rows);
 
-        Assert.Equal([new($"{(short)Channel.OrganicSearch}", 1)], rows);
+        Assert.Equal($"{(short)Channel.Direct}", row.Key.Values[0]);
+        Assert.Equal(new HeadlineResult(1, 1, 1, 0, 60), row.Numbers);
     }
 
     [Fact]

@@ -63,7 +63,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             FullLists = fullLists,
             Breakdown = request.Breakdown.Count == 0 ? [] : await BreakdownAsync(session, scope, request.Breakdown, keepsEmpty: true, cancellationToken),
             Headline = request.WantsHeadline ? await HeadlineQuery.RunAsync(session, scope, cancellationToken) : null,
-            Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now) is { } compared
+            Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone)) is { } compared
                 ? await HeadlineQuery.RunAsync(session, scope with { Range = compared }, cancellationToken)
                 : null,
             Series = request.WantsSeries ? await ReadSeriesAsync(session, scope, request.Unit, cancellationToken) : [],

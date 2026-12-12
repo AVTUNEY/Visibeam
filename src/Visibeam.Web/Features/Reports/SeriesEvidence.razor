@@ -18,6 +18,10 @@
         </ul>
     </div>
 }
+else if (Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
 
 @code {
     private SeriesChartModel? _chart;

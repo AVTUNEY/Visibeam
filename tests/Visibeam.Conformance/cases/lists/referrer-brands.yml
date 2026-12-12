@@ -12,11 +12,66 @@ events:
   - { after: 1s, visitor: bob, url: /7, referrer: "https://partner.example/" }
 reports:
   - { name: day, days: 2026-03-10..2026-03-10, show: [headline, full.referrerBrands] }
+deviations:
+  - id: D40
+    facts:
+      - "day/full.referrerBrands[Other].views"
+      - "day/full.referrerBrands[Other].visitors"
+      - "day/full.referrerBrands[Other].visits"
+      - "day/full.referrerBrands[Other].bounces"
+      - "day/full.referrerBrands[Other].seconds"
+      - "day/full.referrerBrands[X].views"
+      - "day/full.referrerBrands[X].visitors"
+      - "day/full.referrerBrands[X].visits"
+      - "day/full.referrerBrands[netflix.com].views"
+      - "day/full.referrerBrands[netflix.com].visitors"
+      - "day/full.referrerBrands[netflix.com].visits"
+      - "day/full.referrerBrands[netflix.com].bounces"
+      - "day/full.referrerBrands[netflix.com].seconds"
+      - "day/full.referrerBrands[partner.example].views"
+      - "day/full.referrerBrands[partner.example].visitors"
+      - "day/full.referrerBrands[partner.example].visits"
+      - "day/full.referrerBrands[partner.example].bounces"
+      - "day/full.referrerBrands[partner.example].seconds"
+  - id: D41
+    facts:
+      - "day/full.referrerBrands[Facebook].bounces"
+      - "day/full.referrerBrands[GitHub].bounces"
+      - "day/full.referrerBrands[X].bounces"
+      - "day/full.referrerBrands[Google].seconds"
 expected:
   day/full.referrerBrands[Google].views: "2"
   day/full.referrerBrands[Google].visitors: "1"
+  day/full.referrerBrands[Google].visits: "1"
+  day/full.referrerBrands[Google].bounces: "0"
+  day/full.referrerBrands[Google].seconds: "1"
   day/full.referrerBrands[Facebook].views: "1"
+  day/full.referrerBrands[Facebook].visitors: "1"
+  day/full.referrerBrands[Facebook].visits: "1"
+  day/full.referrerBrands[Facebook].bounces: "1"
+  day/full.referrerBrands[Facebook].seconds: "0"
   day/full.referrerBrands[GitHub].views: "1"
+  day/full.referrerBrands[GitHub].visitors: "1"
+  day/full.referrerBrands[GitHub].visits: "1"
+  day/full.referrerBrands[GitHub].bounces: "1"
+  day/full.referrerBrands[GitHub].seconds: "0"
   day/full.referrerBrands[X].views: "1"
+  day/full.referrerBrands[X].visitors: "1"
+  day/full.referrerBrands[X].visits: "1"
+  day/full.referrerBrands[X].bounces: "1"
+  day/full.referrerBrands[X].seconds: "0"
   day/full.referrerBrands[netflix.com].views: "1"
+  day/full.referrerBrands[netflix.com].visitors: "1"
+  day/full.referrerBrands[netflix.com].visits: "1"
+  day/full.referrerBrands[netflix.com].bounces: "1"
+  day/full.referrerBrands[netflix.com].seconds: "0"
   day/full.referrerBrands[partner.example].views: "1"
+  day/full.referrerBrands[partner.example].visitors: "1"
+  day/full.referrerBrands[partner.example].visits: "1"
+  day/full.referrerBrands[partner.example].bounces: "1"
+  day/full.referrerBrands[partner.example].seconds: "0"
+  day/full.referrerBrands[Other].views: <missing>
+  day/full.referrerBrands[Other].visitors: <missing>
+  day/full.referrerBrands[Other].visits: <missing>
+  day/full.referrerBrands[Other].bounces: <missing>
+  day/full.referrerBrands[Other].seconds: <missing>

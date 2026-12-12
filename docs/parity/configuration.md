@@ -9,7 +9,7 @@ as they are built. Variables of the vendor's cloud, build tools and tests are le
 | `APP_SECRET` | Signing and session hashing | replace: `Collection:Secret`; no fallback, at least 32 characters | M1 |
 | `SALT_ROTATION`, `ENABLE_CLIENT_SALT` | Visitor salt | keep: `Collection:SaltRotation`, `Collection:AllowClientSalt` | M1 |
 | `CLIENT_IP_HEADER`, `TRUSTED_PROXIES` | Client address | keep, safe by default (D10) | M1 |
-| `SKIP_LOCATION_HEADERS` | Ignore place headers from a CDN | replace: they count only from a trusted proxy, and are off by default | M1 |
+| `SKIP_LOCATION_HEADERS` | Ignore place headers from a CDN | replace: `Collection:AcceptPlaceHeaders`, only from a trusted proxy, off by default | M1 |
 | `GEOLITE_DB_PATH`, `GEO_DATABASE_URL`, `MAXMIND_LICENSE_KEY`, `SKIP_BUILD_GEO` | Geolocation database | keep the path in M1, download in M8 | M1, M8 |
 | `IGNORE_IP` | Blocked addresses | keep: `Collection:BlockedNetworks` | M1 |
 | `IGNORE_ASN`, `GEOLITE_ASN_DB_PATH` | Blocked network operators | keep | M6 |

@@ -43,6 +43,7 @@
   <data name="ChannelReferral" xml:space="preserve"><value>Referral</value></data>
   <data name="ChannelSms" xml:space="preserve"><value>SMS</value></data>
   <data name="Channels" xml:space="preserve"><value>Channels</value></data>
+  <data name="ChartFailed" xml:space="preserve"><value>The chart did not load</value></data>
   <data name="ChartOver" xml:space="preserve"><value>{0} over time, {1}</value></data>
   <data name="ChooseComparison" xml:space="preserve"><value>Choose which earlier period to compare with.</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>There is no earlier period of the same length. Choose a shorter one.</value></data>
@@ -224,6 +225,8 @@
   <data name="ShowTable" xml:space="preserve"><value>Show as a table</value></data>
   <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
   <data name="SignInFailed" xml:space="preserve"><value>The email or password is not right.</value></data>
+  <data name="SignInLimited" xml:space="preserve"><value>Too many attempts</value></data>
+  <data name="SignInLimitedHelp" xml:space="preserve"><value>Wait a few minutes, then try again.</value></data>
   <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
   <data name="SiteDomain" xml:space="preserve"><value>Domain</value></data>
   <data name="SiteDomainHint" xml:space="preserve"><value>For example shop.example. A full address works too.</value></data>

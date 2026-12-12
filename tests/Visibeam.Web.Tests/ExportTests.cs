@@ -21,7 +21,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var site = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, site.Tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant));
         var pages = Paths.ExportList(site.Tenant.Access.Slug, site.Tenant.SiteId, ListKind.Pages);
 
         var (all, response) = await ReadAsync(client, $"{pages}?{Days}");
@@ -43,7 +43,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var site = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, site.Tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant));
         var segment = await SaveAsync(site, AudienceKind.Segment, new() { Fields = ["path:is:%2Fb"] });
         var cohort = await SaveAsync(site, AudienceKind.Cohort, new() { Action = new(CohortActionKind.Page, "/old"), Range = "2026-03-09..2026-03-09" });
         var pages = Paths.ExportList(site.Tenant.Access.Slug, site.Tenant.SiteId, ListKind.Pages);
@@ -58,7 +58,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var site = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, site.Tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant));
         var (slug, id) = (site.Tenant.Access.Slug, site.Tenant.SiteId);
 
         var (breakdown, _) = await ReadAsync(client, $"{Paths.ExportBreakdown(slug, id)}?{Days}&by=country.tag");
@@ -78,7 +78,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var site = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, site.Tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant));
 
         await using var body = await client.GetStreamAsync($"{Paths.ExportAll(site.Tenant.Access.Slug, site.Tenant.SiteId)}?{Days}&f=path:is:%2Fb", Token);
         using var copy = new MemoryStream();
@@ -96,7 +96,7 @@ public sealed class ExportTests(TestDatabase database)
         await using var host = new WebHost(database);
         var mine = await database.CreateTenantAsync("Mine");
         var theirs = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, mine);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, mine));
 
         foreach (var (slug, id) in new[] { (theirs.Tenant.Access.Slug, theirs.Tenant.SiteId), (mine.Access.Slug, theirs.Tenant.SiteId) })
         {
@@ -120,7 +120,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var site = await CreateAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, site.Tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant));
         var path = Paths.ExportAll(site.Tenant.Access.Slug, site.Tenant.SiteId);
         Assert.Equal(HttpStatusCode.OK, await StatusAsync(client, path));
 
@@ -134,7 +134,7 @@ public sealed class ExportTests(TestDatabase database)
     {
         await using var host = new WebHost(database);
         var tenant = await database.CreateTenantAsync();
-        var client = await SignedInVisitor.CreateAsync(host, database, tenant);
+        var client = host.CreateVisitor(await TestPeople.SignInAsync(database, tenant));
         var overview = Paths.Overview(tenant.Access.Slug, tenant.SiteId);
 
         Assert.Equal(HttpStatusCode.NotFound, await StatusAsync(client, $"{overview}/export/lists/secrets.csv"));

@@ -8,6 +8,8 @@ public sealed record RangeSelection
     private const string Separator = "..";
     private const int MonthsPerYear = 12;
     private const int DaysPerWeek = 7;
+    private const int EarliestYear = 2000;
+    private const int LatestYear = 2099;
 
     private static readonly (string Code, RangePreset Preset)[] _codes =
     [
@@ -81,19 +83,7 @@ public sealed record RangeSelection
         };
     }
 
-    public static DateTimeOffset StartOfDay(DateOnly day, TimeZoneInfo zone)
-    {
-        var local = day.ToDateTime(TimeOnly.MinValue);
-        while (zone.IsInvalidTime(local))
-        {
-            local = local.AddMinutes(15);
-        }
-
-        var offset = zone.IsAmbiguousTime(local) ? zone.GetAmbiguousTimeOffsets(local).Max() : zone.GetUtcOffset(local);
-        return new DateTimeOffset(local, offset).ToUniversalTime();
-    }
-
-    private static DateRange Days(DateOnly first, DateOnly last, TimeZoneInfo zone) => new(StartOfDay(first, zone), StartOfDay(last.AddDays(1), zone));
+    private static DateRange Days(DateOnly first, DateOnly last, TimeZoneInfo zone) => new(LocalTime.StartOfDay(first, zone), LocalTime.StartOfDay(last.AddDays(1), zone));
 
     private static DateRange Week(DateOnly today, DayOfWeek firstDayOfWeek, TimeZoneInfo zone)
     {
@@ -108,7 +98,8 @@ public sealed record RangeSelection
     private static DateTimeOffset FloorToHour(DateTimeOffset moment) => new(moment.UtcDateTime.Date.AddHours(moment.UtcDateTime.Hour), TimeSpan.Zero);
 
     private static bool TryDate(string text, out DateOnly date) =>
-        DateOnly.TryParseExact(text, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
+        DateOnly.TryParseExact(text, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out date)
+        && date.Year is >= EarliestYear and <= LatestYear;
 
     private static string Text(DateOnly date) => date.ToString(DateFormat, CultureInfo.InvariantCulture);
 }

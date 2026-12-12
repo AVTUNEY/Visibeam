@@ -14,6 +14,7 @@ public static class CollectorStorageRegistration
         services.AddSingleton<CollectorDataSource>();
         services.AddSingleton<IEventStore, PostgresEventStore>();
         services.AddSingleton<ISiteSource, PostgresSiteSource>();
+        services.AddHostedService<ReceiptCleanup>();
         return services;
     }
 }
