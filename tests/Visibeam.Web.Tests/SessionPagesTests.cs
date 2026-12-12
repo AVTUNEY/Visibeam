@@ -57,7 +57,7 @@ public sealed class SessionPagesTests(TestDatabase database)
         await theirs.StoreAsync(theirs.Events.View(0, path: $"/{Secret}", distinctId: Secret));
         var client = host.CreateVisitor(await TestPeople.SignInAsync(database, mine.Tenant));
 
-        foreach (var section in SiteSection.All.Select(static section => section.Segment))
+        foreach (var section in SiteSection.All.Select(static section => section.Segment).Append("sessions/properties"))
         {
             await ReadAsync(client, $"{Paths.Overview(mine.Tenant.Access.Slug, mine.Tenant.SiteId)}/{section}", HttpStatusCode.OK);
             foreach (var slug in new[] { mine.Tenant.Access.Slug, theirs.Tenant.Access.Slug })

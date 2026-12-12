@@ -1,0 +1,36 @@
+@inject IStringLocalizer<Text> Text
+
+<SessionParts Address="Address" Context="Context" ShowsProperties="true" />
+@if (Data.Names is { Count: 0 })
+{
+    <VbNotice Title="@Text["SessionPropertiesEmpty"]"><p>@Text["SessionPropertiesHelp"]</p></VbNotice>
+}
+else
+{
+    <Question Id="names" Title="@Text["QuestionSessionNames"]" IsWide="true">
+        <PropertyNames Data="Data" Address="Address" Format="Context.Format" />
+    </Question>
+    @if (Data.Selected is not null)
+    {
+        <Question Id="values" Title="@Text["QuestionValues"]" IsWide="true">
+            <PropertyValues Data="Data" Address="Address" Context="Context" LoadedAt="State.LoadedAt" Range="State.Range" Unit="State.Unit" />
+        </Question>
+        <Question Id="rows" Title="@Text["QuestionSessionRows"]" IsWide="true">
+            <PropertyRows Caption="@Text["SessionProperties"]" Data="Data" Address="Address" Format="Context.Format" SessionLink="@(id => Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, id)).Url)" />
+        </Question>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required PropertyData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<PropertyData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+}

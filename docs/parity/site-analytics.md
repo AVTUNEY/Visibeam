@@ -28,7 +28,7 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 | S22 | Sessions list with search, and session totals | `sessions/getWebsiteSessions.ts`, `getWebsiteSessionStats.ts` | M2 | done |
 | S23 | Session profile: device, place, first referrer, visits, views, events, time, activity and properties | `sessions/getWebsiteSession.ts`, `getSessionActivity.ts`, `getSessionData.ts` | M2 | done |
 | S24 | Link sessions of the same distinct ID | `sessions/getLinkedSessionIds.ts`, `getLinkedDistinctIds.ts` | M2 | done |
-| S25 | Session properties: the same charts, statistics and pivot as event properties | `sessions/getSessionData*.ts` | M2 | planned |
+| S25 | Session properties: the same charts, statistics and pivot as event properties | `sessions/getSessionData*.ts` | M2 | done |
 | S26 | Compare page: chart and tables for two periods with change per row | `websites/[websiteId]/compare` | M2 | planned |
 | S27 | Breakdown: headline numbers by any combination of dimensions | `breakdown/getBreakdown.ts` | M2 | planned |
 | S28 | Site list with sparklines and visitor totals; search; favicon | `getWebsiteListCharts.ts`, `api/websites/charts` | M1 (list), M2 (sparklines) | planned |

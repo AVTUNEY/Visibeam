@@ -185,7 +185,9 @@
   <data name="QuestionSessionActivity" xml:space="preserve"><value>რა გააკეთეს?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>რა არის ცნობილი?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>ამ იდენტობის სხვა სესიები</value></data>
+  <data name="QuestionSessionNames" xml:space="preserve"><value>რა გადმოსცა თქვენმა საიტმა ვიზიტორებზე?</value></data>
   <data name="QuestionSessionProperties" xml:space="preserve"><value>რა გადმოსცა თქვენმა საიტმა?</value></data>
+  <data name="QuestionSessionRows" xml:space="preserve"><value>ვის რა აქვს?</value></data>
   <data name="QuestionSessions" xml:space="preserve"><value>ვინ მოვიდა?</value></data>
   <data name="QuestionSources" xml:space="preserve"><value>საიდან მოდიან ვიზიტორები?</value></data>
   <data name="QuestionValues" xml:space="preserve"><value>რა მნიშვნელობებია?</value></data>
@@ -255,6 +257,9 @@
   <data name="SessionPages" xml:space="preserve"><value>სესიების გვერდები</value></data>
   <data name="SessionPlace" xml:space="preserve"><value>ადგილი</value></data>
   <data name="SessionProfile" xml:space="preserve"><value>სესია</value></data>
+  <data name="SessionProperties" xml:space="preserve"><value>ვიზიტორების თვისებები</value></data>
+  <data name="SessionPropertiesEmpty" xml:space="preserve"><value>ამ პერიოდში ვიზიტორების თვისებები არ არის</value></data>
+  <data name="SessionPropertiesHelp" xml:space="preserve"><value>გადმოსცით identify გამოძახებით, მაგალითად, კლიენტის ტარიფი. ნუ გადმოსცემთ სახელებსა და მისამართებს.</value></data>
   <data name="SessionTime" xml:space="preserve"><value>დრო საიტზე</value></data>
   <data name="SessionUnknown" xml:space="preserve"><value>უცნობია</value></data>
   <data name="SessionVisitAt" xml:space="preserve"><value>ვიზიტი, {0}</value></data>

@@ -3,7 +3,7 @@
 @inherits ReportPage<SessionProfileData>
 @inject SessionProfileLoader Loader
 
-<PageTitle>@Text["SessionProfile"] – @Context?.Site.Name</PageTitle>
+<PageTitle>@Text["SessionProfile"], @Context?.Site.Name</PageTitle>
 @if (Context is { } context && Address is { } address && !IsUnknown)
 {
     <SiteFrame Context="context" Address="address" Section="SiteSection.Sessions" Activity="State?.Activity" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">

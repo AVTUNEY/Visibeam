@@ -55,3 +55,8 @@ QuestionNow|What is happening now?|რა ხდება ახლა?
 QuestionFeed|Latest activity|ბოლო აქტივობა
 RealtimeWhat|What happened|რა მოხდა
 RealtimeQuiet|Nobody in the last 30 minutes. New activity appears here by itself.|ბოლო 30 წუთში არავინ ყოფილა. ახალი აქტივობა თავად გამოჩნდება.
+SessionProperties|Visitor properties|ვიზიტორების თვისებები
+QuestionSessionNames|What did your site tell us about visitors?|რა გადმოსცა თქვენმა საიტმა ვიზიტორებზე?
+QuestionSessionRows|Who has which?|ვის რა აქვს?
+SessionPropertiesEmpty|No visitor properties in this period|ამ პერიოდში ვიზიტორების თვისებები არ არის
+SessionPropertiesHelp|Send them with an identify call, for example the plan of a customer. Do not send names or addresses.|გადმოსცით identify გამოძახებით, მაგალითად, კლიენტის ტარიფი. ნუ გადმოსცემთ სახელებსა და მისამართებს.

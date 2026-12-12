@@ -3,7 +3,7 @@
 @inherits ReportPage<SessionsData>
 @inject SessionsLoader Loader
 
-<PageTitle>@Text["Sessions"] – @Context?.Site.Name</PageTitle>
+<PageTitle>@Text["Sessions"], @Context?.Site.Name</PageTitle>
 @if (Context is { } context && Address is { } address)
 {
     <SiteFrame Context="context" Address="address" Section="SiteSection.Sessions" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">

@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.Json;
 using Microsoft.Extensions.Localization;
 using Visibeam.Analytics.Properties;
 using Visibeam.Components.Charts;
@@ -79,47 +78,15 @@ public sealed class PropertyPresenter(PropertyData data, ReportAddress address, 
 
     public string Cell(PropertyTableRow row, string key) => string.Join(", ", row.Properties.Where(property => property.Key == key).Select(Show));
 
-    public string Show(EventProperty property) => property.Kind switch
-    {
-        PropertyKind.Number => property.Number is { } number ? format.Exact(number) : "",
-        PropertyKind.Date => property.Date is { } date ? format.Timestamp(date) : "",
-        PropertyKind.Boolean => YesOrNo(property.Text ?? ""),
-        PropertyKind.List => Items(property.Text),
-        _ => property.Text ?? "",
-    };
+    public string Show(EventProperty property) => PropertyText.Of(property, format, text);
 
     private string Name(string value) => data.Selected?.Kind switch
     {
         _ when value.Length == 0 => text["EmptyValue"],
-        PropertyKind.Boolean => YesOrNo(value),
+        PropertyKind.Boolean => PropertyText.YesOrNo(value, text),
         PropertyKind.Date when DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) => format.Date(day),
         _ => value,
     };
-
-    private string YesOrNo(string value) => value switch
-    {
-        "true" => text["ValueYes"],
-        "false" => text["ValueNo"],
-        _ => value,
-    };
-
-    private static string Items(string? json)
-    {
-        if (json is null)
-        {
-            return "";
-        }
-
-        try
-        {
-            using var list = JsonDocument.Parse(json);
-            return list.RootElement.ValueKind == JsonValueKind.Array ? string.Join(", ", list.RootElement.EnumerateArray()) : json;
-        }
-        catch (JsonException)
-        {
-            return json;
-        }
-    }
 
     private static double? Of(NumberStatistics numbers, NumberStatistic statistic) => statistic switch
     {

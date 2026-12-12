@@ -3,7 +3,7 @@
 @inherits ReportPage<RealtimeData>
 @inject RealtimeLoader Loader
 
-<PageTitle>@Text["Realtime"] – @Context?.Site.Name</PageTitle>
+<PageTitle>@Text["Realtime"], @Context?.Site.Name</PageTitle>
 @if (Context is { } context && Address is { } address)
 {
     <SiteFrame Context="context" Address="address" Section="SiteSection.Realtime" Activity="State?.Activity" IsReady="@(State?.Data is not null)" HasPeriod="false" OnAudiencesChanged="ReloadContextAsync">

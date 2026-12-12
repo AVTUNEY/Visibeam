@@ -1,9 +1,11 @@
+@inject IStringLocalizer<Text> Text
+
 <dl>
     @foreach (var property in Properties)
     {
         <div>
             <dt>@property.Key</dt>
-            <dd>@PropertyText.Of(property, Format)</dd>
+            <dd>@(PropertyText.Of(property, Format, Text) is { Length: > 0 } value ? value : Text["EmptyValue"])</dd>
         </div>
     }
 </dl>

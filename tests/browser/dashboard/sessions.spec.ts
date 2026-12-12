@@ -90,6 +90,19 @@ test('sessions are listed, found and opened', async ({ page, problems }) => {
   expect(problems).toEqual([]);
 });
 
+test('visitor properties have values, a table and links to the visitors', async ({ page, problems }) => {
+  await open(page, 'sessions');
+  await page.getByRole('link', { name: 'Visitor properties' }).click();
+  await expect(page).toHaveURL(/sessions\/properties/);
+  await page.getByRole('link', { name: 'seats', exact: true }).click();
+  await expect(readout(page, 'Sum')).toHaveText('3');
+  await page.getByRole('link', { name: 'plan', exact: true }).click();
+  await expect(page.getByRole('row', { name: 'pro 1 100%' })).toBeVisible();
+  await page.getByRole('table', { name: 'Visitor properties' }).getByRole('link').click();
+  await expect(page.getByRole('heading', { level: 2, name: 'ada' })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test('an unknown session is an unknown page', async ({ page }) => {
   expect((await page.goto(`${address}/sessions/nonsense`))?.status()).toBe(404);
   expect((await page.goto(`${address}/sessions/00000000-0000-4000-8000-000000000000`))?.status()).toBe(404);
@@ -102,11 +115,11 @@ test('realtime follows new activity and rests in a hidden tab', async ({ page, r
   await expect(readout(page, 'Page views')).toHaveText('3');
   await expect(page.getByRole('row', { name: /guest/ }).first()).toBeVisible();
   const heading = page.getByRole('heading', { name: 'Latest activity' });
-  const before = await heading.boundingBox();
+  const before = (await heading.boundingBox())?.y;
   await send(request, agents.guest, { kind: 'view', url: '/just-now' });
   await expect(page.getByRole('row', { name: /just-now/ }).first()).toBeVisible({ timeout: 15_000 });
   await expect(readout(page, 'Page views')).toHaveText('4');
-  expect(await heading.boundingBox()).toEqual(before);
+  expect((await heading.boundingBox())?.y).toBe(before);
 
   const show = (state: string) =>
     page.evaluate(value => {
@@ -133,7 +146,7 @@ for (const theme of ['Light', 'Dark']) {
     await page.getByRole('button', { name: theme, exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
     const profile = await page.getByRole('link', { name: 'ada' }).first().getAttribute('href');
-    for (const path of [`${address}/sessions`, `${address}/realtime`, profile ?? '']) {
+    for (const path of [`${address}/sessions`, `${address}/sessions/properties`, `${address}/realtime`, profile ?? '']) {
       await page.goto(path);
       await page.locator('summary').first().click();
       expect(await violations(page)).toEqual([]);

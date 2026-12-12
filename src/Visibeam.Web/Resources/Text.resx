@@ -185,7 +185,9 @@
   <data name="QuestionSessionActivity" xml:space="preserve"><value>What did they do?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>What is known?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>Other sessions of this identity</value></data>
+  <data name="QuestionSessionNames" xml:space="preserve"><value>What did your site tell us about visitors?</value></data>
   <data name="QuestionSessionProperties" xml:space="preserve"><value>What did your site tell us?</value></data>
+  <data name="QuestionSessionRows" xml:space="preserve"><value>Who has which?</value></data>
   <data name="QuestionSessions" xml:space="preserve"><value>Who came?</value></data>
   <data name="QuestionSources" xml:space="preserve"><value>Where do visitors come from?</value></data>
   <data name="QuestionValues" xml:space="preserve"><value>What are the values?</value></data>
@@ -255,6 +257,9 @@
   <data name="SessionPages" xml:space="preserve"><value>Pages of sessions</value></data>
   <data name="SessionPlace" xml:space="preserve"><value>Place</value></data>
   <data name="SessionProfile" xml:space="preserve"><value>Session</value></data>
+  <data name="SessionProperties" xml:space="preserve"><value>Visitor properties</value></data>
+  <data name="SessionPropertiesEmpty" xml:space="preserve"><value>No visitor properties in this period</value></data>
+  <data name="SessionPropertiesHelp" xml:space="preserve"><value>Send them with an identify call, for example the plan of a customer. Do not send names or addresses.</value></data>
   <data name="SessionTime" xml:space="preserve"><value>Time on site</value></data>
   <data name="SessionUnknown" xml:space="preserve"><value>Unknown</value></data>
   <data name="SessionVisitAt" xml:space="preserve"><value>Visit at {0}</value></data>
