@@ -12,7 +12,7 @@ public static class PropertyTableQuery
         TenantSession session, ReportScope scope, PropertySubject subject, PageRequest page, CancellationToken cancellationToken)
     {
         var total = await CountAsync(session, scope, subject, cancellationToken);
-        return new(total == 0 ? [] : await RowsAsync(session, scope, subject, page, cancellationToken), total);
+        return new(total == 0 ? [] : await RowsAsync(session, scope, subject, page.Within(total), cancellationToken), total);
     }
 
     private static async Task<long> CountAsync(TenantSession session, ReportScope scope, PropertySubject subject, CancellationToken cancellationToken)
