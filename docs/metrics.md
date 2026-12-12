@@ -47,6 +47,18 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 
+## Properties
+
+A property belongs to a custom event, or to a visitor through identify. The same name with two types is two properties.
+
+| Number | Definition |
+|---|---|
+| Occurrences of a name | Custom events, or visitors, in the range that carry it |
+| Values | Occurrences per value. Share is of all occurrences; for lists, of all items |
+| Values over time | At the time of the event; for a visitor, at the first matching event in the range |
+| Statistics of a number | Count, smallest, average, largest and sum. Median and 95th percentile interpolate between neighbours |
+| Dates | Occurrences per calendar unit of the date itself, in the viewer's time zone |
+
 ## Channel rules, version 2
 
 Checked in order on the event's query string, referrer and UTM values, ignoring case. The exact lists of parameters and domains are in
