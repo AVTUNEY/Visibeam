@@ -1,0 +1,37 @@
+@inject IStringLocalizer<Text> Text
+
+<th scope="row">
+    <a href="@Href" class="visitor">@_names.Visitor(Id, Visitor.Identity)</a>
+    @if (_names.Place(Visitor) is { } place)
+    {
+        <span class="detail">
+            @if (SessionNames.Flag(Visitor) is { } flag)
+            {
+                <VbMark Value="flag" />
+            }
+            <span>@place</span>
+        </span>
+    }
+</th>
+<td class="later">
+    @if (Visitor.Device is { } device)
+    {
+        <span class="line"><VbMark Value="Mark.Device(device)" /> @_names.Device(Visitor)</span>
+    }
+    <span class="detail">@_names.Software(Visitor)</span>
+</td>
+
+@code {
+    private SessionNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public Guid Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SessionVisitor Visitor { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Href { get; set; }
+
+    protected override void OnInitialized() => _names = new(Text);
+}

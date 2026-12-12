@@ -1,0 +1,37 @@
+.day { display: grid; gap: var(--s4); padding-bottom: var(--s4); }
+
+.visit { display: grid; border-left: 1px solid var(--rule-2); }
+
+li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: var(--s3); padding: 7px 0 7px var(--s4); font-size: var(--size-2); }
+
+li + li { border-top: 1px solid var(--rule); }
+
+time { color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.what { display: grid; gap: var(--s1); min-width: 0; }
+
+.what p { overflow-wrap: anywhere; }
+
+.kind, .path { color: var(--ink-3); }
+
+.kind { margin-right: var(--s1); }
+
+.path { margin-left: var(--s1); }
+
+strong { font-weight: 500; }
+
+.from { display: flex; align-items: center; gap: var(--s2); color: var(--ink-3); }
+
+summary { width: fit-content; color: var(--ink-2); cursor: pointer; }
+
+summary:hover { color: var(--ink); }
+
+details[open] { max-width: 640px; }
+
+@media (width < 480px) {
+  li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (pointer: coarse) {
+  summary { padding-block: var(--s3); }
+}

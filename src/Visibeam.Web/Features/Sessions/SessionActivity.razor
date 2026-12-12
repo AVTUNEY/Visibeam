@@ -1,0 +1,48 @@
+@inject IStringLocalizer<Text> Text
+
+@foreach (var day in SessionDay.Group(Events, Format))
+{
+    <section class="day" aria-label="@Format.Date(day.Visits[0].Events[0].At)">
+        <h3>@Format.Date(day.Visits[0].Events[0].At)</h3>
+        @foreach (var visit in day.Visits)
+        {
+            <ol class="visit" aria-label="@Text["SessionVisitAt", Format.Time(visit.Events[^1].At)]">
+                @foreach (var item in visit.Events)
+                {
+                    <li @key="item.Id">
+                        <time datetime="@item.At.ToString("O", CultureInfo.InvariantCulture)">@Format.ExactTime(item.At)</time>
+                        <div class="what">
+                            @if (item.Kind == EventKind.Custom)
+                            {
+                                <p><span class="kind">@Text["SessionDidEvent"]</span> <strong>@item.Name</strong> <span class="path">@item.Path</span></p>
+                            }
+                            else
+                            {
+                                <p><span class="kind">@Text["SessionDidView"]</span> @item.Path</p>
+                            }
+                            @if (item.Referrer is { } referrer)
+                            {
+                                <p class="from"><VbMark Value="Mark.Referrer(referrer)" /> @Text["SessionCameFrom", referrer]</p>
+                            }
+                            @if (item.Properties.Count > 0)
+                            {
+                                <details>
+                                    <summary>@Text["SessionEventProperties", Format.Number(item.Properties.Count)]</summary>
+                                    <PropertyList Properties="item.Properties" Format="Format" />
+                                </details>
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+        }
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<SessionEvent> Events { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+}

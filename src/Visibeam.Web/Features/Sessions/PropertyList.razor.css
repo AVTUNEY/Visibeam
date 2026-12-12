@@ -1,0 +1,7 @@
+dl { display: grid; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s4); padding: 7px 0 6px; border-bottom: 1px solid var(--rule); }
+
+dt { color: var(--ink-2); overflow-wrap: anywhere; }
+
+dd { overflow-wrap: anywhere; }

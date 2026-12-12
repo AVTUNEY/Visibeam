@@ -1,0 +1,29 @@
+description: The last thirty minutes. Ada is one visitor although she is active in three different minutes, and older events do not count.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 89.160.20.112, agent: chrome-mac }
+events:
+  - { at: now-40m, visitor: bob, url: /old }
+  - { at: now-20m, visitor: ada, url: /, referrer: "https://www.google.com/" }
+  - { at: now-12m, visitor: ada, url: /cups }
+  - { at: now-11m, visitor: bob, url: /cups, referrer: "https://www.google.com/" }
+  - { at: now-4m, visitor: ada, url: /cups }
+  - { at: now-3m, visitor: ada, url: /cups, name: order }
+reports:
+  - { name: now, from: now-1h, until: now+1m, show: [realtime] }
+deviations:
+  - id: D37
+    facts:
+      - now/realtime.visitors
+      - now/realtime.pages[/cups]
+expected:
+  now/realtime.views: "4"
+  now/realtime.visitors: "2"
+  now/realtime.events: "1"
+  now/realtime.countries: "2"
+  now/realtime.feed: "5"
+  now/realtime.pages[/]: "1"
+  now/realtime.pages[/cups]: "2"
+  now/realtime.referrers[google.com]: "2"
+  now/realtime.countries[GB]: "1"
+  now/realtime.countries[SE]: "1"

@@ -55,14 +55,18 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             lists[kind] = reports.Rows(kind, await GetAsync($"metrics?{query}&{reports.Type(kind)}", cancellationToken));
         }
 
+        var sessions = reports.Sessions(GetAsync);
         return new()
         {
             Headline = request.WantsHeadline ? ReferenceReports.Headline(stats) : null,
             Comparison = request is { WantsHeadline: true, Compare: not Domain.Reporting.ComparisonKind.None } ? ReferenceReports.Headline(stats.GetProperty("comparison")) : null,
             Series = request.WantsSeries ? reports.Series(await GetAsync($"pageviews?{query}", cancellationToken), request.Unit) : [],
             Lists = lists,
-            Trend = request.WantsTrend ? ReferenceReports.Trend((await ReadAsync($"charts?ids={id}&{query}", cancellationToken)).GetProperty("data").GetProperty(id)) : null,
+            Trend = request.WantsTrend ? ReferenceReports.Trend((await FetchAsync($"/api/websites/charts?ids={id}&{query}", cancellationToken)).GetProperty("data").GetProperty(id)) : null,
             Activity = request.WantsActivity ? await ReadActivityAsync(cancellationToken) : null,
+            Sessions = request.WantsSessions ? await sessions.ReadAsync(query, request.Find, cancellationToken) : null,
+            Weekly = request.WantsWeekly ? await sessions.ReadWeeklyAsync(query, cancellationToken) : [],
+            Realtime = request.WantsRealtime ? ReferenceSessions.Realtime(await FetchAsync($"/api/realtime/{id}?timezone=UTC&unit=minute", cancellationToken)) : null,
             Events = request.Events is { } events
                 ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
                 : null,
@@ -91,11 +95,11 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         return (await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetString()!;
     }
 
-    private Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken) => ReadAsync($"{id}/{path}", cancellationToken);
+    private Task<JsonElement> GetAsync(string path, CancellationToken cancellationToken) => FetchAsync($"/api/websites/{id}/{path}", cancellationToken);
 
-    private async Task<JsonElement> ReadAsync(string path, CancellationToken cancellationToken)
+    private async Task<JsonElement> FetchAsync(string path, CancellationToken cancellationToken)
     {
-        using var response = await http.GetAsync($"/api/websites/{path}", cancellationToken);
+        using var response = await http.GetAsync(path, cancellationToken);
         return response.IsSuccessStatusCode
             ? await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)
             : throw new HttpRequestException($"{(int)response.StatusCode} for {path}: {await response.Content.ReadAsStringAsync(cancellationToken)}");

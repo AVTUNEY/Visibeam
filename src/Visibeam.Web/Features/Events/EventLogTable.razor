@@ -1,3 +1,4 @@
+@using Visibeam.Web.Features.Sessions
 @inject IStringLocalizer<Text> Text
 @inject NavigationManager Navigation
 
@@ -49,7 +50,7 @@
                                 }
                             </span>
                         </th>
-                        <td class="late"><code>@VisitorCode(row.SessionId)</code></td>
+                        <td class="late"><a href="@SessionLink(row.SessionId)">@SessionNames.Code(row.SessionId)</a></td>
                         <td class="later"><MarkedValue Field="FilterField.Country" Value="@row.Country" Text="@Place(row)" /></td>
                         <td class="later"><MarkedValue Field="FilterField.Browser" Value="@row.Browser" Text="@row.Browser" /></td>
                         <td class="late"><MarkedValue Field="FilterField.Device" Value="@row.Device" Text="@(row.Device is { } device ? new ValueNames(Text).Of(FilterField.Device, device) : null)" /></td>
@@ -62,8 +63,6 @@
 </div>
 
 @code {
-    private const int CodeLength = 8;
-
     [Parameter, EditorRequired]
     public EventLog? Log { get; set; }
 
@@ -74,12 +73,13 @@
     public required ReportAddress Address { get; set; }
 
     [Parameter, EditorRequired]
+    public required Func<Guid, string> SessionLink { get; set; }
+
+    [Parameter, EditorRequired]
     public required ReportFormat Format { get; set; }
 
     private IReadOnlyList<MenuItem> Kinds =>
         [.. EventChoices.Kinds.Select(kind => new MenuItem(Text[$"LogKind{kind}"], Choices.Of(kind).Url, kind == Choices.Kind))];
-
-    private static string VisitorCode(Guid sessionId) => $"{sessionId:N}"[^CodeLength..];
 
     private static string? Place(EventLogRow row) => row.Country is not { } country
         ? row.City

@@ -45,12 +45,12 @@ once; both test classes read the same run.
 | `visitors` | Name to `ip`, `agent` (a name from `fixtures/agents.yml`), `screen`, `language` |
 | `events` | In sending order. `at` is a time, `now-3m` or `hour-2h`; `after` counts from the event before. `name` makes a custom event, `identify: true` an identify call, `identity` is sent with any event, `sends` repeats the delivery, `ip`, `host`, `screen`, `language` override |
 | `traffic` | Instead of events: seeded random visits, each inside one clock hour, so visit rules do not matter |
-| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `trend`, `lists`, `events` or names of single lists; `events` also takes `event` (a name) and `properties` such as `number.price`; `segment: true` saves the filters as a segment first; `cohort` has `days`, `page` or `event`, and `filters` |
+| `reports` | `days: a..b` in `zone`, or `from` and `until`; `unit`, `compare`, `filters`, and `show`: `headline`, `series`, `activity`, `trend`, `lists`, `events` or names of single lists; `events` also takes `event` (a name) and `properties` such as `number.price`; `segment: true` saves the filters as a segment first; `cohort` has `days`, `page` or `event`, and `filters`. Only when named: `sessions` (with `find` to search), `weekly`, `realtime` |
 | `carryToken` | See below |
 | `expected` | Facts worked out by hand from the events and `docs/metrics.md`. Required in every case |
 | `deviations` | Id of the row in `docs/DEVIATIONS.md` and the facts that differ |
 
-A fact is `<report>/<name>`, for example `day/pages[/pricing]` or `day/series.views[2026-03-10 10:00]`. `event[3]: Ignored` or `Refused` appears
+A fact that a product must not report is pinned as `<missing>`. A fact is `<report>/<name>`, for example `day/pages[/pricing]` or `day/series.views[2026-03-10 10:00]`. `event[3]: Ignored` or `Refused` appears
 when a product does not accept an event. Empty buckets are left out, because the reference does not return them. The second bucket with
 the same label gets ` #2`.
 

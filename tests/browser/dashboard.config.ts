@@ -15,5 +15,6 @@ export default defineConfig({
     { name: 'dashboard', testMatch: 'overview.spec.ts', dependencies: ['first-run'] },
     { name: 'sites', testMatch: 'sites.spec.ts', dependencies: ['first-run'] },
     { name: 'events', testMatch: 'events.spec.ts', dependencies: ['first-run'] },
+    { name: 'sessions', testMatch: 'sessions.spec.ts', dependencies: ['first-run'] },
   ],
 });

@@ -1,4 +1,4 @@
-import { collector, expect, owner, switchTheme, test, violations } from './support';
+import { collector, expect, isLive, owner, switchTheme, test, violations } from './support';
 
 const hostile = '<img src=x onerror=alert(1)>';
 const agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
@@ -34,6 +34,7 @@ test.beforeAll(async ({ browser }) => {
 test.beforeEach(async ({ page }) => {
   await page.goto(report);
   await expect(page.locator('.readout').filter({ hasText: 'Events' }).first()).toContainText('30', { timeout: 15_000 });
+  await isLive(page);
 });
 
 test.afterEach(({ problems }) => expect(problems).toEqual([]));

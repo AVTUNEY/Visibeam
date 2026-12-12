@@ -46,11 +46,11 @@ else if (Data.Series is null)
         <PropertyValues Data="properties" Address="Address" Context="Context" LoadedAt="State.LoadedAt" Range="State.Range" Unit="State.Unit" />
     </Question>
     <Question Id="rows" Title="@Text["QuestionEventRows"]" IsWide="true">
-        <PropertyRows Caption="@Text["EventsWithProperties"]" Data="properties" Address="Address" Format="Format" />
+        <PropertyRows Caption="@Text["EventsWithProperties"]" Data="properties" Address="Address" Format="Format" SessionLink="SessionLink" />
     </Question>
 }
 <Question Id="log" Title="@Text["QuestionLog"]" IsWide="true">
-    <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" />
+    <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" SessionLink="SessionLink" />
 </Question>
 
 @code {
@@ -71,6 +71,8 @@ else if (Data.Series is null)
     public required SiteContext Context { get; set; }
 
     private ReportFormat Format => Context.Format;
+
+    private string SessionLink(Guid id) => Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, id)).Url;
 
     protected override void OnParametersSet()
     {

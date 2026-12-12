@@ -6,6 +6,7 @@ using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
 using Visibeam.Analytics.Sites;
+using Visibeam.Analytics.Weekly;
 using Visibeam.Conformance.Comparing;
 using Visibeam.Conformance.Scenarios;
 using Visibeam.Domain.Events;
@@ -64,6 +65,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 ? (await SiteTrendQuery.RunAsync(session, [tenant.SiteId], request.Range, request.Zone, cancellationToken))[tenant.SiteId]
                 : null,
             Activity = request.WantsActivity ? await SiteActivityQuery.RunAsync(session, tenant.SiteId, now, cancellationToken) : null,
+            Sessions = request.WantsSessions ? await VisibeamSessions.ReadAsync(session, scope, request.Find, cancellationToken) : null,
+            Weekly = request.WantsWeekly ? await WeeklyQuery.RunAsync(session, scope, cancellationToken) : [],
+            Realtime = request.WantsRealtime ? await VisibeamSessions.ReadRealtimeAsync(session, scope, now, cancellationToken) : null,
             Events = request.Events is { } events
                 ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
                 : null,

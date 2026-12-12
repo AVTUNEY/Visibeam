@@ -22,6 +22,10 @@ public static class Paths
 
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 
+    public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
+
+    public static string SessionProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/sessions/properties";
+
     public static string Local(string? target) =>
         target is ['/', ..] && target is not ['/', '/' or '\\', ..] && !target.Any(char.IsControl) ? target : Home;
 }

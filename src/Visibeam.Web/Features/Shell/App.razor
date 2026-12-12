@@ -15,7 +15,7 @@
     <script nonce="@HttpContext.ScriptNonce()">@((MarkupString)BrowserTimeZone.Script)</script>
     <HeadOutlet @rendermode="PageMode" />
 </head>
-<body>
+<body data-enhance-nav="false">
     <Routes @rendermode="PageMode" />
     <ReconnectNotice />
     <script type="module" src="@Assets["_content/Visibeam.Components/js/overlays.js"]"></script>

@@ -1,0 +1,70 @@
+<figure class="hours">
+    <div class="plot" role="img" aria-label="@Description">
+        @foreach (var row in Rows)
+        {
+            <div class="day">
+                <span class="name">@row.ShortDay</span>
+                @foreach (var cell in row.Cells)
+                {
+                    <span class="hour" data-empty="@(cell.Fraction == 0 ? "true" : null)" style="--fraction: @cell.Fraction.ToString("0.###", CultureInfo.InvariantCulture)">
+                        <span class="reading"><span>@row.Day, @cell.Hour</span> <strong>@cell.Value</strong></span>
+                    </span>
+                }
+            </div>
+        }
+        @if (Rows.Count > 0)
+        {
+            <div class="axis">
+                @for (var hour = 0; hour < Rows[0].Cells.Count; hour += HoursPerLabel)
+                {
+                    <span style="grid-column: @(hour + 2) / span @HoursPerLabel">@Rows[0].Cells[hour].Hour</span>
+                }
+            </div>
+        }
+    </div>
+    <details>
+        <summary>@TableLabel</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="@Description">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">@HourHeader</th>
+                        @foreach (var row in Rows)
+                        {
+                            <th scope="col"><abbr title="@row.Day">@row.ShortDay</abbr></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var hour = 0; Rows.Count > 0 && hour < Rows[0].Cells.Count; hour++)
+                    {
+                        var index = hour;
+                        <tr>
+                            <th scope="row">@Rows[0].Cells[index].Hour</th>
+                            @foreach (var row in Rows)
+                            {
+                                <td>@row.Cells[index].Value</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+</figure>
+
+@code {
+    private const int HoursPerLabel = 6;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<HourGridRow> Rows { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Description { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string TableLabel { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string HourHeader { get; set; }
+}

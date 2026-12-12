@@ -97,7 +97,7 @@
         .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
         new MenuItem(Text["Audiences"], Address.On(SiteSection.Audiences.Path(Context)).Url, Detail: Context.Site.Name),
         .. Context.Access.CanManageSites ? [new MenuItem(Text["Settings"], SiteSection.Settings.Path(Context), Detail: Context.Site.Name)] : Array.Empty<MenuItem>(),
-        .. Enum.GetValues<RangePreset>().Select(preset =>
+        .. (HasPeriod ? Enum.GetValues<RangePreset>() : []).Select(preset =>
             new MenuItem(Text[$"Range{preset}"], (Address with { Range = RangeSelection.Of(preset) }).Url, Detail: Text["Period"])),
     ];
 }

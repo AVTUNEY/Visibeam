@@ -12,9 +12,12 @@ public sealed class ScenarioBuilder
     private const string Activity = "activity";
     private const string Lists = "lists";
     private const string Trend = "trend";
+    private const string Sessions = "sessions";
+    private const string Weekly = "weekly";
+    private const string Realtime = "realtime";
     private const string EventReports = "events";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, EventReports];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports];
     private static readonly ListKind[] _allLists = Enum.GetValues<ListKind>();
 
     private readonly Dictionary<string, string> _agents = YamlFile.Load<Dictionary<string, string>>("fixtures", "agents.yml");
@@ -93,6 +96,10 @@ public sealed class ScenarioBuilder
             WantsTrend = report.Show.Contains(Trend),
             AsSegment = report.Segment,
             Cohort = report.Cohort is { } cohort ? Cohort(cohort, report.Zone, now) : null,
+            Find = report.Find,
+            WantsSessions = report.Show.Contains(Sessions),
+            WantsWeekly = report.Show.Contains(Weekly),
+            WantsRealtime = report.Show.Contains(Realtime),
         };
     }
 

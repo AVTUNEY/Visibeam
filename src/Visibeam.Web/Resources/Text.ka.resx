@@ -237,11 +237,21 @@
   <data name="QuestionDevices" xml:space="preserve"><value>რას იყენებენ?</value></data>
   <data name="QuestionEventRows" xml:space="preserve"><value>რა ახლდა თითოეულს?</value></data>
   <data name="QuestionEvents" xml:space="preserve"><value>რას აკეთებენ ვიზიტორები?</value></data>
+  <data name="QuestionFeed" xml:space="preserve"><value>ბოლო აქტივობა</value></data>
   <data name="QuestionLog" xml:space="preserve"><value>რა მოხდა, სათითაოდ?</value></data>
+  <data name="QuestionNow" xml:space="preserve"><value>რა ხდება ახლა?</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>რას ნახულობენ?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>სად არიან?</value></data>
+  <data name="QuestionSessionActivity" xml:space="preserve"><value>რა გააკეთეს?</value></data>
+  <data name="QuestionSessionFacts" xml:space="preserve"><value>რა არის ცნობილი?</value></data>
+  <data name="QuestionSessionLinked" xml:space="preserve"><value>ამ იდენტობის სხვა სესიები</value></data>
+  <data name="QuestionSessionNames" xml:space="preserve"><value>რა გადმოსცა თქვენმა საიტმა ვიზიტორებზე?</value></data>
+  <data name="QuestionSessionProperties" xml:space="preserve"><value>რა გადმოსცა თქვენმა საიტმა?</value></data>
+  <data name="QuestionSessionRows" xml:space="preserve"><value>ვის რა აქვს?</value></data>
+  <data name="QuestionSessions" xml:space="preserve"><value>ვინ მოვიდა?</value></data>
   <data name="QuestionSources" xml:space="preserve"><value>საიდან მოდიან ვიზიტორები?</value></data>
   <data name="QuestionValues" xml:space="preserve"><value>რა მნიშვნელობებია?</value></data>
+  <data name="QuestionWeekly" xml:space="preserve"><value>როდის მოდიან?</value></data>
   <data name="RangeAllTime" xml:space="preserve"><value>მთელი დრო</value></data>
   <data name="RangeLast12Months" xml:space="preserve"><value>ბოლო 12 თვე</value></data>
   <data name="RangeLast24Hours" xml:space="preserve"><value>ბოლო 24 საათი</value></data>
@@ -253,6 +263,15 @@
   <data name="RangeThisYear" xml:space="preserve"><value>ეს წელი</value></data>
   <data name="RangeToday" xml:space="preserve"><value>დღეს</value></data>
   <data name="RangeYesterday" xml:space="preserve"><value>გუშინ</value></data>
+  <data name="Realtime" xml:space="preserve"><value>ახლა</value></data>
+  <data name="RealtimeActive" xml:space="preserve"><value>ახლა აქ</value></data>
+  <data name="RealtimeByMinute" xml:space="preserve"><value>{0} წუთების მიხედვით, ბოლო 30 წუთი</value></data>
+  <data name="RealtimeFiveMinutes" xml:space="preserve"><value>ბოლო 5 წუთი</value></data>
+  <data name="RealtimeHalfHour" xml:space="preserve"><value>ბოლო 30 წუთი</value></data>
+  <data name="RealtimeMinute" xml:space="preserve"><value>წუთი</value></data>
+  <data name="RealtimeQuiet" xml:space="preserve"><value>ბოლო 30 წუთში არავინ ყოფილა. ახალი აქტივობა თავად გამოჩნდება.</value></data>
+  <data name="RealtimeUpdated" xml:space="preserve"><value>განახლდა {0}-ზე, ყოველ ათ წამში</value></data>
+  <data name="RealtimeWhat" xml:space="preserve"><value>რა მოხდა</value></data>
   <data name="Reconnect" xml:space="preserve"><value>გადატვირთვა</value></data>
   <data name="Referrers" xml:space="preserve"><value>წყარო საიტები</value></data>
   <data name="Regions" xml:space="preserve"><value>რეგიონები</value></data>
@@ -275,6 +294,47 @@
   <data name="SegmentName" xml:space="preserve"><value>სეგმენტის სახელი</value></data>
   <data name="Segments" xml:space="preserve"><value>სეგმენტები</value></data>
   <data name="SegmentsHelp" xml:space="preserve"><value>სახელით შენახული ფილტრები.</value></data>
+  <data name="SessionActivityPages" xml:space="preserve"><value>აქტივობის გვერდები</value></data>
+  <data name="SessionAnonymous" xml:space="preserve"><value>ვიზიტორი {0}</value></data>
+  <data name="SessionCameFrom" xml:space="preserve"><value>წყარო: {0}</value></data>
+  <data name="SessionDidEvent" xml:space="preserve"><value>ღონისძიება</value></data>
+  <data name="SessionDidView" xml:space="preserve"><value>ნახა</value></data>
+  <data name="SessionEventProperties" xml:space="preserve"><value>თვისებები: {0}</value></data>
+  <data name="SessionEvents" xml:space="preserve"><value>ღონისძიებები</value></data>
+  <data name="SessionExplained" xml:space="preserve"><value>სესია არის ერთი ბრაუზერი ერთი ქსელიდან შეზღუდული დროით. ის ფსევდონიმია: IP მისამართი არსად ინახება, იდენტობა კი მხოლოდ მაშინ ჩანს, თუ თქვენმა საიტმა გადმოსცა.</value></data>
+  <data name="SessionFind" xml:space="preserve"><value>სესიის ძებნა</value></data>
+  <data name="SessionFindAction" xml:space="preserve"><value>ძებნა</value></data>
+  <data name="SessionFindClear" xml:space="preserve"><value>ყველას ჩვენება</value></data>
+  <data name="SessionFindHint" xml:space="preserve"><value>იდენტობა, ქალაქი, ქვეყანა, ბრაუზერი, სისტემა ან მოწყობილობა.</value></data>
+  <data name="SessionFirstActivity" xml:space="preserve"><value>პირველი აქტივობა</value></data>
+  <data name="SessionFirstReferrer" xml:space="preserve"><value>პირველი წყარო</value></data>
+  <data name="SessionFirstSeen" xml:space="preserve"><value>პირველად ნანახი</value></data>
+  <data name="SessionLastActivity" xml:space="preserve"><value>ბოლო აქტივობა</value></data>
+  <data name="SessionLastSeen" xml:space="preserve"><value>ბოლოს ნანახი</value></data>
+  <data name="SessionLinkedLimit" xml:space="preserve"><value>ბოლო {0}, სულ {1}.</value></data>
+  <data name="SessionNewer" xml:space="preserve"><value>უფრო ახალი</value></data>
+  <data name="SessionNoActivity" xml:space="preserve"><value>ამ სესიაში ნახვები და ღონისძიებები არ არის.</value></data>
+  <data name="SessionNoIdentity" xml:space="preserve"><value>არ არის გადმოცემული</value></data>
+  <data name="SessionNoProperties" xml:space="preserve"><value>ამ სესიისთვის თვისებები არ გადმოცემულა.</value></data>
+  <data name="SessionNoReferrer" xml:space="preserve"><value>არ არის</value></data>
+  <data name="SessionNotFound" xml:space="preserve"><value>„{0}“ ვერცერთ სესიაში ვერ მოიძებნა.</value></data>
+  <data name="SessionNotLinked" xml:space="preserve"><value>ამ იდენტობას სხვა სესია არ აქვს.</value></data>
+  <data name="SessionNothingOlder" xml:space="preserve"><value>უფრო ძველი არაფერია.</value></data>
+  <data name="SessionOlder" xml:space="preserve"><value>უფრო ძველი</value></data>
+  <data name="SessionPageNumber" xml:space="preserve"><value>გვერდი {0}</value></data>
+  <data name="SessionPageOf" xml:space="preserve"><value>{0}-დან {1}-მდე, სულ {2}</value></data>
+  <data name="SessionPages" xml:space="preserve"><value>სესიების გვერდები</value></data>
+  <data name="SessionPlace" xml:space="preserve"><value>ადგილი</value></data>
+  <data name="SessionProfile" xml:space="preserve"><value>სესია</value></data>
+  <data name="SessionProperties" xml:space="preserve"><value>ვიზიტორების თვისებები</value></data>
+  <data name="SessionPropertiesEmpty" xml:space="preserve"><value>ამ პერიოდში ვიზიტორების თვისებები არ არის</value></data>
+  <data name="SessionPropertiesHelp" xml:space="preserve"><value>გადმოსცით identify გამოძახებით, მაგალითად, კლიენტის ტარიფი. ნუ გადმოსცემთ სახელებსა და მისამართებს.</value></data>
+  <data name="SessionTime" xml:space="preserve"><value>დრო საიტზე</value></data>
+  <data name="SessionUnknown" xml:space="preserve"><value>უცნობია</value></data>
+  <data name="SessionVisitAt" xml:space="preserve"><value>ვიზიტი, {0}</value></data>
+  <data name="SessionVisitor" xml:space="preserve"><value>ვიზიტორი</value></data>
+  <data name="Sessions" xml:space="preserve"><value>სესიები</value></data>
+  <data name="SessionsAll" xml:space="preserve"><value>ყველა სესია</value></data>
   <data name="Settings" xml:space="preserve"><value>პარამეტრები</value></data>
   <data name="SetupCode" xml:space="preserve"><value>ერთჯერადი კოდი</value></data>
   <data name="SetupCodeHint" xml:space="preserve"><value>ჟურნალში იწერება სერვერის ჩართვისას.</value></data>
@@ -346,6 +406,8 @@
   <data name="Visits" xml:space="preserve"><value>ვიზიტები</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>პირველი ვიზიტის მოლოდინში</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>კოდის ჩასმის შემდეგ გახსენით {0} სხვა ჩანართში. ეს გვერდი თავად განახლდება.</value></data>
+  <data name="WeeklyHour" xml:space="preserve"><value>საათი</value></data>
+  <data name="WeeklyOf" xml:space="preserve"><value>ვიზიტორები კვირის დღეებისა და საათების მიხედვით, {0}</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>ჩვეულებრივ, თქვენი კომპანია ან გუნდი.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>სამუშაო სივრცის სახელი</value></data>

@@ -55,6 +55,11 @@ public sealed class FactSet
             _facts.Add($"{report}/activity.last", Text(activity.LastEventAt));
             _facts.Add($"{report}/activity.active", Text(activity.ActiveVisitors));
         }
+
+        foreach (var (name, value) in SessionFacts.Of(answer))
+        {
+            _facts.Add($"{report}/{name}", value);
+        }
     }
 
     private void AddRows(string list, IReadOnlyList<ListRow> rows)

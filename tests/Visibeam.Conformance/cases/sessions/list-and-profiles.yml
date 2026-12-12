@@ -1,0 +1,43 @@
+description: Totals, the list and every profile. One visitor has two visits, one only sends an event, one comes back with an identity and properties.
+visitors:
+  reader: { ip: 81.2.69.142, agent: chrome-windows }
+  buyer: { ip: 89.160.20.112, agent: safari-mac }
+  silent: { ip: 198.51.100.1, agent: firefox-linux }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: reader, url: /, referrer: "https://www.google.com/search?q=cups" }
+  - { after: 90s, visitor: reader, url: /cups }
+  - { at: 2026-03-10T10:05:00Z, visitor: buyer, url: /, identity: ada }
+  - { after: 10s, visitor: buyer, identify: true, identity: ada, properties: { plan: pro, seats: 12.5 } }
+  - { after: 50s, visitor: buyer, url: /cart, name: order, identity: ada }
+  - { at: 2026-03-10T10:08:00Z, visitor: silent, url: /, name: ping }
+  - { at: 2026-03-10T12:00:00Z, visitor: reader, url: /plates, referrer: "https://duckduckgo.com/" }
+  - { after: 30s, visitor: reader, url: /plates/blue }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [sessions] }
+  - { name: morning, from: 2026-03-10T10:00:00Z, until: 2026-03-10T11:00:00Z, show: [sessions] }
+  - { name: sweden, days: 2026-03-10..2026-03-10, show: [sessions], filters: [{ field: Country, values: [SE] }] }
+expected:
+  day/sessions.visitors: "3"
+  day/sessions.visits: "4"
+  day/sessions.views: "5"
+  day/sessions.events: "2"
+  day/sessions.countries: "2"
+  day/sessions.found: "3"
+  day/sessions[1].visits: "2"
+  day/sessions[1].views: "4"
+  day/sessions[1].first: 2026-03-10T10:00:00Z
+  day/sessions[1].last: 2026-03-10T12:00:30Z
+  day/sessions[1].seconds: "120"
+  day/sessions[1].activity: "4"
+  day/sessions[1].referrer: google.com
+  day/sessions[2].events: "1"
+  day/sessions[2].views: "0"
+  day/sessions[3].identity: ada
+  day/sessions[3].property[plan]: pro
+  day/sessions[3].property[seats]: "12.5"
+  day/sessions[3].seconds: "60"
+  morning/sessions[3].visits: "1"
+  morning/sessions[3].views: "2"
+  morning/sessions[3].seconds: "120"
+  sweden/sessions.visitors: "1"
+  sweden/sessions.found: "1"

@@ -1,0 +1,62 @@
+Sessions|Sessions|სესიები
+Realtime|Realtime|ახლა
+QuestionSessions|Who came?|ვინ მოვიდა?
+QuestionWeekly|When do they come?|როდის მოდიან?
+SessionEvents|Events|ღონისძიებები
+SessionFind|Find a session|სესიის ძებნა
+SessionFindHint|Identity, city, country, browser, system or device.|იდენტობა, ქალაქი, ქვეყანა, ბრაუზერი, სისტემა ან მოწყობილობა.
+SessionFindAction|Find|ძებნა
+SessionFindClear|Show all|ყველას ჩვენება
+SessionNotFound|No session matches “{0}”.|„{0}“ ვერცერთ სესიაში ვერ მოიძებნა.
+SessionVisitor|Visitor|ვიზიტორი
+SessionAnonymous|Visitor {0}|ვიზიტორი {0}
+SessionFirstActivity|First activity|პირველი აქტივობა
+SessionLastActivity|Last activity|ბოლო აქტივობა
+SessionPages|Pages of sessions|სესიების გვერდები
+SessionPageOf|{0} to {1} of {2}|{0}-დან {1}-მდე, სულ {2}
+SessionPageNumber|Page {0}|გვერდი {0}
+SessionNewer|Newer|უფრო ახალი
+SessionOlder|Older|უფრო ძველი
+WeeklyOf|Visitors by weekday and hour, {0}|ვიზიტორები კვირის დღეებისა და საათების მიხედვით, {0}
+WeeklyHour|Hour|საათი
+SessionsAll|All sessions|ყველა სესია
+SessionProfile|Session|სესია
+SessionExplained|A session is one browser seen from one network for a limited time. It is a pseudonym: no IP address is stored anywhere, and an identity appears only if your site sent one.|სესია არის ერთი ბრაუზერი ერთი ქსელიდან შეზღუდული დროით. ის ფსევდონიმია: IP მისამართი არსად ინახება, იდენტობა კი მხოლოდ მაშინ ჩანს, თუ თქვენმა საიტმა გადმოსცა.
+SessionTime|Time on site|დრო საიტზე
+QuestionSessionFacts|What is known?|რა არის ცნობილი?
+QuestionSessionActivity|What did they do?|რა გააკეთეს?
+QuestionSessionProperties|What did your site tell us?|რა გადმოსცა თქვენმა საიტმა?
+QuestionSessionLinked|Other sessions of this identity|ამ იდენტობის სხვა სესიები
+SessionPlace|Place|ადგილი
+SessionFirstReferrer|First referrer|პირველი წყარო
+SessionFirstSeen|First seen|პირველად ნანახი
+SessionLastSeen|Last seen|ბოლოს ნანახი
+SessionUnknown|Unknown|უცნობია
+SessionNoIdentity|Not sent|არ არის გადმოცემული
+SessionNoReferrer|None|არ არის
+SessionDidView|Viewed|ნახა
+SessionDidEvent|Event|ღონისძიება
+SessionCameFrom|from {0}|წყარო: {0}
+SessionEventProperties|Properties: {0}|თვისებები: {0}
+SessionVisitAt|Visit at {0}|ვიზიტი, {0}
+SessionActivityPages|Pages of activity|აქტივობის გვერდები
+SessionNoActivity|No page views or events in this session.|ამ სესიაში ნახვები და ღონისძიებები არ არის.
+SessionNothingOlder|Nothing older.|უფრო ძველი არაფერია.
+SessionNoProperties|No properties were sent for this session.|ამ სესიისთვის თვისებები არ გადმოცემულა.
+SessionNotLinked|This identity has no other sessions.|ამ იდენტობას სხვა სესია არ აქვს.
+SessionLinkedLimit|The latest {0} of {1}.|ბოლო {0}, სულ {1}.
+RealtimeActive|Here now|ახლა აქ
+RealtimeFiveMinutes|last 5 minutes|ბოლო 5 წუთი
+RealtimeHalfHour|last 30 minutes|ბოლო 30 წუთი
+RealtimeByMinute|{0} by minute, last 30 minutes|{0} წუთების მიხედვით, ბოლო 30 წუთი
+RealtimeMinute|Minute|წუთი
+RealtimeUpdated|Updated at {0}, every ten seconds|განახლდა {0}-ზე, ყოველ ათ წამში
+QuestionNow|What is happening now?|რა ხდება ახლა?
+QuestionFeed|Latest activity|ბოლო აქტივობა
+RealtimeWhat|What happened|რა მოხდა
+RealtimeQuiet|Nobody in the last 30 minutes. New activity appears here by itself.|ბოლო 30 წუთში არავინ ყოფილა. ახალი აქტივობა თავად გამოჩნდება.
+SessionProperties|Visitor properties|ვიზიტორების თვისებები
+QuestionSessionNames|What did your site tell us about visitors?|რა გადმოსცა თქვენმა საიტმა ვიზიტორებზე?
+QuestionSessionRows|Who has which?|ვის რა აქვს?
+SessionPropertiesEmpty|No visitor properties in this period|ამ პერიოდში ვიზიტორების თვისებები არ არის
+SessionPropertiesHelp|Send them with an identify call, for example the plan of a customer. Do not send names or addresses.|გადმოსცით identify გამოძახებით, მაგალითად, კლიენტის ტარიფი. ნუ გადმოსცემთ სახელებსა და მისამართებს.

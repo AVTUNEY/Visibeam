@@ -1,0 +1,72 @@
+@using Visibeam.Analytics.Realtime
+@using Visibeam.Web.Features.Sessions
+@inject IStringLocalizer<Text> Text
+
+@if (Events.Count == 0)
+{
+    <p class="none">@Text["RealtimeQuiet"]</p>
+}
+else
+{
+    <VbTable Caption="@Text["QuestionFeed"]">
+        <Head>
+            <th scope="col">@Text["Moment"]</th>
+            <th scope="col">@Text["RealtimeWhat"]</th>
+            <th scope="col">@Text["SessionVisitor"]</th>
+            <th scope="col" class="later">@Text["FieldDevice"]</th>
+        </Head>
+        <Body>
+            @foreach (var item in Events)
+            {
+                <tr @key="item.Id">
+                    <td class="moment">@Format.ExactTime(item.At)</td>
+                    <td>
+                        @if (item.Kind == EventKind.Custom)
+                        {
+                            <span class="kind">@Text["SessionDidEvent"]</span> <strong>@item.Name</strong> <span class="kind">@item.Path</span>
+                        }
+                        else
+                        {
+                            <span class="kind">@Text["SessionDidView"]</span> @item.Path
+                        }
+                    </td>
+                    <td>
+                        <span class="line">
+                            @if (SessionNames.Flag(item.Visitor) is { } flag)
+                            {
+                                <VbMark Value="flag" />
+                            }
+                            <a href="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, item.SessionId)).Url">@_names.Visitor(item.SessionId, item.Visitor.Identity)</a>
+                        </span>
+                    </td>
+                    <td class="later">
+                        <span class="line">
+                            @if (item.Visitor.Device is { } device)
+                            {
+                                <VbMark Value="Mark.Device(device)" />
+                            }
+                            @(_names.Software(item.Visitor) ?? _names.Device(item.Visitor))
+                        </span>
+                    </td>
+                </tr>
+            }
+        </Body>
+    </VbTable>
+}
+
+@code {
+    private SessionNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<RecentEvent> Events { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnInitialized() => _names = new(Text);
+}

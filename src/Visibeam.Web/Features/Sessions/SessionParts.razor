@@ -1,0 +1,20 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="parts"><VbChoice Label="@Text["Sessions"]" Items="Items" /></div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public bool ShowsProperties { get; set; }
+
+    private IReadOnlyList<MenuItem> Items =>
+    [
+        new(Text["SessionsAll"], Address.On(SiteSection.Sessions.Path(Context)).Url, !ShowsProperties),
+        new(Text["SessionProperties"], Address.On(Paths.SessionProperties(Context.Access.Slug, Context.Site.Id)).Url, ShowsProperties),
+    ];
+}

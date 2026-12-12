@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /Test shop/ }).click();
   await expect(page.locator('.readout').first()).toBeVisible();
+  await isLive(page);
 });
 
 test.afterEach(({ problems }) => expect(problems).toEqual([]));

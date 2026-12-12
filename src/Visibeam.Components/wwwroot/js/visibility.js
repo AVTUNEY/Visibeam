@@ -1,0 +1,1 @@
+var t=i=>{let e=()=>{i.invokeMethodAsync("ReportAsync",document.visibilityState==="visible")};return document.addEventListener("visibilitychange",e),document.visibilityState!=="visible"&&e(),{dispose:()=>document.removeEventListener("visibilitychange",e)}};export{t as watch};

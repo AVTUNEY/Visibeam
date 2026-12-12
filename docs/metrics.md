@@ -108,6 +108,25 @@ contains `ppc`, `retargeting` or `paid`; otherwise the channel is organic.
 11. Video, paid or organic: referrer is a video site, or medium contains `video`
 12. Referral: any other external referrer
 
+## Sessions
+
+Computed over all events that are in the range and match the filters, custom events included.
+
+| Metric | Definition |
+|---|---|
+| Visitors, visits | Distinct sessions and visits with any matching event. A visitor who only sent a custom event counts here, because the list shows them, but not in the headline numbers |
+| Page views, events | Matching page views; matching custom events |
+| Countries | Distinct known countries of those events |
+| Row of a session | Visits, page views, events, first and last activity inside the range. One row per session, latest activity first |
+| Session profile | The whole session without range and filters. Time is the sum of the whole seconds between the first and last event of each visit |
+| First referrer | Referring domain of the earliest event that has one |
+| Weekly traffic | Distinct sessions with a matching page view in that weekday and hour of the viewer's time zone, over the whole range. An hour that the clock repeats is one cell |
+
+## Realtime
+
+The current minute and the 29 before it. The numbers are those of "Sessions" over this window, the lists those of "Lists", the chart is the series
+by minute. "Here now" is the same as visitors, over the last five minutes; unlike "active visitors" it follows the filters.
+
 ## Comparison
 
 The previous period covers as many calendar days in the viewer's time zone and ends right before the range. While the range is still running,

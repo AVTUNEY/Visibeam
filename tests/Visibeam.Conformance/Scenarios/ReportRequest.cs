@@ -21,4 +21,12 @@ public sealed record ReportRequest(
     public bool AsSegment { get; init; }
 
     public CohortFilter? Cohort { get; init; }
+
+    public string? Find { get; init; }
+
+    public bool WantsSessions { get; init; }
+
+    public bool WantsWeekly { get; init; }
+
+    public bool WantsRealtime { get; init; }
 }

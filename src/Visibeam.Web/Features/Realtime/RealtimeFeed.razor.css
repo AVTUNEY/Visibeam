@@ -1,0 +1,9 @@
+.kind { color: var(--ink-3); }
+
+.kind:first-child { margin-right: var(--s1); }
+
+strong { font-weight: 500; }
+
+.line { display: flex; align-items: center; gap: var(--s2); }
+
+.none { color: var(--ink-3); font-size: var(--size-2); }
