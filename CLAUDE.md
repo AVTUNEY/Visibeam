@@ -74,6 +74,7 @@ Never weaken, skip or delete an assertion to make something pass.
 
 ## Git
 - Commits and branches read as written by a human engineer. Never mention AI, assistants or agents. No attribution lines.
+- Commits, branches, tags and pull requests never name the reference. Write "the reference" where it is needed at all.
 - Small commits in the imperative. Branches: `m2/funnels`, `fix/visit-boundary`.
 - Push finished, checked work to the private `origin`. Commit with the repository's configured identity. Never make it public.
 
