@@ -1,0 +1,63 @@
+@page "/w/{Slug}/boards/new"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inject CurrentWorkspace Workspaces
+@inject BoardService Boards
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["AddBoard"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" Place="@Frame.BoardsPlace">
+        <form method="post" @formname="new-board" @onsubmit="SubmitAsync" class="stack narrow">
+            <AntiforgeryToken />
+            <h1>@Text["AddBoard"]</h1>
+            @if (_problem is BoardProblem.NotAllowed or BoardProblem.TooMany)
+            {
+                <VbNotice IsProblem="true" Title="@Text[$"Board{_problem}"]" />
+            }
+            <VbField Id="name" Name="Form.Name" Label="@Text["BoardName"]" Value="@Form?.Name" Error="@Error(BoardProblem.NameRequired)" maxlength="100" autocomplete="off" required />
+            <VbField Id="description" Name="Form.Description" Lines="3" Label="@Text["BoardDescription"]" Hint="@Text["BoardDescriptionHint"]" Value="@Form?.Description" Error="@Error(BoardProblem.DescriptionTooLong)" maxlength="500" />
+            <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["CreateBoard"]</VbButton></div>
+        </form>
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private BoardProblem _problem;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    [SupplyParameterFromForm]
+    private BoardForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is not { CanManageSites: true })
+        {
+            _access = null;
+            Navigation.NotFound();
+        }
+    }
+
+    private string? Error(BoardProblem problem) => _problem == problem ? Text[$"Board{problem}"].Value : null;
+
+    private async Task SubmitAsync()
+    {
+        if (_access is null)
+        {
+            return;
+        }
+
+        var change = await Boards.CreateAsync(_access, new(Form?.Name ?? "", Form?.Description ?? "", BoardLayout.Empty), CancellationToken.None);
+        _problem = change.Problem;
+        if (change.Board is { } board)
+        {
+            Navigation.NavigateTo(Paths.Edited(Paths.Board(_access.Slug, board.Id)));
+        }
+    }
+}

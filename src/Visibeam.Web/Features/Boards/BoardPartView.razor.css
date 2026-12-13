@@ -1,0 +1,23 @@
+.part { display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: var(--s4); min-width: 0; height: 100%; --size-figure: 1.75rem; }
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s4); min-width: 0; }
+
+h2 { min-width: 0; font-size: var(--size-4); line-height: 1.35; overflow-wrap: anywhere; }
+
+h2 a { text-decoration: none; }
+
+h2 a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+.site { min-height: 1.5em; overflow-wrap: anywhere; }
+
+.wait { min-height: 110px; border-radius: var(--corner-control); background: var(--ground); animation: breathe 1.4s ease-in-out infinite alternate; }
+
+.problem { display: flex; align-items: start; gap: var(--s2); color: var(--ink-2); font-size: var(--size-2); }
+
+.problem ::deep svg { flex: none; margin-top: 2px; color: var(--alarm); }
+
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wait { animation: none; }
+}

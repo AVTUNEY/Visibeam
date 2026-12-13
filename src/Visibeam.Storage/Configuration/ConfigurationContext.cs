@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Behaviour;
+using Visibeam.Domain.Boards;
 
 namespace Visibeam.Storage.Configuration;
 
@@ -26,6 +27,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
     public DbSet<SavedReport> SavedReports => Set<SavedReport>();
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
+
+    public DbSet<Board> Boards => Set<Board>();
 
     public DbSet<AlertRule> AlertRules => Set<AlertRule>();
 
@@ -74,6 +77,11 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         report.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),
             static json => JsonSerializer.Deserialize<SavedReportDefinition>(json, JsonSerializerOptions.Web)!);
+        var board = modelBuilder.Entity<Board>().ToTable("boards");
+        board.Property(static item => item.UpdatedAt).IsConcurrencyToken();
+        board.Property(static item => item.Layout).HasColumnType("jsonb").HasConversion(
+            static layout => JsonSerializer.Serialize(layout, JsonSerializerOptions.Web),
+            static json => JsonSerializer.Deserialize<BoardLayout>(json, JsonSerializerOptions.Web)!);
         foreach (var property in modelBuilder.Model.GetEntityTypes().SelectMany(static entity => entity.GetProperties()))
         {
             property.SetColumnName(SnakeCase(property.Name));

@@ -1,0 +1,82 @@
+@page "/w/{Slug}/dashboard"
+@page "/w/{Slug}/dashboard/edit"
+@attribute [Authorize]
+@inherits BoardScreen
+@inject BoardSuggestion Suggestion
+
+<PageTitle>@Text["Dashboard"]</PageTitle>
+@if (Access is { } access && Address is { } address)
+{
+    <Frame Access="access" Place="@Frame.DashboardPlace">
+        @if (IsEditing)
+        {
+            <BoardEditor @key="_board?.UpdatedAt" Access="access" Address="address" ZoneId="@Zone" Layout="_board?.Layout ?? BoardLayout.Empty" Title="@Text["EditDashboard"]" Save="SaveAsync" ViewUrl="@ViewUrl" />
+        }
+        else
+        {
+            <BoardHead Name="@Text["Dashboard"]" Description="@Text["DashboardOnlyYou"]" Address="address" ZoneId="@Zone" EditUrl="@(_board is { Layout.Parts.Count: > 0 } ? EditUrl : null)" />
+            @if (_board is { Layout.Parts.Count: > 0 } board)
+            {
+                <BoardView Access="access" Layout="board.Layout" Address="address" ZoneId="@Zone" Renew="RenewAsync" />
+            }
+            else
+            {
+                <div class="empty">
+                    <VbNotice Title="@Text["DashboardEmpty"]">
+                        @if (_suggestion.Parts.Count > 0)
+                        {
+                            <p>@Text["DashboardEmptyHelp"]</p>
+                            <p class="buttons">
+                                <VbButton Tone="ButtonTone.Strong" @onclick="KeepAsync">@Text["DashboardKeep"]</VbButton>
+                                <VbButton Href="@EditUrl">@Text["DashboardOwn"]</VbButton>
+                            </p>
+                        }
+                        else
+                        {
+                            <p>@Text["DashboardNoSites"]</p>
+                            <p><VbButton Href="@Paths.Workspace(Slug)">@Text["AllSites"]</VbButton></p>
+                        }
+                        @if (_problem != BoardProblem.None)
+                        {
+                            <p role="alert">@Text[$"Board{_problem}"]</p>
+                        }
+                    </VbNotice>
+                </div>
+                @if (_suggestion.Parts.Count > 0)
+                {
+                    <h2 class="suggested">@Text["DashboardSuggestion"]</h2>
+                    <BoardView Access="access" Layout="_suggestion" Address="address" ZoneId="@Zone" Renew="RenewAsync" />
+                }
+            }
+        }
+    </Frame>
+}
+
+@code {
+    private Storage.Configuration.Board? _board;
+    private BoardLayout _suggestion = BoardLayout.Empty;
+    private BoardProblem _problem;
+
+    protected override string ViewPath => Paths.Dashboard(Slug);
+
+    protected override bool CanEdit(WorkspaceAccess access) => true;
+
+    protected override async Task<bool> LoadAsync(WorkspaceAccess access)
+    {
+        _problem = BoardProblem.None;
+        _board = await Boards.FindDashboardAsync(access, Closing);
+        _suggestion = _board is { Layout.Parts.Count: > 0 } ? BoardLayout.Empty : await Suggestion.MakeAsync(access, Zone, Closing);
+        return true;
+    }
+
+    private async Task KeepAsync()
+    {
+        _problem = await SaveAsync(new("", "", _suggestion));
+        if (_problem == BoardProblem.None)
+        {
+            _board = await Boards.FindDashboardAsync(Access!, Closing);
+        }
+    }
+
+    private async Task<BoardProblem> SaveAsync(BoardDraft draft) => (await Boards.SaveDashboardAsync(Access!, draft.Layout, _board?.UpdatedAt, Closing)).Problem;
+}

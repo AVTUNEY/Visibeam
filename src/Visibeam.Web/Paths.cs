@@ -12,6 +12,7 @@ public static class Paths
     public const string Appearance = "/appearance";
     public const string Language = "/language";
     public const string ReturnParameter = "to";
+    public const string Editing = "/edit";
     public const string Forgotten = "/forgotten";
     public const string Password = "/password";
     public const string Account = "/settings";
@@ -62,6 +63,16 @@ public static class Paths
     };
 
     public static string NewTracked(string slug, SiteKind kind) => $"{Places(slug, kind)}/new";
+
+    public static string Boards(string slug) => $"/w/{slug}/boards";
+
+    public static string NewBoard(string slug) => $"{Boards(slug)}/new";
+
+    public static string Board(string slug, Guid boardId) => $"{Boards(slug)}/{boardId}";
+
+    public static string Dashboard(string slug) => $"/w/{slug}/dashboard";
+
+    public static string Edited(string path) => $"{path}{Editing}";
 
     public static string Overview(string slug, Guid siteId) => $"/w/{slug}/{siteId}";
 

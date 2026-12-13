@@ -1,4 +1,3 @@
-@using Visibeam.Analytics.Series
 @inject IStringLocalizer<Text> Text
 
 @if (Data.Totals is { } totals && Data.Active is { } active)
@@ -67,20 +66,11 @@ else
         if (_drawn is not { } drawn || !ReferenceEquals(drawn.Data, Data) || drawn.Metric != _metric)
         {
             _drawn = (Data, _metric);
-            _chart = Data.Series is { Count: > 0 } series ? Chart(series) : null;
+            _chart = RealtimeChart.Of(Data.Series, _metric, Text, Format);
         }
     }
 
     private string Choose(HeadlineMetric metric) => Address.Choose(MetricKey, metric, _metrics).Url;
-
-    private SeriesChartModel Chart(IReadOnlyList<SeriesPoint> series) => new(
-        Text[_metric.ToString()],
-        "",
-        [.. series.Select(point => new SeriesChartPoint(Format.Time(point.At), Format.Time(point.At), Value(point), Format.Number(Value(point))))],
-        [.. NiceScale.Ticks(series.Max(Value)).Select(tick => new ChartTick(tick, Format.Compact(tick)))],
-        series.Count - 1);
-
-    private long Value(SeriesPoint point) => _metric == HeadlineMetric.Views ? point.Views : point.Visitors;
 
     private IReadOnlyList<RankItem>? Rows(ListKind kind)
     {

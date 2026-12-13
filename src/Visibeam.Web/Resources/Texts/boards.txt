@@ -1,0 +1,117 @@
+Boards|Boards|დაფები
+Board|Board|დაფა
+Dashboard|Dashboard|ჩემი დაფა
+AddBoard|New board|ახალი დაფა
+CreateBoard|Create board|დაფის შექმნა
+AllBoards|All boards|ყველა დაფა
+NoBoards|No boards yet|დაფები ჯერ არ არის
+NoBoardsHelp|A board puts numbers from several sites, links and pixels on one page, for everyone in this workspace.|დაფა რამდენიმე საიტის, ბმულისა და პიქსელის რიცხვებს ერთ გვერდზე აჩვენებს ამ სივრცის ყველა წევრს.
+BoardName|Name|სახელი
+BoardDescription|Description|აღწერა
+BoardDescriptionHint|What it is for. You can leave it empty.|რისთვის არის. შეგიძლიათ ცარიელი დატოვოთ.
+BoardPartCount|Parts|ნაწილები
+BoardChangedOn|Last changed|ბოლო ცვლილება
+BoardCopyOf|Copy of {0}|{0}, ასლი
+Clone|Clone|ასლის შექმნა
+CloneNamed|Clone {0}|ასლის შექმნა: {0}
+DeleteBoardHelp|Only the board goes. The sites and their data stay.|მხოლოდ დაფა წაიშლება. საიტები და მათი მონაცემები დარჩება.
+BoardParts|Parts of the board|დაფის ნაწილები
+BoardEmpty|Nothing on this board yet|ამ დაფაზე ჯერ არაფერია
+BoardEmptyHelp|Add numbers, charts and lists from your sites, links and pixels.|დაამატეთ რიცხვები, დიაგრამები და სიები თქვენი საიტებიდან, ბმულებიდან და პიქსელებიდან.
+BoardFill|Add parts|ნაწილების დამატება
+BoardFirstPart|Add the first part with the button above, or start with a suggestion and change it.|დაამატეთ პირველი ნაწილი ზემოთ მოცემული ღილაკით, ან დაიწყეთ შემოთავაზებით და შეცვალეთ.
+UseSuggestion|Use a suggestion|შემოთავაზების გამოყენება
+BoardNotAllowed|Your role in this workspace cannot change boards.|თქვენი როლი ამ სივრცეში დაფების შეცვლის უფლებას არ იძლევა.
+BoardNotFound|This board no longer exists.|ეს დაფა აღარ არსებობს.
+BoardNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.
+BoardDescriptionTooLong|Use up to 500 characters.|გამოიყენეთ არაუმეტეს 500 სიმბოლო.
+BoardPartIncomplete|One of the parts is not set up. Open it and complete it, or remove it.|ერთ-ერთი ნაწილი ბოლომდე არ არის გამართული. გახსენით და შეავსეთ, ან წაშალეთ.
+BoardPartForeign|One of the parts shows something that no longer exists. Set it up again or remove it.|ერთ-ერთი ნაწილი აჩვენებს იმას, რაც აღარ არსებობს. ხელახლა გამართეთ ან წაშალეთ.
+BoardTooManyParts|A board can have up to 30 parts.|დაფას შეიძლება ჰქონდეს არაუმეტეს 30 ნაწილი.
+BoardTooMany|A workspace can have up to 100 boards. Delete one first.|სივრცეს შეიძლება ჰქონდეს არაუმეტეს 100 დაფა. ჯერ წაშალეთ ერთი.
+BoardChanged|Somebody saved this board while you were editing. Leave without saving to see the new version, then make your change again.|სანამ თქვენ ცვლიდით, სხვამ ეს დაფა შეინახა. ახალი ვერსიის სანახავად გადით შენახვის გარეშე და ცვლილება ხელახლა შეიტანეთ.
+Undo|Undo|გაუქმება
+Undone|The last change was undone.|ბოლო ცვლილება გაუქმდა.
+LeaveWithoutSaving|Leave without saving|გასვლა შენახვის გარეშე
+KeepEditing|Keep editing|რედაქტირების გაგრძელება
+ChangesNotSaved|Your changes are not saved.|თქვენი ცვლილებები შენახული არ არის.
+EditDashboard|Edit dashboard|ჩემი დაფის რედაქტირება
+DashboardOnlyYou|Only you see this page.|ამ გვერდს მხოლოდ თქვენ ხედავთ.
+DashboardEmpty|Your dashboard is still empty|თქვენი დაფა ჯერ ცარიელია
+DashboardEmptyHelp|Below is a suggestion made from your most visited sites. Keep it and change it later, or build your own.|ქვემოთ არის შემოთავაზება, შედგენილი თქვენი ყველაზე მონახულებადი საიტებიდან. დაიტოვეთ და მოგვიანებით შეცვალეთ, ან ააწყვეთ საკუთარი.
+DashboardKeep|Keep this suggestion|შემოთავაზების დატოვება
+DashboardOwn|Build my own|საკუთარის აწყობა
+DashboardSuggestion|Suggestion|შემოთავაზება
+DashboardNoSites|This workspace has no sites yet. Once there is one, its numbers can stand here.|ამ სივრცეში საიტები ჯერ არ არის. როგორც კი დაემატება, მისი რიცხვები აქ შეიძლება იდგეს.
+PartAdd|Add part|ნაწილის დამატება
+PartAddIt|Add to board|დაფაზე დამატება
+PartApply|Apply|გამოყენება
+PartSetUp|Set up part|ნაწილის გამართვა
+PartSetUpShort|Set up|გამართვა
+PartSetUpNamed|Set up {0}|გამართვა: {0}
+PartRemove|Remove|მოშორება
+PartRemoveNamed|Remove {0}|მოშორება: {0}
+PartRemoved|{0} was removed. Undo brings it back.|{0} მოშორდა. გაუქმება დააბრუნებს.
+PartMove|Move {0}|გადატანა: {0}
+PartMoveHelp|Press space to pick up, the arrow keys to move, space to put down, escape to put back.|დააჭირეთ ჰარის ღილაკს ასაღებად, ისრებს გადასატანად, კვლავ ჰარს დასადებად, escape-ს უკან დასაბრუნებლად.
+PartTaken|{0} picked up. Position {1} of {2}.|{0} აღებულია. ადგილი {1}, სულ {2}.
+PartMoved|{0}, position {1} of {2}.|{0}, ადგილი {1}, სულ {2}.
+PartPlaced|{0} put down at position {1} of {2}.|{0} დადებულია ადგილზე {1}, სულ {2}.
+PartReturned|{0} put back at position {1} of {2}.|{0} დაბრუნდა ადგილზე {1}, სულ {2}.
+PartWidthOf|Width of {0}|სიგანე: {0}
+PartHeightOf|Height of {0}|სიმაღლე: {0}
+WidthThird|A third|მესამედი
+WidthHalf|Half|ნახევარი
+WidthTwoThirds|Two thirds|ორი მესამედი
+WidthFull|Full width|მთელი სიგანე
+HeightLow|Low|დაბალი
+HeightMedium|Medium|საშუალო
+HeightTall|Tall|მაღალი
+PartShows|What it shows|რას აჩვენებს
+PartPlace|Site, link or pixel|საიტი, ბმული ან პიქსელი
+PartFigure|Figure|მაჩვენებელი
+PartListOf|List of|სია
+PartTitle|Title|სათაური
+PartTitleHint|Leave it empty to use the name of what it shows.|დატოვეთ ცარიელი, რომ თავისი სახელი ერქვას.
+PartFigures|Key figures|მთავარი რიცხვები
+PartFiguresHelp|Visitors, views, visits, bounce rate and time per visit.|ვიზიტორები, ნახვები, ვიზიტები, უარის მაჩვენებელი და დრო ერთ ვიზიტზე.
+PartChart|Chart|დიაგრამა
+PartChartHelp|One figure over time, compared with the period before.|ერთი მაჩვენებელი დროში, წინა პერიოდთან შედარებით.
+PartList|List|სია
+PartListHelp|The most visited pages, sources, places or devices.|ყველაზე ხშირი გვერდები, წყაროები, ადგილები ან მოწყობილობები.
+PartMap|World map|მსოფლიო რუკა
+PartMapHelp|Where visitors are.|სად არიან ვიზიტორები.
+PartWeekly|Weekly traffic|ტრაფიკი კვირის მიხედვით
+PartWeeklyHelp|Visitors by weekday and hour.|ვიზიტორები კვირის დღისა და საათის მიხედვით.
+PartNow|Here now|ახლა აქ
+PartNowHelp|Who is on the site now and what happened in the last 30 minutes. The period of the board does not change it.|ვინ არის ახლა საიტზე და რა მოხდა ბოლო 30 წუთში. დაფის პერიოდი მასზე არ მოქმედებს.
+PartGoal|Goal|მიზანი
+PartGoalHelp|How many visitors reached a saved goal.|რამდენმა ვიზიტორმა მიაღწია შენახულ მიზანს.
+PartFunnel|Funnel|ძაბრი
+PartFunnelHelp|The steps of a saved funnel and where visitors leave.|შენახული ძაბრის ნაბიჯები და სად მიდიან ვიზიტორები.
+PartCampaigns|Campaigns|კამპანიები
+PartCampaignsHelp|Visitors by one campaign parameter.|ვიზიტორები კამპანიის ერთი პარამეტრის მიხედვით.
+PartRevenue|Revenue|შემოსავალი
+PartRevenueHelp|Totals and a chart in one currency, or what brought the money.|ჯამები და დიაგრამა ერთ ვალუტაში, ან რამ მოიტანა თანხა.
+PartRevenueShow|Show|ჩვენება
+PartRevenueTotals|Totals and chart|ჯამები და დიაგრამა
+PartRevenueBy|Revenue by {0}|შემოსავალი: {0}
+PartCurrencyMost|The most used one|ყველაზე ხშირი
+PartProperty|Event property|ღონისძიების თვისება
+PartPropertyHelp|The values that came with an event.|მნიშვნელობები, რომლებიც ღონისძიებას მოჰყვა.
+PartPropertyOf|{0} of {1}|{0}, {1}
+PartVital|Web vital|ვებ მაჩვენებელი
+PartVitalHelp|How fast pages load, answer or settle for three out of four page views.|რამდენად სწრაფად იტვირთება, პასუხობს ან მშვიდდება გვერდი ოთხიდან სამ ნახვაში.
+PartWords|Text|ტექსტი
+PartWordsHelp|A note for the people who read this board.|შენიშვნა მათთვის, ვინც ამ დაფას კითხულობს.
+PartWordsText|Text|ტექსტი
+PartFailed|This part did not load.|ეს ნაწილი არ ჩაიტვირთა.
+PartWaiting|Waiting for the first visit.|ველოდებით პირველ ვიზიტს.
+PartSiteGone|This site, link or pixel no longer exists. Edit the board to remove this part.|ეს საიტი, ბმული ან პიქსელი აღარ არსებობს. ნაწილის მოსაშორებლად შეცვალეთ დაფა.
+PartReportGone|This goal or funnel no longer exists. Edit the board to choose another one.|ეს მიზანი ან ძაბრი აღარ არსებობს. სხვის ასარჩევად შეცვალეთ დაფა.
+PartNotSuited|This part cannot be shown. Edit the board to set it up again.|ამ ნაწილის ჩვენება შეუძლებელია. ხელახლა გასამართად შეცვალეთ დაფა.
+PartNoPlace|This workspace has nothing that fits.|ამ სივრცეში შესაფერისი არაფერია.
+PartNoGoals|This site has no goals yet. Add one on its page Goals.|ამ საიტს მიზნები ჯერ არ აქვს. დაამატეთ მის გვერდზე „მიზნები“.
+PartNoFunnels|This site has no funnels yet. Add one on its page Funnels.|ამ საიტს ძაბრები ჯერ არ აქვს. დაამატეთ მის გვერდზე „ძაბრები“.
+PartNoEvents|This site had no events in the last 90 days.|ამ საიტს ბოლო 90 დღეში ღონისძიებები არ ჰქონია.
+PartNoProperties|This event had no properties in the last 90 days.|ამ ღონისძიებას ბოლო 90 დღეში თვისებები არ ჰქონია.

@@ -15,6 +15,7 @@ using Visibeam.Web.Brands;
 using Visibeam.Web.Features.Attribution;
 using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Auditing;
+using Visibeam.Web.Features.Boards;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Errors;
@@ -84,6 +85,7 @@ services.AddScoped<JourneyLoader>();
 services.AddScoped<RevenueLoader>();
 services.AddScoped<AttributionLoader>();
 services.AddScoped<VitalsLoader>().AddScoped<ErrorsLoader>().AddScoped<IssueLoader>();
+services.AddScoped<BoardPartLoader>().AddScoped<BoardReadings>().AddScoped<PartOptionsLoader>().AddScoped<BoardSuggestion>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

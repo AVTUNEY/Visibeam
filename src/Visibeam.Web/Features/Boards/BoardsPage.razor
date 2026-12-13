@@ -1,0 +1,77 @@
+@page "/w/{Slug}/boards"
+@attribute [Authorize]
+@inject CurrentWorkspace Workspaces
+@inject BoardService Boards
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["Boards"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" Place="@Frame.BoardsPlace" Commands="Commands">
+        <div class="head">
+            <h1 data-page-title tabindex="-1">@Text["Boards"]</h1>
+            @if (access.CanManageSites && _boards.Count > 0)
+            {
+                <VbButton Tone="ButtonTone.Strong" Href="@Paths.NewBoard(Slug)"><VbIcon Name="IconName.Plus" /> @Text["AddBoard"]</VbButton>
+            }
+        </div>
+        @if (_problem != BoardProblem.None)
+        {
+            <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text[$"Board{_problem}"]</p>
+        }
+        @if (_boards.Count == 0)
+        {
+            <VbNotice Title="@Text["NoBoards"]">
+                <p>@Text["NoBoardsHelp"]</p>
+                @if (access.CanManageSites)
+                {
+                    <p><VbButton Tone="ButtonTone.Strong" Href="@Paths.NewBoard(Slug)">@Text["AddBoard"]</VbButton></p>
+                }
+            </VbNotice>
+        }
+        else
+        {
+            <div class="card"><BoardList Slug="@Slug" Boards="_boards" CanChange="access.CanManageSites" OnClone="CloneAsync" OnDelete="DeleteAsync" /></div>
+        }
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private IReadOnlyList<Storage.Configuration.Board> _boards = [];
+    private BoardProblem _problem;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    private IReadOnlyList<MenuItem> Commands => [.. _boards.Select(board => new MenuItem(board.Name, Paths.Board(Slug, board.Id), Detail: Text["Board"]))];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_access?.Slug == Slug)
+        {
+            return;
+        }
+
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is not { } access)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        _boards = await Boards.ListAsync(access, CancellationToken.None);
+    }
+
+    private async Task CloneAsync(Storage.Configuration.Board board) =>
+        await ShowAsync((await Boards.CloneAsync(_access!, board.Id, Text["BoardCopyOf", board.Name], CancellationToken.None)).Problem);
+
+    private async Task DeleteAsync(Storage.Configuration.Board board) => await ShowAsync(await Boards.DeleteAsync(_access!, board.Id, CancellationToken.None));
+
+    private async Task ShowAsync(BoardProblem problem)
+    {
+        _problem = problem;
+        _boards = await Boards.ListAsync(_access!, CancellationToken.None);
+    }
+}

@@ -36,6 +36,8 @@
             {
                 <a href="@Paths.Places(Access.Slug, kind)" aria-current="@(kind == Kind ? "true" : null)">@Text[kind == SiteKind.Website ? "Sites" : $"{kind}s"]</a>
             }
+            <a href="@Paths.Boards(Access.Slug)" aria-current="@(Place == BoardsPlace ? "true" : null)">@Text["Boards"]</a>
+            <a href="@Paths.Dashboard(Access.Slug)" aria-current="@(Place == DashboardPlace ? "true" : null)">@Text["Dashboard"]</a>
             <a href="@Paths.WorkspaceSettings(Access.Slug)" aria-current="@(IsWorkspaceSettings ? "true" : null)">@Text["Members"]</a>
         </nav>
     }
@@ -72,6 +74,9 @@
 }
 
 @code {
+    public const string BoardsPlace = "boards";
+    public const string DashboardPlace = "dashboard";
+
     private IReadOnlyList<WorkspaceAccess> _workspaces = [];
     private ShellState _shell = ShellState.Empty;
 
@@ -86,6 +91,9 @@
 
     [Parameter]
     public SiteKind? Kind { get; set; }
+
+    [Parameter]
+    public string? Place { get; set; }
 
     [Parameter]
     public IReadOnlyList<Storage.Configuration.Site> Sites { get; set; } = [];

@@ -1,0 +1,51 @@
+@inject TimeProvider Clock
+@inject IStringLocalizer<Text> Text
+
+<div class="head">
+    <div class="title">
+        @ChildContent
+        <h1 data-page-title tabindex="-1">@Name</h1>
+        @if (Description.Length > 0)
+        {
+            <p class="description">@Description</p>
+        }
+    </div>
+    <div class="controls">
+        @if (EditUrl is not null)
+        {
+            <VbButton Href="@EditUrl">@Text["Edit"]</VbButton>
+        }
+        <PeriodControls Address="Address" CustomName="@_span" Range="_range" Zone="_zone" />
+    </div>
+</div>
+
+@code {
+    private TimeZoneInfo _zone = TimeZoneInfo.Utc;
+    private DateRange _range;
+    private string _span = "";
+
+    [Parameter, EditorRequired]
+    public required string Name { get; set; }
+
+    [Parameter]
+    public string Description { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter]
+    public string? EditUrl { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _zone = TimeZoneInfo.FindSystemTimeZoneById(ZoneId);
+        _range = Address.Range.Resolve(Clock.GetUtcNow(), _zone, CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek, null);
+        _span = ReportFormats.In(_zone, Text).Span(_range);
+    }
+}

@@ -250,6 +250,12 @@ Values above 60 seconds, or 100 for CLS, are left out.
 | First and last seen | Over all time, whatever the range |
 | Returned | Resolved, and then happened again after that moment |
 
+## Boards and the dashboard
+
+A part shows the numbers of the report it belongs to, with the definitions above: key figures and charts as in the overview, campaigns as in the
+breakdown by one field, goals and funnels as saved. The range and comparison of the board apply to every part except "Here now", which always covers
+the last 5 and 30 minutes. "All time" begins for each part with the first event of its own site. Numbers of several sites are never added up.
+
 ## Comparison
 
 The previous period covers as many calendar days in the viewer's time zone and ends right before the range. While the range is still running,
