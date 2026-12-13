@@ -1,0 +1,29 @@
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: top; }
+
+thead th { padding: 0 0 var(--s2); color: var(--ink-3); font-size: var(--size-1); vertical-align: bottom; }
+
+tbody tr:last-child > * { border-bottom-color: transparent; }
+
+.name { font-size: var(--size-4); font-weight: 600; letter-spacing: var(--tight); overflow-wrap: anywhere; text-decoration: none; }
+
+.name:hover { text-decoration: underline; }
+
+.description { display: -webkit-box; max-width: 72ch; overflow: hidden; color: var(--ink-2); font-size: var(--size-2); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: var(--s1); }
+
+.number, .changed { width: 8em; padding-left: var(--s4); font-size: var(--size-2); font-variant-numeric: tabular-nums; text-align: right; }
+
+tbody .number, tbody .changed { padding-top: calc(var(--s4) + 4px); color: var(--ink-2); }
+
+.confirm { display: grid; gap: var(--s4); padding: var(--s6); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+@media (width < 720px) {
+  .changed { display: none; }
+
+  .number { width: 5em; }
+}
