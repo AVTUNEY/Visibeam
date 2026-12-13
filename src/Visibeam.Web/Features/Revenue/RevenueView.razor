@@ -47,7 +47,7 @@ else if (Data.Series is null)
     <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
 }
 <Question Id="earners" Title="@Text["QuestionRevenue"]">
-    <RankPanel Label="@Text["Events"]" ListName="@Text["Events"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Events()" Note="@Largest(Data.Events?.Count)" />
+    <RankPanel HasLongValues="true" Label="@Text["Events"]" ListName="@Text["Events"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Events()" Note="@Largest(Data.Events?.Count)" />
     @Panel("QuestionRevenue", RevenueChoices.CampaignsKey, RevenueChoices.CampaignLists)
 </Question>
 <Question Id="origins" Title="@Text["QuestionBuyerOrigins"]">
@@ -103,6 +103,6 @@ else if (Data.Series is null)
     {
         var current = _choices.List(key, lists);
         var items = lists.Select(field => new MenuItem(Text[CampaignViews.ShortName($"{field}")], Address.Choose(key, field, lists).Url, field == current)).ToArray();
-        return @<RankPanel Label="@Text[label]" ListName="@Text[$"Field{current}"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Rows(current)" Choices="items" Note="@Largest(Data.Lists.GetValueOrDefault(current)?.Count)" />;
+        return @<RankPanel HasLongValues="true" Label="@Text[label]" ListName="@Text[$"Field{current}"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Rows(current)" Choices="items" Note="@Largest(Data.Lists.GetValueOrDefault(current)?.Count)" />;
     }
 }

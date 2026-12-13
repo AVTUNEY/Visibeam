@@ -3,7 +3,7 @@
 <div class="panel">
     @if (Rows is { } rows)
     {
-        <VbRankList Items="rows" Caption="@ListName" ValueHeader="@(ValueHeader ?? Text["Visitors"])" SecondHeader="@SecondHeader" ShareHeader="@Text["ShareHeader"]" EmptyText="@Text["NothingInPeriod"]">
+        <VbRankList Items="rows" Caption="@ListName" ValueHeader="@(ValueHeader ?? Text["Visitors"])" SecondHeader="@SecondHeader" HasLongValues="HasLongValues" ShareHeader="@Text["ShareHeader"]" EmptyText="@Text["NothingInPeriod"]">
             <Header>
                 @if (Choices.Count > 1)
                 {
@@ -46,6 +46,9 @@
 
     [Parameter]
     public IReadOnlyList<MenuItem> Choices { get; set; } = [];
+
+    [Parameter]
+    public bool HasLongValues { get; set; }
 
     [Parameter]
     public string? Note { get; set; }
