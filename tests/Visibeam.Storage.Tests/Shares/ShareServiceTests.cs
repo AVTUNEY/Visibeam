@@ -81,7 +81,7 @@ public sealed class ShareServiceTests(TestDatabase database)
     public async Task Share_ClosesWhenSwitchedOffExpiredOrWithoutItsSite()
     {
         var tenant = await database.CreateTenantAsync();
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = DateOnly.FromDateTime(TimeProvider.System.GetUtcNow().DateTime);
         var share = await _shares.CreateAsync(tenant);
         var heard = new List<Guid>();
         var signal = new ShareSignal();
