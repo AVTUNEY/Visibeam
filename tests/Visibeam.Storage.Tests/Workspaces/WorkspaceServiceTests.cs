@@ -1,6 +1,8 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Erasing;
+using Visibeam.Storage.Tenancy;
 using Visibeam.Storage.Workspaces;
 using Visibeam.Testing;
 
@@ -57,7 +59,7 @@ public sealed class WorkspaceServiceTests(TestDatabase database)
 
         Assert.Empty(await database.Workspaces.ForPersonAsync(site.Tenant.PersonId, Token));
         Assert.Empty(await database.Workspaces.ForPersonAsync(viewer.PersonId!.Value, Token));
-        Assert.Empty(await database.Sites.ListAsync(site.Tenant.Access, Token));
+        await Assert.ThrowsAsync<AccessChangedException>(() => database.Sites.ListAsync(site.Tenant.Access, Token));
         await EraseAsync();
         _clock.Advance(TimeSpan.FromMinutes(2));
         await EraseAsync();
@@ -72,5 +74,5 @@ public sealed class WorkspaceServiceTests(TestDatabase database)
         Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from audit_entries where workspace_id is null and action = 42 and person_id = '{site.Tenant.PersonId}'"));
     }
 
-    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock).RunAsync(new(50, 50), Token);
+    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock, NullLogger<SiteErasure>.Instance).RunAsync(new(50, 50), Token);
 }

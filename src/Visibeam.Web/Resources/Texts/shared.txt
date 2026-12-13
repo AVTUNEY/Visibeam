@@ -70,8 +70,8 @@ ComparePreviousPeriod|Period before|წინა პერიოდი
 CompareYearBefore|Year before|წინა წელი
 CompareNone|No comparison|შედარების გარეშე
 PreviousPeriodShort|before|მანამდე
-EarlierPeriod|Earlier period|წინა პერიოდი
-LaterPeriod|Later period|შემდეგი პერიოდი
+RangeEarlier|Earlier period|წინა პერიოდი
+RangeLater|Later period|შემდეგი პერიოდი
 Visitors|Visitors|ვიზიტორები
 Visits|Visits|ვიზიტები
 Views|Page views|ნახვები
@@ -224,3 +224,14 @@ SegmentName|Segment name|სეგმენტის სახელი
 GroupTraffic|Traffic|ტრაფიკი
 GroupBehaviour|Behaviour|ქცევა
 GroupGrowth|Growth|ზრდა
+PageFault|Something went wrong|რაღაც შეფერხდა
+PageFaultHelp|What you did last may not be saved. Load the page again to see the current state.|ბოლო ცვლილება შეიძლება არ შენახულა. ჩატვირთეთ გვერდი თავიდან, რომ ნახოთ მიმდინარე მდგომარეობა.
+LoadAgain|Load again|თავიდან ჩატვირთვა
+AudienceGone|This segment or cohort no longer exists|ეს სეგმენტი ან კოჰორტა აღარ არსებობს
+AudienceGoneHelp|Somebody deleted it, or the address is wrong. No numbers are shown, because they would be for all visitors.|ის წაშალეს ან მისამართი არასწორია. რიცხვები არ ჩანს, რადგან ისინი ყველა ვიზიტორს ეხებოდა.
+ShowEverybody|Show all visitors|ყველა ვიზიტორის ჩვენება
+ChooseDates|Choose dates|თარიღების არჩევა
+FirstDate|First day|პირველი დღე
+LastDate|Last day|ბოლო დღე
+ShowDates|Show|ჩვენება
+DeleteNoteTitle|Delete this note?|წავშალოთ ეს შენიშვნა?

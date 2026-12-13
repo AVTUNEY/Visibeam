@@ -1,0 +1,51 @@
+description: A page, then a page with a wildcard, then an event. Bob buys 66 minutes after the plans, Eve sees the steps in the wrong order.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: chrome-android }
+  kim: { ip: 198.51.100.1, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /plans/pro }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /plans/pro, name: buy, properties: { price: 20, colour: dark red } }
+  - { at: 2026-03-10T10:09:00Z, visitor: ada, url: /plans/pro, name: buy, properties: { price: 90, colour: blue } }
+  - { at: 2026-03-10T10:10:00Z, visitor: bob, url: / }
+  - { at: 2026-03-10T10:13:00Z, visitor: bob, url: /blog }
+  - { at: 2026-03-10T10:14:00Z, visitor: bob, url: /plans/free }
+  - { at: 2026-03-10T11:20:00Z, visitor: bob, url: /plans/free, name: buy, properties: { price: 5 } }
+  - { at: 2026-03-10T20:20:00Z, visitor: eve, url: /plans/pro }
+  - { at: 2026-03-10T20:25:00Z, visitor: eve, url: / }
+  - { at: 2026-03-11T10:00:00Z, visitor: kim, url: / }
+  - { at: 2026-03-11T10:01:00Z, visitor: kim, url: /plans/pro }
+reports:
+  - { name: hour, days: 2026-03-10..2026-03-11, zone: Asia/Tbilisi, show: [behaviour], by: Browser, funnel: { window: 60, steps: [{ page: / }, { page: "/plans/*" }, { event: buy }] } }
+  - { name: exact, days: 2026-03-10..2026-03-11, show: [behaviour], funnel: { window: 66, steps: [{ page: / }, { page: "/plans/*" }, { event: buy }] } }
+  - { name: strict, days: 2026-03-10..2026-03-11, show: [behaviour], funnel: { strict: true, steps: [{ page: / }, { page: "/plans/*" }, { event: buy }] } }
+  - { name: dear, days: 2026-03-10..2026-03-11, show: [behaviour], funnel: { steps: [{ page: / }, { page: "/plans/*" }, { event: buy, where: [{ key: price, kind: Number, value: "90" }] }] } }
+  - { name: red, days: 2026-03-10..2026-03-11, show: [behaviour], funnel: { steps: [{ event: buy, where: [{ key: colour, operator: Contains, value: RED }] }, { event: buy, where: [{ key: colour, operator: IsNot, value: dark red }] }] } }
+  - { name: american, days: 2026-03-10..2026-03-11, show: [behaviour], funnel: { steps: [{ page: / }, { page: "/plans/*" }, { event: buy }] }, filters: [{ field: Country, values: [US] }] }
+expected:
+  hour/funnel.step1: "4"
+  hour/funnel.step2: "3"
+  hour/funnel.step3: "1"
+  hour/funnel.step2.median: "120"
+  hour/funnel.step3.median: "180"
+  hour/funnel.median: "300"
+  hour/funnel.over[2026-03-10]: 1 of 2
+  hour/funnel.over[2026-03-11]: 0 of 2
+  hour/funnel.by[Chrome]: 3 2 1
+  hour/funnel.by[Firefox]: 1 1 0
+  exact/funnel.step3: "2"
+  strict/funnel.step1: "4"
+  strict/funnel.step2: "2"
+  strict/funnel.step3: "1"
+  strict/funnel.step2.median: "60"
+  dear/funnel.step3: "1"
+  dear/funnel.step3.median: "420"
+  dear/funnel.median: "540"
+  red/funnel.step1: "1"
+  red/funnel.step2: "1"
+  red/funnel.median: "240"
+  american/funnel.step1: "1"
+  american/funnel.step2: "1"
+  american/funnel.step3: "0"

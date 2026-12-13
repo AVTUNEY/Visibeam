@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Npgsql;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Moving;
@@ -17,7 +16,7 @@ internal sealed partial class SiteMoveService(SiteMove move, WorkSignal<SiteMove
             {
                 await move.RunAsync(stoppingToken);
             }
-            catch (NpgsqlException exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 MoveInterrupted(exception);
             }

@@ -48,4 +48,26 @@ public sealed class RangeSelectionTests
     public void Parse_RefusesWhatItDoesNotKnow(string? code) => Assert.Null(RangeSelection.Parse(code));
 
     private static DateTimeOffset Moment(string text) => DateTimeOffset.Parse(text, CultureInfo.InvariantCulture);
+
+    [Theory]
+    [InlineData("2026-03-09..2026-03-15", -1, "2026-03-02..2026-03-08")]
+    [InlineData("2026-03-09..2026-03-15", 1, "2026-03-16..2026-03-22")]
+    [InlineData("2026-03-01..2026-03-31", -1, "2026-02-01..2026-02-28")]
+    [InlineData("2026-01-01..2026-12-31", 1, "2027-01-01..2027-12-31")]
+    [InlineData("2000-01-01..2000-01-07", -1, null)]
+    public void Step_MovesByAsManyDaysOrWholeMonths(string code, int direction, string? expected)
+    {
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
+        var range = RangeSelection.Parse(code)!.Resolve(new(2026, 6, 1, 0, 0, 0, TimeSpan.Zero), zone, DayOfWeek.Monday, null);
+
+        Assert.Equal(expected, RangeSelection.Step(range, zone, direction)?.Code);
+    }
+
+    [Fact]
+    public void Step_LeavesHoursAlone()
+    {
+        var range = RangeSelection.Of(RangePreset.Last24Hours).Resolve(new(2026, 6, 1, 9, 30, 0, TimeSpan.Zero), TimeZoneInfo.Utc, DayOfWeek.Monday, null);
+
+        Assert.Null(RangeSelection.Step(range, TimeZoneInfo.Utc, -1));
+    }
 }

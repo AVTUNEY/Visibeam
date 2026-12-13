@@ -100,6 +100,37 @@ test('refuses to open what is not yours and to redirect elsewhere', async ({ pag
   problems.length = 0;
 });
 
+test('a filter takes the name that is on the screen', async ({ page }) => {
+  await page.getByRole('button', { name: 'Add filter' }).click();
+  await page.getByLabel('What', { exact: true }).selectOption({ label: 'Device' });
+  await expect(page.getByLabel('Condition', { exact: true }).locator('option')).toHaveCount(2);
+  await page.getByLabel('Value', { exact: true }).fill('laptop');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('.filters')).toContainText('Laptop');
+  await expect(page.locator('.readout').filter({ hasText: 'Page views' })).toContainText('2');
+});
+
+test('own dates are chosen and stepped through', async ({ page }) => {
+  await page.getByRole('button', { name: /^Period:/ }).click();
+  await page.getByRole('menuitem', { name: 'Choose dates' }).click();
+  await page.getByLabel('First day').fill('2026-03-02');
+  await page.getByLabel('Last day').fill('2026-03-08');
+  await page.getByRole('button', { name: 'Show', exact: true }).click();
+  await expect(page).toHaveURL(/range=2026-03-02\.\.2026-03-08/);
+  await page.getByRole('link', { name: 'Earlier period' }).click();
+  await expect(page).toHaveURL(/range=2026-02-23\.\.2026-03-01/);
+  await page.getByRole('link', { name: 'Later period' }).click();
+  await expect(page).toHaveURL(/range=2026-03-02\.\.2026-03-08/);
+});
+
+test('focus is never lost when the report changes', async ({ page }) => {
+  await isLive(page);
+  await page.getByRole('link', { name: 'Breakdown' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Which combinations bring visitors?' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+});
+
 test('signing out ends the other open tabs', async ({ page }) => {
   await page.context().clearCookies();
   await page.goto('/sign-in');

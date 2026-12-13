@@ -1,0 +1,80 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Data.Reports is not { } reports)
+{
+    <VbNotice IsProblem="true" Title="@Text["SavedReportsFailed"]"><p><VbButton Href="@Choices.ListUrl" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+else if (reports.Count == 0)
+{
+    <VbNotice Title="@Text[$"No{Choices.Kind}s"]">
+        <p>@Text[$"{Choices.Kind}sHelp"] @Text[Choices.CanChange ? $"No{Choices.Kind}sHelp" : "NoSavedReportsHelp"]</p>
+        @if (Choices.CanChange)
+        {
+            <p><VbButton Tone="ButtonTone.Strong" Href="@Choices.NewUrl">@Text[$"New{Choices.Kind}"]</VbButton></p>
+        }
+    </VbNotice>
+}
+else
+{
+    <Question Id="reports" Title="@Text[$"{Choices.Kind}s"]" IsWide="true">
+        <div class="lead">
+            <p>@Text[$"{Choices.Kind}sHelp"]</p>
+            @if (Choices.CanChange)
+            {
+                <VbButton Tone="ButtonTone.Strong" Href="@Choices.NewUrl"><VbIcon Name="IconName.Plus" /> @Text[$"New{Choices.Kind}"]</VbButton>
+            }
+        </div>
+        <VbTable Caption="@Text[$"{Choices.Kind}s"]">
+            <Head>
+                <th scope="col">@Text["AudienceName"]</th>
+                <th scope="col" class="number later">@Text[IsGoal ? "Visitors" : "Entered"]</th>
+                <th scope="col" class="number later">@Text[IsGoal ? "Converted" : "Completed"]</th>
+                <th scope="col" class="number">@Text["ConversionRate"]</th>
+                @if (Choices.CanChange)
+                {
+                    <th scope="col"><span class="hidden-text">@Text["Edit"]</span></th>
+                }
+            </Head>
+            <Body>
+                @foreach (var report in reports)
+                {
+                    var totals = Data.Totals.GetValueOrDefault(report.Id);
+                    <tr @key="report.Id">
+                        <th scope="row">
+                            <a class="name" href="@Choices.ShowUrl(report.Id)">@report.Name</a>
+                            <span class="rule">@_words.Describe(Choices.Kind, report.Definition)</span>
+                        </th>
+                        <td class="number later">@Format.Number(totals?.Entered)</td>
+                        <td class="number later">@Format.Number(totals?.Converted)</td>
+                        <td class="number"><strong>@Format.Percent(totals?.Rate, 1)</strong></td>
+                        @if (Choices.CanChange)
+                        {
+                            <td class="edit"><a href="@Choices.EditUrl(report.Id)" aria-label="@Text["EditNamed", report.Name]">@Text["Edit"]</a></td>
+                        }
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+        @if (Data.Totals.ContainsValue(null))
+        {
+            <PartFailed />
+        }
+    </Question>
+}
+
+@code {
+    private StepWords _words = null!;
+
+    [Parameter, EditorRequired]
+    public required SavedReportsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SavedReportChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private bool IsGoal => Choices.Kind == SavedReportKind.Goal;
+
+    protected override void OnInitialized() => _words = new(Text);
+}

@@ -86,21 +86,16 @@ public sealed class MemberServiceTests(TestDatabase database)
         await Members.ChangeRoleAsync(site.Tenant.Access, manager.PersonId!.Value, WorkspaceRole.Member, Token);
         await Members.RemoveAsync(site.Tenant.Access, viewer.PersonId!.Value, Token);
 
+        var workspaces = new WorkspaceService(database.Web, database.Sessions, new(), TimeProvider.System);
         foreach (var ended in new[] { manager, viewer })
         {
-            Assert.Empty(await database.Sites.ListAsync(ended, Token));
-            Assert.Null(await database.Sites.FindAsync(ended, site.Tenant.SiteId, Token));
-            Assert.Empty(await Members.ListAsync(ended, Token));
-            await using var session = await database.Sessions.OpenAsync(ended, Token);
-            foreach (var table in new[] { "events", "sites", "people", "memberships", "workspaces", "sign_in_sessions", "password_links", "audit_entries", "invitations" })
-            {
-                await using var command = session.Command($"select count(*) from {table}");
-                Assert.Equal(0L, await command.ExecuteScalarAsync(Token));
-            }
+            await RefusedAsync(database.Sites.ListAsync(ended, Token));
+            await RefusedAsync(Members.ListAsync(ended, Token));
+            await RefusedAsync(Members.ChangeRoleAsync(ended, ended.PersonId!.Value, WorkspaceRole.Manager, Token));
+            await RefusedAsync(workspaces.RenameAsync(ended, "Mine now", Token));
+            await RefusedAsync(workspaces.DeleteAsync(ended, "Tenant", Token));
         }
 
-        Assert.Equal(WorkspaceProblem.NotAllowed, await Members.ChangeRoleAsync(manager, manager.PersonId.Value, WorkspaceRole.Manager, Token));
-        Assert.Equal(WorkspaceProblem.NotAllowed, await new WorkspaceService(database.Web, database.Sessions, new(), TimeProvider.System).RenameAsync(manager, "Mine now", Token));
         Assert.Single(await database.Sites.ListAsync((await database.Workspaces.FindAsync(manager.PersonId.Value, manager.Slug, Token))!, Token));
     }
 
@@ -114,8 +109,8 @@ public sealed class MemberServiceTests(TestDatabase database)
 
         Assert.Equal(WorkspaceRole.Viewer, access.Role);
         Assert.Single(await database.Sites.ListAsync(access, Token));
-        Assert.Empty(await database.Sites.ListAsync(claimed, Token));
-        Assert.Equal(WorkspaceProblem.NotAllowed, await Members.RemoveAsync(claimed, tenant.PersonId, Token));
+        await RefusedAsync(database.Sites.ListAsync(claimed, Token));
+        await RefusedAsync(Members.RemoveAsync(claimed, tenant.PersonId, Token));
         Assert.Equal(
             WorkspaceProblem.NotAllowed,
             (await new WorkspaceService(database.Web, database.Sessions, new(), TimeProvider.System).CreateAsync(person, "Own", Token)).Problem);
@@ -132,6 +127,8 @@ public sealed class MemberServiceTests(TestDatabase database)
         Assert.Equal(mine.PersonId, Assert.Single(await Members.ListAsync(mine.Access, Token)).PersonId);
         Assert.Equal(WorkspaceRole.Owner, await RoleAsync(theirs.Access));
     }
+
+    private static Task<AccessChangedException> RefusedAsync(Task work) => Assert.ThrowsAsync<AccessChangedException>(() => work);
 
     private async Task<WorkspaceRole> RoleAsync(WorkspaceAccess access) =>
         (WorkspaceRole)await database.ScalarAsync<short>($"select role from memberships where person_id = '{access.PersonId}' and workspace_id = '{access.WorkspaceId}'");

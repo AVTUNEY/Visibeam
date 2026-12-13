@@ -55,6 +55,23 @@ public sealed class ReportFormatTests
         Assert.Equal("Monday", Format().Weekday(DayOfWeek.Monday));
     }
 
+    [Theory]
+    [InlineData("en-US", "USD", "$1,234.50")]
+    [InlineData("en-US", "JPY", "¥1,235")]
+    [InlineData("en-US", "KWD", "KWD\u00A01,234.500")]
+    [InlineData("en-US", "POINTS", "POINTS\u00A01,234.50")]
+    public void Money_HasTheSymbolAndDecimalsOfItsCurrency(string culture, string currency, string expected) =>
+        Assert.Equal(expected, Format(culture).Money(1234.5m, currency));
+
+    [Fact]
+    public void Money_FollowsTheLanguage()
+    {
+        Assert.EndsWith("234,50\u00A0₾", Format("ka").Money(1234.5m, "GEL"), StringComparison.Ordinal);
+        Assert.Equal("–", Format().Money(null, "GEL"));
+        Assert.Equal("$1.3M", Format("en-US").CompactMoney(1_250_000.4m, "USD"));
+        Assert.Equal("$99,999.99", Format("en-US").CompactMoney(99_999.99m, "USD"));
+    }
+
     [Fact]
     public void Exact_DropsEmptyDecimals() => Assert.Equal("1,234.5", Format().Exact(1234.5000m));
 

@@ -1,0 +1,9 @@
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.choices { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); margin-bottom: var(--s4); }
+
+.credit { max-width: 80ch; padding: var(--s3) var(--s2) 0; }
+
+@media (width >= 720px) {
+  .readouts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

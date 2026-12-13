@@ -30,7 +30,7 @@
             }
             @if (Range is { } range && HasPeriod)
             {
-                <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" HasComparison="HasComparison" />
+                <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" Range="range" Zone="Context.Zone" HasComparison="HasComparison" />
             }
         </div>
     </div>
@@ -57,7 +57,14 @@
         {
             <FilterBar Address="Address" Context="Context" OnAudiencesChanged="OnAudiencesChanged" />
         }
-        @if (IsReady)
+        @if (Context.Misses(Address))
+        {
+            <VbNotice IsProblem="true" Title="@Text["AudienceGone"]">
+                <p>@Text["AudienceGoneHelp"]</p>
+                <p><VbButton Href="@((Address with { Segment = null, Cohort = null }).Url)">@Text["ShowEverybody"]</VbButton></p>
+            </VbNotice>
+        }
+        else if (IsReady)
         {
             <div aria-busy="@(IsLoading ? "true" : "false")" class="report">@ChildContent</div>
         }

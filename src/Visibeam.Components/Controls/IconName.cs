@@ -21,5 +21,7 @@ public enum IconName
     Left,
     Right,
     Download,
+    Page,
+    Event,
     Pixel,
 }

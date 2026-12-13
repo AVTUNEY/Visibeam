@@ -95,7 +95,7 @@ create policy audit_boundary on audit_entries to visibeam_web
 
 grant select, insert on audit_entries to visibeam_web;
 
-create function open_workspace(workspace uuid, person uuid, claimed smallint) returns void
+create function open_workspace(workspace uuid, person uuid, claimed smallint) returns boolean
 language plpgsql
 set search_path = public, pg_temp
 as $$
@@ -110,6 +110,7 @@ begin
     where memberships.workspace_id = workspace and memberships.person_id = person and people.disabled_at is null;
     perform set_config('app.person_id', '', true);
     perform set_config('app.workspace_id', (case when held >= claimed then workspace else nowhere end)::text, true);
+    return coalesce(held >= claimed, false);
 end
 $$;
 

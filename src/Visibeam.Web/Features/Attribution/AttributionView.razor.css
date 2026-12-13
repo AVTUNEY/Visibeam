@@ -1,0 +1,9 @@
+.results { margin-top: var(--s4); }
+
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.explained { max-width: 80ch; padding: var(--s3) var(--s2) 0; }
+
+@media (width >= 720px) {
+  .readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

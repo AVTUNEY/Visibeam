@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Workspaces;
@@ -137,7 +138,7 @@ public sealed class SiteMoveTests(TestDatabase database)
             where not exists (select from pg_policies where tablename = name and policyname = 'site_moves')
             """));
 
-    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock).RunAsync(new(50, 50), Token);
+    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock, NullLogger<SiteErasure>.Instance).RunAsync(new(50, 50), Token);
 
     private Task LateRowAsync(TestSite site) => database.ExecuteAsync(
         $"update events set workspace_id = '{site.Tenant.Access.WorkspaceId}' where site_id = '{site.Tenant.SiteId}' and occurred_at = '2026-03-10 11:46Z'");

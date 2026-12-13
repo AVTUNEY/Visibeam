@@ -32,6 +32,9 @@ files; run it after every change and after merging. Each feature has its own fil
 **Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
 `PropertyValues` and `PropertyRows` show the result. What is chosen lives in the address through `PropertyChoices`.
 
+**Goals and funnels.** Both are saved reports: `Features/SavedReports` has one loader, list, editor and view for the two kinds, and two thin pages.
+`new`, `edit` and `id` in the address choose what is shown. Roles are checked by `SavedReportService`, not by the page.
+
 **Realtime.** `RealtimePage` refreshes every ten seconds through `RefreshInterval` and `IsOutOfDate`. `VbVisibility` tells it when the tab is hidden, and
 it loads at once when the tab returns. The lists have a fixed height, so nothing below them moves.
 
@@ -43,6 +46,10 @@ is too large for it; the page then loads it again.
 
 **Tables.** `TableChoices` keeps search, sorting and page in the address; `BreakdownTable` shows any `BreakdownResult`. Full lists live at
 `lists/{kind}` and are reached from the overview and the command palette.
+
+**Growth.** `Campaigns` is the breakdown table with fixed choices of fields. `Revenue` shows one currency, taken from the address or from the most
+used one; `ReportFormat.Money` writes an amount, and texts of a chart come from the decimal, not from the plotted number. `Attribution` asks for a goal
+first and offers the most frequent events and pages.
 
 **Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
 range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written

@@ -30,7 +30,12 @@ public sealed class FilterDraft
         PropertyOperator = allowed.Contains(PropertyOperator) ? PropertyOperator : allowed[0];
     }
 
-    public ReportAddress AddTo(ReportAddress address) => Source == FilterSource.Field
-        ? address.With(new ReportFilter(Field, Operator, [Value.Trim()]))
+    public void KeepTextOperatorValid() => Operator = OperatorsFor(Field).Contains(Operator) ? Operator : FilterOperator.Is;
+
+    public static IReadOnlyList<FilterOperator> OperatorsFor(FilterField field) =>
+        ValueNames.Has(field) ? [FilterOperator.Is, FilterOperator.IsNot] : Enum.GetValues<FilterOperator>();
+
+    public ReportAddress AddTo(ReportAddress address, ValueNames names) => Source == FilterSource.Field
+        ? address.With(new ReportFilter(Field, Operator, [names.CodeOf(Field, Value.Trim())]))
         : address with { Filters = address.Filters with { Properties = [.. address.Filters.Properties, Property] } };
 }

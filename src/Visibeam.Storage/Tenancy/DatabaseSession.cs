@@ -1,5 +1,4 @@
 using Npgsql;
-using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Configuration;
 
 namespace Visibeam.Storage.Tenancy;
@@ -42,13 +41,19 @@ internal sealed class DatabaseSession : IAsyncDisposable
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task OpenWorkspaceAsync(Guid workspaceId, Guid personId, WorkspaceRole role, CancellationToken cancellationToken)
+    public async Task<bool> EnterAsync(WorkspaceAccess access, CancellationToken cancellationToken)
     {
+        if (access.PersonId is not { } personId)
+        {
+            await SetScopeAsync(DatabaseScopes.Workspace, access.WorkspaceId, cancellationToken);
+            return true;
+        }
+
         await using var command = new NpgsqlCommand("select open_workspace($1, $2, $3)", Connection, Transaction)
         {
-            Parameters = { new() { Value = workspaceId }, new() { Value = personId }, new() { Value = (short)role } },
+            Parameters = { new() { Value = access.WorkspaceId }, new() { Value = personId }, new() { Value = (short)access.Role } },
         };
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        return await command.ExecuteScalarAsync(cancellationToken) is true;
     }
 
     public async Task CommitAsync(CancellationToken cancellationToken)

@@ -17,12 +17,13 @@ public sealed class ExportAccess(WorkspaceDirectory workspaces, SiteContexts con
         }
 
         var context = await contexts.OpenAsync(access, siteId, ViewerPreferences.Read(http).TimeZoneId, cancellationToken);
-        if (context is null)
+        var address = ReportAddress.Parse(new(http.Request.GetEncodedUrl()), http.User.StandardRange());
+        if (context is null || context.Misses(address))
         {
             return null;
         }
 
         await audit.RecordAsync(access, new(AuditAction.DataExported, context.Site.Name, null, name), cancellationToken);
-        return await runner.PrepareAsync(context, ReportAddress.Parse(new(http.Request.GetEncodedUrl()), http.User.StandardRange()), cancellationToken);
+        return await runner.PrepareAsync(context, address, cancellationToken);
     }
 }

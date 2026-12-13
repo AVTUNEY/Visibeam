@@ -1,0 +1,53 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="retention" Title="@Text["QuestionRetention"]" IsWide="true">
+    <p class="explained">@Text["RetentionExplained"]</p>
+    @if (Data.Days is not { } days)
+    {
+        <PartFailed />
+    }
+    else if (days.Count == 0)
+    {
+        <p class="quiet small" role="status">@Text["NothingInPeriod"]</p>
+    }
+    else
+    {
+        <div><VbChoice Label="@Text["RetentionShow"]" Items="@Figures" /></div>
+        <div>
+            <VbTintTable Caption="@Text["QuestionRetention"]" NameHeader="@Text["RetentionFirst"]" TotalHeader="@Text["Visitors"]" Columns="_rows!.Columns()" Rows="_rows.Rows(Address.PageChoice(PageKey))" />
+            <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@PageKey" Size="RetentionRows.RowsPerPage" Total="days.Count" Format="Context.Format" />
+        </div>
+    }
+</Question>
+
+@code {
+    private const string FigureKey = "show";
+    private const string PageKey = "page";
+
+    private static readonly IReadOnlyList<RetentionFigure> _figures = Enum.GetValues<RetentionFigure>();
+
+    private RetentionRows? _rows;
+
+    [Parameter, EditorRequired]
+    public required RetentionData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<RetentionData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private RetentionFigure Figure => Address.Choice(FigureKey, _figures);
+
+    private IReadOnlyList<MenuItem> Figures =>
+        [.. _figures.Select(figure => new MenuItem(Text[$"Retention{figure}"], Address.Choose(FigureKey, figure, _figures).Url, figure == Figure))];
+
+    protected override void OnParametersSet()
+    {
+        var last = State.Range.Until > State.LoadedAt ? State.LoadedAt : State.Range.Until.AddTicks(-1);
+        _rows = Data.Days is { Count: > 0 } days ? new(days, Context.Format.LocalDate(last), Figure, Context.Format, Text) : null;
+    }
+}

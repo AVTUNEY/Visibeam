@@ -5,7 +5,7 @@ using Visibeam.Web.Features.Reports;
 
 namespace Visibeam.Web.Features.Breakdown;
 
-public sealed class BreakdownChoices(ReportAddress address, IReadOnlyList<FilterField> fields, bool keepsEmpty)
+public sealed class BreakdownChoices(ReportAddress address, IReadOnlyList<FilterField> fields, bool keepsEmpty, bool needsAnyValue = false)
 {
     public const string Standard = "visitors";
 
@@ -33,6 +33,7 @@ public sealed class BreakdownChoices(ReportAddress address, IReadOnlyList<Filter
         {
             Names = names.For(fields),
             KeepsEmpty = keepsEmpty,
+            NeedsAnyValue = needsAnyValue,
             Search = Table.Search,
             Offset = Table.Offset,
             Limit = TableChoices.RowsPerPage,

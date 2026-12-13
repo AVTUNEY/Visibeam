@@ -14,7 +14,7 @@
 | `Auditing` | The audit log. `session.Record(...)` writes an entry in the transaction of the action |
 | `Moving` | Moves a site with its data to another workspace in pieces |
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue in one transaction (ADR-0002, 0003) |
-| `Sites`, `Audiences`, `Annotations` | Services for sites, links and pixels (`TrackedAddressService`, ADR-0009), segments and cohorts, and chart notes. They check the role, not only the page |
+| `Sites`, `Audiences`, `SavedReports`, `Annotations` | Services for sites, links and pixels (`TrackedAddressService`, ADR-0009), segments and cohorts, goals and funnels, and chart notes. They check the role, not only the page |
 | `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 

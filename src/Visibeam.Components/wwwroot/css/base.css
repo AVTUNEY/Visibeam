@@ -64,8 +64,6 @@ dialog::backdrop { background: rgb(0 0 0 / 35%); backdrop-filter: blur(6px); }
 
 .reading-then { color: var(--ink-3); }
 
-#blazor-error-ui { display: none; }
-
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
 }
@@ -89,3 +87,7 @@ dialog::backdrop { background: rgb(0 0 0 / 35%); backdrop-filter: blur(6px); }
 @media (pointer: coarse) {
   .text-button { min-height: 44px; }
 }
+
+.menu-action { display: block; width: 100%; padding: var(--s2) var(--s3) var(--s2) 30px; border: 0; border-radius: var(--corner); background: none; color: var(--ink); font-size: var(--size-2); text-align: left; cursor: pointer; }
+
+.menu-action:hover, .menu-action:focus-visible { outline: none; background: var(--fill); color: var(--on-fill); }

@@ -1,0 +1,19 @@
+@page "/w/{Slug}/{SiteId:guid}/retention"
+@attribute [Authorize]
+@inherits ReportPage<RetentionData>
+@using Visibeam.Analytics.Retention
+
+<PageTitle>@Text["Retention"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Retention" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" OnAudiencesChanged="ReloadContextAsync">
+        <RetentionReport Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override TimeSpan RefreshInterval => TimeSpan.FromMinutes(5);
+
+    protected override async Task<RetentionData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        new(await Runner.TryAsync(request.Context, session => RetentionQuery.RunAsync(session, request.Scope, cancellationToken), cancellationToken));
+}

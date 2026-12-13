@@ -15,8 +15,9 @@ A person has one role for the installation (view only, standard, administrator) 
 ## An access is checked each time it is used
 
 Pages stay open for hours, so a `WorkspaceAccess` can be older than the last change of a role. `TenantSessions` opens a person's session through
-`open_workspace(workspace, person, role)`. It sets the workspace only if the person still holds at least that role. Otherwise the session points at
-nowhere: every table is empty and nothing can be written. This costs no extra round trip. Open pages also ask every 15 seconds and reload.
+`open_workspace(workspace, person, role)`. It sets the workspace only if the person still holds at least that role and is not disabled. Otherwise the
+session points at nowhere and opening it fails with `AccessChangedException`. This costs no extra round trip. Open pages also ask every 15 seconds
+and reload.
 Services that change members lock the workspace row first and read the role again, so two owners cannot both leave.
 
 ## Invitations and one-time links

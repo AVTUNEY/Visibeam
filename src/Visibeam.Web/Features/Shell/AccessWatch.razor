@@ -50,7 +50,7 @@
         {
             return (await Workspaces.FindAsync(Access.Slug, _closing.Token))?.Role == Access.Role;
         }
-        catch (Npgsql.NpgsqlException)
+        catch (Exception exception) when (Storage.StorageFaults.IsFault(exception))
         {
             return true;
         }
