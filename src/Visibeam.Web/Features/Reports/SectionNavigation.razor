@@ -1,7 +1,7 @@
 @inject IStringLocalizer<Text> Text
 
 <nav class="groups" aria-label="@Text["Reports"]">
-    @foreach (var group in SectionGroup.All)
+    @foreach (var group in Context.Groups)
     {
         <a href="@Address.On(group.Sections[0].Path(Context)).Url" aria-current="@(group == _group ? "true" : null)">@Text[group.TextKey]</a>
     }
@@ -28,5 +28,5 @@
     [Parameter, EditorRequired]
     public required SiteSection Section { get; set; }
 
-    protected override void OnParametersSet() => _group = SectionGroup.Of(Section);
+    protected override void OnParametersSet() => _group = Context.Groups.FirstOrDefault(group => group.Sections.Contains(Section));
 }

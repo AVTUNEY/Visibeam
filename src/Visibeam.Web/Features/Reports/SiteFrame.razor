@@ -1,75 +1,13 @@
 @inject IStringLocalizer<Text> Text
 
-<Frame Access="Context.Access" Kind="Context.Site.Kind" Sites="Context.Sites" Commands="Commands">
-    <div class="head">
-        <div class="title">
-            <h1 data-page-title tabindex="-1">@Context.Site.Name</h1>
-            <p class="quiet small">
-                @if (Context.Site.Kind == SiteKind.Website)
-                {
-                    <a href="https://@Context.Site.Domain" rel="noreferrer">@Context.Site.Domain</a>
-                }
-                else
-                {
-                    <TrackedAddress Site="Context.Site" />
-                }
-                @if (Activity is { FirstEventAt: not null } activity)
-                {
-                    <span class="now" data-active="@(activity.ActiveVisitors > 0 ? "true" : null)">@Text["ActiveNow", Context.Format.Number(activity.ActiveVisitors)]</span>
-                }
-                @if (Context.Access.CanManageSites)
-                {
-                    <a href="@SiteSection.Settings.Path(Context)" aria-current="@(Section == SiteSection.Settings ? "page" : null)">@Text["Settings"]</a>
-                }
-            </p>
-        </div>
-        <div class="controls">
-            @if (ExportHref is not null && IsReady)
-            {
-                <a class="export" href="@ExportHref" download><VbIcon Name="IconName.Download" Size="14" /> @Text["DownloadCsv"]</a>
-            }
-            @if (Range is { } range && HasPeriod)
-            {
-                <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" Range="range" Zone="Context.Zone" HasComparison="HasComparison" />
-            }
-        </div>
-    </div>
-    <SectionNavigation Context="Context" Address="Address" Section="Section" />
-    @if (Activity is { FirstEventAt: null } && Context.Site.Kind != SiteKind.Website)
-    {
-        <TrackedWaiting Site="Context.Site" />
-    }
-    else if (Activity is { FirstEventAt: null })
-    {
-        <VbNotice Title="@Text["WaitingForData"]">
-            <p>@Text["InstallIntro", Context.Site.Name]</p>
-            <TrackingCode SiteId="Context.Site.Id" />
-            <p>@Text["WaitingHelp", Context.Site.Domain]</p>
-        </VbNotice>
-    }
-    else
-    {
-        @if (HasFilters)
-        {
-            <FilterBar Address="Address" Context="Context" OnAudiencesChanged="OnAudiencesChanged" />
-        }
-        @if (Context.Misses(Address))
-        {
-            <VbNotice IsProblem="true" Title="@Text["AudienceGone"]">
-                <p>@Text["AudienceGoneHelp"]</p>
-                <p><VbButton Href="@((Address with { Segment = null, Cohort = null }).Url)">@Text["ShowEverybody"]</VbButton></p>
-            </VbNotice>
-        }
-        else if (IsReady)
-        {
-            <div aria-busy="@(IsLoading ? "true" : "false")" class="report">@ChildContent</div>
-        }
-        else
-        {
-            <VbPlaceholder Rows="14" />
-        }
-    }
-</Frame>
+@if (Context.Share is null)
+{
+    <Frame Access="Context.Access" Kind="Context.Site.Kind" Sites="Context.Sites" Commands="Commands">@Report</Frame>
+}
+else
+{
+    <ShareFrame Zone="Context.Zone">@Report</ShareFrame>
+}
 
 @code {
     [Parameter, EditorRequired]
@@ -111,10 +49,12 @@
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    private RenderFragment Report => @<SiteReport Context="Context" Address="Address" Section="Section" Activity="Activity" Range="Range" IsLoading="IsLoading" IsReady="IsReady" HasPeriod="HasPeriod" HasComparison="HasComparison" HasFilters="HasFilters" ExportHref="@ExportHref" OnAudiencesChanged="OnAudiencesChanged">@ChildContent</SiteReport>;
+
     private IReadOnlyList<MenuItem> Commands =>
     [
         .. SiteSection.All.Select(section => new MenuItem(Text[section.TextKey], Address.On(section.Path(Context)).Url, Detail: Text["Report"])),
-        .. Enum.GetValues<ListKind>().Select(kind => new MenuItem(Text[kind.ToString()], Address.On(Paths.List(Context.Access.Slug, Context.Site.Id, kind)).Url, Detail: Text["List"])),
+        .. Enum.GetValues<ListKind>().Select(kind => new MenuItem(Text[kind.ToString()], Address.On(Context.ListPath(kind)).Url, Detail: Text["List"])),
         new MenuItem(Text["Audiences"], Address.On(SiteSection.Audiences.Path(Context)).Url, Detail: Context.Site.Name),
         .. Context.Access.CanManageSites ? [new MenuItem(Text["Settings"], SiteSection.Settings.Path(Context), Detail: Context.Site.Name)] : Array.Empty<MenuItem>(),
         .. (HasPeriod ? Enum.GetValues<RangePreset>() : []).Select(preset =>

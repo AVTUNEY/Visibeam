@@ -1,0 +1,84 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+@inject TimeProvider Clock
+
+<ul class="list">
+    @foreach (var share in Shares)
+    {
+        <li @key="share.Id">
+            <div class="top">
+                <h3>@share.Name</h3>
+                <span class="state" data-open="@(IsOpen(share) ? "true" : null)">@State(share)</span>
+                <div class="tools">
+                    <a class="text-button" href="@Url(share.Id.ToString())" aria-label="@Text["EditNamed", share.Name]">@Text["Edit"]</a>
+                    <button type="button" class="text-button" aria-label="@Text[share.IsOn ? "SwitchOffNamed" : "SwitchOnNamed", share.Name]" @onclick="() => OnSwitched.InvokeAsync(share)">@Text[share.IsOn ? "SwitchOff" : "SwitchOn"]</button>
+                    <button type="button" class="text-button" aria-label="@Text["DeleteNamed", share.Name]" data-opens="delete-share" @onclick="() => _doomed = share">@Text["Delete"]</button>
+                </div>
+            </div>
+            <VbCopy Id="@($"share-{share.Id:N}")" Value="@Address(share)" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" Label="@Text["CopyAddressOf", share.Name]" />
+            @if (share.FrameOrigins.Length > 0)
+            {
+                <p class="quiet small">@Text["ShareFrameCode", string.Join(", ", share.FrameOrigins)]</p>
+                <VbCopy Id="@($"frame-{share.Id:N}")" Value="@($"<iframe src=\"{Address(share)}\" width=\"100%\" height=\"800\" title=\"{WebUtility.HtmlEncode(Context.Site.Name)}\"></iframe>")" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" Label="@Text["CopyFrameOf", share.Name]" />
+            }
+            <p class="quiet small">@string.Join(", ", Sections(share))</p>
+        </li>
+    }
+</ul>
+<dialog id="delete-share" aria-labelledby="delete-share-title">
+    <div class="editor">
+        <h2 id="delete-share-title">@Text["DeleteShare"]</h2>
+        <p>@Text["DeleteShareHelp", _doomed?.Name ?? ""]</p>
+        <div class="actions">
+            <VbButton Tone="ButtonTone.Strong" data-closes @onclick="() => _doomed is { } share ? OnDeleted.InvokeAsync(share) : Task.CompletedTask">@Text["Delete"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+        </div>
+    </div>
+</dialog>
+
+@code {
+    private Storage.Configuration.Share? _doomed;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Share> Shares { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Func<string, string> Url { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<Storage.Configuration.Share> OnSwitched { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<Storage.Configuration.Share> OnDeleted { get; set; }
+
+    private string Address(Storage.Configuration.Share share) => Navigation.ToAbsoluteUri(Paths.Share(share.Slug)).ToString();
+
+    private bool HasEnded(Storage.Configuration.Share share) => share.LastDay is { } day
+        && DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(Clock.GetUtcNow(), TimeZoneInfo.FindSystemTimeZoneById(share.TimeZone)).DateTime) > day;
+
+    private bool IsOpen(Storage.Configuration.Share share) => share.IsOn && !HasEnded(share);
+
+    private string State(Storage.Configuration.Share share) =>
+        !share.IsOn ? Text["ShareIsOff"]
+        : HasEnded(share) ? Text["ShareHasEnded"]
+        : string.Join(", ", Conditions(share));
+
+    private IEnumerable<string> Conditions(Storage.Configuration.Share share)
+    {
+        yield return Text["ShareIsOn"];
+        if (share.PasswordHash is not null)
+        {
+            yield return Text["ShareHasPassword"];
+        }
+
+        if (share.LastDay is { } day)
+        {
+            yield return Text["ShareUntil", day.ToString("d", CultureInfo.CurrentCulture)];
+        }
+    }
+
+    private IEnumerable<string> Sections(Storage.Configuration.Share share) => share.Sections.Select(name => Text[name].Value);
+}

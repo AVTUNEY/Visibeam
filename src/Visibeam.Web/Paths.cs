@@ -34,6 +34,12 @@ public static class Paths
 
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 
+    public static string Share(string token) => $"/s/{token}";
+
+    public static string EnterShare(string token) => $"{Share(token)}/enter";
+
+    public static string EditShare(string slug, Guid siteId, string share) => $"{Settings(slug, siteId)}?share={share}#shares";
+
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
 
     public static string Issue(string slug, Guid siteId, Guid issueId) => $"/w/{slug}/{siteId}/errors/{issueId}";

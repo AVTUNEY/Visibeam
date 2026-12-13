@@ -1,0 +1,139 @@
+@page "/s/{Token}"
+@page "/s/{Token}/{Section}"
+@page "/s/{Token}/lists/{Kind}"
+@implements IDisposable
+@using Visibeam.Storage
+@using Visibeam.Web.Features.Lists
+@inject ShareVisit Visit
+@inject ShareSignal Signal
+@inject NavigationManager Navigation
+
+@if (_view == ShareState.Password)
+{
+    <SharePassword Token="@Token" Denied="Denied" />
+}
+else if (_view is ShareState.Closed or ShareState.Blocked)
+{
+    <ShareClosed IsBlocked="_view == ShareState.Blocked" />
+}
+else if (_page is { } page)
+{
+    <CascadingValue Value="Visit" IsFixed="true">
+        <DynamicComponent Type="page" Parameters="_parameters" />
+    </CascadingValue>
+}
+
+@code {
+    private static readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(15);
+
+    private readonly CancellationTokenSource _closing = new();
+
+    private ShareState _view;
+    private Type? _page;
+    private Dictionary<string, object> _parameters = [];
+    private SharedView? _share;
+
+    [CascadingParameter]
+    private HttpContext? Http { get; set; }
+
+    [Parameter]
+    public required string Token { get; set; }
+
+    [Parameter]
+    public string? Section { get; set; }
+
+    [Parameter]
+    public string? Kind { get; set; }
+
+    [SupplyParameterFromQuery(Name = "denied")]
+    public string? Denied { get; set; }
+
+    public void Dispose()
+    {
+        Signal.Changed -= OnChanged;
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.Equals(Visit.Token, Token, StringComparison.OrdinalIgnoreCase))
+        {
+            Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+            return;
+        }
+
+        var opening = await Visit.OpenAsync(_closing.Token);
+        _share = opening?.Access?.Share;
+        _page = _share is null ? null : Kind is null ? SharedPages.Find(_share, Section ?? "") : _share.Sections.Contains(ShareSection.Overview) ? typeof(ListPage) : null;
+        if (_share is { } share && _page is null && Section is null && Kind is null && share.Sections.Count > 0)
+        {
+            Navigation.NavigateTo($"{Paths.Share(share.Token)}/{SharedPages.Of(share.Sections[0]).Segment}");
+            return;
+        }
+
+        _view = Visit.IsBlocked ? ShareState.Blocked : opening is { NeedsPassword: true } ? ShareState.Password : _page is null ? ShareState.Closed : ShareState.Open;
+        if (_view == ShareState.Closed && Http is { } http)
+        {
+            http.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+
+        if (_view == ShareState.Open)
+        {
+            _parameters = new() { ["Slug"] = "", ["SiteId"] = _share!.Sites[0] };
+            if (Kind is not null)
+            {
+                _parameters["Kind"] = Kind;
+            }
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Signal.Changed += OnChanged;
+            _ = InvokeAsync(WatchAsync);
+        }
+    }
+
+    private void OnChanged(Guid shareId)
+    {
+        if (shareId == _share?.Id)
+        {
+            _ = InvokeAsync(() => Navigation.Refresh(forceReload: true));
+        }
+    }
+
+    private async Task WatchAsync()
+    {
+        try
+        {
+            while (!_closing.IsCancellationRequested)
+            {
+                await Task.Delay(_checkInterval, _closing.Token);
+                if (_share is { } share && await HasChangedAsync(share))
+                {
+                    Navigation.Refresh(forceReload: true);
+                    return;
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+    }
+
+    private async Task<bool> HasChangedAsync(SharedView share)
+    {
+        try
+        {
+            return (await Visit.OpenAsync(_closing.Token))?.Access?.Share?.Revision != share.Revision;
+        }
+        catch (Exception exception) when (StorageFaults.IsFault(exception))
+        {
+            return false;
+        }
+    }
+}

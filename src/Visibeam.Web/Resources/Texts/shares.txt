@@ -1,0 +1,64 @@
+Shares|Shared links|გაზიარებული ბმულები
+SharesHelp|A shared link shows chosen reports to anyone who has it, without an account. Nothing can be changed through it, and no other site is visible.|გაზიარებული ბმული არჩეულ ანგარიშებს ანახებს ყველას, ვისაც ის აქვს, ანგარიშის გარეშე. მისი მეშვეობით ვერაფერი შეიცვლება და სხვა საიტი არ ჩანს.
+NewShare|New shared link|ახალი გაზიარებული ბმული
+EditShare|Edit shared link|გაზიარებული ბმულის შეცვლა
+CreateShare|Create link|ბმულის შექმნა
+ShareName|Name|სახელი
+ShareNameHint|Only people of this workspace see it.|მხოლოდ ამ სივრცის წევრები ხედავენ.
+ShareNameRequired|Enter a name.|შეიყვანეთ სახელი.
+ShareSlug|End of the address|მისამართის დასასრული
+ShareSlugNewHint|Leave it empty for an address that nobody can guess. A chosen word can be guessed, so add a password.|დატოვეთ ცარიელი და მისამართს ვერავინ გამოიცნობს. არჩეული სიტყვის გამოცნობა შესაძლებელია, ამიტომ დაამატეთ პაროლი.
+ShareSlugHint|If you change it, the old address stops working.|თუ შეცვლით, ძველი მისამართი აღარ იმუშავებს.
+ShareSlugInvalid|Use 3 to 64 letters, digits, hyphens or underscores.|გამოიყენეთ 3-დან 64-მდე ლათინური ასო, ციფრი, დეფისი ან ქვედა ტირე.
+ShareSlugTaken|This address is taken. Choose another.|ეს მისამართი დაკავებულია. აირჩიეთ სხვა.
+ShareSections|What it shows|რას აჩვენებს
+ShareSectionRequired|Choose at least one report.|აირჩიეთ ერთი ანგარიში მაინც.
+ShareNeverShown|Single visitors, their sessions and error reports are never shown.|ცალკეული ვიზიტორები, მათი სესიები და შეცდომების ანგარიშები არასოდეს ჩანს.
+ShareProperties|Event properties|მოვლენების თვისებები
+SharePropertiesHint|Only the chosen properties are visible. Goals and funnels that ask for another property are left out.|ჩანს მხოლოდ არჩეული თვისებები. მიზნები და ძაბრები, რომლებიც სხვა თვისებას იყენებენ, არ გამოჩნდება.
+ShareNoProperties|No event of the last 12 months has properties.|ბოლო 12 თვის არცერთ მოვლენას თვისებები არ აქვს.
+ShareFreedom|How it is shown|როგორ აჩვენებს
+ShareRangeFree|Visitors choose|ირჩევს ვიზიტორი
+ShareAllowsFilters|Visitors may filter|ვიზიტორს შეუძლია ფილტრაცია
+ShareShowsNotes|Show the notes on charts|შენიშვნების ჩვენება გრაფიკებზე
+ShareTheme|Theme|თემა
+ShareThemeSystem|As on the visitor's device|როგორც ვიზიტორის მოწყობილობაზე
+ShareThemeLight|Light|ღია
+ShareThemeDark|Dark|მუქი
+ShareZone|Time zone: {0}|სასაათო სარტყელი: {0}
+ShareZoneHint|Days begin at midnight in {0} for everybody who opens the link.|ყველასთვის, ვინც ბმულს ხსნის, დღე იწყება შუაღამეს სარტყელში {0}.
+ShareProtection|Protection|დაცვა
+SharePassword|Password|პაროლი
+SharePasswordHint|Optional. At least {0} characters.|არასავალდებულოა. მინიმუმ {0} სიმბოლო.
+SharePasswordKeep|Leave it empty to keep the current password.|დატოვეთ ცარიელი, თუ მიმდინარე პაროლი უნდა დარჩეს.
+SharePasswordShort|Use at least {0} characters.|გამოიყენეთ მინიმუმ {0} სიმბოლო.
+ShareRemovePassword|Remove the password|პაროლის წაშლა
+ShareLastDay|Last day|ბოლო დღე
+ShareLastDayHint|Optional. The link stops working when this day ends.|არასავალდებულოა. ბმული ამ დღის ბოლოს შეწყვეტს მუშაობას.
+ShareFrames|Websites that may show it in a frame|საიტები, რომლებსაც ჩარჩოში ჩვენება შეუძლიათ
+ShareFramesHint|One address per line, such as https://example.com. Leave it empty to refuse every frame.|თითო მისამართი ცალკე ხაზზე, მაგალითად, https://example.com. დატოვეთ ცარიელი, თუ ჩარჩოში ჩვენება არ გსურთ.
+ShareFrameInvalid|Enter up to 20 addresses without a path, such as https://example.com.|შეიყვანეთ მაქსიმუმ 20 მისამართი გზის გარეშე, მაგალითად, https://example.com.
+ShareFrameCode|Code for a frame on {0}:|ჩარჩოს კოდი საიტისთვის {0}:
+ShareNotChanged|The link was not changed. Load the page again.|ბმული არ შეიცვალა. თავიდან ჩატვირთეთ გვერდი.
+ShareTooMany|There are 50 links already. Delete one first.|უკვე 50 ბმულია. ჯერ ერთი წაშალეთ.
+ShareIsOn|Works|მუშაობს
+ShareIsOff|Switched off|გამორთულია
+ShareHasEnded|Last day has passed|ბოლო დღე გავიდა
+ShareHasPassword|with a password|პაროლით
+ShareUntil|until {0}|{0}-მდე
+SwitchOff|Switch off|გამორთვა
+SwitchOn|Switch on|ჩართვა
+SwitchOffNamed|Switch off {0}|{0}: გამორთვა
+SwitchOnNamed|Switch on {0}|{0}: ჩართვა
+CopyFrameOf|Copy the frame code of {0}|{0}: ჩარჩოს კოდის კოპირება
+DeleteShare|Delete shared link|გაზიარებული ბმულის წაშლა
+DeleteShareHelp|{0} stops working at once, also for people who have it open.|{0} მაშინვე შეწყვეტს მუშაობას, მათთვისაც, ვისაც ახლა გახსნილი აქვს.
+ShareWaiting|No data yet|მონაცემები ჯერ არ არის
+ShareWaitingHelp|Numbers appear here after the first visit.|რიცხვები პირველი ვიზიტის შემდეგ გამოჩნდება.
+ShareClosed|This link does not work|ეს ბმული არ მუშაობს
+ShareClosedHelp|It may have been switched off, or the address is not complete. Ask the person who gave it to you.|შესაძლოა გამორთულია ან მისამართი სრული არ არის. ჰკითხეთ მას, ვინც ბმული მოგცათ.
+ShareBlocked|Too many attempts|ძალიან ბევრი მცდელობა
+ShareBlockedHelp|Wait 15 minutes and try again.|დაელოდეთ 15 წუთს და სცადეთ თავიდან.
+SharePasswordTitle|Enter the password|შეიყვანეთ პაროლი
+SharePasswordWrong|The password is not correct.|პაროლი არასწორია.
+ShareOpen|Open|გახსნა

@@ -6,6 +6,7 @@ public static class SecurityHeaders
 {
     private const string NonceKey = "script-nonce";
     private const int NonceBytes = 16;
+    private const string NoFrames = "'none'";
 
     public static string ScriptNonce(this HttpContext context) => context.Items[NonceKey] as string ?? "";
 
@@ -17,9 +18,14 @@ public static class SecurityHeaders
         headers.XContentTypeOptions = "nosniff";
         headers["Referrer-Policy"] = "same-origin";
         headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
-        headers.ContentSecurityPolicy =
-            $"default-src 'self'; script-src 'self' 'nonce-{nonce}'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-            + "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+        headers.ContentSecurityPolicy = Policy(nonce, NoFrames);
         return next(context);
     });
+
+    internal static void AllowFrames(this HttpContext context, IReadOnlyList<string> origins) =>
+        context.Response.Headers.ContentSecurityPolicy = Policy(context.ScriptNonce(), origins.Count == 0 ? NoFrames : string.Join(' ', origins));
+
+    private static string Policy(string nonce, string ancestors) =>
+        $"default-src 'self'; script-src 'self' 'nonce-{nonce}'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        + $"connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {ancestors}";
 }

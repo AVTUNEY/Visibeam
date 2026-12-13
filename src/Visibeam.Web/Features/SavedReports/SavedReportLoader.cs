@@ -16,10 +16,8 @@ public sealed class SavedReportLoader(ReportRunner runner, SavedReportService re
     public async Task<SavedReportsData> LoadAsync(ReportRequest request, SavedReportKind kind, CancellationToken cancellationToken)
     {
         var choices = new SavedReportChoices(request.Address, request.Context, kind);
-        var data = new SavedReportsData
-        {
-            Reports = await runner.TryAsync(() => reports.ListAsync(request.Context.Access, request.Context.Site.Id, kind, cancellationToken)),
-        };
+        var saved = await runner.TryAsync(() => reports.ListAsync(request.Context.Access, request.Context.Site.Id, kind, cancellationToken));
+        var data = new SavedReportsData { Reports = saved?.Where(report => IsShown(request.Context, report.Definition)).ToArray() };
         if (choices.IsEditing || data.Reports is null)
         {
             return data;
@@ -100,6 +98,9 @@ public sealed class SavedReportLoader(ReportRunner runner, SavedReportService re
 
     private Task<FunnelResult?> FunnelAsync(ReportRequest request, ReportScope scope, SavedReportDefinition definition, CancellationToken cancellationToken) =>
         runner.TryAsync(request.Context, session => FunnelQuery.RunAsync(session, scope, definition, cancellationToken), cancellationToken);
+
+    private static bool IsShown(SiteContext context, SavedReportDefinition definition) =>
+        definition.Steps.SelectMany(static step => step.ToConditions()).All(condition => context.Shows(condition.Key));
 
     private static Task<T?> Nothing<T>()
         where T : class => Task.FromResult<T?>(null);

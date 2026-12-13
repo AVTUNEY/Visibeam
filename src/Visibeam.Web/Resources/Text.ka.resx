@@ -152,9 +152,11 @@
   <data name="Copied" xml:space="preserve"><value>დაკოპირდა</value></data>
   <data name="Copy" xml:space="preserve"><value>კოპირება</value></data>
   <data name="CopyAddressOf" xml:space="preserve"><value>მისამართის კოპირება: {0}</value></data>
+  <data name="CopyFrameOf" xml:space="preserve"><value>{0}: ჩარჩოს კოდის კოპირება</value></data>
   <data name="Countries" xml:space="preserve"><value>ქვეყნები</value></data>
   <data name="CreateLink" xml:space="preserve"><value>ბმულის შექმნა</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>პიქსელის შექმნა</value></data>
+  <data name="CreateShare" xml:space="preserve"><value>ბმულის შექმნა</value></data>
   <data name="CreateSite" xml:space="preserve"><value>საიტის შექმნა</value></data>
   <data name="Currency" xml:space="preserve"><value>ვალუტა</value></data>
   <data name="CurrencyExplained" xml:space="preserve"><value>მხოლოდ შეკვეთები ვალუტაში {0}. ვალუტები ერთმანეთს არასდროს ემატება.</value></data>
@@ -175,6 +177,8 @@
   <data name="DeleteNoteTitle" xml:space="preserve"><value>წავშალოთ ეს შენიშვნა?</value></data>
   <data name="DeletePixel" xml:space="preserve"><value>პიქსელის წაშლა</value></data>
   <data name="DeletePixelHelp" xml:space="preserve"><value>სურათი რამდენიმე წამში აღარ ჩაიტვირთება, მონაცემები კი ფონურად იშლება.</value></data>
+  <data name="DeleteShare" xml:space="preserve"><value>გაზიარებული ბმულის წაშლა</value></data>
+  <data name="DeleteShareHelp" xml:space="preserve"><value>{0} მაშინვე შეწყვეტს მუშაობას, მათთვისაც, ვისაც ახლა გახსნილი აქვს.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>საიტის წაშლა</value></data>
   <data name="DeleteSiteHelp" xml:space="preserve"><value>საიტი მაშინვე ქრება, მონაცემები კი ფონურად იშლება. გვერდებიდან, სადაც კოდი დარჩა, ღონისძიებები აღარ მიიღება.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>კონსოლი</value></data>
@@ -196,6 +200,7 @@
   <data name="EditNamed" xml:space="preserve"><value>შეცვლა: {0}</value></data>
   <data name="EditNote" xml:space="preserve"><value>შენიშვნის შეცვლა</value></data>
   <data name="EditSegment" xml:space="preserve"><value>სეგმენტის შეცვლა</value></data>
+  <data name="EditShare" xml:space="preserve"><value>გაზიარებული ბმულის შეცვლა</value></data>
   <data name="Email" xml:space="preserve"><value>ელფოსტა</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(ცარიელი)</value></data>
   <data name="Entered" xml:space="preserve"><value>დაიწყო</value></data>
@@ -339,6 +344,7 @@
   <data name="NewFunnel" xml:space="preserve"><value>ახალი ძაბრი</value></data>
   <data name="NewGoal" xml:space="preserve"><value>ახალი მიზანი</value></data>
   <data name="NewSegment" xml:space="preserve"><value>ახალი სეგმენტი</value></data>
+  <data name="NewShare" xml:space="preserve"><value>ახალი გაზიარებული ბმული</value></data>
   <data name="NextPage" xml:space="preserve"><value>შემდეგი</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>ჯერ არაფერია შენახული.</value></data>
   <data name="NoCohorts" xml:space="preserve"><value>კოჰორტები ჯერ არ არის.</value></data>
@@ -604,7 +610,61 @@
   <data name="SetupTitle" xml:space="preserve"><value>ამ ინსტალაციის გამართვა</value></data>
   <data name="SetupWorkspaceRequired" xml:space="preserve"><value>დაარქვით სახელი სამუშაო სივრცეს.</value></data>
   <data name="SetupWrongCode" xml:space="preserve"><value>ეს არ არის სერვერის ბოლო ჩართვის კოდი.</value></data>
+  <data name="ShareAllowsFilters" xml:space="preserve"><value>ვიზიტორს შეუძლია ფილტრაცია</value></data>
+  <data name="ShareBlocked" xml:space="preserve"><value>ძალიან ბევრი მცდელობა</value></data>
+  <data name="ShareBlockedHelp" xml:space="preserve"><value>დაელოდეთ 15 წუთს და სცადეთ თავიდან.</value></data>
+  <data name="ShareClosed" xml:space="preserve"><value>ეს ბმული არ მუშაობს</value></data>
+  <data name="ShareClosedHelp" xml:space="preserve"><value>შესაძლოა გამორთულია ან მისამართი სრული არ არის. ჰკითხეთ მას, ვინც ბმული მოგცათ.</value></data>
+  <data name="ShareFrameCode" xml:space="preserve"><value>ჩარჩოს კოდი საიტისთვის {0}:</value></data>
+  <data name="ShareFrameInvalid" xml:space="preserve"><value>შეიყვანეთ მაქსიმუმ 20 მისამართი გზის გარეშე, მაგალითად, https://example.com.</value></data>
+  <data name="ShareFrames" xml:space="preserve"><value>საიტები, რომლებსაც ჩარჩოში ჩვენება შეუძლიათ</value></data>
+  <data name="ShareFramesHint" xml:space="preserve"><value>თითო მისამართი ცალკე ხაზზე, მაგალითად, https://example.com. დატოვეთ ცარიელი, თუ ჩარჩოში ჩვენება არ გსურთ.</value></data>
+  <data name="ShareFreedom" xml:space="preserve"><value>როგორ აჩვენებს</value></data>
+  <data name="ShareHasEnded" xml:space="preserve"><value>ბოლო დღე გავიდა</value></data>
+  <data name="ShareHasPassword" xml:space="preserve"><value>პაროლით</value></data>
   <data name="ShareHeader" xml:space="preserve"><value>წილი</value></data>
+  <data name="ShareIsOff" xml:space="preserve"><value>გამორთულია</value></data>
+  <data name="ShareIsOn" xml:space="preserve"><value>მუშაობს</value></data>
+  <data name="ShareLastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
+  <data name="ShareLastDayHint" xml:space="preserve"><value>არასავალდებულოა. ბმული ამ დღის ბოლოს შეწყვეტს მუშაობას.</value></data>
+  <data name="ShareName" xml:space="preserve"><value>სახელი</value></data>
+  <data name="ShareNameHint" xml:space="preserve"><value>მხოლოდ ამ სივრცის წევრები ხედავენ.</value></data>
+  <data name="ShareNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი.</value></data>
+  <data name="ShareNeverShown" xml:space="preserve"><value>ცალკეული ვიზიტორები, მათი სესიები და შეცდომების ანგარიშები არასოდეს ჩანს.</value></data>
+  <data name="ShareNoProperties" xml:space="preserve"><value>ბოლო 12 თვის არცერთ მოვლენას თვისებები არ აქვს.</value></data>
+  <data name="ShareNotChanged" xml:space="preserve"><value>ბმული არ შეიცვალა. თავიდან ჩატვირთეთ გვერდი.</value></data>
+  <data name="ShareOpen" xml:space="preserve"><value>გახსნა</value></data>
+  <data name="SharePassword" xml:space="preserve"><value>პაროლი</value></data>
+  <data name="SharePasswordHint" xml:space="preserve"><value>არასავალდებულოა. მინიმუმ {0} სიმბოლო.</value></data>
+  <data name="SharePasswordKeep" xml:space="preserve"><value>დატოვეთ ცარიელი, თუ მიმდინარე პაროლი უნდა დარჩეს.</value></data>
+  <data name="SharePasswordShort" xml:space="preserve"><value>გამოიყენეთ მინიმუმ {0} სიმბოლო.</value></data>
+  <data name="SharePasswordTitle" xml:space="preserve"><value>შეიყვანეთ პაროლი</value></data>
+  <data name="SharePasswordWrong" xml:space="preserve"><value>პაროლი არასწორია.</value></data>
+  <data name="ShareProperties" xml:space="preserve"><value>მოვლენების თვისებები</value></data>
+  <data name="SharePropertiesHint" xml:space="preserve"><value>ჩანს მხოლოდ არჩეული თვისებები. მიზნები და ძაბრები, რომლებიც სხვა თვისებას იყენებენ, არ გამოჩნდება.</value></data>
+  <data name="ShareProtection" xml:space="preserve"><value>დაცვა</value></data>
+  <data name="ShareRangeFree" xml:space="preserve"><value>ირჩევს ვიზიტორი</value></data>
+  <data name="ShareRemovePassword" xml:space="preserve"><value>პაროლის წაშლა</value></data>
+  <data name="ShareSectionRequired" xml:space="preserve"><value>აირჩიეთ ერთი ანგარიში მაინც.</value></data>
+  <data name="ShareSections" xml:space="preserve"><value>რას აჩვენებს</value></data>
+  <data name="ShareShowsNotes" xml:space="preserve"><value>შენიშვნების ჩვენება გრაფიკებზე</value></data>
+  <data name="ShareSlug" xml:space="preserve"><value>მისამართის დასასრული</value></data>
+  <data name="ShareSlugHint" xml:space="preserve"><value>თუ შეცვლით, ძველი მისამართი აღარ იმუშავებს.</value></data>
+  <data name="ShareSlugInvalid" xml:space="preserve"><value>გამოიყენეთ 3-დან 64-მდე ლათინური ასო, ციფრი, დეფისი ან ქვედა ტირე.</value></data>
+  <data name="ShareSlugNewHint" xml:space="preserve"><value>დატოვეთ ცარიელი და მისამართს ვერავინ გამოიცნობს. არჩეული სიტყვის გამოცნობა შესაძლებელია, ამიტომ დაამატეთ პაროლი.</value></data>
+  <data name="ShareSlugTaken" xml:space="preserve"><value>ეს მისამართი დაკავებულია. აირჩიეთ სხვა.</value></data>
+  <data name="ShareTheme" xml:space="preserve"><value>თემა</value></data>
+  <data name="ShareThemeDark" xml:space="preserve"><value>მუქი</value></data>
+  <data name="ShareThemeLight" xml:space="preserve"><value>ღია</value></data>
+  <data name="ShareThemeSystem" xml:space="preserve"><value>როგორც ვიზიტორის მოწყობილობაზე</value></data>
+  <data name="ShareTooMany" xml:space="preserve"><value>უკვე 50 ბმულია. ჯერ ერთი წაშალეთ.</value></data>
+  <data name="ShareUntil" xml:space="preserve"><value>{0}-მდე</value></data>
+  <data name="ShareWaiting" xml:space="preserve"><value>მონაცემები ჯერ არ არის</value></data>
+  <data name="ShareWaitingHelp" xml:space="preserve"><value>რიცხვები პირველი ვიზიტის შემდეგ გამოჩნდება.</value></data>
+  <data name="ShareZone" xml:space="preserve"><value>სასაათო სარტყელი: {0}</value></data>
+  <data name="ShareZoneHint" xml:space="preserve"><value>ყველასთვის, ვინც ბმულს ხსნის, დღე იწყება შუაღამეს სარტყელში {0}.</value></data>
+  <data name="Shares" xml:space="preserve"><value>გაზიარებული ბმულები</value></data>
+  <data name="SharesHelp" xml:space="preserve"><value>გაზიარებული ბმული არჩეულ ანგარიშებს ანახებს ყველას, ვისაც ის აქვს, ანგარიშის გარეშე. მისი მეშვეობით ვერაფერი შეიცვლება და სხვა საიტი არ ჩანს.</value></data>
   <data name="ShowAll" xml:space="preserve"><value>ყველას ჩვენება ({0})</value></data>
   <data name="ShowAllOf" xml:space="preserve"><value>ყველას ჩვენება: {0}</value></data>
   <data name="ShowCode" xml:space="preserve"><value>კოდის ჩვენება</value></data>
@@ -670,6 +730,10 @@
   <data name="StillRunning" xml:space="preserve"><value>ჯერ მიმდინარეობს</value></data>
   <data name="Strict" xml:space="preserve"><value>თითოეული ნაბიჯი უნდა იყოს ვიზიტორის მომდევნო მოქმედება</value></data>
   <data name="StrictWords" xml:space="preserve"><value>შუალედური მოქმედების გარეშე</value></data>
+  <data name="SwitchOff" xml:space="preserve"><value>გამორთვა</value></data>
+  <data name="SwitchOffNamed" xml:space="preserve"><value>{0}: გამორთვა</value></data>
+  <data name="SwitchOn" xml:space="preserve"><value>ჩართვა</value></data>
+  <data name="SwitchOnNamed" xml:space="preserve"><value>{0}: ჩართვა</value></data>
   <data name="TableFailed" xml:space="preserve"><value>ცხრილი ვერ ჩაიტვირთა</value></data>
   <data name="TableFailedHelp" xml:space="preserve"><value>შეიძლება უფრო მოკლე პერიოდმა ან ნაკლებმა ველმა უშველოს.</value></data>
   <data name="Tags" xml:space="preserve"><value>ტეგები</value></data>

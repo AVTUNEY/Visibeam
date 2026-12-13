@@ -28,6 +28,9 @@
                 <div class="stack wide"><TrackedPlacing Site="context.Site" /></div>
             </Question>
         }
+        <Question Id="shares" Title="@Text["Shares"]" IsWide="true">
+            <ShareSettings Context="context" />
+        </Question>
         <Question Id="reset" Title="@Text["ResetData"]">
             <SiteErasing Context="context" IsDeletion="false" OnDone="ReloadAsync" />
         </Question>
