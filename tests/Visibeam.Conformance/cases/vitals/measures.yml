@@ -1,0 +1,39 @@
+description: Percentiles of every measure in total, over time and by page, title, device and browser. Views stay as they are.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows, screen: 1920x1080 }
+  bob: { ip: 81.2.69.143, agent: chrome-mac, screen: 1440x900 }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, title: Home }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /, title: Home, vitals: { lcp: 1000, inp: 40, cls: 0.05, fcp: 800, ttfb: 100 } }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /slow, title: Slow }
+  - { at: 2026-03-10T10:03:00Z, visitor: ada, url: /slow, title: Slow, vitals: { lcp: 5000.26, cls: 0.30004 } }
+  - { at: 2026-03-11T12:00:00Z, visitor: bob, url: /, title: Home }
+  - { at: 2026-03-11T12:01:00Z, visitor: bob, url: /, title: Home, vitals: { lcp: 2000, inp: 260, cls: 0, ttfb: 300 } }
+  - { at: 2026-03-11T12:02:00Z, visitor: bob, url: /app, title: App, vitals: { cls: 0.2 } }
+reports:
+  - { name: all, days: 2026-03-10..2026-03-11, unit: day, show: [vitals, headline] }
+  - { name: home, days: 2026-03-10..2026-03-11, filters: [{ field: Path, operator: Is, values: [/] }], show: [vitals] }
+  - { name: mac, days: 2026-03-10..2026-03-11, filters: [{ field: OperatingSystem, operator: Is, values: [macOS] }], show: [vitals] }
+expected:
+  all/headline.views: "3"
+  all/headline.visitors: "2"
+  all/headline.visits: "2"
+  all/headline.seconds: "120"
+  all/lcp.p50: "2000"
+  all/lcp.p75: "3500.15"
+  all/lcp.p95: "4700.27"
+  all/lcp.measured: "3"
+  all/inp.p50: "150"
+  all/inp.p75: "205"
+  all/cls.p50: "0.125"
+  all/cls.p75: "0.225"
+  all/fcp.p75: "800"
+  all/ttfb.p95: "290"
+  all/lcp[2026-03-10].p75: "4000.225"
+  all/lcp[2026-03-11].p75: "2000"
+  all/lcp.path[/].p75: "1750"
+  all/lcp.path[/].measured: "2"
+  all/lcp.path[/slow].p75: "5000.3"
+  all/lcp.title[Home].measured: "2"
+  home/lcp.p75: "1750"
+  mac/lcp.p75: "2000"

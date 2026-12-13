@@ -34,6 +34,8 @@ public sealed record TrafficEvent
 
     public IReadOnlyDictionary<string, object>? Properties { get; init; }
 
+    public IReadOnlyDictionary<string, double>? Vitals { get; init; }
+
     public bool StartsPage { get; init; }
 
     public int Sends { get; init; } = 1;

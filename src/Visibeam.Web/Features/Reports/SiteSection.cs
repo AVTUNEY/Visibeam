@@ -32,6 +32,10 @@ public sealed record SiteSection(string TextKey, string Segment)
 
     public static SiteSection Attribution { get; } = new("Attribution", "attribution");
 
+    public static SiteSection Vitals { get; } = new("Vitals", "vitals");
+
+    public static SiteSection Errors { get; } = new("Errors", "errors");
+
     public static SiteSection Alerts { get; } = new("Alerts", "alerts");
 
     public static SiteSection Schedules { get; } = new("Schedules", "reports");

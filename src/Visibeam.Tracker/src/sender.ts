@@ -7,8 +7,9 @@ const unknownSite = 404;
 export const createSender = (settings: Settings) => {
   let isStopped = false;
 
-  const post = async (body: string, attempt: number): Promise<void> => {
+  const post = async (body: string, attempt: number): Promise<number | undefined> => {
     let shouldRetry = true;
+    let status: number | undefined;
     try {
       const response = await fetch(settings.endpoint, {
         method: 'POST',
@@ -16,8 +17,9 @@ export const createSender = (settings: Settings) => {
         keepalive: true,
         credentials: settings.credentials,
       });
-      isStopped = isStopped || response.status === unknownSite;
-      shouldRetry = response.status === busy;
+      status = response.status;
+      isStopped = isStopped || status === unknownSite;
+      shouldRetry = status === busy;
     } catch {
       shouldRetry = true;
     }
@@ -25,11 +27,12 @@ export const createSender = (settings: Settings) => {
     if (shouldRetry && attempt < retryDelays.length) {
       setTimeout(() => void post(body, attempt + 1), retryDelays[attempt]);
     }
+    return status;
   };
 
-  return async (payload: Payload, onHook?: (hook: Promise<unknown>) => void): Promise<void> => {
+  return async (payload: Payload, onHook?: (hook: Promise<unknown>) => void): Promise<number | undefined> => {
     if (isStopped) {
-      return;
+      return undefined;
     }
 
     let edited: Payload | null | undefined | false = payload;
@@ -42,12 +45,13 @@ export const createSender = (settings: Settings) => {
         }
         edited = await answer;
       } catch {
-        return;
+        return undefined;
       }
     }
 
     if (edited) {
-      await post(JSON.stringify(edited), 0);
+      return post(JSON.stringify(edited), 0);
     }
+    return undefined;
   };
 };

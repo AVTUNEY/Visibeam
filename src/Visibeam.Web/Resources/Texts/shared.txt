@@ -235,3 +235,4 @@ FirstDate|First day|პირველი დღე
 LastDate|Last day|ბოლო დღე
 ShowDates|Show|ჩვენება
 DeleteNoteTitle|Delete this note?|წავშალოთ ეს შენიშვნა?
+GroupMonitoring|Monitoring|მონიტორინგი

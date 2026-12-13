@@ -1,0 +1,45 @@
+@inject IssueService Issues
+@inject IStringLocalizer<Text> Text
+
+<div class="actions">
+    @if (Issue.Status == IssueStatus.Unresolved)
+    {
+        <VbButton Tone="ButtonTone.Strong" @onclick="() => ChangeAsync(IssueStatus.Resolved)">@Text["ResolveIssue"]</VbButton>
+        <VbButton @onclick="() => ChangeAsync(IssueStatus.Ignored)">@Text["IgnoreIssue"]</VbButton>
+    }
+    else
+    {
+        <VbButton @onclick="() => ChangeAsync(IssueStatus.Unresolved)">@Text["OpenIssue"]</VbButton>
+    }
+</div>
+@if (_hasFailed)
+{
+    <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["IssueNotChanged"]</p>
+}
+
+@code {
+    private bool _hasFailed;
+
+    [Parameter, EditorRequired]
+    public required Issue Issue { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private async Task ChangeAsync(IssueStatus status)
+    {
+        try
+        {
+            _hasFailed = await Issues.SetStatusAsync(Context.Access, Context.Site.Id, Issue.Id, status, CancellationToken.None) != IssueChange.Done;
+        }
+        catch (Npgsql.NpgsqlException)
+        {
+            _hasFailed = true;
+        }
+
+        await OnChanged.InvokeAsync();
+    }
+}

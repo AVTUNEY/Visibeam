@@ -13,7 +13,7 @@ namespace Visibeam.Storage.Tests.Erasing;
 
 public sealed class SiteErasureTests(TestDatabase database)
 {
-    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts"];
+    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences"];
     private static readonly ErasureLimits _small = new(3, 2);
 
     private readonly FakeTimeProvider _clock = new(EventBuilder.Start) { AutoAdvanceAmount = TimeSpan.Zero };
@@ -185,6 +185,8 @@ public sealed class SiteErasureTests(TestDatabase database)
             await StoreAsync(
                 events.View(visitor, session),
                 events.Custom(visitor + 1, "buy", session) with { Properties = [new("a", PropertyKind.Text, "b")], Revenue = new(1, "EUR") },
+                events.Vitals(visitor + 1, new(2500, null, 0.1, null, 90), session),
+                events.Error(visitor + 2, $"failure {visitor}", session),
                 events.Identify(visitor + 2, $"person-{visitor}", session, new EventProperty("plan", PropertyKind.Text, "pro")));
         }
 

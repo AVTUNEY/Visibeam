@@ -11,6 +11,8 @@ export interface Sent {
   visitor?: string;
   tag?: string;
   properties?: Record<string, unknown>;
+  vitals: Record<string, number>;
+  error: Record<string, any>;
 }
 
 export class Site {

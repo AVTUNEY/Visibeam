@@ -12,7 +12,8 @@ Resetting a site removes what was collected, deleting a site removes the site as
    opens one `TenantSession` per piece.
 3. A piece is one short transaction: up to 5,000 rows by time, or 500 sessions with everything that hangs on them. After each piece it rests as
    long as the piece took. Every piece first locks the row of the site, so two hosts take turns and a changed mark ends the run.
-4. Order: properties, revenue and events by time, then sessions with visits and traits, then receipts, then the mark itself.
+4. Order: properties, revenue, events, web vitals and errors by time, then sessions with visits and traits, then issues without
+   errors, then receipts, then the mark itself.
 
 Sessions are locked in id order, like the event writer does. An event is therefore stored either before its session is removed, and goes with it,
 or afterwards, and starts a new session. There is never an event without its session or visit.

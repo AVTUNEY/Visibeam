@@ -2,7 +2,7 @@ export type Value = string | number | boolean | null | Value[] | { [key: string]
 
 export type Properties = Record<string, Value>;
 
-export type Kind = 'view' | 'event' | 'identify';
+export type Kind = 'view' | 'event' | 'identify' | 'vitals' | 'error';
 
 export interface Payload {
   id: string;
@@ -19,9 +19,34 @@ export interface Payload {
   salt?: string;
   name?: string;
   properties?: Properties;
+  vitals?: Vitals;
+  error?: CaughtError;
 }
 
 export type BeforeSend = (payload: Payload) => Payload | null | undefined | false | Promise<Payload | null | undefined | false>;
+
+export interface Vitals {
+  lcp?: number;
+  inp?: number;
+  cls?: number;
+  fcp?: number;
+  ttfb?: number;
+  age?: number;
+}
+
+export interface ErrorDetails {
+  tags?: Record<string, unknown>;
+  release?: string;
+  environment?: string;
+  fingerprint?: string[];
+}
+
+export interface CaughtError extends ErrorDetails {
+  name: string;
+  message: string;
+  stack?: string;
+  handled: boolean;
+}
 
 export interface Settings {
   site: string;
@@ -37,12 +62,27 @@ export interface Settings {
   dropHash: boolean;
   credentials: RequestCredentials;
   beforeSend: () => BeforeSend | undefined;
+  vitals: boolean;
+  errors: boolean;
+  release?: string;
+  environment?: string;
+}
+
+export interface Parts {
+  settings: Settings;
+  submit: (kind: Kind, details: Partial<Payload>) => Promise<number | undefined>;
+  url: () => string;
+  view?: { url: string; title: string; at: number };
+  onView?: () => void;
+  report?: (error: unknown, details?: ErrorDetails) => void;
+  waiting: [unknown, ErrorDetails?][];
 }
 
 export interface TrackerApi {
-  track: (name: string, properties?: Properties) => Promise<void>;
-  view: (page?: { url?: string; title?: string; referrer?: string }) => Promise<void>;
-  identify: (visitor: string | Properties, properties?: Properties) => Promise<void>;
+  track: (name: string, properties?: Properties) => Promise<unknown>;
+  view: (page?: { url?: string; title?: string; referrer?: string }) => Promise<unknown>;
+  identify: (visitor: string | Properties, properties?: Properties) => Promise<unknown>;
+  report: (error: unknown, details?: ErrorDetails) => void;
 }
 
 export type QueuedCall = [keyof TrackerApi, ...unknown[]];

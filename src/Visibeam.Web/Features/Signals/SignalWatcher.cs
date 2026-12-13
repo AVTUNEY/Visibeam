@@ -1,5 +1,3 @@
-using Npgsql;
-
 namespace Visibeam.Web.Features.Signals;
 
 internal sealed partial class SignalWatcher(SignalRun run, SignalOptions options, TimeProvider clock, ILogger<SignalWatcher> logger) : BackgroundService
@@ -12,7 +10,7 @@ internal sealed partial class SignalWatcher(SignalRun run, SignalOptions options
             {
                 await run.RunAsync(stoppingToken);
             }
-            catch (NpgsqlException exception)
+            catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
             {
                 WatchInterrupted(exception);
             }

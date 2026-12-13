@@ -100,12 +100,12 @@ public sealed class ReportRunTests(TestDatabase database)
         var sender = signals.Host.Get<ReportSender>();
 
         Assert.Equal(SendResult.NotFound, await sender.SendNowAsync(stranger.Access, tenant.SiteId, schedule.Id, CancellationToken.None));
-        Assert.Equal(SendResult.NotAllowed, await sender.SendNowAsync(await ViewerAsync(tenant), tenant.SiteId, schedule.Id, CancellationToken.None));
         signals.Mail.IsConfigured = false;
         Assert.Equal(SendResult.MailIsOff, await sender.SendNowAsync(tenant.Access, tenant.SiteId, schedule.Id, CancellationToken.None));
         signals.Mail.IsConfigured = true;
         await database.ExecuteAsync($"update report_schedules set recipients = array['{stranger.PersonId}'::uuid] where id = '{schedule.Id}'");
         Assert.Equal(SendResult.NobodyToSendTo, await sender.SendNowAsync(tenant.Access, tenant.SiteId, schedule.Id, CancellationToken.None));
+        Assert.Equal(SendResult.NotAllowed, await sender.SendNowAsync(await ViewerAsync(tenant), tenant.SiteId, schedule.Id, CancellationToken.None));
         Assert.Empty(signals.Mail.To(signals.Address));
     }
 

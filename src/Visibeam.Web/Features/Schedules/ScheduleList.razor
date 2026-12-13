@@ -84,7 +84,7 @@
         {
             _result = await Sender.SendNowAsync(Context.Access, Context.Site.Id, schedule.Id, CancellationToken.None);
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or Npgsql.NpgsqlException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException || Storage.StorageFaults.IsFault(exception))
         {
             _result = SendResult.Failed;
         }

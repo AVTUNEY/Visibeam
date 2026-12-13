@@ -29,4 +29,8 @@ public sealed record CollectedEvent
     public IReadOnlyList<EventProperty> Properties { get; init; } = [];
 
     public RevenueAmount? Revenue { get; init; }
+
+    public WebVitals? Vitals { get; init; }
+
+    public ErrorReport? Error { get; init; }
 }

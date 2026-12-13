@@ -12,7 +12,10 @@ internal sealed class DemoTraffic(DemoTarget target, EventFactory factory, int s
     private const double MeanPauseSeconds = 48;
     private const double LongestPauseSeconds = 1_500;
 
+    private const int MonitoringSeed = 7_919;
+
     private readonly DemoAudiencePool _audience = new(target.Site);
+    private readonly DemoMonitoring _monitoring = new(Seeds.Create(seed, target.Site.Domain.Length, (int)target.Site.FirstVisitsPerDay, MonitoringSeed));
 
     public DateOnly LastDay { get; } = DateOnly.FromDateTime(until.UtcDateTime.AddTicks(-1));
 
@@ -47,32 +50,34 @@ internal sealed class DemoTraffic(DemoTarget target, EventFactory factory, int s
             }
 
             var url = $"https://{target.Site.Domain}{step.Page.Path}";
-            events.Add(Collect(visit, step, url + query, previous, at));
+            var payload = Payload(visit, step, url + query, previous, at);
+            events.Add(Collect(visit.Visitor, payload));
+            events.AddRange(_monitoring.Of(payload, visit, until).Select(report => Collect(visit.Visitor, report)));
             previous = url;
             query = "";
             at = at.AddSeconds(Math.Min(LongestPauseSeconds, pause));
         }
     }
 
-    private CollectedEvent Collect(DemoVisit visit, DemoStep step, string url, string? referrer, DateTimeOffset at)
+    private EventPayload Payload(DemoVisit visit, DemoStep step, string url, string? referrer, DateTimeOffset at) => new()
     {
-        var visitor = visit.Visitor;
+        Site = target.SiteId,
+        Id = visit.Random.NextGuid(),
+        Kind = step.IsIdentification ? PayloadKinds.Identify : step.Action is null ? PayloadKinds.View : PayloadKinds.Event,
+        Url = url,
+        Referrer = referrer,
+        Title = step.Page.Title,
+        Screen = visit.Visitor.Screen,
+        Language = visit.Visitor.Place.Language,
+        Name = step.Action,
+        Visitor = step.Identity,
+        Properties = step.Properties is null ? null : JsonSerializer.SerializeToElement(step.Properties),
+        At = at.ToUnixTimeSeconds(),
+    };
+
+    private CollectedEvent Collect(DemoVisitor visitor, EventPayload payload)
+    {
         var place = visitor.Place;
-        var payload = new EventPayload
-        {
-            Site = target.SiteId,
-            Id = visit.Random.NextGuid(),
-            Kind = step.IsIdentification ? PayloadKinds.Identify : step.Action is null ? PayloadKinds.View : PayloadKinds.Event,
-            Url = url,
-            Referrer = referrer,
-            Title = step.Page.Title,
-            Screen = visitor.Screen,
-            Language = place.Language,
-            Name = step.Action,
-            Visitor = step.Identity,
-            Properties = step.Properties is null ? null : JsonSerializer.SerializeToElement(step.Properties),
-            At = at.ToUnixTimeSeconds(),
-        };
         var origin = new RequestOrigin(visitor.Address, visitor.Client.UserAgent, new(place.Country, place.Region, place.City));
         var outcome = factory.Create(payload, new(target.SiteId, target.WorkspaceId), origin);
         return outcome.Event ?? throw new InvalidOperationException($"The demo event was not accepted: {outcome.Problem?.Message}");

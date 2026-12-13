@@ -27,6 +27,19 @@ public sealed class FigureTests : BunitContext
     }
 
     [Fact]
+    public void Readout_ShowsANoteWithItsMark()
+    {
+        var readout = Render<VbReadout>(parameters => parameters
+            .Add(item => item.Label, "LCP")
+            .Add(item => item.Value, "2.4 s")
+            .Add(item => item.Note, "Good")
+            .Add(item => item.NoteIcon, IconName.Check));
+
+        Assert.Equal("Good", readout.Find(".note").TextContent.Trim());
+        Assert.NotNull(readout.Find(".note svg"));
+    }
+
+    [Fact]
     public void RankList_KeepsItsHeaderWhenEmpty()
     {
         var list = Render<VbRankList>(parameters => parameters
