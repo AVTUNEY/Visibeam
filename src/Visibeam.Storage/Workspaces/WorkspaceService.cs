@@ -68,6 +68,30 @@ public sealed class WorkspaceService(WebDataSource database, TenantSessions sess
         return WorkspaceProblem.None;
     }
 
+    public async Task<bool> RequiresSecondFactorAsync(WorkspaceAccess access, CancellationToken cancellationToken)
+    {
+        await using var session = await sessions.OpenAsync(access, cancellationToken);
+        return await session.Configuration.Workspaces.AnyAsync(static workspace => workspace.RequiresSecondFactor, cancellationToken);
+    }
+
+    public async Task<WorkspaceProblem> RequireSecondFactorAsync(WorkspaceAccess access, bool isRequired, CancellationToken cancellationToken)
+    {
+        await using var session = await sessions.OpenAsync(access, cancellationToken);
+        if (await MemberLock.TakeAsync(session, WorkspaceRight.RequireSecondFactor, cancellationToken) is not { } workspace)
+        {
+            return WorkspaceProblem.NotAllowed;
+        }
+
+        if (workspace.RequiresSecondFactor != isRequired)
+        {
+            workspace.RequiresSecondFactor = isRequired;
+            session.Record(clock.GetUtcNow(), new(isRequired ? AuditAction.SecondFactorRequired : AuditAction.SecondFactorNoLongerRequired));
+            await session.CommitAsync(cancellationToken);
+        }
+
+        return WorkspaceProblem.None;
+    }
+
     public async Task<WorkspaceProblem> DeleteAsync(WorkspaceAccess access, string typedName, CancellationToken cancellationToken)
     {
         var now = clock.GetUtcNow();

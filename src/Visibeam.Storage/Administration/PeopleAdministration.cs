@@ -5,6 +5,7 @@ using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.SecondFactors;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Storage.Workspaces;
 
@@ -35,7 +36,9 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                     person.Role,
                     person.DisabledAt != null,
                     person.CreatedAt,
-                    session.Context.SignInSessions.Where(item => item.PersonId == person.Id).Max(static item => (DateTimeOffset?)item.LastSeenAt)))
+                    session.Context.SignInSessions.Where(item => item.PersonId == person.Id).Max(static item => (DateTimeOffset?)item.LastSeenAt),
+                    session.Context.SecondFactors.Any(factor => factor.PersonId == person.Id && factor.ConfirmedAt != null),
+                    person.RequiresSecondFactor))
                 .ToListAsync(cancellationToken);
         }
     }
@@ -112,7 +115,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                 }
 
                 person.DisabledAt ??= now;
-                await session.Context.SignInSessions.Where(item => item.PersonId == person.Id).ExecuteDeleteAsync(cancellationToken);
+                await SignInGate.EndAllAsync(session, person.Id, null, cancellationToken);
                 await session.Context.PasswordLinks.Where(link => link.PersonId == person.Id).ExecuteDeleteAsync(cancellationToken);
                 return (new(AuditAction.PersonDisabled, person.DisplayName), AdministrationProblem.None);
             },
@@ -126,6 +129,34 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             {
                 person.DisabledAt = null;
                 return Task.FromResult<(AuditFact?, AdministrationProblem)>((new(AuditAction.PersonEnabled, person.DisplayName), AdministrationProblem.None));
+            },
+            cancellationToken);
+
+    public Task<AdministrationProblem> RequireSecondFactorAsync(Guid actorId, Guid personId, bool isRequired, CancellationToken cancellationToken) =>
+        ChangeAsync(
+            actorId,
+            personId,
+            (_, person, _) =>
+            {
+                var isNew = person.RequiresSecondFactor != isRequired;
+                person.RequiresSecondFactor = isRequired;
+                return Task.FromResult<(AuditFact?, AdministrationProblem)>((isNew ? RequirementFact(isRequired, person.DisplayName) : null, AdministrationProblem.None));
+            },
+            cancellationToken);
+
+    public Task<AdministrationProblem> ResetSecondFactorAsync(Guid actorId, Guid personId, CancellationToken cancellationToken) =>
+        ChangeAsync(
+            actorId,
+            personId,
+            async (session, person, _) =>
+            {
+                if (person.Id == actorId)
+                {
+                    return (null, AdministrationProblem.OwnAccount);
+                }
+
+                await SecondFactorService.RemoveAsync(session, person, true, cancellationToken);
+                return (new(AuditAction.SecondFactorReset, person.DisplayName), AdministrationProblem.None);
             },
             cancellationToken);
 
@@ -151,6 +182,9 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             cancellationToken);
     }
 
+    internal static AuditFact RequirementFact(bool isRequired, string? subject = null) =>
+        new(isRequired ? AuditAction.SecondFactorRequired : AuditAction.SecondFactorNoLongerRequired, subject);
+
     private static async Task<bool> IsLastAdministratorAsync(DatabaseSession session, Person person, CancellationToken cancellationToken) =>
         person.Role == InstallationRole.Administrator
         && !await session.Context.People.AnyAsync(
@@ -166,6 +200,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             Email = email,
             DisplayName = name,
             PasswordHash = _passwords.HashOfNothing(),
+            HasPassword = false,
             Role = role,
             CreatedAt = now,
         };

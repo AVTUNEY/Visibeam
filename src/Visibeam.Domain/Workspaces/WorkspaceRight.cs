@@ -8,5 +8,6 @@ public enum WorkspaceRight
     ManageMembers,
     ViewAuditLog,
     ManageOwners,
+    RequireSecondFactor,
     DeleteWorkspace,
 }

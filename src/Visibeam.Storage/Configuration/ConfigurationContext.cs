@@ -41,6 +41,18 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
+    public DbSet<SecondFactor> SecondFactors => Set<SecondFactor>();
+
+    public DbSet<BackupCode> BackupCodes => Set<BackupCode>();
+
+    public DbSet<SignInChallenge> SignInChallenges => Set<SignInChallenge>();
+
+    public DbSet<ProviderLink> ProviderLinks => Set<ProviderLink>();
+
+    public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
+
+    public DbSet<ApiKeyWorkspace> ApiKeyWorkspaces => Set<ApiKeyWorkspace>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Installation>().ToTable("installation");
@@ -57,6 +69,12 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<PasswordLink>().ToTable("password_links");
         modelBuilder.Entity<Invitation>().ToTable("invitations");
         modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");
+        modelBuilder.Entity<SecondFactor>().ToTable("second_factors").HasKey(static factor => factor.PersonId);
+        modelBuilder.Entity<BackupCode>().ToTable("backup_codes").HasKey(static code => new { code.PersonId, code.CodeHash });
+        modelBuilder.Entity<SignInChallenge>().ToTable("sign_in_challenges");
+        modelBuilder.Entity<ProviderLink>().ToTable("provider_links").HasKey(static link => new { link.Issuer, link.Subject });
+        modelBuilder.Entity<ApiKey>().ToTable("api_keys");
+        modelBuilder.Entity<ApiKeyWorkspace>().ToTable("api_key_workspaces").HasKey(static item => new { item.KeyId, item.WorkspaceId });
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),

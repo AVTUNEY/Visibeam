@@ -12,6 +12,7 @@ public static class WorkspaceRights
         [WorkspaceRight.ManageMembers] = WorkspaceRole.Manager,
         [WorkspaceRight.ViewAuditLog] = WorkspaceRole.Manager,
         [WorkspaceRight.ManageOwners] = WorkspaceRole.Owner,
+        [WorkspaceRight.RequireSecondFactor] = WorkspaceRole.Owner,
         [WorkspaceRight.DeleteWorkspace] = WorkspaceRole.Owner,
     }.ToFrozenDictionary();
 
