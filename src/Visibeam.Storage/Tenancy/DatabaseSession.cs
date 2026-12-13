@@ -49,9 +49,16 @@ internal sealed class DatabaseSession : IAsyncDisposable
             return true;
         }
 
-        await using var command = new NpgsqlCommand("select open_workspace($1, $2, $3)", Connection, Transaction)
+        await using var command = new NpgsqlCommand("select open_workspace($1, $2, $3), set_config($4, $5, true)", Connection, Transaction)
         {
-            Parameters = { new() { Value = access.WorkspaceId }, new() { Value = personId }, new() { Value = (short)access.Role } },
+            Parameters =
+            {
+                new() { Value = access.WorkspaceId },
+                new() { Value = personId },
+                new() { Value = (short)access.Role },
+                new() { Value = DatabaseScopes.Viewer },
+                new() { Value = personId.ToString() },
+            },
         };
         return await command.ExecuteScalarAsync(cancellationToken) is true;
     }

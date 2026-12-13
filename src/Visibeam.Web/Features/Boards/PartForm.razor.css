@@ -1,0 +1,9 @@
+.part { display: grid; gap: var(--s4); padding: clamp(20px, 4vw, 32px); }
+
+.part > .quiet { margin-top: calc(var(--s2) * -1); }
+
+.missing { display: flex; align-items: start; gap: var(--s2); color: var(--ink-2); font-size: var(--size-2); }
+
+.missing ::deep svg { flex: none; margin-top: 2px; color: var(--alarm); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); padding-top: var(--s2); }

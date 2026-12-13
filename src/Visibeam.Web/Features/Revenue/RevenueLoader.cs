@@ -22,6 +22,35 @@ public sealed class RevenueLoader(ReportRunner runner, IStringLocalizer<Text> te
             : await LoadAsync(request, choices, new(currency, choices.Event), cancellationToken) with { Currencies = currencies, Currency = currency };
     }
 
+    public async Task<RevenueData> LoadPartAsync(
+        ReportRequest request, string? wanted, FilterField? field, int rows, CancellationToken cancellationToken)
+    {
+        var currencies = await runner.TryAsync(
+            request.Context, session => RevenueCurrenciesQuery.RunAsync(session, request.Scope, cancellationToken), cancellationToken);
+        if ((wanted ?? (currencies is { Count: > 0 } ? currencies[0].Code : null)) is not { } currency)
+        {
+            return new() { Currencies = currencies };
+        }
+
+        var revenue = new RevenueRequest(currency);
+        var data = new RevenueData { Currencies = currencies, Currency = currency, Totals = await TotalsAsync(request, request.Scope, revenue, cancellationToken) };
+        if (field is { } by)
+        {
+            var list = await ListAsync(request, revenue, by, rows, cancellationToken);
+            return data with { Lists = new() { [by] = list } };
+        }
+
+        var series = SeriesAsync(request, request.Scope, revenue, cancellationToken);
+        return request.Before is not { } before
+            ? data with { Series = await series }
+            : data with
+            {
+                Series = await series,
+                TotalsBefore = await TotalsAsync(request, before, revenue, cancellationToken),
+                SeriesBefore = await SeriesAsync(request, before, revenue, cancellationToken),
+            };
+    }
+
     private async Task<RevenueData> LoadAsync(ReportRequest request, RevenueChoices choices, RevenueRequest revenue, CancellationToken cancellationToken)
     {
         var (context, scope) = (request.Context, request.Scope);
@@ -57,11 +86,11 @@ public sealed class RevenueLoader(ReportRunner runner, IStringLocalizer<Text> te
         ReportRequest request, RevenueChoices choices, RevenueRequest revenue, CancellationToken cancellationToken)
     {
         var lists = await Task.WhenAll(choices.Lists.Select(async field => (
-            field,
-            rows: await runner.TryAsync(
-                request.Context,
-                session => RevenueBreakdownQuery.RunAsync(session, request.Scope, revenue, field, RowsPerList, cancellationToken),
-                cancellationToken))));
+            field, rows: await ListAsync(request, revenue, field, RowsPerList, cancellationToken))));
         return lists.ToDictionary(static list => list.field, static list => list.rows);
     }
+
+    private Task<IReadOnlyList<RevenueRow>?> ListAsync(
+        ReportRequest request, RevenueRequest revenue, FilterField field, int rows, CancellationToken cancellationToken) => runner.TryAsync(
+        request.Context, session => RevenueBreakdownQuery.RunAsync(session, request.Scope, revenue, field, rows, cancellationToken), cancellationToken);
 }

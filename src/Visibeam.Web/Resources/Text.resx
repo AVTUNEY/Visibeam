@@ -26,6 +26,7 @@
   <data name="AdPlatformX" xml:space="preserve"><value>X Ads</value></data>
   <data name="AdPlatforms" xml:space="preserve"><value>Ad platforms</value></data>
   <data name="AdPlatformsExplained" xml:space="preserve"><value>Recognised by the click ID in the address. Meta adds its own to unpaid links too.</value></data>
+  <data name="AddBoard" xml:space="preserve"><value>New board</value></data>
   <data name="AddFilter" xml:space="preserve"><value>Add filter</value></data>
   <data name="AddLink" xml:space="preserve"><value>Add a link</value></data>
   <data name="AddNote" xml:space="preserve"><value>Add note</value></data>
@@ -84,6 +85,7 @@
   <data name="AlertWouldFireHour" xml:space="preserve"><value>This rule would have fired {0} times in {1} hours.</value></data>
   <data name="Alerts" xml:space="preserve"><value>Alerts</value></data>
   <data name="AllActions" xml:space="preserve"><value>Every action</value></data>
+  <data name="AllBoards" xml:space="preserve"><value>All boards</value></data>
   <data name="AllEnvironments" xml:space="preserve"><value>All environments</value></data>
   <data name="AllEvents" xml:space="preserve"><value>All events</value></data>
   <data name="AllFunnels" xml:space="preserve"><value>All funnels</value></data>
@@ -173,6 +175,28 @@
   <data name="BackupCodesReady" xml:space="preserve"><value>These are your backup codes.</value></data>
   <data name="BackupCodesRenew" xml:space="preserve"><value>Make new codes</value></data>
   <data name="BackupCodesRenewHelp" xml:space="preserve"><value>New codes replace all earlier ones.</value></data>
+  <data name="Board" xml:space="preserve"><value>Board</value></data>
+  <data name="BoardChanged" xml:space="preserve"><value>Somebody saved this board while you were editing. Leave without saving to see the new version, then make your change again.</value></data>
+  <data name="BoardChangedOn" xml:space="preserve"><value>Last changed</value></data>
+  <data name="BoardCopyOf" xml:space="preserve"><value>Copy of {0}</value></data>
+  <data name="BoardDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="BoardDescriptionHint" xml:space="preserve"><value>What it is for. You can leave it empty.</value></data>
+  <data name="BoardDescriptionTooLong" xml:space="preserve"><value>Use up to 500 characters.</value></data>
+  <data name="BoardEmpty" xml:space="preserve"><value>Nothing on this board yet</value></data>
+  <data name="BoardEmptyHelp" xml:space="preserve"><value>Add numbers, charts and lists from your sites, links and pixels.</value></data>
+  <data name="BoardFill" xml:space="preserve"><value>Add parts</value></data>
+  <data name="BoardFirstPart" xml:space="preserve"><value>Add the first part with the button above, or start with a suggestion and change it.</value></data>
+  <data name="BoardName" xml:space="preserve"><value>Name</value></data>
+  <data name="BoardNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
+  <data name="BoardNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change boards.</value></data>
+  <data name="BoardNotFound" xml:space="preserve"><value>This board no longer exists.</value></data>
+  <data name="BoardPartCount" xml:space="preserve"><value>Parts</value></data>
+  <data name="BoardPartForeign" xml:space="preserve"><value>One of the parts shows something that no longer exists. Set it up again or remove it.</value></data>
+  <data name="BoardPartIncomplete" xml:space="preserve"><value>One of the parts is not set up. Open it and complete it, or remove it.</value></data>
+  <data name="BoardParts" xml:space="preserve"><value>Parts of the board</value></data>
+  <data name="BoardTooMany" xml:space="preserve"><value>A workspace can have up to 100 boards. Delete one first.</value></data>
+  <data name="BoardTooManyParts" xml:space="preserve"><value>A board can have up to 30 parts.</value></data>
+  <data name="Boards" xml:space="preserve"><value>Boards</value></data>
   <data name="BooleanHint" xml:space="preserve"><value>Enter true or false.</value></data>
   <data name="BounceRate" xml:space="preserve"><value>Bounce rate</value></data>
   <data name="Bounces" xml:space="preserve"><value>Bounces</value></data>
@@ -205,6 +229,7 @@
   <data name="ChangePassword" xml:space="preserve"><value>Change password</value></data>
   <data name="ChangeRole" xml:space="preserve"><value>Change role</value></data>
   <data name="ChangeRoleOf" xml:space="preserve"><value>Change role of {0}</value></data>
+  <data name="ChangesNotSaved" xml:space="preserve"><value>Your changes are not saved.</value></data>
   <data name="ChannelAffiliate" xml:space="preserve"><value>Affiliate</value></data>
   <data name="ChannelAssistant" xml:space="preserve"><value>AI assistants</value></data>
   <data name="ChannelDirect" xml:space="preserve"><value>Direct</value></data>
@@ -231,6 +256,8 @@
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
   <data name="Clicks" xml:space="preserve"><value>Clicks</value></data>
+  <data name="Clone" xml:space="preserve"><value>Clone</value></data>
+  <data name="CloneNamed" xml:space="preserve"><value>Clone {0}</value></data>
   <data name="CodeHeader" xml:space="preserve"><value>{0}, code</value></data>
   <data name="CodeOptions" xml:space="preserve"><value>Options, added to the line as attributes</value></data>
   <data name="Cohort" xml:space="preserve"><value>Cohort</value></data>
@@ -272,6 +299,7 @@
   <data name="CopyKey" xml:space="preserve"><value>Copy key</value></data>
   <data name="CopyLink" xml:space="preserve"><value>Copy link</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
+  <data name="CreateBoard" xml:space="preserve"><value>Create board</value></data>
   <data name="CreateInvitation" xml:space="preserve"><value>Create invitation</value></data>
   <data name="CreateKey" xml:space="preserve"><value>Create key</value></data>
   <data name="CreateLink" xml:space="preserve"><value>Create link</value></data>
@@ -289,6 +317,14 @@
   <data name="CurrencyOrders" xml:space="preserve"><value>Orders: {0}</value></data>
   <data name="CurrentPassword" xml:space="preserve"><value>Current password</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>Between two dates</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="DashboardEmpty" xml:space="preserve"><value>Your dashboard is still empty</value></data>
+  <data name="DashboardEmptyHelp" xml:space="preserve"><value>Below is a suggestion made from your most visited sites. Keep it and change it later, or build your own.</value></data>
+  <data name="DashboardKeep" xml:space="preserve"><value>Keep this suggestion</value></data>
+  <data name="DashboardNoSites" xml:space="preserve"><value>This workspace has no sites yet. Once there is one, its numbers can stand here.</value></data>
+  <data name="DashboardOnlyYou" xml:space="preserve"><value>Only you see this page.</value></data>
+  <data name="DashboardOwn" xml:space="preserve"><value>Build my own</value></data>
+  <data name="DashboardSuggestion" xml:space="preserve"><value>Suggestion</value></data>
   <data name="DateHint" xml:space="preserve"><value>For example 2026-03-10.</value></data>
   <data name="DatesBetween" xml:space="preserve"><value>From {0} to {1}</value></data>
   <data name="DatesTooFarApart" xml:space="preserve"><value>The dates are too far apart for a chart.</value></data>
@@ -296,6 +332,7 @@
   <data name="DeleteAlertRule" xml:space="preserve"><value>Delete this rule?</value></data>
   <data name="DeleteAlertRuleHelp" xml:space="preserve"><value>Its past alerts are deleted with it. Pause it to keep them.</value></data>
   <data name="DeleteAudienceHelp" xml:space="preserve"><value>Reports opened with it will show everyone.</value></data>
+  <data name="DeleteBoardHelp" xml:space="preserve"><value>Only the board goes. The sites and their data stay.</value></data>
   <data name="DeleteFunnelHelp" xml:space="preserve"><value>Only the funnel goes. The visits it counted stay.</value></data>
   <data name="DeleteGoalHelp" xml:space="preserve"><value>Only the goal goes. The visits it counted stay.</value></data>
   <data name="DeleteLink" xml:space="preserve"><value>Delete link</value></data>
@@ -335,6 +372,7 @@
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="EditAlertRule" xml:space="preserve"><value>Edit rule</value></data>
   <data name="EditCohort" xml:space="preserve"><value>Edit cohort</value></data>
+  <data name="EditDashboard" xml:space="preserve"><value>Edit dashboard</value></data>
   <data name="EditFunnel" xml:space="preserve"><value>Edit funnel</value></data>
   <data name="EditGoal" xml:space="preserve"><value>Edit goal</value></data>
   <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
@@ -430,6 +468,9 @@
   <data name="GroupMonitoring" xml:space="preserve"><value>Monitoring</value></data>
   <data name="GroupSignals" xml:space="preserve"><value>Notifications</value></data>
   <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
+  <data name="HeightLow" xml:space="preserve"><value>Low</value></data>
+  <data name="HeightMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="HeightTall" xml:space="preserve"><value>Tall</value></data>
   <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Hostnames" xml:space="preserve"><value>Hostnames</value></data>
   <data name="IgnoreIssue" xml:space="preserve"><value>Ignore</value></data>
@@ -482,6 +523,7 @@
   <data name="JourneyViewTable" xml:space="preserve"><value>Table</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} visits</value></data>
   <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Keep editing</value></data>
   <data name="KeyDayInThePast" xml:space="preserve"><value>Choose today or a later day.</value></data>
   <data name="KeyLastDay" xml:space="preserve"><value>Last day</value></data>
   <data name="KeyLastDayOptional" xml:space="preserve"><value>Last day (optional)</value></data>
@@ -512,6 +554,7 @@
   <data name="LeaveConfirm" xml:space="preserve"><value>You lose access at once.</value></data>
   <data name="LeaveHelp" xml:space="preserve"><value>You lose access to its sites. To return you need a new invitation.</value></data>
   <data name="LeaveNamed" xml:space="preserve"><value>Leave {0}</value></data>
+  <data name="LeaveWithoutSaving" xml:space="preserve"><value>Leave without saving</value></data>
   <data name="LeaveWorkspace" xml:space="preserve"><value>Leave workspace</value></data>
   <data name="LifetimeDay" xml:space="preserve"><value>1 day</value></data>
   <data name="LifetimeMonth" xml:space="preserve"><value>30 days</value></data>
@@ -575,6 +618,8 @@
   <data name="NextPage" xml:space="preserve"><value>Next</value></data>
   <data name="NoAlertRules" xml:space="preserve"><value>No rules yet. Add one to hear about unusual days.</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>Nothing saved yet.</value></data>
+  <data name="NoBoards" xml:space="preserve"><value>No boards yet</value></data>
+  <data name="NoBoardsHelp" xml:space="preserve"><value>A board puts numbers from several sites, links and pixels on one page, for everyone in this workspace.</value></data>
   <data name="NoCohorts" xml:space="preserve"><value>No cohorts yet.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
   <data name="NoDeliveries" xml:space="preserve"><value>Nothing has been sent yet.</value></data>
@@ -651,6 +696,71 @@
   <data name="PageViews" xml:space="preserve"><value>Page views</value></data>
   <data name="Pages" xml:space="preserve"><value>Pages</value></data>
   <data name="Paging" xml:space="preserve"><value>Pages of the table</value></data>
+  <data name="PartAdd" xml:space="preserve"><value>Add part</value></data>
+  <data name="PartAddIt" xml:space="preserve"><value>Add to board</value></data>
+  <data name="PartApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="PartCampaigns" xml:space="preserve"><value>Campaigns</value></data>
+  <data name="PartCampaignsHelp" xml:space="preserve"><value>Visitors by one campaign parameter.</value></data>
+  <data name="PartChart" xml:space="preserve"><value>Chart</value></data>
+  <data name="PartChartHelp" xml:space="preserve"><value>One figure over time, compared with the period before.</value></data>
+  <data name="PartCurrencyMost" xml:space="preserve"><value>The most used one</value></data>
+  <data name="PartFailed" xml:space="preserve"><value>This part did not load.</value></data>
+  <data name="PartFigure" xml:space="preserve"><value>Figure</value></data>
+  <data name="PartFigures" xml:space="preserve"><value>Key figures</value></data>
+  <data name="PartFiguresHelp" xml:space="preserve"><value>Visitors, views, visits, bounce rate and time per visit.</value></data>
+  <data name="PartFunnel" xml:space="preserve"><value>Funnel</value></data>
+  <data name="PartFunnelHelp" xml:space="preserve"><value>The steps of a saved funnel and where visitors leave.</value></data>
+  <data name="PartGoal" xml:space="preserve"><value>Goal</value></data>
+  <data name="PartGoalHelp" xml:space="preserve"><value>How many visitors reached a saved goal.</value></data>
+  <data name="PartHeightOf" xml:space="preserve"><value>Height of {0}</value></data>
+  <data name="PartList" xml:space="preserve"><value>List</value></data>
+  <data name="PartListHelp" xml:space="preserve"><value>The most visited pages, sources, places or devices.</value></data>
+  <data name="PartListOf" xml:space="preserve"><value>List of</value></data>
+  <data name="PartMap" xml:space="preserve"><value>World map</value></data>
+  <data name="PartMapHelp" xml:space="preserve"><value>Where visitors are.</value></data>
+  <data name="PartMove" xml:space="preserve"><value>Move {0}</value></data>
+  <data name="PartMoveHelp" xml:space="preserve"><value>Press space to pick up, the arrow keys to move, space to put down, escape to put back.</value></data>
+  <data name="PartMoved" xml:space="preserve"><value>{0}, position {1} of {2}.</value></data>
+  <data name="PartNoEvents" xml:space="preserve"><value>This site had no events in the last 90 days.</value></data>
+  <data name="PartNoFunnels" xml:space="preserve"><value>This site has no funnels yet. Add one on its page Funnels.</value></data>
+  <data name="PartNoGoals" xml:space="preserve"><value>This site has no goals yet. Add one on its page Goals.</value></data>
+  <data name="PartNoPlace" xml:space="preserve"><value>This workspace has nothing that fits.</value></data>
+  <data name="PartNoProperties" xml:space="preserve"><value>This event had no properties in the last 90 days.</value></data>
+  <data name="PartNotSuited" xml:space="preserve"><value>This part cannot be shown. Edit the board to set it up again.</value></data>
+  <data name="PartNow" xml:space="preserve"><value>Here now</value></data>
+  <data name="PartNowHelp" xml:space="preserve"><value>Who is on the site now and what happened in the last 30 minutes. The period of the board does not change it.</value></data>
+  <data name="PartPlace" xml:space="preserve"><value>Site, link or pixel</value></data>
+  <data name="PartPlaced" xml:space="preserve"><value>{0} put down at position {1} of {2}.</value></data>
+  <data name="PartProperty" xml:space="preserve"><value>Event property</value></data>
+  <data name="PartPropertyHelp" xml:space="preserve"><value>The values that came with an event.</value></data>
+  <data name="PartPropertyOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="PartRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="PartRemoveNamed" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="PartRemoved" xml:space="preserve"><value>{0} was removed. Undo brings it back.</value></data>
+  <data name="PartReportGone" xml:space="preserve"><value>This goal or funnel no longer exists. Edit the board to choose another one.</value></data>
+  <data name="PartReturned" xml:space="preserve"><value>{0} put back at position {1} of {2}.</value></data>
+  <data name="PartRevenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="PartRevenueBy" xml:space="preserve"><value>Revenue by {0}</value></data>
+  <data name="PartRevenueHelp" xml:space="preserve"><value>Totals and a chart in one currency, or what brought the money.</value></data>
+  <data name="PartRevenueShow" xml:space="preserve"><value>Show</value></data>
+  <data name="PartRevenueTotals" xml:space="preserve"><value>Totals and chart</value></data>
+  <data name="PartSetUp" xml:space="preserve"><value>Set up part</value></data>
+  <data name="PartSetUpNamed" xml:space="preserve"><value>Set up {0}</value></data>
+  <data name="PartSetUpShort" xml:space="preserve"><value>Set up</value></data>
+  <data name="PartShows" xml:space="preserve"><value>What it shows</value></data>
+  <data name="PartSiteGone" xml:space="preserve"><value>This site, link or pixel no longer exists. Edit the board to remove this part.</value></data>
+  <data name="PartTaken" xml:space="preserve"><value>{0} picked up. Position {1} of {2}.</value></data>
+  <data name="PartTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="PartTitleHint" xml:space="preserve"><value>Leave it empty to use the name of what it shows.</value></data>
+  <data name="PartVital" xml:space="preserve"><value>Web vital</value></data>
+  <data name="PartVitalHelp" xml:space="preserve"><value>How fast pages load, answer or settle for three out of four page views.</value></data>
+  <data name="PartWaiting" xml:space="preserve"><value>Waiting for the first visit.</value></data>
+  <data name="PartWeekly" xml:space="preserve"><value>Weekly traffic</value></data>
+  <data name="PartWeeklyHelp" xml:space="preserve"><value>Visitors by weekday and hour.</value></data>
+  <data name="PartWidthOf" xml:space="preserve"><value>Width of {0}</value></data>
+  <data name="PartWords" xml:space="preserve"><value>Text</value></data>
+  <data name="PartWordsHelp" xml:space="preserve"><value>A note for the people who read this board.</value></data>
+  <data name="PartWordsText" xml:space="preserve"><value>Text</value></data>
   <data name="Password" xml:space="preserve"><value>Password</value></data>
   <data name="PasswordEndsSessions" xml:space="preserve"><value>Every other device is signed out.</value></data>
   <data name="PasswordFormHelp" xml:space="preserve"><value>When this is off, only administrators can sign in with a password. Open sessions stay.</value></data>
@@ -1080,6 +1190,8 @@
   <data name="TurnOffTitle" xml:space="preserve"><value>Turn off or change phone</value></data>
   <data name="TurnOn" xml:space="preserve"><value>Turn on</value></data>
   <data name="TypeNameToConfirm" xml:space="preserve"><value>Type {0} to confirm</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Undone" xml:space="preserve"><value>The last change was undone.</value></data>
   <data name="UnitBillion" xml:space="preserve"><value>B</value></data>
   <data name="UnitHour" xml:space="preserve"><value>h</value></data>
   <data name="UnitMillion" xml:space="preserve"><value>M</value></data>
@@ -1096,6 +1208,7 @@
   <data name="UnsubscribedReportHelp" xml:space="preserve"><value>You no longer get this email report for {0}. A member of the workspace can add you again.</value></data>
   <data name="UnusualHelp" xml:space="preserve"><value>We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread, and never less than three times the square root of the middle value.</value></data>
   <data name="UnusualRateHelp" xml:space="preserve"><value>We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread. With few visits chance is large, so the allowed distance grows.</value></data>
+  <data name="UseSuggestion" xml:space="preserve"><value>Use a suggestion</value></data>
   <data name="ValidFor" xml:space="preserve"><value>Valid for</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>Valid until</value></data>
   <data name="ValueNo" xml:space="preserve"><value>No</value></data>
@@ -1142,6 +1255,10 @@
   <data name="WhyList" xml:space="preserve"><value>Largest movements</value></data>
   <data name="WhyMethod" xml:space="preserve"><value>Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.</value></data>
   <data name="WhyShare" xml:space="preserve"><value>Share</value></data>
+  <data name="WidthFull" xml:space="preserve"><value>Full width</value></data>
+  <data name="WidthHalf" xml:space="preserve"><value>Half</value></data>
+  <data name="WidthThird" xml:space="preserve"><value>A third</value></data>
+  <data name="WidthTwoThirds" xml:space="preserve"><value>Two thirds</value></data>
   <data name="Window" xml:space="preserve"><value>Time between two steps, at most</value></data>
   <data name="WindowDays" xml:space="preserve"><value>Days</value></data>
   <data name="WindowHours" xml:space="preserve"><value>Hours</value></data>

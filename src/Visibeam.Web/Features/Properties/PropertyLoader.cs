@@ -22,7 +22,7 @@ public sealed class PropertyLoader(ReportRunner runner)
         return values with { Names = names, Selected = selected, Totals = await totals, Table = await table };
     }
 
-    private Task<PropertyData> LoadValuesAsync(
+    public Task<PropertyData> LoadValuesAsync(
         ReportRequest request, PropertySubject subject, PropertyKey selected, string? value, CancellationToken cancellationToken) =>
         selected.Kind switch
         {

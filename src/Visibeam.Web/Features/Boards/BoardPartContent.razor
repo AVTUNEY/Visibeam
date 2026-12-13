@@ -1,0 +1,101 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="body" data-money="@(Part.Kind == BoardPartKind.Revenue ? "true" : null)">
+    @switch (Part.Kind)
+    {
+        case BoardPartKind.Words:
+            <p class="words">@Part.Words</p>
+            break;
+        case BoardPartKind.Figures when Data.Overview is { } overview:
+            <HeadlineReadouts Now="overview.Headline" Before="overview.HeadlineBefore" IsCompared="@(Request.Before is not null)" Metric="HeadlineMetric.Visitors" ViewsKey="@MetricNames.Views(Context.Site.Kind)" Address="Request.Address" Format="Format" IsStatic="true" />
+            break;
+        case BoardPartKind.Weekly when Data.Weekly is { } weekly:
+            <VbHourGrid Rows="WeeklyGrid.Rows(weekly, Format)" Description="@Text["WeeklyOf", Format.Span(Request.Scope.Range)]" TableLabel="@Text["ShowTable"]" HourHeader="@Text["WeeklyHour"]" />
+            break;
+        case BoardPartKind.Map when Data.Overview is { } overview:
+            <VbWorldMap Places="_places" Description="@Text["MapOf", Text["Visitors"], Format.Span(Request.Scope.Range)]" />
+            <p class="hidden-text">@string.Join(", ", _places.Take(MostSpoken).Select(static place => $"{place.Name} {place.Text}"))</p>
+            break;
+        case BoardPartKind.List or BoardPartKind.Campaigns or BoardPartKind.Property or BoardPartKind.Revenue when _list is { } list:
+            <RankPanel Label="@_listName" ListName="@_listName" ValueHeader="@_valueHeader" SecondHeader="@_secondHeader" HasLongValues="@(_secondHeader is not null)" Rows="list" />
+            break;
+        default:
+            @if (_readouts.Count > 0)
+            {
+                <div class="readouts">
+                    @foreach (var readout in _readouts)
+                    {
+                        <VbReadout @key="readout.Label" Label="@readout.Label" Value="@readout.Value" Change="@readout.Change" Rose="readout.Rose" ChangeDescription="@readout.Before" Note="@readout.Note" NoteIcon="readout.NoteIcon" />
+                    }
+                </div>
+            }
+            @if (_steps is { } steps)
+            {
+                <VbStepBars Label="@Text["StepsOf", Data.Report!.Name]" Steps="steps" />
+            }
+            @if (_chart is { } chart && Part.Height != BoardHeight.Low)
+            {
+                <SeriesEvidence Chart="chart" Range="_chartRange" ComparedRange="Request.Before?.Range" Format="Format" />
+            }
+            @if (_note is not null)
+            {
+                <p class="quiet small" role="status">@_note</p>
+            }
+            break;
+    }
+</div>
+
+@code {
+    private const int MostSpoken = 10;
+
+    private IReadOnlyList<PartReadout> _readouts = [];
+    private IReadOnlyList<WorldPlace> _places = [];
+    private IReadOnlyList<RankItem>? _list;
+    private IReadOnlyList<StepBar>? _steps;
+    private SeriesChartModel? _chart;
+    private DateRange _chartRange;
+    private string _listName = "";
+    private string? _valueHeader;
+    private string? _secondHeader;
+    private string? _note;
+    private (PartData Data, string Url, bool Links)? _shown;
+
+    [Parameter, EditorRequired]
+    public required BoardPart Part { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PartData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress BoardAddress { get; set; }
+
+    [Parameter]
+    public bool LinksToReports { get; set; } = true;
+
+    private ReportRequest Request => Data.Request!;
+
+    private SiteContext Context => Request.Context;
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnParametersSet()
+    {
+        if (Data.Request is null || (_shown is { } shown && ReferenceEquals(shown.Data, Data) && shown.Url == BoardAddress.Url && shown.Links == LinksToReports))
+        {
+            return;
+        }
+
+        _shown = (Data, BoardAddress.Url, LinksToReports);
+        var presenter = new PartPresenter(Part, Data, BoardAddress, Text);
+        _readouts = [.. presenter.Readouts()];
+        _places = presenter.Places();
+        _chart = presenter.Chart();
+        _chartRange = presenter.ChartRange;
+        _steps = presenter.Steps();
+        _note = presenter.Note();
+        _listName = presenter.ListName;
+        _valueHeader = presenter.ValueHeader;
+        _secondHeader = Part.Kind == BoardPartKind.Revenue ? Text["RevenueOrders"].Value : null;
+        _list = presenter.List()?.Select(item => LinksToReports ? item with { IsCurrent = false } : item with { Href = null, IsCurrent = false }).ToArray();
+    }
+}
