@@ -29,6 +29,7 @@ public static class Paths
     public const string AdministeredSites = "/admin/sites";
     public const string InstallationSettings = "/admin/settings";
     public const string InstallationLog = "/admin/log";
+    public const string TestConsole = "/dev/console";
     public const string InstallationLogExport = "/admin/log.csv";
 
     public static string SignInWithProvider(string target) => $"{Provider}?{ReturnParameter}={Uri.EscapeDataString(target)}";
@@ -114,6 +115,20 @@ public static class Paths
     public static string ExportCampaigns(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/campaigns.csv";
 
     public static string ExportComparison(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/comparison.csv";
+
+    public static string ExportEvents(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/events.csv";
+
+    public static string ExportEventProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/event-properties.csv";
+
+    public static string ExportSessions(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/sessions.csv";
+
+    public static string ExportVisitorProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/visitor-properties.csv";
+
+    public static string ExportRevenue(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/revenue.csv";
+
+    public static string ExportBuyers(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/buyers.csv";
+
+    public static string ExportAttribution(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/attribution.csv";
 
     public static string Code(ListKind kind) => kind.ToString().ToLowerInvariant();
 

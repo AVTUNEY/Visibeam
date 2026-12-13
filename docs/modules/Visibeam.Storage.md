@@ -14,7 +14,7 @@
 | `Administration` | What installation administrators do. Every method checks the administrator in the database |
 | `Auditing` | The audit log. `session.Record(...)` writes an entry in the transaction of the action |
 | `Moving` | Moves a site with its data to another workspace in pieces |
-| `Sites`, `Audiences`, `SavedReports`, `Annotations` | Services for sites, links and pixels (`TrackedAddressService`, ADR-0009), segments and cohorts, goals and funnels, and chart notes. They check the role, not only the page |
+| `Sites`, `Audiences`, `SavedReports`, `Annotations` | Services for sites, links and pixels (`TrackedAddressService`, ADR-0009; the trigger `reserve_slug` keeps earlier addresses), segments and cohorts, goals and funnels, and chart notes. They check the role, not only the page |
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue, web vitals and errors in one transaction (ADR-0002, 0003) |
 | `Boards` | Boards and personal dashboards (ADR-0015). Checks parts, roles, and that every site and goal belongs to the workspace |
 | `Monitoring` | Status of an issue |

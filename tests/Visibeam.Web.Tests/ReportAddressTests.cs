@@ -33,6 +33,20 @@ public sealed class ReportAddressTests
         Assert.Equivalent(address, ReportAddress.Parse(new Uri("http://localhost" + address.Url)), strict: true);
     }
 
+    [Fact]
+    public void Replace_KeepsThePlaceOfTheFilterAndNeverRepeatsOne()
+    {
+        var address = Parse("?f=path:is:a&f=title:is:b&f=path:is:c&p=event:text:is:plan:pro&p=event:text:is:plan:free");
+
+        var changed = address.Replace(Parse("?f=title:is:b").Filters.Fields[0], new(FilterField.Title, FilterOperator.IsNot, ["b", "d"]));
+        var merged = address.Replace(address.Filters.Fields[0], address.Filters.Fields[2]);
+        var property = address.Replace(address.Filters.Properties[0], address.Filters.Properties[1]);
+
+        Assert.Equal("path:is:a title:not:b,d path:is:c", string.Join(' ', changed.Filters.Fields.Select(FilterCode.Format)));
+        Assert.Equal("path:is:c title:is:b", string.Join(' ', merged.Filters.Fields.Select(FilterCode.Format)));
+        Assert.Equal("free", Assert.Single(property.Filters.Properties).Value);
+    }
+
     [Theory]
     [InlineData("?range=nonsense&compare=x&segment=1&match=some&bounces=x")]
     [InlineData("?f=path&f=password:is:x&f=3:is:x&f=path:is:&f=path:drop:x&p=event:number:above:x:y")]

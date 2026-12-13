@@ -1,0 +1,83 @@
+@page "/dev/console"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject IWebHostEnvironment Environment
+@inject WorkspaceDirectory Workspaces
+@inject SiteService Sites
+@inject CollectorAddress Collector
+@inject BrandingOptions Branding
+
+<PageTitle>@Text["Console"]</PageTitle>
+@if (_sites is { } sites)
+{
+    <Frame Access="null">
+        <PageHead Title="@Text["Console"]" />
+        <p class="intro">@Text["ConsoleIntro"]</p>
+        <form method="get" class="card choice">
+            <VbSelect Id="console-site" Name="site" Label="@Text["ConsoleSite"]" Value="@_chosen?.ToString()" Options="sites" />
+            <VbButton Type="submit" Tone="@(_chosen is null ? ButtonTone.Strong : ButtonTone.Plain)">@Text["ConsoleChoose"]</VbButton>
+        </form>
+        @if (_chosen is { } chosen)
+        {
+            <section class="card" aria-labelledby="console-send" data-console="@Branding.TrackerGlobal" data-silent="@Text["ConsoleSilent"]">
+                <h2 id="console-send">@Text["ConsoleSend"]</h2>
+                <div class="samples">
+                    @foreach (var sample in _samples)
+                    {
+                        <VbButton data-sends="@sample.ToLowerInvariant()">@Text[$"Console{sample}"]</VbButton>
+                    }
+                </div>
+            </section>
+            <section class="card" aria-labelledby="console-answers">
+                <h2 id="console-answers">@Text["ConsoleAnswers"]</h2>
+                <VbTable Caption="@Text["ConsoleAnswers"]">
+                    <Head>
+                        <th scope="col">@Text["Moment"]</th>
+                        <th scope="col">@Text["ConsoleSent"]</th>
+                        <th scope="col">@Text["ConsoleStatus"]</th>
+                        <th scope="col">@Text["ConsoleAnswer"]</th>
+                    </Head>
+                    <Body>
+                        <tr data-waiting><td colspan="4">@Text["ConsoleWaiting"]</td></tr>
+                    </Body>
+                </VbTable>
+                <p class="quiet small ignored">@Text["ConsoleIgnored"]</p>
+            </section>
+            <script type="module" src="@Assets["js/console.js"]"></script>
+            <script defer src="@($"{Collector.PublicUrl.TrimEnd('/')}/{Branding.TrackerFile}")" nonce="@Http.ScriptNonce()" data-site="@chosen" data-tag="console" data-vitals="true" data-errors="true"></script>
+        }
+    </Frame>
+}
+
+@code {
+    private static readonly string[] _samples = ["View", "Event", "Identify", "Revenue", "Error", "Vitals"];
+
+    private IReadOnlyList<SelectOption>? _sites;
+    private Guid? _chosen;
+
+    [SupplyParameterFromQuery(Name = "site")]
+    public Guid? Site { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Environment.IsDevelopment())
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        var options = new List<SelectOption>();
+        foreach (var access in await Workspaces.ForPersonAsync(PersonId, Aborted))
+        {
+            options.AddRange((await Sites.ListAsync(access, Aborted)).Select(site => new SelectOption(site.Id.ToString(), $"{access.Name}: {site.Name}")));
+        }
+
+        _sites = options;
+        _chosen = options.Any(option => option.Value == Site?.ToString()) ? Site : null;
+        if (_chosen is not null && Uri.TryCreate(Collector.PublicUrl, UriKind.Absolute, out var collector))
+        {
+            Http.AllowConnectionsTo(collector);
+        }
+    }
+}

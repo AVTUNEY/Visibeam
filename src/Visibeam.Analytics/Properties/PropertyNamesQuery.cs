@@ -7,7 +7,7 @@ namespace Visibeam.Analytics.Properties;
 
 public static class PropertyNamesQuery
 {
-    private const int MostNames = 500;
+    public const int MostNames = 500;
 
     public static async Task<IReadOnlyList<PropertyName>> RunAsync(
         TenantSession session, ReportScope scope, PropertySubject subject, CancellationToken cancellationToken)

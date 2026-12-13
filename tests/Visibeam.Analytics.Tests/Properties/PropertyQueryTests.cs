@@ -56,6 +56,22 @@ public sealed class PropertyQueryTests(TestDatabase database)
         Assert.Equal(breakdown.Rows.Count, breakdown.DistinctValues);
     }
 
+    [Theory]
+    [InlineData("colour", PropertyKind.Text, "", "red, blue")]
+    [InlineData("colour", PropertyKind.Text, " LU ", "blue")]
+    [InlineData("colour", PropertyKind.Text, "%", "")]
+    [InlineData("price", PropertyKind.Number, "0", "10, 20.5, 40")]
+    [InlineData("tags", PropertyKind.List, "a", "sale")]
+    [InlineData("due", PropertyKind.Date, "03-11", "2026-03-11")]
+    [InlineData("gift", PropertyKind.Boolean, "t", "true")]
+    public async Task Values_AreFoundByTyping(string name, PropertyKind kind, string typed, string expected)
+    {
+        var site = await PropertyTraffic.FillAsync(database);
+        var scope = site.Scope() with { TimeZone = "Asia/Tbilisi" };
+
+        Assert.Equal(expected, string.Join(", ", await site.QueryAsync(session => PropertyValueQuery.RunAsync(session, scope, _buy, new(name, kind), typed, 10, Token))));
+    }
+
     [Fact]
     public async Task MissingText_IsEmpty()
     {
@@ -132,6 +148,7 @@ public sealed class PropertyQueryTests(TestDatabase database)
             Assert.Equal(0, (await stranger.QueryAsync(session => PropertyTableQuery.RunAsync(session, scope, subject, new PageRequest(1, 10), Token))).Total);
             Assert.Empty((await stranger.QueryAsync(session =>
                 PropertyBreakdownQuery.RunAsync(session, scope, subject, new("plan", PropertyKind.Text), 10, Token))).Rows);
+            Assert.Empty(await stranger.QueryAsync(session => PropertyValueQuery.RunAsync(session, scope, subject, new("plan", PropertyKind.Text), "", 10, Token)));
             Assert.Equal(0, (await stranger.QueryAsync(session => NumberQuery.TotalsAsync(session, scope, subject, "price", Token))).Count);
             Assert.Equal(0, (await stranger.QueryAsync(session => DateQuery.RunAsync(session, scope, subject, "due", Token))).Count);
         }

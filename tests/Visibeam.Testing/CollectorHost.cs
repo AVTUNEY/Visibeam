@@ -7,7 +7,7 @@ using Visibeam.Storage;
 namespace Visibeam.Testing;
 
 internal sealed class CollectorHost(
-    string collectorConnection, string spoolDirectory, bool acceptServerSideFields = true, string? geoDatabasePath = null)
+    string collectorConnection, string spoolDirectory, bool acceptServerSideFields = true, string? geoDatabasePath = null, int? preflightMaxAge = null)
     : WebApplicationFactory<Collector.Collecting.EventCollector>
 {
     public const string BrowserAgent =
@@ -29,5 +29,9 @@ internal sealed class CollectorHost(
         builder.UseSetting("Collection:SpoolDirectory", spoolDirectory);
         builder.UseSetting("Collection:AcceptServerSideFields", acceptServerSideFields.ToString());
         builder.UseSetting("Collection:GeoDatabasePath", geoDatabasePath ?? "");
+        if (preflightMaxAge is { } seconds)
+        {
+            builder.UseSetting("Collection:PreflightMaxAge", seconds.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
     }
 }

@@ -52,10 +52,12 @@ else if (Data.Series is null)
     {
         <Question Id="rows" Title="@Text["QuestionEventRows"]" IsWide="true">
             <PropertyRows Caption="@Text["EventsWithProperties"]" Data="rows" Address="Address" Format="Format" SessionLink="SessionLink" />
+            <p><ExportLink Address="Address" Path="@Paths.ExportEventProperties(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventsWithProperties"]" /></p>
         </Question>
     }
     <Question Id="log" Title="@Text["QuestionLog"]" IsWide="true">
         <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" SessionLink="SessionLink" />
+        <p><ExportLink Address="Address" Path="@Paths.ExportEvents(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventLog"]" /></p>
     </Question>
 }
 

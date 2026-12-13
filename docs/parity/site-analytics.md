@@ -8,7 +8,7 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 | S2 | Comparison of the headline numbers with the previous period or the year before; an unfinished period is compared like for like | `lib/date.ts` (`getCompareDate`) | M1 | done |
 | S3 | Page views and visitors over time by minute, hour, day, month or year, in the viewer's time zone | `pageviews/getPageviewStats.ts`, `sessions/getSessionStats.ts` | M1 | done |
 | S4 | Date ranges: rolling, calendar, all time, custom; step to the previous or next period | `lib/date.ts`, `WebsiteControls.tsx` | M1 | done |
-| S5 | Top pages by path, path with query, title | `pageviews/getPageviewMetrics.ts` | M1 | partial |
+| S5 | Top pages by path, path with query, title | `pageviews/getPageviewMetrics.ts` | M1 | done |
 | S6 | Entry and exit pages | `pageviews/getPageviewMetrics.ts` | M1 | done |
 | S7 | Referrers, and referrers grouped by known brand | `getPageviewMetrics.ts`, `GROUPED_DOMAINS` | M1 (list), M2 (groups) | done |
 | S8 | Channels: direct, paid ads, referral, affiliate, SMS, AI assistants, search, social, email, shopping, video | `getChannelMetrics.ts` | M1 | done |

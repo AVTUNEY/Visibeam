@@ -27,4 +27,5 @@ public enum FilterField
     Channel,
     Event,
     ReferrerBrand,
+    FullPath,
 }

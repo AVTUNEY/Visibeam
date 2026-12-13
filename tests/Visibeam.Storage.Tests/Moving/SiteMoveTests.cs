@@ -58,6 +58,21 @@ public sealed class SiteMoveTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task AddressOfALink_GoesWithIt()
+    {
+        var (site, destination) = await FilledAsync();
+        var addresses = new TrackedAddressService(database.Sessions, _clock);
+        var link = new TrackedAddressDraft(Domain.Sites.SiteKind.Link, "Spring", $"moved-{site.Tenant.SiteId:N}", "https://shop.example/");
+        var moving = (await addresses.CreateAsync(site.Tenant.Access, link, Token)).Site!;
+
+        Assert.Equal(MoveProblem.None, await Move.RequestAsync(site.Tenant.Access, moving.Id, destination.WorkspaceId, Token));
+        await database.ExecuteAsync($"delete from sites where id = '{moving.Id}'");
+
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await addresses.CreateAsync(site.Tenant.Access, link, Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.None, (await addresses.CreateAsync(destination, link, Token)).Problem);
+    }
+
+    [Fact]
     public async Task EventsThatArriveMeanwhile_ReachTheNewWorkspaceOnce()
     {
         var (site, destination) = await FilledAsync();

@@ -24,6 +24,8 @@ internal static class ExportEndpoints
         exports.MapGet("/breakdown.csv", BreakdownAsync);
         exports.MapGet("/campaigns.csv", CampaignsAsync);
         exports.MapGet("/comparison.csv", ComparisonAsync);
+        exports.MapRecordExports();
+        exports.MapGrowthExports();
     }
 
     private static async Task<IResult> ListsAsync(

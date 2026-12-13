@@ -48,6 +48,7 @@
                 <VbField Id="g3" Name="g3" Label="Wrong" Value="Nope" Error="Says what to change." />
                 <VbField Id="g4" Name="g4" Label="Disabled" Value="Fixed" disabled />
                 <VbField Id="g5" Name="g5" Label="Several lines" Lines="3" Value="A longer text" />
+                <VbTokens Label="Chosen" Items="_tokens" RemoveText="@(name => $"Remove {name}")" />
                 <VbCheck Id="g6" Label="Checked" Value="true" />
             </div>
         </GallerySection>
@@ -123,6 +124,8 @@
         ["--ground", "--raised", "--sunk", "--ink", "--ink-2", "--ink-3", "--rule", "--rule-2", "--beam", "--beam-wash", "--alarm"];
 
     private static readonly MenuItem[] _items = [new("First", "/design", true), new("Second", "/design", Detail: "Detail"), new("მესამე", "/design")];
+
+    private static readonly TokenItem[] _tokens = [new("GE", "Georgia", Mark.Flag("GE")), new("/a", "/a/long/path")];
 
     private static readonly Mark[] _marks =
     [

@@ -64,6 +64,16 @@ pages, clicks and depth. Settings are in `Features/Sites/RecorderOptions`. Recor
 range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
 through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.
 
+`ExportRun` opens access, session and file for an export that writes rows itself: `RecordExports` (events, sessions, properties) and `GrowthExports`
+(revenue, buyers, attribution). The queries have a `StreamAsync` beside `RunAsync`, so nothing is collected in memory.
+
+**Filters.** `FilterDialog` adds and changes filters; a chip in `FilterBar` opens it with its filter. `FilterDraft` holds what is typed, several values
+for a field, and puts a changed filter in the place of the old one. `PropertyFields` asks for name, type, condition and value of a property, suggests
+names and values, and is shared by the dialog and the conditions of a funnel.
+
+**Test console.** `/dev/console` carries the tracker of a site of yours, sends one sample of every kind and shows the answers. Development only; it is
+the one page that may connect to the collector.
+
 **Icons of sites.** `IconStore` asks the domain of a site for `/favicon.ico`, then for the icons its home page names. `GuardedConnections` resolves
 the host itself, refuses it if any address is private, loopback, link-local, metadata or otherwise reserved, and connects to exactly the checked
 addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first

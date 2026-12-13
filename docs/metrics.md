@@ -48,6 +48,7 @@ Each row counts distinct visitors with at least one matching page view for that 
 | Languages | First two letters, lower case. A filter compares the same two letters |
 | Regions, cities | Kept apart by country |
 | Hostnames, tags, query strings | As collected with the page view |
+| Pages with query | Path, and after a question mark the query string if there is one. The same page with another query is another row |
 | Referrer brands | Brand of the referring domain, from `src/Visibeam.Domain/Events/ReferrerBrands.cs`, matched by whole labels; otherwise the domain itself |
 
 ## Numbers per value: full lists and breakdown
@@ -102,6 +103,11 @@ Both periods are computed as above and joined by value. A value that exists in o
 ## Exports
 
 The same queries without paging. Rates are fractions, time is seconds, and numbers do not depend on the language. Codes stand beside their names.
+
+The event log, sessions, buyers and property tables export every row that the filters and the search of the table leave, newest or in the order of the
+page, not only the page shown. Property files have one column per name, the 500 most frequent; the rest share the last column. `revenue.csv` holds every
+list of the revenue page in one currency and `attribution.csv` every list of the chosen model; each list adds up on its own, so never add up the file.
+Moments are in the viewer's time zone.
 
 ## Events
 
@@ -217,7 +223,7 @@ A goal is a page or an event. A star in its name stands for any text, all other 
 The first 2 to 7 steps of each visit: its matching views and custom events in order. The same page or event several times in a row is one step.
 Start is the first step. End is the last of these steps, so a longer visit ends where the steps end. The picture counts all visits: the eight most
 common places of every step, and the rest together. Between two steps it draws only moves with at least a quarter of the
-visits of the strongest one. Shares are of the visits shown. The table has the 100 most common paths.
+visits of the strongest one, and says how many it leaves out. Shares are of the visits shown. The table has the 100 most common paths.
 
 ## Retention
 

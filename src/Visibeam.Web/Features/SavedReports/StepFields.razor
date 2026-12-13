@@ -16,10 +16,7 @@
     @foreach (var (index, condition) in Step.Conditions.Index())
     {
         <div @key="condition" class="condition">
-            <VbField Id="@($"{Id}-key-{index}")" Name="@($"{Id}-key-{index}")" Label="@Text["PropertyName"]" Value="@condition.Key" Error="@(ShowsErrors && !condition.IsComplete ? Text["ConditionWrong"].Value : null)" @oninput="change => condition.Key = change.Value?.ToString() ?? string.Empty" autocomplete="off" required />
-            <VbSelect Id="@($"{Id}-type-{index}")" Label="@Text["PropertyKind"]" Value="@condition.Kind.ToString()" Options="@Types" ValueChanged="@(value => condition.Change(Enum.Parse<PropertyKind>(value)))" />
-            <VbSelect Id="@($"{Id}-operator-{index}")" Label="@Text["FilterCondition"]" Value="@condition.Operator.ToString()" Options="@Operators(condition.Kind)" ValueChanged="@(value => condition.Operator = Enum.Parse<PropertyOperator>(value))" />
-            <VbField Id="@($"{Id}-is-{index}")" Name="@($"{Id}-is-{index}")" Label="@Text["FilterValue"]" Value="@condition.Value" Hint="@Hint(condition.Kind)" @oninput="change => condition.Value = change.Value?.ToString() ?? string.Empty" autocomplete="off" required />
+            <PropertyFields Id="@($"{Id}-property-{index}")" Draft="condition" Subject="EventSubject" Context="Context" Address="Address" Error="@(ShowsErrors && !StepDraft.IsValid(condition) ? Text["ConditionWrong"].Value : null)" />
             <button type="button" class="text-button" @onclick="() => Step.Conditions.Remove(condition)"><VbIcon Name="IconName.Close" Size="12" /> @Text["ConditionRemove"]</button>
         </div>
     }
@@ -53,17 +50,7 @@
 
     private IReadOnlyList<SelectOption> Kinds => [.. Enum.GetValues<CohortActionKind>().Select(kind => new SelectOption(kind.ToString(), Text[$"StepKind{kind}"]))];
 
-    private IReadOnlyList<SelectOption> Types => [.. Enum.GetValues<PropertyKind>().Select(kind => new SelectOption(kind.ToString(), Text[$"Kind{kind}"]))];
-
-    private IReadOnlyList<SelectOption> Operators(PropertyKind kind) =>
-        [.. PropertyFilter.OperatorsFor(kind).Select(value => new SelectOption(value.ToString(), Text[$"Property{value}"]))];
-
-    private string? Hint(PropertyKind kind) => kind switch
-    {
-        PropertyKind.Date => Text["DateHint"].Value,
-        PropertyKind.Boolean => Text["BooleanHint"].Value,
-        _ => null,
-    };
+    private PropertySubject EventSubject => PropertySubject.Events(Step.Value.Trim() is { Length: > 0 } name && !name.Contains('*', StringComparison.Ordinal) ? name : null);
 
     private void Change(string kind)
     {
@@ -76,7 +63,7 @@
     {
         Step.Value = change.Value?.ToString() ?? "";
         var current = ++_typing;
-        await Task.Delay(150);
+        await Task.Delay(ValueSuggestions.Pause);
         if (current == _typing)
         {
             var field = Step.Kind == CohortActionKind.Event ? FilterField.Event : FilterField.Path;

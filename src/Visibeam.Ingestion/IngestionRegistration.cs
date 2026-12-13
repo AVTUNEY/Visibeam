@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Visibeam.Domain.Networks;
 using Visibeam.Ingestion.Enrichment;
 using Visibeam.Ingestion.Identity;
 using Visibeam.Ingestion.Monitoring;
@@ -29,7 +30,7 @@ public static class IngestionRegistration
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(options);
         services.AddSingleton(new SessionKeyFactory(secret, options.SaltRotation, options.AllowClientSalt));
-        services.AddSingleton(new ClientAddressResolver(new NetworkList(options.TrustedProxies)));
+        services.AddSingleton(new ClientAddressResolver(new NetworkList(PrivateNetworks.OrChosen(options.TrustedProxies))));
         services.AddSingleton<IPlaceFinder>(_ => new GeoDatabase(options.GeoDatabasePath));
         services.AddSingleton(provider => new EventFactory(
             options,
