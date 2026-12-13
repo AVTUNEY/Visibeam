@@ -1,0 +1,1 @@
+.note { display: flex; align-items: center; gap: var(--s1); min-height: 1.5em; color: var(--ink); font-size: var(--size-2); font-weight: 500; }

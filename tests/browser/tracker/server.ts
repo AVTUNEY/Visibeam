@@ -16,13 +16,16 @@ const listen = (server: Server) =>
 
 export class Collector {
   sent: Sent[] = [];
+  loaded: string[] = [];
   statuses: number[] = [];
   address = '';
 
   private readonly server = createServer(async (request, response) => {
     response.setHeader('access-control-allow-origin', '*');
     if (request.method === 'GET') {
-      const script = await readFile('../../src/Visibeam.Collector/Assets/tracker.js', 'utf8');
+      const part = /^\/beam(\.vitals|\.errors)?\.js/.exec(request.url ?? '')?.[1] ?? '';
+      this.loaded.push(`beam${part}.js`);
+      const script = await readFile(`../../src/Visibeam.Collector/Assets/tracker${part}.js`, 'utf8');
       response.setHeader('content-type', 'text/javascript');
       response.end(script.replaceAll('__GLOBAL__', 'beam').replaceAll('__PATH__', '/api/collect'));
       return;

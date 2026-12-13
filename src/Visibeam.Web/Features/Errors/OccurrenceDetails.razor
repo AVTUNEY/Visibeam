@@ -1,0 +1,86 @@
+@using Visibeam.Web.Features.Sessions
+@inject IStringLocalizer<Text> Text
+
+<div class="parts">
+    <dl class="facts">
+        @foreach (var (label, value, mark) in Facts())
+        {
+            <div>
+                <dt>@label</dt>
+                <dd>
+                    @if (mark is not null)
+                    {
+                        <VbMark Value="mark" />
+                    }
+                    <span>@(value ?? "–")</span>
+                </dd>
+            </div>
+        }
+        <div>
+            <dt>@Text["SessionProfile"]</dt>
+            <dd><a href="@SessionHref">@SessionNames.Code(Occurrence.SessionId)</a></dd>
+        </div>
+    </dl>
+    @if (Occurrence.Tags.Count > 0)
+    {
+        <h3>@Text["ErrorTags"]</h3>
+        <dl class="facts">
+            @foreach (var tag in Occurrence.Tags)
+            {
+                <div>
+                    <dt>@tag.Key</dt>
+                    <dd><span>@tag.Value</span></dd>
+                </div>
+            }
+        </dl>
+    }
+    <h3>@Text["StackFrames"]</h3>
+    @if (Occurrence.Frames.Count > 0)
+    {
+        <ol class="frames">
+            @foreach (var frame in Occurrence.Frames)
+            {
+                <li><code><strong>@(frame.Function ?? Text["AnonymousFunction"].Value)</strong> <span>@frame.File:@frame.Line:@frame.Column</span></code></li>
+            }
+        </ol>
+    }
+    else
+    {
+        <p class="quiet small">@Text["NoStack"]</p>
+    }
+    @if (Occurrence.Stack is { Length: > 0 } stack)
+    {
+        <details>
+            <summary>@Text["RawStack"]</summary>
+            <pre tabindex="0">@stack</pre>
+        </details>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required Occurrence Occurrence { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string SessionHref { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private IEnumerable<(string Label, string? Value, Mark? Mark)> Facts()
+    {
+        var names = new ValueNames(Text);
+        yield return (Text["Moment"], $"{Format.Date(Format.LocalDate(Occurrence.At))}, {Format.ExactTime(Occurrence.At)}", null);
+        yield return (Text["FieldPath"], $"{Occurrence.Hostname}{Occurrence.Path}", null);
+        yield return (Text["Caught"], Text[Occurrence.IsHandled ? "CaughtYes" : "CaughtNo"], null);
+        yield return (Text["Release"], Occurrence.Release, null);
+        yield return (Text["Environment"], Occurrence.Environment, null);
+        yield return (Text["FieldBrowser"], Occurrence.Browser, Marked(FilterField.Browser, Occurrence.Browser));
+        yield return (Text["FieldOperatingSystem"], Occurrence.OperatingSystem, Marked(FilterField.OperatingSystem, Occurrence.OperatingSystem));
+        yield return (Text["FieldDevice"], Occurrence.Device is { } device ? names.Of(FilterField.Device, device) : null, Marked(FilterField.Device, Occurrence.Device));
+        yield return (Text["FieldScreen"], Occurrence.Screen, null);
+        yield return (Text["FieldCountry"], Occurrence.Country is { } country ? ValueNames.Country(country) : null, Marked(FilterField.Country, Occurrence.Country));
+    }
+
+    private static Mark? Marked(FilterField field, string? value) => value is null ? null : ValueMarks.Of(field, value);
+}

@@ -1,0 +1,86 @@
+Vitals|Web vitals|ვებ მაჩვენებლები
+VitalLcp|Largest contentful paint|უდიდესი ელემენტის ჩვენება
+VitalInp|Interaction to next paint|რეაქცია მოქმედებაზე
+VitalCls|Cumulative layout shift|განლაგების ცვლა
+VitalFcp|First contentful paint|პირველი ელემენტის ჩვენება
+VitalTtfb|Time to first byte|დრო პირველ ბაიტამდე
+VitalAboutLcp|When the largest text or image was on the screen.|როდის გამოჩნდა ეკრანზე უდიდესი ტექსტი ან სურათი.
+VitalAboutInp|How long the page took to answer clicks, taps and keys.|რამდენ ხანში პასუხობდა გვერდი დაწკაპებას, შეხებასა და კლავიშებს.
+VitalAboutCls|How much the page moved by itself while it was read.|რამდენად გადაადგილდა გვერდი თავისით კითხვისას.
+VitalAboutFcp|When the first text or image was on the screen.|როდის გამოჩნდა ეკრანზე პირველი ტექსტი ან სურათი.
+VitalAboutTtfb|How long the server took to start answering.|რამდენ ხანში დაიწყო სერვერმა პასუხი.
+VitalThresholds|Good up to {0}, poor above {1}.|კარგია {0}-მდე, ცუდია {1}-ზე მეტი.
+VitalsLead|The value that three out of four page views reach or beat, as measured in your visitors’ browsers.|მნიშვნელობა, რომელსაც ოთხიდან სამი ნახვა აღწევს ან აჯობებს, გაზომილი სტუმრების ბრაუზერებში.
+VitalColumn|Measure|საზომი
+VitalGrades|How page views did|როგორ ჩაიარა ნახვებმა
+VitalPercentileOf|{0} of {1}|{1}, {0}
+VitalsBy|Group by|დაჯგუფება
+VitalsOrder|Order|დალაგება
+VitalOrderSlowest|Slowest first|ჯერ ნელი
+VitalOrderMost|Most viewed first|ჯერ ხშირად ნანახი
+VitalsLimit|The first {0} rows are shown. Filters narrow the list.|ნაჩვენებია პირველი {0} მწკრივი. ფილტრები სიას ავიწროებს.
+QuestionVitals|All measures|ყველა საზომი
+QuestionSlow|Where {0} is slow or fast|სად არის {0} ნელი ან სწრაფი
+PageViews|Page views|ნახვები
+Rating|Rating|შეფასება
+GradeGood|Good|კარგი
+GradeFair|Needs work|გასაუმჯობესებელი
+GradePoor|Poor|ცუდი
+Percentile|Percentile|პროცენტილი
+PercentileP50|Median|მედიანა
+PercentileP75|75th percentile|75-ე პროცენტილი
+PercentileP95|95th percentile|95-ე პროცენტილი
+AboutP50|Half of the page views were at least this good.|ნახვების ნახევარი სულ მცირე ასეთი კარგი იყო.
+AboutP75|Three out of four page views were at least this good. The rating uses this value.|ოთხიდან სამი ნახვა სულ მცირე ასეთი კარგი იყო. შეფასება ამ მნიშვნელობით ხდება.
+AboutP95|Only one in twenty page views was worse.|ოციდან მხოლოდ ერთი ნახვა იყო უარესი.
+SecondsValue|{0} s|{0} წმ
+MillisecondsValue|{0} ms|{0} მწმ
+NoVitals|No measurements in this period|ამ პერიოდში გაზომვები არ არის
+NoVitalsHelp|Web vitals are measured only when you switch them on. Add this attribute to the tracking code.|ვებ მაჩვენებლები მხოლოდ ჩართვის შემდეგ იზომება. დაამატეთ ეს ატრიბუტი თვალთვალის კოდს.
+ShowTrackingCode|Show the tracking code|თვალთვალის კოდის ჩვენება
+OptionVitals|Measures how fast pages load, answer and settle. Loads a second small script.|ზომავს, რამდენად სწრაფად იტვირთება და პასუხობს გვერდები. ტვირთავს მეორე პატარა სკრიპტს.
+OptionErrors|Reports JavaScript errors without secrets. Loads a second small script.|აგზავნის JavaScript შეცდომებს საიდუმლო მონაცემების გარეშე. ტვირთავს მეორე პატარა სკრიპტს.
+OptionRelease|Names the version of your site on every error.|ყველა შეცდომას უთითებს საიტის ვერსიას.
+OptionEnvironment|Names the environment on every error.|ყველა შეცდომას უთითებს გარემოს.
+Errors|Errors|შეცდომები
+ErrorOccurrences|Errors|შეცდომები
+AffectedVisits|Affected visits|შეცდომიანი ვიზიტები
+Issues|Issues|პრობლემები
+Issue|Issue|პრობლემა
+AllIssues|All issues|ყველა პრობლემა
+QuestionIssues|What is broken|რა არის გაფუჭებული
+QuestionLatest|The latest time|ბოლო შემთხვევა
+QuestionOccurrence|This time|ეს შემთხვევა
+QuestionOccurrences|Every time it happened|ყველა შემთხვევა
+IssuesExplained|Errors with the same place in the code are one issue. First and last seen cover all time, the counts only this period.|კოდის ერთი და იმავე ადგილის შეცდომები ერთი პრობლემაა. პირველი და ბოლო შემთხვევა მთელ დროს მოიცავს, რაოდენობები კი მხოლოდ ამ პერიოდს.
+IssueStatus|Status|სტატუსი
+StatusAll|All|ყველა
+StatusUnresolved|Unresolved|გადაუჭრელი
+StatusResolved|Resolved|გადაჭრილი
+StatusIgnored|Ignored|უგულებელყოფილი
+StatusReopened|Returned|დაბრუნდა
+IssueOccurrences|Times|რაოდენობა
+IssueVisits|Affected visits|შეცდომიანი ვიზიტები
+IssueFirstSeen|First seen|პირველად
+IssueLastSeen|Last seen|ბოლოს
+IssueSeen|First seen {0}, last seen {1}|პირველად {0}, ბოლოს {1}
+IssueReopened|Returned {0} after it was resolved|გადაჭრის შემდეგ დაბრუნდა {0}
+ResolveIssue|Resolve|გადაჭრილია
+IgnoreIssue|Ignore|უგულებელყოფა
+OpenIssue|Open again|ხელახლა გახსნა
+IssueNotChanged|The status was not changed. Try again.|სტატუსი არ შეიცვალა. სცადეთ ხელახლა.
+SearchIssues|Search errors|შეცდომების ძიება
+Release|Release|ვერსია
+Environment|Environment|გარემო
+AllReleases|All releases|ყველა ვერსია
+AllEnvironments|All environments|ყველა გარემო
+Caught|Caught by your code|დაიჭირა თქვენმა კოდმა
+CaughtYes|Yes, it was reported|დიახ, კოდმა გამოგზავნა
+CaughtNo|No|არა
+ErrorTags|Tags|ტეგები
+StackFrames|Stack|სტეკი
+AnonymousFunction|(anonymous)|(უსახელო)
+NoStack|The browser gave no place in the code.|ბრაუზერმა კოდის ადგილი არ მიუთითა.
+RawStack|As it was reported|როგორც მოვიდა
+NoErrors|No errors in this period|ამ პერიოდში შეცდომები არ არის
+NoErrorsHelp|Errors are reported only when you switch this on. Add this attribute to the tracking code.|შეცდომები მხოლოდ ჩართვის შემდეგ იგზავნება. დაამატეთ ეს ატრიბუტი თვალთვალის კოდს.

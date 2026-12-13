@@ -19,5 +19,12 @@ internal sealed class RowWriter(NpgsqlBinaryImporter importer, CancellationToken
     public Task WriteAsync(decimal? value) =>
         value is null ? importer.WriteNullAsync(cancellationToken) : importer.WriteAsync(value.Value, NpgsqlDbType.Numeric, cancellationToken);
 
+    public Task WriteAsync(double? value) =>
+        value is null ? importer.WriteNullAsync(cancellationToken) : importer.WriteAsync(value.Value, NpgsqlDbType.Double, cancellationToken);
+
+    public Task WriteAsync(bool value) => importer.WriteAsync(value, NpgsqlDbType.Boolean, cancellationToken);
+
+    public Task WriteJsonAsync(string value) => importer.WriteAsync(value, NpgsqlDbType.Jsonb, cancellationToken);
+
     public Task WriteAsync(DateTimeOffset? value) => value is null ? importer.WriteNullAsync(cancellationToken) : WriteAsync(value.Value);
 }

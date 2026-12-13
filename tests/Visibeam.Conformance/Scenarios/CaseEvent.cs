@@ -32,6 +32,8 @@ public sealed class CaseEvent
 
     public Dictionary<string, object>? Properties { get; set; }
 
+    public Dictionary<string, double>? Vitals { get; set; }
+
     public bool NewPage { get; set; }
 
     public int Sends { get; set; } = 1;

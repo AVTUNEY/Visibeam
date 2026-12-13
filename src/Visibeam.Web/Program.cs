@@ -14,6 +14,7 @@ using Visibeam.Web.Features.Attribution;
 using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
+using Visibeam.Web.Features.Errors;
 using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Export;
 using Visibeam.Web.Features.Journeys;
@@ -26,6 +27,7 @@ using Visibeam.Web.Features.SavedReports;
 using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Sites;
+using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Icons;
 
@@ -37,7 +39,8 @@ services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section)
 services.AddSingleton(builder.Configuration.GetSection(IconOptions.Section).Get<IconOptions>() ?? new());
 services.AddSingleton<IconStore>();
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
-services.AddRazorComponents().AddInteractiveServerComponents()
+services.AddRazorComponents().AddInteractiveServerComponents(static options =>
+        options.JSInteropDefaultCallTimeout = options.DisconnectedCircuitRetentionPeriod + TimeSpan.FromMinutes(1))
     .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
 services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
 services.AddLocalization();
@@ -68,6 +71,7 @@ services.AddScoped<SavedReportLoader>();
 services.AddScoped<JourneyLoader>();
 services.AddScoped<RevenueLoader>();
 services.AddScoped<AttributionLoader>();
+services.AddScoped<VitalsLoader>().AddScoped<ErrorsLoader>().AddScoped<IssueLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

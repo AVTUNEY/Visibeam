@@ -1,0 +1,3 @@
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.failed { display: flex; gap: var(--s2); align-items: center; color: var(--alarm); font-size: var(--size-2); }

@@ -48,12 +48,6 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
         await using var session = await database.Sessions.OpenAsync(tenant.Access, cancellationToken);
         var scope = new ReportScope(tenant.SiteId, request.Range, request.Zone, Filters(request));
         var now = TimeProvider.System.GetUtcNow();
-        var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
-        foreach (var kind in request.Lists)
-        {
-            lists[kind] = Named(kind, await ListQuery.RunAsync(session, scope, kind, MostRows, cancellationToken));
-        }
-
         var compared = Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone));
         return new()
         {
@@ -64,7 +58,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 ? await HeadlineQuery.RunAsync(session, scope with { Range = earlier }, cancellationToken)
                 : null,
             Series = request.WantsSeries ? await ReadSeriesAsync(session, scope, request.Unit, cancellationToken) : [],
-            Lists = lists,
+            Lists = await ReadListsAsync(session, scope, request, cancellationToken),
             Trend = request.WantsTrend
                 ? (await SiteTrendQuery.RunAsync(session, [tenant.SiteId], request.Range, request.Zone, cancellationToken))[tenant.SiteId]
                 : null,
@@ -81,7 +75,20 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             Growth = request.Growth is { } growth
                 ? await new VisibeamGrowth(session, scope, compared, request.Unit, labels, cancellationToken).ReadAsync(growth)
                 : null,
+            Vitals = request.WantsVitals ? await new VisibeamVitals(session, scope, request.Unit, labels, cancellationToken).ReadAsync() : null,
         };
+    }
+
+    private static async Task<Dictionary<ListKind, IReadOnlyList<ListRow>>> ReadListsAsync(
+        TenantSession session, ReportScope scope, ReportRequest request, CancellationToken cancellationToken)
+    {
+        var lists = new Dictionary<ListKind, IReadOnlyList<ListRow>>();
+        foreach (var kind in request.Lists)
+        {
+            lists[kind] = Named(kind, await ListQuery.RunAsync(session, scope, kind, MostRows, cancellationToken));
+        }
+
+        return lists;
     }
 
     private static async Task<Dictionary<ListKind, IReadOnlyList<BreakdownRow>>> ReadFullListsAsync(
@@ -126,7 +133,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
     {
         Site = tenant.SiteId,
         Id = EventId(item),
-        Kind = item.IsIdentify ? PayloadKinds.Identify : item.Name is null ? PayloadKinds.View : PayloadKinds.Event,
+        Kind = item.Vitals is not null ? PayloadKinds.Vitals : item.IsIdentify ? PayloadKinds.Identify : item.Name is null ? PayloadKinds.View : PayloadKinds.Event,
         At = item.At.ToUnixTimeSeconds(),
         Ip = item.Ip,
         UserAgent = item.UserAgent,
@@ -140,7 +147,12 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
         Tag = item.Tag,
         Visitor = item.Identity,
         Properties = item.Properties is null ? null : JsonSerializer.SerializeToElement(item.Properties),
+        Vitals = item.Vitals is { } vitals
+            ? new(Value(vitals, "lcp"), Value(vitals, "inp"), Value(vitals, "cls"), Value(vitals, "fcp"), Value(vitals, "ttfb"), Age: null)
+            : null,
     };
+
+    private static double? Value(IReadOnlyDictionary<string, double> vitals, string name) => vitals.TryGetValue(name, out var value) ? value : null;
 
     private Guid EventId(TrafficEvent item)
     {

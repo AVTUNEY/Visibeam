@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/vitals"
+@attribute [Authorize]
+@inherits ReportPage<VitalsData>
+@inject VitalsLoader Loader
+
+<PageTitle>@Text["Vitals"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Vitals" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+        <VitalsView Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<VitalsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

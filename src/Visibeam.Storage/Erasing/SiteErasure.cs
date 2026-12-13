@@ -46,6 +46,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
         }
 
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseSessionsAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
+        await WalkAsync(target, (piece, after) => ErasureSteps.EraseIssuesAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseReceiptsAsync(piece, after, limits.RowsPerPiece), cancellationToken);
         await InPieceAsync(target, FinishAsync, cancellationToken);
     }

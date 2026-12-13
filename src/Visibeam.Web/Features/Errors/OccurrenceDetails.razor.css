@@ -1,0 +1,31 @@
+.parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s7); font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+.facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s4); padding: 7px 0 6px; border-bottom: 1px solid var(--rule); }
+
+dt { color: var(--ink-3); overflow-wrap: anywhere; unicode-bidi: isolate; }
+
+dd { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+
+dd span { min-width: 0; overflow-wrap: anywhere; unicode-bidi: isolate; }
+
+h3 { padding-top: var(--s3); font-size: var(--size-3); font-weight: 600; }
+
+.frames { display: grid; gap: 1px; font-size: var(--size-2); }
+
+.frames li { padding: 8px var(--s3); border-radius: var(--corner); background: var(--ground); }
+
+.frames code { overflow-wrap: anywhere; background: none; unicode-bidi: isolate; }
+
+.frames strong { margin-right: var(--s2); font-weight: 600; }
+
+.frames span { color: var(--ink-2); }
+
+summary { min-height: 36px; color: var(--link); font-size: var(--size-2); cursor: pointer; }
+
+pre { max-height: 24em; overflow: auto; padding: var(--s4); border-radius: var(--corner); background: var(--ground); font-size: var(--size-1); white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: isolate; }
+
+@media (width >= 720px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

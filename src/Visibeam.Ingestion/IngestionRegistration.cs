@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Visibeam.Ingestion.Enrichment;
 using Visibeam.Ingestion.Identity;
+using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Payloads;
 using Visibeam.Ingestion.Queueing;
 using Visibeam.Ingestion.Sites;
@@ -35,6 +36,7 @@ public static class IngestionRegistration
             provider.GetRequiredService<IPlaceFinder>(),
             new NetworkList(options.BlockedNetworks),
             provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<ErrorAllowance>();
         services.AddSingleton<EventIntake>();
         services.AddSingleton<CollectorHealth>();
         services.AddSingleton<CollectorMetrics>();

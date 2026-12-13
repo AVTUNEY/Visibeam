@@ -11,5 +11,7 @@ internal sealed class PlacedEvent(CollectedEvent collected)
 
     public VisitState? Visit { get; set; }
 
-    public bool IsActivity => Event.Kind != EventKind.Identify;
+    public bool IsActivity => Event.Kind is not (EventKind.Identify or EventKind.Vitals or EventKind.Error);
+
+    public bool BelongsToVisit => Event.Kind != EventKind.Identify;
 }

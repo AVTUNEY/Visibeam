@@ -25,7 +25,7 @@ internal static class VisitTable
 
     public static async Task AssignAsync(WriteScope scope, IReadOnlyList<PlacedEvent> events)
     {
-        var activity = events.Where(static placed => placed.IsActivity).ToArray();
+        var activity = events.Where(static placed => placed.BelongsToVisit).ToArray();
         if (activity.Length == 0)
         {
             return;

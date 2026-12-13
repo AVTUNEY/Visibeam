@@ -10,12 +10,12 @@ log="$(mktemp -d)"
 
 stop() {
   kill $(jobs -p) 2> /dev/null || true
-  docker rm -f "$name" > /dev/null 2>&1 || true
+  docker rm -fv "$name" > /dev/null 2>&1 || true
   rm -rf "$log"
 }
 trap stop EXIT
 
-docker rm -f "$name" > /dev/null 2>&1 || true
+docker rm -fv "$name" > /dev/null 2>&1 || true
 docker run -d --name "$name" -e POSTGRES_DB=visibeam -e POSTGRES_PASSWORD=test-owner -p "127.0.0.1:$database_port:5432" postgres:17 > /dev/null
 until docker exec "$name" pg_isready -h 127.0.0.1 -U postgres -d visibeam > /dev/null 2>&1; do perl -e 'select undef, undef, undef, 0.3'; done
 
@@ -39,6 +39,6 @@ export SETUP_CODE BASE_URL="http://localhost:$web_port" COLLECTOR_URL="http://lo
 
 if grep -qE "^(fail|crit):" "$log/web.log" "$log/collector.log"; then
   echo "The hosts logged errors:"
-  grep -A4 -hE "^(fail|crit):" "$log/web.log" "$log/collector.log" | head -40
+  grep -A14 -hE "^(fail|crit):" "$log/web.log" "$log/collector.log" | head -40
   exit 1
 fi
