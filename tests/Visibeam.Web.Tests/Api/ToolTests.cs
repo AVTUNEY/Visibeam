@@ -57,7 +57,7 @@ public sealed class ToolTests(TestDatabase database)
         }
 
         var overview = JsonNode.Parse((await CallAsync(client, "get_overview", mine.Tenant.SiteId)).Text)!["answer"]!["now"]!;
-        Assert.Equal((1, 2), ((int)overview["visitors"]!, (int)overview["views"]!));
+        Assert.Equal((1, 3), ((int)overview["visitors"]!, (int)overview["views"]!));
         var revenue = JsonNode.Parse((await CallAsync(client, "get_revenue", mine.Tenant.SiteId)).Text)!["answer"]!["totals"]!["now"]!;
         Assert.Equal("12.50", (string)revenue["amount"]!);
         var funnel = JsonNode.Parse((await CallAsync(client, "get_goals", mine.Tenant.SiteId)).Text)!["answer"]!["items"]![0]!;

@@ -25,7 +25,7 @@ export const reports = (send: Send) => ({
     send('GET', `sites/${encodeURIComponent(siteId)}/reports/attribution`, { query }),
   getRealtime: (siteId: string, query: ReportQuery = {}): Promise<Realtime> =>
     send('GET', `sites/${encodeURIComponent(siteId)}/reports/realtime`, { query }),
-  getList: (siteId: string, kind: 'pages' | 'entrypages' | 'exitpages' | 'titles' | 'referrers' | 'channels' | 'browsers' | 'operatingsystems' | 'devices' | 'screens' | 'languages' | 'countries' | 'regions' | 'cities' | 'hostnames' | 'tags' | 'queries' | 'referrerbrands', query: ListQuery = {}): Promise<ValuePage> =>
+  getList: (siteId: string, kind: 'pages' | 'entrypages' | 'exitpages' | 'titles' | 'referrers' | 'channels' | 'browsers' | 'operatingsystems' | 'devices' | 'screens' | 'languages' | 'countries' | 'regions' | 'cities' | 'hostnames' | 'tags' | 'queries' | 'referrerbrands' | 'fullpages', query: ListQuery = {}): Promise<ValuePage> =>
     send('GET', `sites/${encodeURIComponent(siteId)}/reports/lists/${encodeURIComponent(kind)}`, { query }),
   findValues: (siteId: string, query: ValuesQuery = {}): Promise<NamedValueList> =>
     send('GET', `sites/${encodeURIComponent(siteId)}/reports/values`, { query }),

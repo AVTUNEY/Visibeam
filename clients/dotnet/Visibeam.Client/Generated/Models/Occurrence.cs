@@ -8,6 +8,8 @@ public sealed record Occurrence
 
     public required Guid SessionId { get; init; }
 
+    public Guid? VisitId { get; init; }
+
     public required string Name { get; init; }
 
     public required string Message { get; init; }

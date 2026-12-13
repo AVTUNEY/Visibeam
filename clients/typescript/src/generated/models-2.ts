@@ -1,5 +1,24 @@
-import type { BoardItem, BucketUnit, CohortActionKind, ErrorFrame, ErrorTag, EventKind, FilterField, FunnelValue } from './models-1.ts';
-import type { RevenueNumbers, SessionTotals, SessionVisitor, TrafficPoint, ValueVisitors, WorkspaceDetails } from './models-3.ts';
+import type { BoardItem, BucketUnit, CohortActionKind, ErrorFrame, ErrorTag, FilterField } from './models-1.ts';
+import type { RealtimeEvent, RealtimeList, SessionTotals, SessionVisitor, TrafficPoint } from './models-3.ts';
+import type { WorkspaceDetails } from './models-4.ts';
+
+export type FunnelNumbers = {
+  entered: number;
+  completed: number;
+  rate: number | null;
+  medianSeconds: number | null;
+  steps: FunnelStepResult[];
+};
+
+export type FunnelStepResult = {
+  visitors: number;
+  medianSeconds: number | null;
+};
+
+export type FunnelValue = {
+  value: NamedValue;
+  visitorsPerStep: number[];
+};
 
 export type FunnelValueReport = {
   period: Period;
@@ -72,6 +91,27 @@ export type HeadlineNumbers = {
   bounceRate: number | null;
   visitSeconds: number | null;
   viewsPerVisit: number | null;
+};
+
+export type HeatPage = {
+  path: string;
+  count: number;
+  visits: number;
+};
+
+export type HeatPagePage = {
+  period: Period;
+  comparedPeriod: Period | null;
+  items: HeatPage[];
+  total: number;
+  page: number;
+  limit: number;
+};
+
+export type HeatSpot = {
+  column: number;
+  row: number;
+  clicks: number;
 };
 
 export type Issue = {
@@ -148,7 +188,7 @@ export type LinkedSessions = {
   total: number;
 };
 
-export type ListKind = 'pages' | 'entrypages' | 'exitpages' | 'titles' | 'referrers' | 'channels' | 'browsers' | 'operatingsystems' | 'devices' | 'screens' | 'languages' | 'countries' | 'regions' | 'cities' | 'hostnames' | 'tags' | 'queries' | 'referrerbrands';
+export type ListKind = 'pages' | 'entrypages' | 'exitpages' | 'titles' | 'referrers' | 'channels' | 'browsers' | 'operatingsystems' | 'devices' | 'screens' | 'languages' | 'countries' | 'regions' | 'cities' | 'hostnames' | 'tags' | 'queries' | 'referrerbrands' | 'fullpages';
 
 export type NameConfirmation = {
   name: string;
@@ -211,6 +251,7 @@ export type Occurrence = {
   id: string;
   at: string;
   sessionId: string;
+  visitId?: string;
   name: string;
   message: string;
   stack?: string | null;
@@ -352,51 +393,4 @@ export type Realtime = {
   minutes: TrafficPoint[];
   lists: RealtimeList[];
   latest: RealtimeEvent[];
-};
-
-export type RealtimeEvent = {
-  id: string;
-  sessionId: string;
-  at: string;
-  kind: EventKind;
-  name: string | null;
-  path: string;
-  visitor: SessionVisitor;
-};
-
-export type RealtimeList = {
-  kind: ListKind;
-  items: ValueVisitors[];
-};
-
-export type ReportRhythm = 'weekly' | 'monthly';
-
-export type RetentionReport = {
-  period: Period;
-  items: RetentionRow[];
-};
-
-export type RetentionReturn = {
-  daysLater: number;
-  visitors: number;
-};
-
-export type RetentionRow = {
-  day: string;
-  visitors: number;
-  returned: RetentionReturn[];
-};
-
-export type RevenueAnswer = {
-  period: Period;
-  comparedPeriod: Period | null;
-  currencies: RevenueCurrency[];
-  currency: string | null;
-  now: RevenueNumbers | null;
-  before: RevenueNumbers | null;
-};
-
-export type RevenueCurrency = {
-  code: string;
-  orders: number;
 };

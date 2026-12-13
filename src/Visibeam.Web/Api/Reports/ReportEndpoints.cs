@@ -29,6 +29,7 @@ internal static class ReportEndpoints
         reports.MapVitals();
         reports.MapErrors();
         reports.MapSessions();
+        reports.MapRecordings();
     }
 
     public static void MapActivity(this RouteGroupBuilder site) =>

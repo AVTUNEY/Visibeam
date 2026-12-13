@@ -2393,7 +2393,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -2789,7 +2790,8 @@
                 "hostnames",
                 "tags",
                 "queries",
-                "referrerbrands"
+                "referrerbrands",
+                "fullpages"
               ],
               "type": "string"
             },
@@ -2951,7 +2953,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -4066,7 +4069,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -4473,7 +4477,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -5710,6 +5715,406 @@
         }
       }
     },
+    "/api/v1/sites/{siteId}/reports/replays": {
+      "get": {
+        "tags": [
+          "Replays and heatmaps"
+        ],
+        "summary": "Recorded visits",
+        "description": "Who was recorded, when and for how long, newest first. The recording itself is not part of the API.",
+        "operationId": "listReplays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/siteId"
+          },
+          {
+            "$ref": "#/components/parameters/range"
+          },
+          {
+            "$ref": "#/components/parameters/compare"
+          },
+          {
+            "$ref": "#/components/parameters/zone"
+          },
+          {
+            "$ref": "#/components/parameters/f"
+          },
+          {
+            "$ref": "#/components/parameters/p"
+          },
+          {
+            "$ref": "#/components/parameters/match"
+          },
+          {
+            "$ref": "#/components/parameters/bounces"
+          },
+          {
+            "$ref": "#/components/parameters/segment"
+          },
+          {
+            "$ref": "#/components/parameters/cohort"
+          },
+          {
+            "name": "find",
+            "in": "query",
+            "description": "Looks in identity, place, browser, system and device.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "berlin"
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "description": "Only recordings of at least so many seconds: 0, 10, 30, 60 or 300.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 30
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "description": "\"saved\" lists only recordings with a name, whatever the period.",
+            "schema": {
+              "enum": [
+                "all",
+                "saved"
+              ],
+              "type": "string"
+            },
+            "example": "saved"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/NoKey"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/reports/heatmaps": {
+      "get": {
+        "tags": [
+          "Replays and heatmaps"
+        ],
+        "summary": "Pages with a heatmap",
+        "description": "Pages with clicks or scrolling that was measured, by visits.",
+        "operationId": "listHeatmapPages",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/siteId"
+          },
+          {
+            "$ref": "#/components/parameters/range"
+          },
+          {
+            "$ref": "#/components/parameters/compare"
+          },
+          {
+            "$ref": "#/components/parameters/zone"
+          },
+          {
+            "$ref": "#/components/parameters/f"
+          },
+          {
+            "$ref": "#/components/parameters/p"
+          },
+          {
+            "$ref": "#/components/parameters/match"
+          },
+          {
+            "$ref": "#/components/parameters/bounces"
+          },
+          {
+            "$ref": "#/components/parameters/segment"
+          },
+          {
+            "$ref": "#/components/parameters/cohort"
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "description": "What was measured. Without it clicks.",
+            "schema": {
+              "enum": [
+                "click",
+                "scroll"
+              ],
+              "type": "string"
+            },
+            "example": "click"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Only rows that contain this text.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "pricing"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeatPagePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/NoKey"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/reports/heatmaps/clicks": {
+      "get": {
+        "tags": [
+          "Replays and heatmaps"
+        ],
+        "summary": "Where visitors click on a page",
+        "description": "Clicks on a grid of 100 columns and 1,000 rows over the whole page, and the elements that are clicked most.",
+        "operationId": "getClickHeatmap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/siteId"
+          },
+          {
+            "$ref": "#/components/parameters/range"
+          },
+          {
+            "$ref": "#/components/parameters/compare"
+          },
+          {
+            "$ref": "#/components/parameters/zone"
+          },
+          {
+            "$ref": "#/components/parameters/f"
+          },
+          {
+            "$ref": "#/components/parameters/p"
+          },
+          {
+            "$ref": "#/components/parameters/match"
+          },
+          {
+            "$ref": "#/components/parameters/bounces"
+          },
+          {
+            "$ref": "#/components/parameters/segment"
+          },
+          {
+            "$ref": "#/components/parameters/cohort"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path of the page.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "/pricing"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "description": "Width of the window: wide, medium or narrow. Without it the one with most visits.",
+            "schema": {
+              "enum": [
+                "wide",
+                "medium",
+                "narrow"
+              ],
+              "type": "string"
+            },
+            "example": "wide"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClickHeatmap"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/NoKey"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/reports/heatmaps/scroll": {
+      "get": {
+        "tags": [
+          "Replays and heatmaps"
+        ],
+        "summary": "How far visitors scroll on a page",
+        "description": "How many visits saw each tenth of the page.",
+        "operationId": "getScrollHeatmap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/siteId"
+          },
+          {
+            "$ref": "#/components/parameters/range"
+          },
+          {
+            "$ref": "#/components/parameters/compare"
+          },
+          {
+            "$ref": "#/components/parameters/zone"
+          },
+          {
+            "$ref": "#/components/parameters/f"
+          },
+          {
+            "$ref": "#/components/parameters/p"
+          },
+          {
+            "$ref": "#/components/parameters/match"
+          },
+          {
+            "$ref": "#/components/parameters/bounces"
+          },
+          {
+            "$ref": "#/components/parameters/segment"
+          },
+          {
+            "$ref": "#/components/parameters/cohort"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path of the page.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "/pricing"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "description": "Width of the window: wide, medium or narrow. Without it the one with most visits.",
+            "schema": {
+              "enum": [
+                "wide",
+                "medium",
+                "narrow"
+              ],
+              "type": "string"
+            },
+            "example": "wide"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScrollHeatmap"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/NoKey"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/sites/{siteId}/sessions/{sessionId}": {
       "get": {
         "tags": [
@@ -6493,7 +6898,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -7099,7 +7505,8 @@
                 "exitpage",
                 "channel",
                 "event",
-                "referrerbrand"
+                "referrerbrand",
+                "fullpath"
               ],
               "type": "string"
             },
@@ -10175,6 +10582,108 @@
         },
         "description": "How a number moved between two periods, and which values explain it."
       },
+      "ClickedElement": {
+        "required": [
+          "element",
+          "clicks",
+          "visits"
+        ],
+        "type": "object",
+        "properties": {
+          "element": {
+            "examples": [
+              "a.buy"
+            ],
+            "type": "string",
+            "description": "Short selector of the element, empty if unknown."
+          },
+          "clicks": {
+            "examples": [
+              340
+            ],
+            "type": "integer",
+            "description": "Clicks.",
+            "format": "int64"
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          }
+        },
+        "description": "An element and its clicks."
+      },
+      "ClickHeatmap": {
+        "required": [
+          "period",
+          "path",
+          "width",
+          "widths",
+          "clicks",
+          "visits",
+          "spots",
+          "elements"
+        ],
+        "type": "object",
+        "properties": {
+          "period": {
+            "description": "The period of these numbers.",
+            "$ref": "#/components/schemas/Period"
+          },
+          "path": {
+            "examples": [
+              "/pricing"
+            ],
+            "type": "string",
+            "description": "Path of the page."
+          },
+          "width": {
+            "description": "The width these numbers are for.",
+            "$ref": "#/components/schemas/WidthClass"
+          },
+          "widths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidthCount"
+            },
+            "description": "Visits per width, the most first."
+          },
+          "clicks": {
+            "examples": [
+              340
+            ],
+            "type": "integer",
+            "description": "Clicks.",
+            "format": "int64"
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          },
+          "spots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeatSpot"
+            },
+            "description": "Places with clicks, the most first, at most 5,000."
+          },
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClickedElement"
+            },
+            "description": "The elements with most clicks, at most 25."
+          }
+        },
+        "description": "Clicks on one page."
+      },
       "Cohort": {
         "required": [
           "id",
@@ -11276,7 +11785,8 @@
           "exitpage",
           "channel",
           "event",
-          "referrerbrand"
+          "referrerbrand",
+          "fullpath"
         ],
         "type": "string",
         "description": "A field that can be filtered and listed by."
@@ -12111,6 +12621,135 @@
         },
         "description": "The main numbers of a period, a page or any other value."
       },
+      "HeatPage": {
+        "required": [
+          "path",
+          "count",
+          "visits"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "examples": [
+              "/pricing"
+            ],
+            "type": "string",
+            "description": "Path of the page."
+          },
+          "count": {
+            "examples": [
+              340
+            ],
+            "type": "integer",
+            "description": "Clicks, or views that were scrolled.",
+            "format": "int64"
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          }
+        },
+        "description": "A page with measurements."
+      },
+      "HeatPagePage": {
+        "required": [
+          "period",
+          "comparedPeriod",
+          "items",
+          "total",
+          "page",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "period": {
+            "description": "The period of these numbers.",
+            "$ref": "#/components/schemas/Period"
+          },
+          "comparedPeriod": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Period"
+              }
+            ],
+            "description": "The earlier period, null without a comparison."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeatPage"
+            },
+            "description": "The rows."
+          },
+          "total": {
+            "examples": [
+              128
+            ],
+            "type": "integer",
+            "description": "How many there are in all.",
+            "format": "int64"
+          },
+          "page": {
+            "examples": [
+              1
+            ],
+            "type": "integer",
+            "description": "Number of this page.",
+            "format": "int32"
+          },
+          "limit": {
+            "examples": [
+              50
+            ],
+            "type": "integer",
+            "description": "Most rows of a page.",
+            "format": "int32"
+          }
+        },
+        "description": "One page of rows. Rows are complete when page times limit reaches the total."
+      },
+      "HeatSpot": {
+        "required": [
+          "column",
+          "row",
+          "clicks"
+        ],
+        "type": "object",
+        "properties": {
+          "column": {
+            "examples": [
+              48
+            ],
+            "type": "integer",
+            "description": "Column of the grid, 0 to 99 from left to right.",
+            "format": "int32"
+          },
+          "row": {
+            "examples": [
+              212
+            ],
+            "type": "integer",
+            "description": "Row of the grid, 0 to 999 from top to bottom.",
+            "format": "int32"
+          },
+          "clicks": {
+            "examples": [
+              340
+            ],
+            "type": "integer",
+            "description": "Clicks.",
+            "format": "int64"
+          }
+        },
+        "description": "A place on the page with clicks."
+      },
       "Issue": {
         "required": [
           "id",
@@ -12550,7 +13189,8 @@
           "hostnames",
           "tags",
           "queries",
-          "referrerbrands"
+          "referrerbrands",
+          "fullpages"
         ],
         "type": "string",
         "description": "Which list."
@@ -12940,6 +13580,14 @@
             ],
             "type": "string",
             "description": "Id of the session.",
+            "format": "uuid"
+          },
+          "visitId": {
+            "examples": [
+              "01980b10-0a1b-7c2d-8e3f-405162738495"
+            ],
+            "type": "string",
+            "description": "Id of the visit.",
             "format": "uuid"
           },
           "name": {
@@ -13942,6 +14590,163 @@
         },
         "description": "The most frequent values of the last thirty minutes."
       },
+      "Replay": {
+        "required": [
+          "visitId",
+          "sessionId",
+          "visitor",
+          "startedAt",
+          "endedAt",
+          "seconds",
+          "pages",
+          "firstPath",
+          "name",
+          "isSaved"
+        ],
+        "type": "object",
+        "properties": {
+          "visitId": {
+            "examples": [
+              "01980b10-0a1b-7c2d-8e3f-405162738495"
+            ],
+            "type": "string",
+            "description": "Id of the visit.",
+            "format": "uuid"
+          },
+          "sessionId": {
+            "examples": [
+              "3f0f4ea2-9d3a-4c5e-8b1f-6a7b8c9d0e1f"
+            ],
+            "type": "string",
+            "description": "Id of the session.",
+            "format": "uuid"
+          },
+          "visitor": {
+            "description": "What is known about the visitor.",
+            "$ref": "#/components/schemas/SessionVisitor"
+          },
+          "startedAt": {
+            "examples": [
+              "2026-03-10T09:15:00+00:00"
+            ],
+            "type": "string",
+            "description": "When the recording begins.",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "examples": [
+              "2026-03-10T09:18:20+00:00"
+            ],
+            "type": "string",
+            "description": "When the recording ends.",
+            "format": "date-time"
+          },
+          "seconds": {
+            "examples": [
+              200
+            ],
+            "type": "integer",
+            "description": "Length in seconds.",
+            "format": "int64"
+          },
+          "pages": {
+            "examples": [
+              4
+            ],
+            "type": "integer",
+            "description": "Page views in the recording.",
+            "format": "int64"
+          },
+          "firstPath": {
+            "examples": [
+              "/pricing"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Path of the first page, null if it is gone."
+          },
+          "name": {
+            "examples": [
+              "Trouble at checkout"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name somebody gave to keep it, null if it is deleted on time."
+          },
+          "isSaved": {
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "description": "Whether it is kept."
+          }
+        },
+        "description": "A recorded visit."
+      },
+      "ReplayPage": {
+        "required": [
+          "period",
+          "comparedPeriod",
+          "items",
+          "total",
+          "page",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "period": {
+            "description": "The period of these numbers.",
+            "$ref": "#/components/schemas/Period"
+          },
+          "comparedPeriod": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Period"
+              }
+            ],
+            "description": "The earlier period, null without a comparison."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Replay"
+            },
+            "description": "The rows."
+          },
+          "total": {
+            "examples": [
+              128
+            ],
+            "type": "integer",
+            "description": "How many there are in all.",
+            "format": "int64"
+          },
+          "page": {
+            "examples": [
+              1
+            ],
+            "type": "integer",
+            "description": "Number of this page.",
+            "format": "int32"
+          },
+          "limit": {
+            "examples": [
+              50
+            ],
+            "type": "integer",
+            "description": "Most rows of a page.",
+            "format": "int32"
+          }
+        },
+        "description": "One page of rows. Rows are complete when page times limit reaches the total."
+      },
       "ReportRhythm": {
         "enum": [
           "weekly",
@@ -14636,6 +15441,95 @@
           }
         },
         "description": "All of them."
+      },
+      "ScrollHeatmap": {
+        "required": [
+          "period",
+          "path",
+          "width",
+          "widths",
+          "visits",
+          "typicalDepth",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "period": {
+            "description": "The period of these numbers.",
+            "$ref": "#/components/schemas/Period"
+          },
+          "path": {
+            "examples": [
+              "/pricing"
+            ],
+            "type": "string",
+            "description": "Path of the page."
+          },
+          "width": {
+            "description": "The width these numbers are for.",
+            "$ref": "#/components/schemas/WidthClass"
+          },
+          "widths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidthCount"
+            },
+            "description": "Visits per width, the most first."
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          },
+          "typicalDepth": {
+            "examples": [
+              70
+            ],
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Half of the visits saw at least so much of the page, in percent. Null without visits.",
+            "format": "double"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScrollStep"
+            },
+            "description": "Ten steps from top to bottom."
+          }
+        },
+        "description": "Scrolling on one page."
+      },
+      "ScrollStep": {
+        "required": [
+          "depth",
+          "visits"
+        ],
+        "type": "object",
+        "properties": {
+          "depth": {
+            "examples": [
+              50
+            ],
+            "type": "integer",
+            "description": "Part of the page from the top, in percent.",
+            "format": "int32"
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          }
+        },
+        "description": "How many visits got so far."
       },
       "Segment": {
         "required": [
@@ -16468,6 +17362,37 @@
         },
         "description": "Rows of a period."
       },
+      "WidthClass": {
+        "enum": [
+          "wide",
+          "medium",
+          "narrow"
+        ],
+        "type": "string",
+        "description": "Wide windows from desktops, medium from tablets, narrow from phones."
+      },
+      "WidthCount": {
+        "required": [
+          "width",
+          "visits"
+        ],
+        "type": "object",
+        "properties": {
+          "width": {
+            "description": "The width.",
+            "$ref": "#/components/schemas/WidthClass"
+          },
+          "visits": {
+            "examples": [
+              1530
+            ],
+            "type": "integer",
+            "description": "Visits. A visit ends after 30 minutes without activity.",
+            "format": "int64"
+          }
+        },
+        "description": "Visits with one width of the window."
+      },
       "WorkspaceDetails": {
         "required": [
           "id",
@@ -16838,6 +17763,10 @@
     {
       "name": "Notes",
       "description": "Notes on days or moments, shown on charts."
+    },
+    {
+      "name": "Replays and heatmaps",
+      "description": "Which visits were recorded, and where visitors click and how far they scroll. Recordings themselves are watched in the dashboard only."
     },
     {
       "name": "Reports",

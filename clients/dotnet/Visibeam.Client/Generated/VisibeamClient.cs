@@ -14,6 +14,7 @@ public sealed class VisibeamClient
         Goals = new(connection);
         LinksPixels = new(connection);
         Notes = new(connection);
+        ReplaysHeatmaps = new(connection);
         Reports = new(connection);
         Revenue = new(connection);
         Schedules = new(connection);
@@ -42,6 +43,8 @@ public sealed class VisibeamClient
     public LinksPixelsApi LinksPixels { get; }
 
     public NotesApi Notes { get; }
+
+    public ReplaysHeatmapsApi ReplaysHeatmaps { get; }
 
     public ReportsApi Reports { get; }
 

@@ -37,4 +37,6 @@ public static class ListKind
     public const string Queries = "queries";
 
     public const string Referrerbrands = "referrerbrands";
+
+    public const string Fullpages = "fullpages";
 }

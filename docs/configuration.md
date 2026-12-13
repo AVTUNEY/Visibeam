@@ -56,6 +56,8 @@ Every setting of both hosts. In an environment variable, `:` becomes two undersc
 | `Collector:LinksUrl` | none | Another address that leads to the collector, for tracked links |
 | `Collector:PixelsUrl` | none | The same for tracking pixels |
 | `Proxy:Trusted` | none | Networks whose `X-Forwarded-For` and `X-Forwarded-Proto` are believed. None means the private networks: `127.0.0.0/8`, `::1/128`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`. Entries replace them |
+| `Api:RequestsPerMinute` | `300` | Requests to the API and the tools that one key may send per minute, on each web host |
+| `Api:RequestsAtOnce` | `8` | Requests of one key that are answered at the same time; four times as many wait |
 | `Icons:Enabled` | `true` | Asks each site for its icon. With `false` a globe is shown |
 | `Mail:Folder` | none | Folder into which letters are written as `.eml` files. Without it no mail is sent |
 | `Mail:From` | `reports@localhost` | Sender of every letter |

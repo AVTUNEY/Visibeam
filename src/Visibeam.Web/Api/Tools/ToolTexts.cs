@@ -33,6 +33,6 @@ internal static class ToolTexts
     public const string Limit = "Most rows, 1 to 50. Default 10.";
 
     public const string Fields =
-        "path, title, query, referrer, referrerbrand, channel, hostname, tag, campaignsource, campaignmedium, campaignname, campaigncontent, campaignterm, "
+        "path, fullpath, title, query, referrer, referrerbrand, channel, hostname, tag, campaignsource, campaignmedium, campaignname, campaigncontent, campaignterm, "
         + "browser, operatingsystem, device, screen, language, country, region, city, entrypage, exitpage, event";
 }

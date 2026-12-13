@@ -689,3 +689,44 @@ prop.poor|Page views with a poor value.|50
 prop.slowest|95th percentile. Null without measurements.|4100
 prop.VitalSpread.median|50th percentile. Null without measurements.|1600
 prop.measured|How many page views were measured.|1000
+problem.PathRequired|Say which page: "path" is the path as the list of heatmap pages gives it.
+tag.Replays and heatmaps|Which visits were recorded, and where visitors click and how far they scroll. Recordings themselves are watched in the dashboard only.
+op.listReplays|Recorded visits|Who was recorded, when and for how long, newest first. The recording itself is not part of the API.
+op.listHeatmapPages|Pages with a heatmap|Pages with clicks or scrolling that was measured, by visits.
+op.getClickHeatmap|Where visitors click on a page|Clicks on a grid of 100 columns and 1,000 rows over the whole page, and the elements that are clicked most.
+op.getScrollHeatmap|How far visitors scroll on a page|How many visits saw each tenth of the page.
+param.length|Only recordings of at least so many seconds: 0, 10, 30, 60 or 300.|30
+param.view|"saved" lists only recordings with a name, whatever the period.|saved
+param.listHeatmapPages.show|What was measured. Without it clicks.|click
+param.path|Path of the page.|/pricing
+param.width|Width of the window: wide, medium or narrow. Without it the one with most visits.|wide
+type.Replay|A recorded visit.
+type.HeatPage|A page with measurements.
+type.ClickHeatmap|Clicks on one page.
+type.ScrollHeatmap|Scrolling on one page.
+type.WidthClass|Wide windows from desktops, medium from tablets, narrow from phones.
+type.WidthCount|Visits with one width of the window.
+type.HeatSpot|A place on the page with clicks.
+type.ClickedElement|An element and its clicks.
+type.ScrollStep|How many visits got so far.
+prop.startedAt|When the recording begins.|2026-03-10T09:15:00+00:00
+prop.endedAt|When the recording ends.|2026-03-10T09:18:20+00:00
+prop.seconds|Length in seconds.|200
+prop.pages|Page views in the recording.|4
+prop.firstPath|Path of the first page, null if it is gone.|/pricing
+prop.Replay.name|Name somebody gave to keep it, null if it is deleted on time.|Trouble at checkout
+prop.isSaved|Whether it is kept.|true
+prop.HeatPage.count|Clicks, or views that were scrolled.|340
+prop.ClickHeatmap.width|The width these numbers are for.
+prop.ScrollHeatmap.width|The width these numbers are for.
+prop.WidthCount.width|The width.
+prop.widths|Visits per width, the most first.
+prop.clicks|Clicks.|340
+prop.spots|Places with clicks, the most first, at most 5,000.
+prop.HeatSpot.column|Column of the grid, 0 to 99 from left to right.|48
+prop.HeatSpot.row|Row of the grid, 0 to 999 from top to bottom.|212
+prop.elements|The elements with most clicks, at most 25.
+prop.element|Short selector of the element, empty if unknown.|a.buy
+prop.typicalDepth|Half of the visits saw at least so much of the page, in percent. Null without visits.|70
+prop.ScrollHeatmap.steps|Ten steps from top to bottom.
+prop.depth|Part of the page from the top, in percent.|50

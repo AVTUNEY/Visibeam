@@ -8,6 +8,7 @@ import { funnels } from './funnels.ts';
 import { goals } from './goals.ts';
 import { linksPixels } from './linksPixels.ts';
 import { notes } from './notes.ts';
+import { replaysHeatmaps } from './replaysHeatmaps.ts';
 import { reports } from './reports.ts';
 import { revenue } from './revenue.ts';
 import { schedules } from './schedules.ts';
@@ -28,6 +29,7 @@ export const groups = (send: Send) => ({
   goals: goals(send),
   linksPixels: linksPixels(send),
   notes: notes(send),
+  replaysHeatmaps: replaysHeatmaps(send),
   reports: reports(send),
   revenue: revenue(send),
   schedules: schedules(send),

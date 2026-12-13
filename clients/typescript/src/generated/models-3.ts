@@ -1,5 +1,75 @@
-import type { BucketUnit, DayOfWeek, EventKind } from './models-1.ts';
-import type { HeadlineNumbers, LinkedSessions, NamedValue, Period, PropertyValue, ReportRhythm } from './models-2.ts';
+import type { BucketUnit, EventKind } from './models-1.ts';
+import type { HeadlineNumbers, LinkedSessions, ListKind, NamedValue, Period, PropertyValue } from './models-2.ts';
+import type { VitalNumbers, WidthClass, WidthCount } from './models-4.ts';
+
+export type RealtimeEvent = {
+  id: string;
+  sessionId: string;
+  at: string;
+  kind: EventKind;
+  name: string | null;
+  path: string;
+  visitor: SessionVisitor;
+};
+
+export type RealtimeList = {
+  kind: ListKind;
+  items: ValueVisitors[];
+};
+
+export type Replay = {
+  visitId: string;
+  sessionId: string;
+  visitor: SessionVisitor;
+  startedAt: string;
+  endedAt: string;
+  seconds: number;
+  pages: number;
+  firstPath: string | null;
+  name: string | null;
+  isSaved: boolean;
+};
+
+export type ReplayPage = {
+  period: Period;
+  comparedPeriod: Period | null;
+  items: Replay[];
+  total: number;
+  page: number;
+  limit: number;
+};
+
+export type ReportRhythm = 'weekly' | 'monthly';
+
+export type RetentionReport = {
+  period: Period;
+  items: RetentionRow[];
+};
+
+export type RetentionReturn = {
+  daysLater: number;
+  visitors: number;
+};
+
+export type RetentionRow = {
+  day: string;
+  visitors: number;
+  returned: RetentionReturn[];
+};
+
+export type RevenueAnswer = {
+  period: Period;
+  comparedPeriod: Period | null;
+  currencies: RevenueCurrency[];
+  currency: string | null;
+  now: RevenueNumbers | null;
+  before: RevenueNumbers | null;
+};
+
+export type RevenueCurrency = {
+  code: string;
+  orders: number;
+};
 
 export type RevenueEventReport = {
   period: Period;
@@ -83,6 +153,21 @@ export type ScheduleEdit = {
 
 export type ScheduleList = {
   items: ScheduleDetails[];
+};
+
+export type ScrollHeatmap = {
+  period: Period;
+  path: string;
+  width: WidthClass;
+  widths: WidthCount[];
+  visits: number;
+  typicalDepth: number | null;
+  steps: ScrollStep[];
+};
+
+export type ScrollStep = {
+  depth: number;
+  visits: number;
 };
 
 export type Segment = {
@@ -317,68 +402,4 @@ export type VitalListComparison = {
   comparedPeriod: Period | null;
   now: VitalList;
   before: VitalList | null;
-};
-
-export type VitalNumbers = {
-  vital: WebVital;
-  spread: VitalSpread;
-  grade: VitalGrade | null;
-  good: number;
-  fair: number;
-  poor: number;
-};
-
-export type VitalPoint = {
-  at: string;
-  spread: VitalSpread;
-};
-
-export type VitalSeries = {
-  period: Period;
-  comparedPeriod: Period | null;
-  unit: BucketUnit;
-  points: VitalPoint[];
-  pointsBefore: VitalPoint[] | null;
-};
-
-export type VitalSpread = {
-  median: number | null;
-  typical: number | null;
-  slowest: number | null;
-  measured: number;
-};
-
-export type VitalValue = {
-  value: NamedValue;
-  country: string | null;
-  spread: VitalSpread;
-};
-
-export type VitalValueReport = {
-  period: Period;
-  items: VitalValue[];
-};
-
-export type WebVital = 'lcp' | 'inp' | 'cls' | 'fcp' | 'ttfb';
-
-export type WeeklyVisitors = {
-  day: DayOfWeek;
-  hour: number;
-  visitors: number;
-};
-
-export type WeeklyVisitorsReport = {
-  period: Period;
-  items: WeeklyVisitors[];
-};
-
-export type WorkspaceDetails = {
-  id: string;
-  name: string;
-  slug: string;
-  mayChange: boolean;
-};
-
-export type WorkspaceList = {
-  items: WorkspaceDetails[];
 };

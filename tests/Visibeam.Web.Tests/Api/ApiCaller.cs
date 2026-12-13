@@ -14,6 +14,8 @@ internal sealed class ApiCaller(WebHost host, JsonNode document, string? key)
         ["getEventPropertySeries"] = "property=text.plan",
         ["getSessionPropertyValues"] = "property=text.tier",
         ["getSessionPropertySeries"] = "property=text.tier",
+        ["getClickHeatmap"] = "path=/recorded",
+        ["getScrollHeatmap"] = "path=/recorded",
         ["deleteSite"] = "name=Shop",
     };
 

@@ -1,5 +1,6 @@
-import type { GoalStep, HeadlineMetric, HeadlineNumbers, NamedValue, NormalRange, Period, PropertyKind } from './models-2.ts';
-import type { SessionVisitor, WebVital } from './models-3.ts';
+import type { FunnelNumbers, GoalStep, HeadlineMetric, HeadlineNumbers, HeatSpot, NamedValue, NormalRange, Period, PropertyKind } from './models-2.ts';
+import type { SessionVisitor } from './models-3.ts';
+import type { WebVital, WidthClass, WidthCount } from './models-4.ts';
 
 export type AlertMetric = 'visitors' | 'views' | 'event' | 'bouncerate';
 
@@ -158,6 +159,23 @@ export type ChangeExplanation = {
   normalVariation: number;
   hasMoved: boolean;
   causes: ExplanationCause[];
+};
+
+export type ClickedElement = {
+  element: string;
+  clicks: number;
+  visits: number;
+};
+
+export type ClickHeatmap = {
+  period: Period;
+  path: string;
+  width: WidthClass;
+  widths: WidthCount[];
+  clicks: number;
+  visits: number;
+  spots: HeatSpot[];
+  elements: ClickedElement[];
 };
 
 export type Cohort = {
@@ -337,7 +355,7 @@ export type ExplanationCause = {
   shareOfDifference: number | null;
 };
 
-export type FilterField = 'path' | 'title' | 'query' | 'referrer' | 'hostname' | 'tag' | 'campaignsource' | 'campaignmedium' | 'campaignname' | 'campaigncontent' | 'campaignterm' | 'browser' | 'operatingsystem' | 'device' | 'screen' | 'language' | 'country' | 'region' | 'city' | 'distinctid' | 'entrypage' | 'exitpage' | 'channel' | 'event' | 'referrerbrand';
+export type FilterField = 'path' | 'title' | 'query' | 'referrer' | 'hostname' | 'tag' | 'campaignsource' | 'campaignmedium' | 'campaignname' | 'campaigncontent' | 'campaignterm' | 'browser' | 'operatingsystem' | 'device' | 'screen' | 'language' | 'country' | 'region' | 'city' | 'distinctid' | 'entrypage' | 'exitpage' | 'channel' | 'event' | 'referrerbrand' | 'fullpath';
 
 export type FiredAlert = {
   id: string;
@@ -383,22 +401,4 @@ export type FunnelDraft = {
 
 export type FunnelList = {
   items: Funnel[];
-};
-
-export type FunnelNumbers = {
-  entered: number;
-  completed: number;
-  rate: number | null;
-  medianSeconds: number | null;
-  steps: FunnelStepResult[];
-};
-
-export type FunnelStepResult = {
-  visitors: number;
-  medianSeconds: number | null;
-};
-
-export type FunnelValue = {
-  value: NamedValue;
-  visitorsPerStep: number[];
 };

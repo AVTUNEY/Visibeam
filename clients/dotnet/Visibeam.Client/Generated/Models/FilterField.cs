@@ -51,4 +51,6 @@ public static class FilterField
     public const string Event = "event";
 
     public const string Referrerbrand = "referrerbrand";
+
+    public const string Fullpath = "fullpath";
 }

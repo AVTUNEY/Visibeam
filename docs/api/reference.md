@@ -128,6 +128,17 @@ Notes on days or moments, shown on charts.
 | `PUT sites/{siteId}/notes/{noteId}` | Change a note |  |
 | `DELETE sites/{siteId}/notes/{noteId}` | Delete a note |  |
 
+## Replays and heatmaps
+
+Which visits were recorded, and where visitors click and how far they scroll. Recordings themselves are watched in the dashboard only.
+
+| Address | What it does | Own parameters |
+|---|---|---|
+| `GET sites/{siteId}/reports/replays` | Recorded visits | the usual ones, `find`, `length`, `view`, `page`, `limit` |
+| `GET sites/{siteId}/reports/heatmaps` | Pages with a heatmap | the usual ones, `show`, `q`, `page`, `limit` |
+| `GET sites/{siteId}/reports/heatmaps/clicks` | Where visitors click on a page | the usual ones, `path`, `width` |
+| `GET sites/{siteId}/reports/heatmaps/scroll` | How far visitors scroll on a page | the usual ones, `path`, `width` |
+
 ## Reports
 
 Traffic, lists, comparison, behaviour and realtime.

@@ -70,6 +70,7 @@ internal sealed class ApiTenant(TestDatabase database, WebHost host, TestTenant 
     {
         var site = new TestSite(database, tenant);
         var start = (int)(TimeProvider.System.GetUtcNow() - EventBuilder.Start).TotalMinutes;
+        await new RecordingBuilder(database, tenant).FillAsync(site.Events.View(start - 90, path: $"/{Marker}/recorded"));
         await site.StoreAsync(
             site.Events.View(start - 60, path: $"/{Marker}"),
             site.Events.Custom(start - 59, "signup") with { Properties = [new("plan", PropertyKind.Text, Marker)] },
