@@ -1,6 +1,6 @@
-using System.Collections.Frozen;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Visibeam.Domain.Sites;
 
 namespace Visibeam.Ingestion.Sites;
 
@@ -10,19 +10,31 @@ public sealed partial class SiteDirectory(ISiteSource source, TimeProvider clock
     private static readonly TimeSpan _missInterval = TimeSpan.FromSeconds(1);
 
     private readonly SemaphoreSlim _refreshLock = new(1, 1);
-    private FrozenDictionary<Guid, CollectedSite>? _sites;
+    private SiteSnapshot? _sites;
     private long _refreshedAt;
 
     public async ValueTask<SiteLookup> FindAsync(Guid siteId, CancellationToken cancellationToken)
     {
-        if (Volatile.Read(ref _sites)?.TryGetValue(siteId, out var site) == true)
+        if (Volatile.Read(ref _sites)?.Find(siteId) is { } site)
         {
             return new(site, IsAvailable: true);
         }
 
         await RefreshAfterMissAsync(cancellationToken);
         var sites = Volatile.Read(ref _sites);
-        return new(sites?.GetValueOrDefault(siteId), sites is not null);
+        return new(sites?.Find(siteId), sites is not null);
+    }
+
+    public async ValueTask<SiteLookup> FindAsync(SiteKind kind, string slug, CancellationToken cancellationToken)
+    {
+        if (Volatile.Read(ref _sites)?.Find(kind, slug) is { } site)
+        {
+            return new(site, IsAvailable: true);
+        }
+
+        await RefreshAfterMissAsync(cancellationToken);
+        var sites = Volatile.Read(ref _sites);
+        return new(sites?.Find(kind, slug), sites is not null);
     }
 
     public override void Dispose()
@@ -55,7 +67,7 @@ public sealed partial class SiteDirectory(ISiteSource source, TimeProvider clock
 
             _refreshedAt = clock.GetTimestamp();
             var sites = await source.LoadAsync(cancellationToken);
-            Volatile.Write(ref _sites, sites.ToFrozenDictionary(static site => site.Id));
+            Volatile.Write(ref _sites, new(sites));
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {

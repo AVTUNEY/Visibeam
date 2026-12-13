@@ -2,7 +2,7 @@
 @inject IStringLocalizer<Text> Text
 
 <div class="stack wide">
-    <p>@Text[IsDeletion ? "DeleteSiteHelp" : "ResetHelp"]</p>
+    <p>@Text[IsDeletion ? $"{DeletionKey(Context.Site.Kind)}Help" : IsWebsite ? "ResetHelp" : "TrackedResetHelp"]</p>
     @if (!IsDeletion && Context.Site.ResetRequestedAt is not null)
     {
         <p role="status">@Text["ResetRunning"]</p>
@@ -41,16 +41,20 @@
     [Parameter, EditorRequired]
     public EventCallback OnDone { get; set; }
 
+    public static string DeletionKey(SiteKind kind) => kind == SiteKind.Website ? "DeleteSite" : $"Delete{kind}";
+
+    private bool IsWebsite => Context.Site.Kind == SiteKind.Website;
+
     private string DialogId => IsDeletion ? "delete-site" : "reset-site";
 
-    private string Action => Text[IsDeletion ? "DeleteSite" : "ResetDataButton"];
+    private string Action => Text[IsDeletion ? DeletionKey(Context.Site.Kind) : "ResetDataButton"];
 
     private string? Error => _problem switch
     {
         SiteProblem.None => null,
-        SiteProblem.NameDoesNotMatch => Text["NameDoesNotMatch"].Value,
-        SiteProblem.NotFound => Text["SiteNotFound"].Value,
-        _ => Text["SiteChangeNotAllowed"].Value,
+        SiteProblem.NameDoesNotMatch => Text[IsWebsite ? "NameDoesNotMatch" : "TrackedNameDoesNotMatch"].Value,
+        SiteProblem.NotFound => Text[IsWebsite ? "SiteNotFound" : "TrackedNotFound"].Value,
+        _ => Text[IsWebsite ? "SiteChangeNotAllowed" : "TrackedNotAllowed"].Value,
     };
 
     private async Task ConfirmAsync()

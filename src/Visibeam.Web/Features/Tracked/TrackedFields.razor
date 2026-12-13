@@ -1,0 +1,37 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Problem is TrackedAddressProblem.NotAllowed or TrackedAddressProblem.NotFound)
+{
+    <VbNotice IsProblem="true" Title="@Text[$"Tracked{Problem}"]" />
+}
+<VbField Id="name" Name="Form.Name" Label="@Text["TrackedName"]" Hint="@Text["TrackedNameHint"]" Value="@Form.Name" Error="@Error(TrackedAddressProblem.NameRequired)" @oninput="change => Type(() => Form.Name = change.Value?.ToString())" maxlength="100" autocomplete="off" required />
+@if (Kind == SiteKind.Link)
+{
+    <VbField Id="destination" Name="Form.Destination" Label="@Text["TrackedDestination"]" Hint="@Text["TrackedDestinationHint"]" Value="@Form.Destination" Error="@Error(TrackedAddressProblem.InvalidDestination)" @oninput="change => Type(() => Form.Destination = change.Value?.ToString())" maxlength="@LinkDestination.LongestLength" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" required />
+}
+<VbField Id="slug" Name="Form.Slug" Label="@Text["TrackedSlug"]" Hint="@Text[IsNew ? "TrackedSlugNewHint" : "TrackedSlugHint"]" Value="@Form.Slug" Error="@(Error(TrackedAddressProblem.InvalidSlug) ?? Error(TrackedAddressProblem.SlugTaken))" @oninput="change => Type(() => Form.Slug = change.Value?.ToString())" maxlength="@TrackedSlug.LongestLength" autocapitalize="off" autocomplete="off" spellcheck="false" required="@(!IsNew)" />
+
+@code {
+    [Parameter, EditorRequired]
+    public SiteKind Kind { get; set; }
+
+    [Parameter, EditorRequired]
+    public required TrackedForm Form { get; set; }
+
+    [Parameter, EditorRequired]
+    public TrackedAddressProblem Problem { get; set; }
+
+    [Parameter]
+    public bool IsNew { get; set; }
+
+    [Parameter]
+    public EventCallback OnTyped { get; set; }
+
+    private string? Error(TrackedAddressProblem problem) => Problem == problem ? Text[$"Tracked{problem}"].Value : null;
+
+    private Task Type(Action change)
+    {
+        change();
+        return OnTyped.InvokeAsync();
+    }
+}

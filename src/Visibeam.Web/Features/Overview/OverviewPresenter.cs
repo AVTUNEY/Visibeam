@@ -9,12 +9,10 @@ using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Overview;
 
-public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewData> state, ReportAddress address, ReportFormat format, ValueNames names, IStringLocalizer<Text> text, TimeZoneInfo zone)
+public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewData> state, ReportAddress address, OverviewChoices choices, ReportFormat format, ValueNames names, IStringLocalizer<Text> text, TimeZoneInfo zone)
 {
-    private readonly OverviewChoices _choices = new(address);
-
     public SeriesChartModel? Chart() => new SeriesCharts(format, address, text, zone, state.LoadedAt, state.Range).OverRange(
-        text[_choices.Metric.ToString()], ChartValue.Of(data.Series, _choices.Metric), ChartValue.Of(data.SeriesBefore, _choices.Metric), state.Unit) is { } chart
+        text[choices.MetricKey], ChartValue.Of(data.Series, choices.Metric), ChartValue.Of(data.SeriesBefore, choices.Metric), state.Unit) is { } chart
         ? chart with { Markers = NoteMarkers.For(data.Notes ?? [], [.. data.Series!.Select(static point => point.At)], zone, format) }
         : null;
 

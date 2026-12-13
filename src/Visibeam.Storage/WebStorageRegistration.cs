@@ -22,6 +22,7 @@ public static class WebStorageRegistration
         services.AddSingleton<SignInService>();
         services.AddSingleton<WorkspaceDirectory>();
         services.AddSingleton<SiteService>();
+        services.AddSingleton<TrackedAddressService>();
         services.AddSingleton<SiteErasure>();
         services.AddSingleton<ErasureSignal>();
         services.AddHostedService<SiteErasureService>();

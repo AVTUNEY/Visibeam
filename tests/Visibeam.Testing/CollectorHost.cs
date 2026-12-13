@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Visibeam.Storage;
 
@@ -14,13 +15,14 @@ internal sealed class CollectorHost(
 
     public HttpClient CreateBrowser()
     {
-        var client = CreateClient();
+        var client = CreateClient(new() { AllowAutoRedirect = false });
         client.DefaultRequestHeaders.Add("User-Agent", BrowserAgent);
         return client;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.ConfigureServices(static services => services.AddSingleton<IStartupFilter, LoopbackPeer>());
         builder.ConfigureLogging(static logging => logging.ClearProviders());
         builder.UseSetting($"{DatabaseOptions.Section}:{nameof(DatabaseOptions.CollectorConnection)}", collectorConnection);
         builder.UseSetting("Collection:Secret", new string('s', 32));

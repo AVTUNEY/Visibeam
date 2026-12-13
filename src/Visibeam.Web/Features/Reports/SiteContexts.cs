@@ -19,7 +19,7 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
     public async Task<SiteContext?> OpenAsync(WorkspaceAccess access, Guid siteId, string zoneId, CancellationToken cancellationToken)
     {
         var all = await sites.ListAsync(access, cancellationToken);
-        if (all.FirstOrDefault(site => site.Id == siteId) is not { } site)
+        if ((all.FirstOrDefault(site => site.Id == siteId) ?? await sites.FindAsync(access, siteId, cancellationToken)) is not { } site)
         {
             return null;
         }

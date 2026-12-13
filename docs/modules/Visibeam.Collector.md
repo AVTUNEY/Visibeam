@@ -8,6 +8,11 @@
 |---|---|
 | `POST /api/collect` (path configurable) | 200 stored or ignored, 400 invalid, 404 unknown site, 500 not storable, 503 send again with the same id |
 | `POST /api/collect/batch` | 200 with a list of problems by index; at most 500 events |
+| `GET /q/{slug}` | 302 to the destination of a tracked link, 404 unknown, 503 while the list of links was never read (ADR-0009) |
+| `GET /p/{slug}` | A transparent GIF of one pixel that is never kept, 404 and 503 as above |
 | `GET /health/live`, `GET /health/ready` | Ready is unhealthy without a writable spool, degraded while the database is away or events were set aside |
+
+**Links and pixels.** `Opening` finds the slug in memory, records a view through `EventCollector` and waits at most 250 milliseconds for it.
+Nothing from the request reaches the redirect. `HEAD` gets the same answer and is not counted.
 
 **Invariants.** The workspace of an event comes from the site directory, never from the payload. The host does not run migrations.

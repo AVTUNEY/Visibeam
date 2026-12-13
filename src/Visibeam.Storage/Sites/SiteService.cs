@@ -8,12 +8,15 @@ namespace Visibeam.Storage.Sites;
 
 public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures, TimeProvider clock)
 {
-    private const int LongestName = 100;
+    internal const int LongestName = 100;
 
     public async Task<IReadOnlyList<Site>> ListAsync(WorkspaceAccess access, CancellationToken cancellationToken)
     {
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        return await session.Configuration.Sites.AsNoTracking().OrderBy(static site => site.Name).ToListAsync(cancellationToken);
+        return await session.Configuration.Sites.AsNoTracking()
+            .Where(static site => site.Kind == SiteKind.Website)
+            .OrderBy(static site => site.Name)
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<Site?> FindAsync(WorkspaceAccess access, Guid siteId, CancellationToken cancellationToken)
@@ -56,7 +59,7 @@ public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures,
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (await session.Configuration.Sites.SingleOrDefaultAsync(site => site.Id == siteId, cancellationToken) is not { } site)
+        if (await session.Configuration.Sites.SingleOrDefaultAsync(site => site.Id == siteId && site.Kind == SiteKind.Website, cancellationToken) is not { } site)
         {
             return SiteProblem.NotFound;
         }

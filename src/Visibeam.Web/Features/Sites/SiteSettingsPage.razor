@@ -10,17 +10,29 @@
 @if (_context is { } context)
 {
     <SiteFrame Context="context" Address="ReportAddress.Parse(new Uri(Navigation.Uri))" Section="SiteSection.Settings" IsReady="true" HasPeriod="false" HasFilters="false">
-        <Question Id="name" Title="@Text["NameAndDomain"]">
-            <SiteDetails Context="context" OnChanged="ReloadAsync" />
-        </Question>
-        <Question Id="code" Title="@Text["Install"]">
-            <TrackingOptions Site="context.Site" />
-        </Question>
+        @if (context.Site.Kind == SiteKind.Website)
+        {
+            <Question Id="details" Title="@Text["NameAndDomain"]">
+                <SiteDetails Context="context" OnChanged="ReloadAsync" />
+            </Question>
+            <Question Id="code" Title="@Text["Install"]">
+                <TrackingOptions Site="context.Site" />
+            </Question>
+        }
+        else
+        {
+            <Question Id="details" Title="@Text["TrackedDetails"]">
+                <TrackedDetails Context="context" OnChanged="ReloadAsync" />
+            </Question>
+            <Question Id="address" Title="@Text[$"{context.Site.Kind}Address"]">
+                <div class="stack wide"><TrackedPlacing Site="context.Site" /></div>
+            </Question>
+        }
         <Question Id="reset" Title="@Text["ResetData"]">
             <SiteErasing Context="context" IsDeletion="false" OnDone="ReloadAsync" />
         </Question>
-        <Question Id="delete" Title="@Text["DeleteSite"]">
-            <SiteErasing Context="context" IsDeletion="true" OnDone="@(() => Navigation.NavigateTo(Paths.Workspace(Slug)))" />
+        <Question Id="delete" Title="@Text[SiteErasing.DeletionKey(context.Site.Kind)]">
+            <SiteErasing Context="context" IsDeletion="true" OnDone="@(() => Navigation.NavigateTo(Paths.Places(Slug, context.Site.Kind)))" />
         </Question>
     </SiteFrame>
 }

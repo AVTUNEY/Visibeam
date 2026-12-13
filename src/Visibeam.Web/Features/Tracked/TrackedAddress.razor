@@ -1,0 +1,13 @@
+@inject CollectorAddress Collector
+@inject IStringLocalizer<Text> Text
+
+<VbCopy Id="shared-address" Value="@Collector.Of(Site)" IsPlain="true" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" />
+@if (Site.Destination is { } destination)
+{
+    <a href="@destination" rel="noreferrer">@Site.Domain</a>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+}

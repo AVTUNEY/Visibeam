@@ -22,7 +22,7 @@ as they are built. Variables of the vendor's cloud, build tools and tests are le
 | `BASE_PATH` | Sub-path | keep | M8 |
 | `FORCE_SSL` | Transport security header | keep: `HSTS` on when served over HTTPS | M1 |
 | `ALLOWED_FRAME_URLS` | Who may embed shares | keep | M4 |
-| `LINKS_URL`, `PIXELS_URL` | Separate domain for links and pixels | keep | M3 |
+| `LINKS_URL`, `PIXELS_URL` | Separate domain for links and pixels | keep: `Collector:LinksUrl`, `Collector:PixelsUrl` | M3 |
 | `DEFAULT_LOCALE`, `DEFAULT_CURRENCY` | Defaults for new people | keep, per workspace | M6 |
 | `DISABLE_LOGIN` | Hide the sign-in form | keep | M6 |
 | `TWO_FACTOR_ENCRYPTION_KEY` | Encrypts authenticator secrets | replace: the data-protection key ring | M6 |

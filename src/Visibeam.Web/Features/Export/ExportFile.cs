@@ -16,7 +16,7 @@ public static class ExportFile
         response.ContentType = extension == Zip ? "application/zip" : "text/csv; charset=utf-8";
         response.Headers.CacheControl = "no-store";
         var disposition = new ContentDispositionHeaderValue("attachment");
-        disposition.SetHttpFileName($"{request.Context.Site.Domain}-{name}-{Dates(request)}.{extension}");
+        disposition.SetHttpFileName($"{request.Context.Site.Slug ?? request.Context.Site.Domain}-{name}-{Dates(request)}.{extension}");
         response.Headers.ContentDisposition = disposition.ToString();
     }
 

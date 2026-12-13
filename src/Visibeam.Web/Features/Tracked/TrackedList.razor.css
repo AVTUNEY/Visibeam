@@ -1,0 +1,33 @@
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: middle; }
+
+thead th { padding: 0 0 var(--s2); color: var(--ink-3); font-size: var(--size-1); }
+
+tbody tr:last-child > * { border-bottom-color: transparent; }
+
+.entry { display: flex; align-items: start; gap: var(--s4); min-width: 0; padding-top: 2px; }
+
+.names { display: grid; min-width: 0; }
+
+.name { justify-self: start; font-size: var(--size-4); font-weight: 600; letter-spacing: var(--tight); overflow-wrap: anywhere; text-decoration: none; }
+
+.name:hover { text-decoration: underline; }
+
+.destination { display: -webkit-box; overflow: hidden; color: var(--ink-3); font-size: var(--size-2); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); margin-top: var(--s1); }
+
+.trend { width: 30%; max-width: 280px; padding-inline: var(--s4); }
+
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+tbody .number { width: 1%; font-size: var(--size-4); font-weight: 600; }
+
+thead .number { white-space: normal; }
+
+@media (width < 720px) {
+  .entry { gap: var(--s3); }
+
+  .trend { width: 22%; padding-inline: var(--s3); }
+}

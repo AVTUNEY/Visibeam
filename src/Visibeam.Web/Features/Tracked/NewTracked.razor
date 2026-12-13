@@ -1,0 +1,55 @@
+@inject CurrentWorkspace Workspaces
+@inject TrackedAddressService Addresses
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text[$"Add{Kind}"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" Kind="Kind">
+        <form method="post" @formname="new-tracked" @onsubmit="SubmitAsync" class="stack narrow">
+            <AntiforgeryToken />
+            <h1>@Text[$"Add{Kind}"]</h1>
+            <TrackedFields Kind="Kind" Form="Form ?? new()" Problem="_problem" IsNew="true" />
+            <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text[$"Create{Kind}"]</VbButton></div>
+        </form>
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private TrackedAddressProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public SiteKind Kind { get; set; }
+
+    [SupplyParameterFromForm]
+    private TrackedForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_access is null)
+        {
+            return;
+        }
+
+        var creation = await Addresses.CreateAsync(_access, (Form ?? new()).Draft(Kind), CancellationToken.None);
+        _problem = creation.Problem;
+        if (creation.Site is { } site)
+        {
+            Navigation.NavigateTo(Paths.Overview(_access.Slug, site.Id));
+        }
+    }
+}

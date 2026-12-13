@@ -1,0 +1,21 @@
+.copy { display: flex; align-items: start; gap: var(--s4); min-width: 0; padding: var(--s3) var(--s4); border-radius: var(--corner-control); background: light-dark(var(--ground), #000000); }
+
+.copy[data-tone='plain'] { flex-wrap: wrap; align-items: center; gap: 0 var(--s3); padding: 0; border-radius: 0; background: none; }
+
+code { flex: 1; min-width: 0; font-size: var(--size-2); overflow-wrap: anywhere; }
+
+.copy[data-tone='plain'] code { flex: 0 1 auto; color: var(--ink-2); }
+
+button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: var(--size-2); cursor: pointer; white-space: nowrap; }
+
+button:hover { text-decoration: underline; }
+
+.done { display: none; }
+
+button[data-copied] .idle { display: none; }
+
+button[data-copied] .done { display: inline; }
+
+@media (pointer: coarse) {
+  button { min-height: 44px; }
+}

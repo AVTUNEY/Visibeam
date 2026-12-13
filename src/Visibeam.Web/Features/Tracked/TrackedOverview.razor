@@ -1,0 +1,96 @@
+@inject CurrentWorkspace Workspaces
+@inject TrackedAddressService Addresses
+@inject SiteTrends Trends
+@inject NavigationManager Navigation
+@inject IHttpContextAccessor Http
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text[$"{Kind}s"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" Kind="Kind" Commands="Commands(access)">
+        <div class="head">
+            <h1 data-page-title tabindex="-1">@Text[$"{Kind}s"]</h1>
+            @if (access.CanManageSites && _items.Count > 0)
+            {
+                <VbButton Tone="ButtonTone.Strong" Href="@Paths.NewTracked(access.Slug, Kind)"><VbIcon Name="IconName.Plus" /> @Text[$"Add{Kind}"]</VbButton>
+            }
+        </div>
+        @if (_items.Count == 0)
+        {
+            <VbNotice Title="@Text[$"No{Kind}s"]">
+                <p>@Text[$"No{Kind}sHelp"]</p>
+                @if (access.CanManageSites)
+                {
+                    <p><VbButton Tone="ButtonTone.Strong" Href="@Paths.NewTracked(access.Slug, Kind)">@Text[$"Add{Kind}"]</VbButton></p>
+                }
+            </VbNotice>
+        }
+        else
+        {
+            <div class="search">
+                <VbField Id="find-tracked" Name="q" Type="search" Label="@Text[$"Find{Kind}"]" Value="@Search" @oninput="Find" autocomplete="off" spellcheck="false" />
+            </div>
+            @if (State is { Trends: null })
+            {
+                <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["TrackedTrendsFailed"]</p>
+            }
+            @if (Found is { Length: > 0 } found)
+            {
+                <div class="card"><TrackedList Access="access" Kind="Kind" Items="found" Trends="State?.Trends" /></div>
+            }
+            else
+            {
+                <p role="status" class="quiet">@Text[$"No{Kind}Found", Search!]</p>
+            }
+        }
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private IReadOnlyList<Storage.Configuration.Site> _items = [];
+
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public SiteKind Kind { get; set; }
+
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Search { get; set; }
+
+    [PersistentState]
+    public SiteTrendState? State { get; set; }
+
+    private Storage.Configuration.Site[] Found => string.IsNullOrWhiteSpace(Search)
+        ? [.. _items]
+        : [.. _items.Where(item => $"{item.Name} {item.Slug} {item.Destination}".Contains(Search.Trim(), StringComparison.CurrentCultureIgnoreCase))];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_access?.Slug == Slug)
+        {
+            return;
+        }
+
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is not { } access)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        _items = await Addresses.ListAsync(access, Kind, CancellationToken.None);
+        if (State?.Slug != Slug)
+        {
+            State = new(Slug, await Trends.LoadAsync(access, _items, ViewerPreferences.Read(Http.HttpContext).TimeZoneId, CancellationToken.None));
+        }
+    }
+
+    private IReadOnlyList<MenuItem> Commands(WorkspaceAccess access) =>
+        [.. _items.Select(item => new MenuItem(item.Name, Paths.Overview(access.Slug, item.Id), Detail: Text[$"{Kind}"]))];
+
+    private void Find(ChangeEventArgs change) =>
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("q", change.Value?.ToString() is { Length: > 0 } text ? text : null), replace: true);
+}

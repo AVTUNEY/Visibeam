@@ -1,3 +1,5 @@
+using Visibeam.Domain.Sites;
+
 namespace Visibeam.Conformance.Products;
 
 public interface IProduct : IAsyncDisposable
@@ -6,5 +8,5 @@ public interface IProduct : IAsyncDisposable
 
     Task StartAsync(CancellationToken cancellationToken);
 
-    Task<ISite> CreateSiteAsync(string name, bool carriesToken, CancellationToken cancellationToken);
+    Task<ISite> CreateSiteAsync(string name, SiteKind kind, bool carriesToken, CancellationToken cancellationToken);
 }

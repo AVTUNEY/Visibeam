@@ -11,7 +11,7 @@
 | `Identity` | Salt period and session key (ADR-0003) |
 | `Queueing` | Bounded intake, batch writer, health and metrics (ADR-0002) |
 | `Spooling` | Events on disk while the database is away, and their replay |
-| `Sites` | In-memory list of sites, refreshed every 15 seconds |
+| `Sites` | In-memory list of sites by id, and of links and pixels by slug, refreshed every 15 seconds |
 
 **Invariants.** `EventIntake.EnqueueAsync` completes only when the event is stored, spooled or refused. The client address lives in
 `RequestOrigin` and never reaches `CollectedEvent`, a log or the spool.
