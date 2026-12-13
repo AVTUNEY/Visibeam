@@ -90,7 +90,8 @@ public sealed partial class KeyApiTests(TestDatabase database)
         var open = endpoints.Where(static endpoint => endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>().Any(static data => data.Policy == KeyAuthentication.Policy)).ToArray();
 
         Assert.NotEmpty(open);
-        Assert.All(open, static endpoint => Assert.StartsWith($"{KeyApi.Root}/", endpoint.RoutePattern.RawText, StringComparison.Ordinal));
+        Assert.All(open, static endpoint => Assert.True(
+            endpoint.RoutePattern.RawText!.StartsWith($"{KeyApi.Root}/", StringComparison.Ordinal) || endpoint.RoutePattern.RawText.Trim('/') == "mcp", endpoint.RoutePattern.RawText));
         var guarded = endpoints.Where(static endpoint => endpoint.Metadata.GetMetadata<IAuthorizeData>() is { Policy: null })
             .Select(endpoint => Fill(endpoint.RoutePattern.RawText!, tenant)).Distinct().ToArray();
         Assert.Contains(Paths.Account, guarded);

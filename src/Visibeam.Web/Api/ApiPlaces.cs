@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Keys;
 using Visibeam.Storage.Tenancy;
