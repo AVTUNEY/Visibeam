@@ -3,7 +3,7 @@ JoinOrCreate|Join or create a workspace|სამუშაო სივრცე
 Administration|Administration|ადმინისტრირება
 Members|Members|წევრები
 Profile|Profile and display|პროფილი და ჩვენება
-EmailByAdministrator|An administrator can change it.|მისი შეცვლა ადმინისტრატორს შეუძლია.
+EmailFixed|You sign in with it. It cannot be changed.|ამით შედიხართ. მისი შეცვლა შეუძლებელია.
 TimeZone|Time zone|დროის სარტყელი
 FirstDayOfWeek|First day of the week|კვირის პირველი დღე
 StandardPeriod|Period that reports open with|პერიოდი, რომლითაც ანგარიშები იხსნება

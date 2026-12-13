@@ -4,6 +4,6 @@
 
 td ::deep .change { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
 
-td ::deep .change .field { flex: 0 1 180px; min-width: 130px; }
+td ::deep .change .field { flex: 0 1 210px; min-width: 130px; }
 
 div.acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: var(--s1) var(--s4); }

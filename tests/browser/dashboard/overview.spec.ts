@@ -83,6 +83,9 @@ test('speaks Georgian', async ({ page }) => {
   await page.getByRole('button', { name: 'ქართული' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ka');
   await expect(page.getByRole('heading', { name: 'საიდან მოდიან ვიზიტორები?' })).toBeVisible();
+  await page.locator('.who').click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('refuses to open what is not yours and to redirect elsewhere', async ({ page, problems }) => {

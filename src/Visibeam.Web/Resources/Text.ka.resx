@@ -202,7 +202,7 @@
   <data name="EditNote" xml:space="preserve"><value>შენიშვნის შეცვლა</value></data>
   <data name="EditSegment" xml:space="preserve"><value>სეგმენტის შეცვლა</value></data>
   <data name="Email" xml:space="preserve"><value>ელფოსტა</value></data>
-  <data name="EmailByAdministrator" xml:space="preserve"><value>მისი შეცვლა ადმინისტრატორს შეუძლია.</value></data>
+  <data name="EmailFixed" xml:space="preserve"><value>ამით შედიხართ. მისი შეცვლა შეუძლებელია.</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(ცარიელი)</value></data>
   <data name="Enable" xml:space="preserve"><value>ჩართვა</value></data>
   <data name="EnableNamed" xml:space="preserve"><value>ჩართვა: {0}</value></data>

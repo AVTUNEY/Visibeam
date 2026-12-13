@@ -2,20 +2,22 @@
 @inject AccountService Accounts
 
 <Question Id="profile" Title="@Text["Profile"]">
-    <PostForm Name="profile" Class="wide fields" OnSubmit="SaveAsync">
-        @if (_problem == AccountProblem.UnknownChoice)
-        {
-            <VbNotice IsProblem="true" Title="@Text["AccountUnknownChoice"]" />
-        }
-        <VbField Id="person-name" Name="Form.Name" Label="@Text["YourName"]" Value="@(Form?.Name ?? Http.User.Identity?.Name)" Error="@(_problem == AccountProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" maxlength="100" autocomplete="name" required />
-        <VbField Id="person-email" Name="email" Label="@Text["Email"]" Value="@Http.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" Hint="@Text["EmailByAdministrator"]" disabled />
-        <VbSelect Id="language" Name="Form.Language" Label="@Text["Language"]" Value="@(Form?.Language ?? Http.User.Culture())" Options="LanguageOptions" />
-        <VbSelect Id="theme" Name="Form.Theme" Label="@Text["Appearance"]" Value="@(Form?.Theme ?? Http.User.Theme())" Options="ThemeOptions" />
-        <VbSelect Id="time-zone" Name="Form.TimeZone" Label="@Text["TimeZone"]" Value="@(Form?.TimeZone ?? Http.User.TimeZoneId())" Options="ZoneOptions" />
-        <VbSelect Id="first-day" Name="Form.FirstDay" Label="@Text["FirstDayOfWeek"]" Value="@(Form?.FirstDay ?? Http.User.FirstDayOfWeek()?.ToString())" Options="DayOptions" />
-        <VbSelect Id="period" Name="Form.Period" Label="@Text["StandardPeriod"]" Value="@(Form?.Period ?? Http.User.StandardRange()?.Code ?? "")" Options="PeriodOptions" />
-        <div class="actions"><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton></div>
-    </PostForm>
+    <div class="wide">
+        <PostForm Name="profile" Class="fields" OnSubmit="SaveAsync">
+            @if (_problem == AccountProblem.UnknownChoice)
+            {
+                <VbNotice IsProblem="true" Title="@Text["AccountUnknownChoice"]" />
+            }
+            <VbField Id="person-name" Name="Form.Name" Label="@Text["YourName"]" Value="@(Form?.Name ?? Http.User.Identity?.Name)" Error="@(_problem == AccountProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" maxlength="100" autocomplete="name" required />
+            <VbField Id="person-email" Name="email" Label="@Text["Email"]" Value="@Http.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" Hint="@Text["EmailFixed"]" disabled />
+            <VbSelect Id="language" Name="Form.Language" Label="@Text["Language"]" Value="@(Form?.Language ?? Http.User.Culture())" Options="LanguageOptions" />
+            <VbSelect Id="theme" Name="Form.Theme" Label="@Text["Appearance"]" Value="@(Form?.Theme ?? Http.User.Theme())" Options="ThemeOptions" />
+            <VbSelect Id="time-zone" Name="Form.TimeZone" Label="@Text["TimeZone"]" Value="@(Form?.TimeZone ?? Http.User.TimeZoneId())" Options="ZoneOptions" />
+            <VbSelect Id="first-day" Name="Form.FirstDay" Label="@Text["FirstDayOfWeek"]" Value="@(Form?.FirstDay ?? Http.User.FirstDayOfWeek()?.ToString())" Options="DayOptions" />
+            <VbSelect Id="period" Name="Form.Period" Label="@Text["StandardPeriod"]" Value="@(Form?.Period ?? Http.User.StandardRange()?.Code ?? "")" Options="PeriodOptions" />
+            <div class="actions"><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton></div>
+        </PostForm>
+    </div>
 </Question>
 
 @code {

@@ -202,7 +202,7 @@
   <data name="EditNote" xml:space="preserve"><value>Edit note</value></data>
   <data name="EditSegment" xml:space="preserve"><value>Edit segment</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
-  <data name="EmailByAdministrator" xml:space="preserve"><value>An administrator can change it.</value></data>
+  <data name="EmailFixed" xml:space="preserve"><value>You sign in with it. It cannot be changed.</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
   <data name="Enable" xml:space="preserve"><value>Enable</value></data>
   <data name="EnableNamed" xml:space="preserve"><value>Enable {0}</value></data>

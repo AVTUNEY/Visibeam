@@ -19,17 +19,19 @@
             </Question>
         }
         <Question Id="add" Title="@Text["AddPerson"]">
-            <PostForm Name="add-person" Class="add wide" OnSubmit="CreateAsync">
-                <VbField Id="new-name" Name="Form.Name" Label="@Text["PersonName"]" Value="@Form?.Name" maxlength="100" autocomplete="off" required />
-                <VbField Id="new-email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="off" required />
-                <VbSelect Id="new-role" Name="Form.Role" Label="@Text["Role"]" Value="@(Form?.Role ?? $"{InstallationRole.Standard}")" Options="AdministrationWords.Roles(Text)" />
-                <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["AddPerson"]</VbButton>
-            </PostForm>
+            <div class="wide">
+                <PostForm Name="add-person" Class="add" OnSubmit="CreateAsync">
+                    <VbField Id="new-name" Name="Form.Name" Label="@Text["PersonName"]" Value="@Form?.Name" maxlength="100" autocomplete="off" required />
+                    <VbField Id="new-email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="off" required />
+                    <VbSelect Id="new-role" Name="Form.Role" Label="@Text["Role"]" Value="@(Form?.Role ?? $"{InstallationRole.Standard}")" Options="AdministrationWords.Roles(Text)" />
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["AddPerson"]</VbButton>
+                </PostForm>
+            </div>
         </Question>
         <Question Id="people" Title="@Text["People"]">
             <div class="wide">
                 <FindForm Label="@Text["FindPerson"]" Value="@Search" />
-                <VbTable Caption="@Text["People"]">
+                <VbTable Caption="@Text["People"]" StacksOnPhones="true">
                     <Head>
                         <th scope="col">@Text["PersonName"]</th>
                         <th scope="col">@Text["Role"]</th>

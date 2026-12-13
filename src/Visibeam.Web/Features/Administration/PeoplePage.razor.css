@@ -1,7 +1,7 @@
 .wide { grid-column: 1 / -1; }
 
-::deep .add { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); grid-column: 1 / -1; }
+.wide ::deep .add { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); }
 
-::deep .add .field { flex: 1 1 200px; }
+.wide ::deep .add .field { flex: 1 1 200px; }
 
-::deep .add .button { min-height: 44px; }
+.wide ::deep .add .button { min-height: 44px; }
