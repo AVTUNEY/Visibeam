@@ -31,8 +31,10 @@ public sealed record SiteContext(
             return address;
         }
 
-        var limited = address with { IsShared = true, AllowsFilters = share.AllowsFilters, Segment = null, Cohort = null };
-        var filters = share.AllowsFilters
+        var released = SharedFields.Of(share);
+        var allowsFilters = share.AllowsFilters && released.Count + share.Properties.Count > 0;
+        var limited = address with { Released = released, AllowsFilters = allowsFilters, Segment = null, Cohort = null };
+        var filters = allowsFilters
             ? address.Filters with
             {
                 Fields = [.. address.Filters.Fields.Where(filter => limited.Shows(filter.Field))],

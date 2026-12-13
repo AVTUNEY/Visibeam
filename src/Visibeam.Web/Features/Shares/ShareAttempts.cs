@@ -1,6 +1,6 @@
 using System.Net;
-using System.Net.Sockets;
 using System.Threading.RateLimiting;
+using Visibeam.Web.Hosting;
 
 namespace Visibeam.Web.Features.Shares;
 
@@ -11,7 +11,6 @@ public sealed class ShareAttempts : IDisposable
     public const int PasswordsPerShare = 60;
 
     private const int Segments = 5;
-    private const int NetworkBytes = 8;
 
     private static readonly TimeSpan _missWindow = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan _passwordWindow = TimeSpan.FromMinutes(5);
@@ -21,13 +20,13 @@ public sealed class ShareAttempts : IDisposable
     private readonly PartitionedRateLimiter<string> _passwords = Limiter(PasswordsPerAddress, _passwordWindow);
     private readonly PartitionedRateLimiter<string> _shares = Limiter(PasswordsPerShare, _shareWindow);
 
-    public bool IsBlocked(IPAddress? address) => _misses.GetStatistics(Key(address)) is { CurrentAvailablePermits: 0 };
+    public bool IsBlocked(IPAddress? address) => _misses.GetStatistics(AddressKey.Of(address)) is { CurrentAvailablePermits: 0 };
 
-    public void Miss(IPAddress? address) => _misses.AttemptAcquire(Key(address)).Dispose();
+    public void Miss(IPAddress? address) => _misses.AttemptAcquire(AddressKey.Of(address)).Dispose();
 
     public bool TryPassword(IPAddress? address, string token)
     {
-        using var byAddress = _passwords.AttemptAcquire(Key(address));
+        using var byAddress = _passwords.AttemptAcquire(AddressKey.Of(address));
         if (!byAddress.IsAcquired)
         {
             return false;
@@ -43,11 +42,6 @@ public sealed class ShareAttempts : IDisposable
         _passwords.Dispose();
         _shares.Dispose();
     }
-
-    private static string Key(IPAddress? address) =>
-        address is { AddressFamily: AddressFamily.InterNetworkV6, IsIPv4MappedToIPv6: false }
-            ? Convert.ToHexString(address.GetAddressBytes().AsSpan(0, NetworkBytes))
-            : $"{address?.MapToIPv4()}";
 
     private static PartitionedRateLimiter<string> Limiter(int permits, TimeSpan window) => PartitionedRateLimiter.Create<string, string>(key =>
         RateLimitPartition.GetSlidingWindowLimiter(key, _ => new() { PermitLimit = permits, Window = window, SegmentsPerWindow = Segments }));

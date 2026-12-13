@@ -69,6 +69,17 @@ public sealed class ShareProtectionTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Password_IsNotReplacedByWhatTheDatabaseHolds()
+    {
+        await using var host = new WebHost(database);
+        var share = await ShareAsync(TestShares.Everything with { Password = Password });
+        var proof = await new TestShares(database).Directory.ProveAsync(share.Split('/')[^1], Password, Token);
+        Assert.NotNull(proof);
+
+        Assert.DoesNotContain("Shop", await ReadAsync(host, $"{share}/events", ShareCookie(share) + proof), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Guessing_IsLimitedPerAddress()
     {
         await using var host = new WebHost(database);

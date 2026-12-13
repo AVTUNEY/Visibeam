@@ -40,7 +40,7 @@ public sealed record ReportAddress
 
     public bool AllowsFilters { get; init; } = true;
 
-    public bool IsShared { get; init; }
+    public IReadOnlyList<FilterField>? Released { get; init; }
 
     public SortedDictionary<string, string> Choices { get; init; } = new(StringComparer.Ordinal);
 
@@ -98,11 +98,11 @@ public sealed record ReportAddress
 
     public ReportAddress On(string path) => this with { Path = path, Choices = new(StringComparer.Ordinal) };
 
-    public bool Shows(FilterField field) => !IsShared || field != FilterField.DistinctId;
+    public bool Shows(FilterField field) => Released is not { } released || released.Contains(field);
 
-    public string? UrlOf(ReportFilter filter) => AllowsFilters ? With(filter).Url : null;
+    public string? UrlOf(ReportFilter filter) => AllowsFilters && Shows(filter.Field) ? With(filter).Url : null;
 
-    public string? NarrowUrl(FilterField field, string value, string? country) => AllowsFilters ? Narrow(field, value, country).Url : null;
+    public string? NarrowUrl(FilterField field, string value, string? country) => AllowsFilters && Shows(field) ? Narrow(field, value, country).Url : null;
 
     public ReportAddress With(ReportFilter filter) => Filters.Fields.Any(existing => IsSame(existing, filter))
         ? this

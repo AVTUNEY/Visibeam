@@ -66,15 +66,18 @@
     private IReadOnlyList<FilterSource> Sources =>
         Context.Share is not { } shared ? Enum.GetValues<FilterSource>()
         : shared.Properties.Count == 0 ? [FilterSource.Field]
+        : Fields.Count == 0 ? [FilterSource.EventProperty]
         : [FilterSource.Field, FilterSource.EventProperty];
 
-    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Where(Address.Shows).Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+    private IReadOnlyList<FilterField> Fields => [.. Enum.GetValues<FilterField>().Where(Address.Shows)];
+
+    private IReadOnlyList<SelectOption> FieldOptions => [.. Fields.Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 
     private IReadOnlyList<SelectOption> OperatorOptions => [.. FilterDraft.OperatorsFor(_draft.Field).Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
 
     private IReadOnlyList<TokenItem> Chosen => [.. _draft.Chosen.Select(value => new TokenItem(value, Names.Of(_draft.Field, value), ValueMarks.Of(_draft.Field, value)))];
 
-    public void Start() => Show(new());
+    public void Start() => Show(FilterDraft.Among(Fields));
 
     public void Edit(ReportFilter filter) => Show(FilterDraft.Of(filter, Names));
 

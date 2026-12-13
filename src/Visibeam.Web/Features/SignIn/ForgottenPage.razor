@@ -45,7 +45,7 @@ else
 
     private void Send()
     {
-        if (!Attempts.TryTake(Http.Connection.RemoteIpAddress, Form?.Email))
+        if (!Attempts.TryTake(Http.Connection.RemoteIpAddress, AttemptOwner.Recovery(Form?.Email)))
         {
             _limited = true;
             Http.Response.StatusCode = StatusCodes.Status429TooManyRequests;

@@ -3,8 +3,11 @@ using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Visibeam.Domain.Reporting;
 using Visibeam.Domain.Sharing;
 using Visibeam.Testing;
+using Visibeam.Web.Features.Reports;
+using Visibeam.Web.Features.Shares;
 
 namespace Visibeam.Web.Tests.Shares;
 
@@ -164,6 +167,55 @@ public sealed partial class SharePagesTests(TestDatabase database)
         Assert.DoesNotContain("audience-menu", filtered, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task Filters_OfferOnlyWhatTheChosenSectionsShow()
+    {
+        await using var host = new WebHost(database);
+        var site = await ShareSite.CreateAsync(database);
+        var client = host.CreateVisitor();
+        var retention = await site.ShareAsync(TestShares.Everything with { Sections = [ShareSection.Retention] });
+        var events = await site.ShareAsync(TestShares.Everything with { Sections = [ShareSection.Events, ShareSection.Retention] });
+        const string Narrowed = $"{ShareSite.Days}&f=path:is:%2Fpricing&f=query:contains:token";
+
+        var page = await client.GetStringAsync($"{retention}/retention?{Narrowed}", Token);
+        Assert.DoesNotContain("filter-dialog", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("/pricing", page, StringComparison.Ordinal);
+        Assert.Equal(Numbers(await client.GetStringAsync($"{retention}/retention?{ShareSite.Days}", Token)), Numbers(page));
+
+        var choices = FieldOption().Matches(await client.GetStringAsync($"{events}/events?{Narrowed}", Token)).Select(static match => match.Groups[1].Value).ToArray();
+        Assert.Contains(nameof(FilterField.Event), choices);
+        Assert.Empty(choices.Intersect(Enum.GetNames<FilterField>()).Except([nameof(FilterField.Event)]));
+    }
+
+    [Theory]
+    [InlineData(ShareSection.Retention, "")]
+    [InlineData(ShareSection.Events, "Event")]
+    [InlineData(ShareSection.Journeys, "Path,Event")]
+    [InlineData(ShareSection.Realtime, "Path,Referrer,Country")]
+    public async Task Suggestions_ComeFromTheChosenSectionsOnly(ShareSection section, string expected)
+    {
+        await using var host = new WebHost(database);
+        var site = await ShareSite.CreateAsync(database);
+        var slug = (await site.ShareAsync(TestShares.Everything with { Sections = [section] })).Split('/')[^1];
+        await using var scope = host.Services.CreateAsyncScope();
+        var services = scope.ServiceProvider;
+        var context = await services.GetRequiredService<SiteContexts>().OpenAsync(
+            new ShareVisit(new TestShares(database).Directory, new(database.Sessions, TimeProvider.System)) { Token = slug }, Token);
+        var address = ReportAddress.Parse(new($"https://localhost/s/{slug}?{ShareSite.Days}"));
+        var offered = new List<FilterField>();
+        foreach (var field in Enum.GetValues<FilterField>())
+        {
+            var isOffered = context!.Limit(address).Shows(field);
+            Assert.True(isOffered || (await services.GetRequiredService<ValueSuggestions>().FindAsync(context, address, field, "", Token)).Count == 0, $"{field}");
+            offered.AddRange(isOffered ? [field] : []);
+        }
+
+        Assert.Equal(expected, string.Join(',', offered));
+        Assert.Equal(
+            offered.Contains(FilterField.Path),
+            (await services.GetRequiredService<ValueSuggestions>().FindAsync(context!, address, FilterField.Path, "", Token)).Any(static value => value.Value == "/pricing"));
+    }
+
     private static IEnumerable<string> Patterns(WebHost host) => host.Services.GetRequiredService<EndpointDataSource>().Endpoints
         .OfType<RouteEndpoint>().Select(static endpoint => endpoint.RoutePattern.RawText ?? "").Select(static pattern => $"/{pattern.TrimStart('/')}");
 
@@ -179,6 +231,9 @@ public sealed partial class SharePagesTests(TestDatabase database)
         using var response = await client.GetAsync(path, Token);
         return response.StatusCode;
     }
+
+    [GeneratedRegex("<option value=\"([^\"]*)\"")]
+    private static partial Regex FieldOption();
 
     [GeneratedRegex("\\{[^}]+\\}")]
     private static partial Regex Parameter();

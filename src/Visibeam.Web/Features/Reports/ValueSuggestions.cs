@@ -12,8 +12,9 @@ public sealed class ValueSuggestions(ReportRunner runner, IStringLocalizer<Text>
     public static TimeSpan Pause { get; } = TimeSpan.FromMilliseconds(150);
 
     public async Task<IReadOnlyList<ValueSuggestion>> FindAsync(
-        SiteContext context, ReportAddress address, FilterField field, string typed, CancellationToken cancellationToken)
+        SiteContext context, ReportAddress wanted, FilterField field, string typed, CancellationToken cancellationToken)
     {
+        var address = context.Limit(wanted);
         if (!address.AllowsFilters || !address.Shows(field))
         {
             return [];

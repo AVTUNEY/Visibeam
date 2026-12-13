@@ -6,7 +6,7 @@ namespace Visibeam.Web.Tests;
 
 internal static class TestPeople
 {
-    private const string Password = "a password for tests";
+    public const string Password = "a password for tests";
 
     public static async Task<string> SignInAsync(TestDatabase database, TestTenant tenant)
     {

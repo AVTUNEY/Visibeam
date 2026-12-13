@@ -34,6 +34,7 @@ internal static class ShareGate
         headers["Referrer-Policy"] = NoReferrer;
         context.Response.OnStarting(Clean, context);
         var attempts = context.RequestServices.GetRequiredService<ShareAttempts>();
+        var proofs = context.RequestServices.GetRequiredService<ShareProofs>();
         var visit = context.RequestServices.GetRequiredService<ShareVisit>();
         var address = context.Connection.RemoteIpAddress;
         visit.Token = TokenOf(context.Request.Path);
@@ -45,7 +46,7 @@ internal static class ShareGate
             return;
         }
 
-        visit.Proof = ShareCookie.Read(context, visit.Token);
+        visit.Proof = proofs.Open(visit.Token, ShareCookie.Read(context, visit.Token));
         if (await visit.OpenAsync(context.RequestAborted) is { } opening)
         {
             context.AllowFrames(opening.FrameOrigins);

@@ -8,7 +8,7 @@ internal static class ShareEndpoints
     public static void MapShares(this IEndpointRouteBuilder routes) => routes.MapPost(Paths.EnterShare("{token}"), EnterAsync).DisableAntiforgery();
 
     private static async Task<IResult> EnterAsync(
-        HttpContext context, ShareVisit visit, ShareDirectory shares, ShareAttempts attempts, [FromForm] string? password)
+        HttpContext context, ShareVisit visit, ShareDirectory shares, ShareAttempts attempts, ShareProofs proofs, [FromForm] string? password)
     {
         var cancellationToken = context.RequestAborted;
         if (visit.Token is not { } token || await visit.OpenAsync(cancellationToken) is not { } opening)
@@ -26,7 +26,7 @@ internal static class ShareEndpoints
             return Back(token, ShareDenial.Wrong);
         }
 
-        ShareCookie.Set(context, token, proof, opening.FrameOrigins.Count > 0);
+        ShareCookie.Set(context, token, proofs.Seal(token, proof), opening.FrameOrigins.Count > 0);
         return Results.LocalRedirect(Paths.Share(token));
     }
 

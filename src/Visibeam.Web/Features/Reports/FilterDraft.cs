@@ -50,6 +50,13 @@ public sealed class FilterDraft
     public static FilterDraft Of(ReportFilter filter, ValueNames names) =>
         new(filter) { Value = filter.Values.Count == 1 ? names.Of(filter.Field, filter.Values[0]) : "" };
 
+    public static FilterDraft Among(IReadOnlyList<FilterField> fields)
+    {
+        var draft = new FilterDraft { Source = fields.Count == 0 ? FilterSource.EventProperty : FilterSource.Field };
+        draft.Change(fields.Count == 0 || fields.Contains(draft.Field) ? draft.Field : fields[0]);
+        return draft;
+    }
+
     public static IReadOnlyList<FilterOperator> OperatorsFor(FilterField field) =>
         ValueNames.Has(field) ? [FilterOperator.Is, FilterOperator.IsNot] : Enum.GetValues<FilterOperator>();
 

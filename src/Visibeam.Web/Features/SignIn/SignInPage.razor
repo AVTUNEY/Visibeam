@@ -4,6 +4,7 @@
 @inject SignInService SignIn
 @inject SetupService Setup
 @inject SignInAttempts Attempts
+@inject KnownBrowser Known
 @inject InstallationService Installation
 @inject ProviderOptions Provider
 @inject NavigationManager Navigation
@@ -84,7 +85,7 @@
 
     private async Task SubmitAsync()
     {
-        if (!Attempts.TryTake(HttpContext.Connection.RemoteIpAddress, Form?.Email))
+        if (!Attempts.TryTake(HttpContext.Connection.RemoteIpAddress, Known.OwnerOf(HttpContext, Form?.Email)))
         {
             _limited = true;
             HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
@@ -99,6 +100,7 @@
             return;
         }
 
+        Known.Remember(HttpContext, Form?.Email);
         Navigation.NavigateTo(SignInProgress.Continue(HttpContext, outcome, Paths.Local(ReturnTo)));
     }
 }

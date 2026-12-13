@@ -24,7 +24,8 @@ it inside its limits. Each one refuses what it does not know, so something added
 3. **Pages.** `SharePage` is the only route. It shows the same page components as the dashboard, and only those in `SharedPages`, if the owner chose
    their section. Exports, settings, segments and the command palette are not among them.
 4. **Address.** `SiteContext.Limit` removes what the share does not allow: every filter or the period, filters by visitor id, by properties that are not
-   released, and by session properties. `ReportRunner.PrepareAsync` applies it again for every loader.
+   released, by session properties, and by fields that no chosen section shows (`SharedFields`). Suggestions follow the same list, so a share of retention
+   alone names no path. `ReportRunner.PrepareAsync` applies it again for every loader.
 
 A goal or funnel that asks for a property that is not released is left out. Shown without its condition it would give a wrong number.
 
@@ -36,7 +37,8 @@ pages of the same host load again at once; pages of other hosts ask every 15 sec
 ## Password
 
 The password is hashed like that of a person. The right one is answered with a proof, a hash of the stored password hash, which is checked on every
-opening. A new password therefore ends all proofs, and nothing has to be stored per visitor. The page that asks for the password, and the one that
+opening. The cookie holds the proof sealed with the data protection keys (`ShareProofs`), so a copy of the database is not enough to make one while
+`Protection:Secret` is set. A new password ends all proofs, and nothing has to be stored per visitor. The page that asks for the password, and the one that
 says that a link does not work, have no circuit.
 
 ## Cookies

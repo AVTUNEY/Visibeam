@@ -33,11 +33,54 @@ public sealed class SignInTests(TestDatabase database)
     public void Attempts_AreLimitedPerAccount_FromAnyAddress()
     {
         using var attempts = new SignInAttempts();
-        var allowed = Enumerable.Range(0, SignInAttempts.PerAccount + 1).Select(index => attempts.TryTake(new IPAddress(index), " Nino@Example.test")).ToArray();
+        var allowed = Enumerable.Range(0, SignInAttempts.PerAccount + 1).Select(index => attempts.TryTake(new IPAddress(index), AttemptOwner.Account(" Nino@Example.test"))).ToArray();
 
         Assert.Equal(SignInAttempts.PerAccount, allowed.Count(static isAllowed => isAllowed));
-        Assert.False(attempts.TryTake(IPAddress.Loopback, "nino@example.test"));
-        Assert.True(attempts.TryTake(IPAddress.Loopback, "other@example.test"));
+        Assert.False(attempts.TryTake(IPAddress.Loopback, AttemptOwner.Account("nino@example.test")));
+        Assert.True(attempts.TryTake(IPAddress.Loopback, AttemptOwner.Account("other@example.test")));
+        Assert.True(attempts.TryTake(IPAddress.Loopback, AttemptOwner.Recovery("nino@example.test")));
+        Assert.True(attempts.TryTake(IPAddress.Loopback, AttemptOwner.Browser("nino@example.test")));
+    }
+
+    [Fact]
+    public void Attempts_FromOneNetworkCountTogether()
+    {
+        using var attempts = new SignInAttempts();
+        var allowed = Enumerable.Range(1, SignInAttempts.PerAddress + 1).Select(index => attempts.TryTake(IPAddress.Parse($"2001:db8:1:2::{index}"))).ToArray();
+
+        Assert.Equal(SignInAttempts.PerAddress, allowed.Count(static isAllowed => isAllowed));
+        Assert.True(attempts.TryTake(IPAddress.Parse("2001:db8:1:3::1")));
+    }
+
+    [Fact]
+    public async Task Browser_ThatSignedInBeforeIsNotLockedOutByOthers()
+    {
+        await using var host = await CompletedHostAsync();
+        var tenant = await database.CreateTenantAsync();
+        var email = await database.ScalarAsync<string>($"select email from people where id = '{tenant.PersonId}'");
+        await TestPeople.SignInAsync(database, tenant);
+        var known = await EnterAsync(host, email, TestPeople.Password, "198.51.100.20", null);
+        Assert.Equal(HttpStatusCode.Redirect, known.Status);
+
+        var attempts = host.Services.GetRequiredService<SignInAttempts>();
+        for (var attempt = 0; attempt < SignInAttempts.PerAccount; attempt++)
+        {
+            attempts.TryTake(new IPAddress(attempt + 1), AttemptOwner.Account(email));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await EnterAsync(host, email, TestPeople.Password, "198.51.100.21", null)).Status);
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await EnterAsync(host, email, TestPeople.Password, "198.51.100.22", "made-up")).Status);
+        Assert.Equal(HttpStatusCode.Redirect, (await EnterAsync(host, email, TestPeople.Password, "198.51.100.23", known.Browser)).Status);
+
+        var other = await database.CreateTenantAsync();
+        var otherEmail = await database.ScalarAsync<string>($"select email from people where id = '{other.PersonId}'");
+        await TestPeople.SignInAsync(database, other);
+        for (var attempt = 0; attempt < SignInAttempts.PerAccount; attempt++)
+        {
+            attempts.TryTake(new IPAddress(attempt + 100), AttemptOwner.Account(otherEmail));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await EnterAsync(host, otherEmail, TestPeople.Password, "198.51.100.24", known.Browser)).Status);
     }
 
     [Theory]
@@ -100,5 +143,27 @@ public sealed class SignInTests(TestDatabase database)
         request.Headers.Add("X-Forwarded-For", address);
         using var response = await visitor.SendAsync(request, Token);
         return (response.StatusCode, await response.Content.ReadAsStringAsync(Token));
+    }
+
+    private static async Task<(HttpStatusCode Status, string? Browser)> EnterAsync(WebHost host, string email, string password, string address, string? browser)
+    {
+        var visitor = host.CreateVisitor();
+        var (cookie, token) = await TestForms.OpenAsync(visitor, Paths.SignIn);
+        using var request = new HttpRequestMessage(HttpMethod.Post, Paths.SignIn)
+        {
+            Content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["_handler"] = "sign-in",
+                [TestForms.TokenField] = token,
+                ["Form.Email"] = email,
+                ["Form.Password"] = password,
+            }),
+        };
+        request.Headers.Add("Cookie", $"{cookie}; {KnownBrowser.Cookie}={browser}");
+        request.Headers.Add("X-Forwarded-For", address);
+        using var response = await visitor.SendAsync(request, Token);
+        var written = response.Headers.TryGetValues("Set-Cookie", out var values) ? values : [];
+        var known = written.FirstOrDefault(static value => value.StartsWith(KnownBrowser.Cookie, StringComparison.Ordinal));
+        return (response.StatusCode, known?.Split(';')[0][(KnownBrowser.Cookie.Length + 1)..]);
     }
 }

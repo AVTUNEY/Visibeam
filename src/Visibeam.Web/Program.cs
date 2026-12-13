@@ -67,6 +67,8 @@ services.AddCascadingAuthenticationState();
 services.AddProtection(builder.Configuration);
 services.AddSignIn(builder.Configuration);
 services.AddSingleton<SignInAttempts>();
+services.AddSingleton<KnownBrowser>();
+services.AddSingleton<ShareProofs>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
 services.AddSingleton<ShareAttempts>().AddScoped<ShareVisit>().AddScoped<ShareableProperties>();

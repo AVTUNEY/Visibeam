@@ -14,6 +14,8 @@ Status: accepted (M0).
    30 seconds that the person may still see the site. The cookie is `Secure` when the request was HTTPS, also behind a trusted proxy
    (`Proxy:Trusted`). This cookie is for people who use the dashboard, never for visitors.
 6. **Passwords** are hashed with PBKDF2 from `Microsoft.Extensions.Identity.Core` at its current strength, with rehash on sign-in.
-   Sign-in is limited to 10 attempts in 5 minutes per address and 30 in 15 minutes per account, and takes equally long for unknown accounts.
+   Sign-in is limited to 10 attempts in 5 minutes per network (one IPv4 address or an IPv6 /64) and 30 in 15 minutes per account, and takes
+   equally long for unknown accounts. A browser in which the right password was given before has its own count (`KnownBrowser`), so strangers who guess
+   cannot lock the owner out of it. Recovery and changes by a signed-in person are counted apart.
 7. **First run.** There is no default account. While no person exists, the set-up page creates the owner and workspace. It needs a
    one-time code that is written to the server log, so a stranger who finds a new installation first cannot claim it.
