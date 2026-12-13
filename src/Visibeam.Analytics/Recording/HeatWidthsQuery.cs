@@ -10,6 +10,7 @@ public static class HeatWidthsQuery
     public static async Task<IReadOnlyList<WidthCount>> RunAsync(
         TenantSession session, ReportScope scope, InteractionKind kind, string path, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var heat = HeatSql.For(scope);
         var sql = heat.Sql;
         await using var command = sql.Command(

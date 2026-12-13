@@ -8,6 +8,7 @@ public static class WorkspaceRights
     {
         [WorkspaceRight.ViewReports] = WorkspaceRole.Viewer,
         [WorkspaceRight.ManageSites] = WorkspaceRole.Member,
+        [WorkspaceRight.ShareReports] = WorkspaceRole.Member,
         [WorkspaceRight.MoveSites] = WorkspaceRole.Manager,
         [WorkspaceRight.ManageMembers] = WorkspaceRole.Manager,
         [WorkspaceRight.ViewAuditLog] = WorkspaceRole.Manager,

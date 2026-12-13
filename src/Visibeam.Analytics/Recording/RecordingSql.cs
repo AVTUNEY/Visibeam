@@ -1,6 +1,7 @@
 using Npgsql;
 using Visibeam.Analytics.Querying;
 using Visibeam.Analytics.Sessions;
+using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Analytics.Recording;
 
@@ -36,6 +37,25 @@ internal static class RecordingSql
 
     public static string Matching(ReportSql sql, string table) =>
         sql.Filters.Length == 0 ? "" : $" and {table}.visit_id in (select events.visit_id from events where {sql.Matching})";
+
+    public static async Task<IReadOnlyList<RecordingRow>> RowsAsync(
+        TenantSession session, string sql, object[] values, CancellationToken cancellationToken)
+    {
+        await using var command = session.Command(sql);
+        foreach (var value in values)
+        {
+            command.Parameters.Add(new() { Value = value });
+        }
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var rows = new List<RecordingRow>();
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            rows.Add(Read(reader));
+        }
+
+        return rows;
+    }
 
     public static RecordingRow Read(NpgsqlDataReader reader) => new()
     {

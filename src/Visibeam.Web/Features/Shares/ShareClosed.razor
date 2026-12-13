@@ -1,0 +1,13 @@
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Title</PageTitle>
+<main id="content" class="closed">
+    <VbNotice IsProblem="IsBlocked" Title="@Title"><p>@Text[IsBlocked ? "ShareBlockedHelp" : "ShareClosedHelp"]</p></VbNotice>
+</main>
+
+@code {
+    [Parameter]
+    public bool IsBlocked { get; set; }
+
+    private string Title => Text[IsBlocked ? "ShareBlocked" : "ShareClosed"];
+}

@@ -10,6 +10,7 @@ public static class HeatPagesQuery
     public static async Task<HeatPageList> RunAsync(
         TenantSession session, ReportScope scope, InteractionKind kind, string? search, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var heat = HeatSql.For(scope);
         var sql = heat.Sql;
         var typed = string.IsNullOrEmpty(search) ? "" : $" and page_interactions.path ilike any({sql.Add(TextSql.Patterns([search]))})";

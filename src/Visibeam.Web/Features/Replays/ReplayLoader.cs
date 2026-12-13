@@ -22,6 +22,6 @@ public sealed class ReplayLoader(ReportRunner runner)
     public Task<RecordingLookup?> FindAsync(SiteContext context, Guid visitId, CancellationToken cancellationToken) =>
         runner.TryAsync(
             context,
-            async session => new RecordingLookup(await RecordingQuery.FindAsync(session, context.Site.Id, visitId, cancellationToken)),
+            async session => new RecordingLookup(await RecordingQuery.RunAsync(session, context.Site.Id, visitId, cancellationToken)),
             cancellationToken);
 }

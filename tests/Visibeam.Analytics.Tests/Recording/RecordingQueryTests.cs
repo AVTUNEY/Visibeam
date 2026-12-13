@@ -52,10 +52,10 @@ public sealed class RecordingQueryTests(TestDatabase database)
         var site = await FilledAsync();
         var visit = (await ListAsync(site, site.Scope(), RecordingSearch.All)).Rows[1].VisitId;
 
-        var recording = await site.QueryAsync(session => RecordingQuery.FindAsync(session, site.Tenant.SiteId, visit, Token));
+        var recording = await site.QueryAsync(session => RecordingQuery.RunAsync(session, site.Tenant.SiteId, visit, Token));
         var moments = await site.QueryAsync(session => VisitMomentsQuery.RunAsync(session, site.Tenant.SiteId, recording!, Token));
         var pieces = await site.QueryAsync(session => PiecesAsync(session, site.Tenant.SiteId, visit));
-        var ofSession = await site.QueryAsync(session => RecordingQuery.OfSessionAsync(session, site.Tenant.SiteId, _ada, 10, Token));
+        var ofSession = await site.QueryAsync(session => SessionRecordingsQuery.RunAsync(session, site.Tenant.SiteId, _ada, 10, Token));
 
         Assert.Equal(
             [(VisitMomentKind.View, "/cups"), (VisitMomentKind.View, "/thanks"), (VisitMomentKind.Event, "buy"), (VisitMomentKind.Error, "TypeError: broken")],
@@ -74,8 +74,8 @@ public sealed class RecordingQueryTests(TestDatabase database)
         var recording = (await ListAsync(theirs, theirs.Scope(), RecordingSearch.All)).Rows[0];
 
         Assert.Equal(0, (await ListAsync(mine, theirs.Scope(), RecordingSearch.All)).Total);
-        Assert.Null((await mine.QueryAsync(async session => (Found: await RecordingQuery.FindAsync(session, siteId, recording.VisitId, Token), 0))).Found);
-        Assert.Empty(await mine.QueryAsync(session => RecordingQuery.OfSessionAsync(session, siteId, recording.SessionId, 10, Token)));
+        Assert.Null((await mine.QueryAsync(async session => (Found: await RecordingQuery.RunAsync(session, siteId, recording.VisitId, Token), 0))).Found);
+        Assert.Empty(await mine.QueryAsync(session => SessionRecordingsQuery.RunAsync(session, siteId, recording.SessionId, 10, Token)));
         Assert.Empty(await mine.QueryAsync(session => VisitMomentsQuery.RunAsync(session, siteId, recording, Token)));
         Assert.Empty(await mine.QueryAsync(session => PiecesAsync(session, siteId, recording.VisitId)));
     }
@@ -91,11 +91,16 @@ public sealed class RecordingQueryTests(TestDatabase database)
     private static async Task<IReadOnlyList<RecordingPiece>> PiecesAsync(Storage.Tenancy.TenantSession session, Guid siteId, Guid visitId)
     {
         var pieces = new List<RecordingPiece>();
-        await foreach (var piece in RecordingContentQuery.RunAsync(session, siteId, visitId, Token))
-        {
-            pieces.Add(piece);
-        }
-
+        await RecordingContentQuery.RunAsync(
+            session,
+            siteId,
+            visitId,
+            piece =>
+            {
+                pieces.Add(piece);
+                return Task.CompletedTask;
+            },
+            Token);
         return pieces;
     }
 

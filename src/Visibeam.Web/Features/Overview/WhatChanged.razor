@@ -114,7 +114,7 @@
                 _words.Share(cause),
                 Math.Abs(cause.Difference) / largest,
                 Text[$"Field{cause.Field}"],
-                Address.Narrow(cause.Field, cause.Value, null).Url,
+                Address.NarrowUrl(cause.Field, cause.Value, null),
                 ValueMarks.Of(cause.Field, cause.Value))),
         ];
     }

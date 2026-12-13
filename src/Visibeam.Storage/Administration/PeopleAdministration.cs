@@ -94,6 +94,11 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                     return (null, AdministrationProblem.LastAdministrator);
                 }
 
+                if (role == InstallationRole.ViewOnly && person.Role != role && await LeavesOthersWithoutOwnerAsync(person.Id, cancellationToken))
+                {
+                    return (null, AdministrationProblem.OwnsWorkspaces);
+                }
+
                 var earlier = person.Role;
                 person.Role = role;
                 return (earlier == role ? null : new(AuditAction.InstallationRoleChanged, person.DisplayName, $"{earlier}", $"{role}"), AdministrationProblem.None);
@@ -109,6 +114,11 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                 if (person.Id == actorId)
                 {
                     return (null, AdministrationProblem.OwnAccount);
+                }
+
+                if (person.DisabledAt is null && await LeavesOthersWithoutOwnerAsync(person.Id, cancellationToken))
+                {
+                    return (null, AdministrationProblem.OwnsWorkspaces);
                 }
 
                 person.DisabledAt ??= now;
@@ -213,6 +223,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             if (fact is not null)
             {
                 session.Record(now, new(actor.Id, actor.DisplayName), fact);
+                await TellWorkspacesAsync(session, person, now, new(actor.Id, actor.DisplayName), fact, cancellationToken);
             }
 
             await session.CommitAsync(cancellationToken);
@@ -220,7 +231,36 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
         }
     }
 
-    private async Task<bool> IsOnlyOwnerAsync(Guid personId, CancellationToken cancellationToken)
+    private static async Task TellWorkspacesAsync(
+        DatabaseSession session, Person person, DateTimeOffset now, AuditActor actor, AuditFact fact, CancellationToken cancellationToken)
+    {
+        if (fact.Action != AuditAction.PasswordLinkCreated)
+        {
+            return;
+        }
+
+        await session.SetScopeAsync(DatabaseScopes.Person, person.Id, cancellationToken);
+        var workspaces = await session.Context.Memberships.AsNoTracking()
+            .Where(membership => membership.PersonId == person.Id).Select(static membership => membership.WorkspaceId).ToListAsync(cancellationToken);
+        foreach (var workspaceId in workspaces)
+        {
+            await session.WriteInAsync(workspaceId, context => context.Add(AuditWriter.Entry(workspaceId, now, actor, fact)), cancellationToken);
+        }
+
+        await session.EnterScopeAsync(null, cancellationToken);
+    }
+
+    private Task<bool> IsOnlyOwnerAsync(Guid personId, CancellationToken cancellationToken) =>
+        OwnsAsync(personId, async session => !await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken), cancellationToken);
+
+    private Task<bool> LeavesOthersWithoutOwnerAsync(Guid personId, CancellationToken cancellationToken) =>
+        OwnsAsync(
+            personId,
+            async session => await session.Configuration.Memberships.AnyAsync(member => member.PersonId != personId, cancellationToken)
+                && !await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken),
+            cancellationToken);
+
+    private async Task<bool> OwnsAsync(Guid personId, Func<TenantSession, Task<bool>> matters, CancellationToken cancellationToken)
     {
         List<Guid> owned;
         await using (var session = await DatabaseSession.OpenAsync(database, cancellationToken))
@@ -235,7 +275,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
         foreach (var workspaceId in owned)
         {
             await using var session = await sessions.OpenAsync(new(workspaceId, "", "", WorkspaceRole.Owner), cancellationToken);
-            if (!await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken))
+            if (await matters(session))
             {
                 return true;
             }

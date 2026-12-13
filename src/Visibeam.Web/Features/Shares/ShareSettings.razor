@@ -1,0 +1,66 @@
+@inject ShareService Shares
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<div class="shares">
+    @if (_shares is not { } shares)
+    {
+        <VbPlaceholder Rows="3" />
+    }
+    else if (Edited is { } edited || IsNew)
+    {
+        <ShareEditor @key="@(Edited?.Id ?? Guid.Empty)" Subject="Subject" Share="Edited" OnDone="FinishAsync" />
+    }
+    else
+    {
+        <p>@Text[Subject.IsSite ? "SharesHelp" : "SharesBoardHelp"]</p>
+        @if (shares.Count > 0)
+        {
+            <ShareList Subject="Subject" Shares="shares" Url="Subject.EditUrl" OnSwitched="SwitchAsync" OnDeleted="DeleteAsync" />
+        }
+        @if (_hasFailed)
+        {
+            <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ShareNotChanged"]</p>
+        }
+        <div><VbButton Href="@Subject.EditUrl(NewCode)"><VbIcon Name="IconName.Plus" /> @Text["NewShare"]</VbButton></div>
+    }
+</div>
+
+@code {
+    private const string NewCode = "new";
+
+    private IReadOnlyList<Storage.Configuration.Share>? _shares;
+    private bool _hasFailed;
+
+    [Parameter, EditorRequired]
+    public required ShareSubject Subject { get; set; }
+
+    [SupplyParameterFromQuery(Name = "share")]
+    public string? Chosen { get; set; }
+
+    private bool IsNew => Chosen == NewCode;
+
+    private Storage.Configuration.Share? Edited => _shares?.FirstOrDefault(share => share.Id.ToString() == Chosen);
+
+    protected override Task OnInitializedAsync() => ReloadAsync();
+
+    private async Task ReloadAsync() => _shares = await Shares.ListAsync(Subject.Access, Subject.Target, CancellationToken.None);
+
+    private async Task FinishAsync()
+    {
+        await ReloadAsync();
+        Navigation.NavigateTo(Subject.ListUrl);
+    }
+
+    private async Task SwitchAsync(Storage.Configuration.Share share) =>
+        await ShowAsync(await Shares.SwitchAsync(Subject.Access, Subject.Target, share.Id, !share.IsOn, CancellationToken.None));
+
+    private async Task DeleteAsync(Storage.Configuration.Share share) =>
+        await ShowAsync(await Shares.DeleteAsync(Subject.Access, Subject.Target, share.Id, CancellationToken.None));
+
+    private Task ShowAsync(ShareProblem problem)
+    {
+        _hasFailed = problem is not (ShareProblem.None or ShareProblem.NotFound);
+        return ReloadAsync();
+    }
+}

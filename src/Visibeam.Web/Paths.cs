@@ -55,6 +55,8 @@ public static class Paths
 
     public static string Board(string slug, Guid boardId) => $"{Boards(slug)}/{boardId}";
 
+    public static string BoardShares(string slug, Guid boardId) => $"{Board(slug, boardId)}/shares";
+
     public static string Dashboard(string slug) => $"/w/{slug}/dashboard";
 
     public static string Edited(string path) => $"{path}{Editing}";
@@ -83,6 +85,10 @@ public static class Paths
         $"{Overview(slug, siteId)}/heatmaps/snapshot?path={Uri.EscapeDataString(path)}&width={(int)width}&at={takenAt.ToUnixTimeSeconds()}";
 
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
+
+    public static string Share(string token) => $"/s/{token}";
+
+    public static string EnterShare(string token) => $"{Share(token)}/enter";
 
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
 

@@ -11,6 +11,7 @@ using Visibeam.Storage.Monitoring;
 using Visibeam.Storage.Moving;
 using Visibeam.Storage.Recording;
 using Visibeam.Storage.SavedReports;
+using Visibeam.Storage.Shares;
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
@@ -50,6 +51,7 @@ public static class WebStorageRegistration
         services.AddSingleton<SavedReportService>();
         services.AddSingleton<IssueService>();
         services.AddSingleton<RecorderService>().AddSingleton<RecordingService>();
+        services.AddSingleton<ShareSignal>().AddSingleton<ShareService>().AddSingleton<ShareDirectory>();
         services.AddSingleton<BoardService>();
         services.AddSingleton<PersonPreferences>();
         services.AddSingleton<SignalDirectory>();

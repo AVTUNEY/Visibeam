@@ -30,6 +30,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
 
+    public DbSet<Share> Shares => Set<Share>();
+
     public DbSet<Board> Boards => Set<Board>();
 
     public DbSet<AlertRule> AlertRules => Set<AlertRule>();
@@ -44,6 +46,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Invitation> Invitations => Set<Invitation>();
 
+    public DbSet<RefusedInvitation> RefusedInvitations => Set<RefusedInvitation>();
+
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -56,6 +60,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<SiteRecorder>().ToTable("site_recorders").HasKey(static recorder => recorder.SiteId);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
+        modelBuilder.Entity<RefusedInvitation>().ToTable("refused_invitations").HasKey(static refused => new { refused.InvitationId, refused.PersonId });
+        modelBuilder.Entity<Share>().ToTable("shares").Property(static share => share.Theme).HasConversion<string>();
         modelBuilder.Entity<AlertRule>().ToTable("alert_rules").Ignore(static rule => rule.Condition);
         modelBuilder.Entity<Alert>().ToTable("alerts").Ignore(static alert => alert.Condition);
         modelBuilder.Entity<ReportSchedule>().ToTable("report_schedules");

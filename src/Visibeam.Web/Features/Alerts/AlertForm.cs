@@ -1,11 +1,12 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Visibeam.Domain.Signals;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Signals;
 
 namespace Visibeam.Web.Features.Alerts;
 
-public sealed class AlertForm
+public sealed partial class AlertForm
 {
     private const int Hundred = 100;
 
@@ -24,9 +25,11 @@ public sealed class AlertForm
     public AlertCondition Condition => new(Metric, EventName, Test, Limit, Unit);
 
     private double? Limit =>
-        double.TryParse(Threshold.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var typed)
+        double.TryParse(Plain(Threshold.Trim()), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var typed)
             ? Metric == AlertMetric.BounceRate ? typed / Hundred : typed
             : null;
+
+    private string Plain(string typed) => Metric != AlertMetric.BounceRate && Grouped().IsMatch(typed) ? Separators().Replace(typed, "") : typed.Replace(',', '.');
 
     public static AlertForm From(AlertRule rule) => new()
     {
@@ -39,4 +42,10 @@ public sealed class AlertForm
     };
 
     public AlertRuleDraft ToDraft() => new(Condition, Recipients);
+
+    [GeneratedRegex(@"^\d{1,3}([,. \u00a0\u202f]\d{3})+$")]
+    private static partial Regex Grouped();
+
+    [GeneratedRegex(@"\D")]
+    private static partial Regex Separators();
 }

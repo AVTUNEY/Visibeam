@@ -29,7 +29,7 @@ public sealed class SessionProfileLoader(ReportRunner runner)
         var linked = runner.TryAsync(
             context, session => LinkedSessionsQuery.RunAsync(session, siteId, sessionId, MostLinked, cancellationToken), cancellationToken);
         var replays = runner.TryAsync(
-            context, session => RecordingQuery.OfSessionAsync(session, siteId, sessionId, MostReplays, cancellationToken), cancellationToken);
+            context, session => SessionRecordingsQuery.RunAsync(session, siteId, sessionId, MostReplays, cancellationToken), cancellationToken);
         return new()
         {
             Profile = lookup?.Profile,

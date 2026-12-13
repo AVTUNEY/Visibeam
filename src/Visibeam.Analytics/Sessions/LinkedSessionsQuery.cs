@@ -19,6 +19,7 @@ public static class LinkedSessionsQuery
     public static async Task<LinkedSessions> RunAsync(
         TenantSession session, Guid siteId, Guid sessionId, int limit, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = session.Command(_text);
         foreach (var value in new object[] { siteId, sessionId, limit })
         {

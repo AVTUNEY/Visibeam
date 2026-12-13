@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Annotations;
@@ -36,7 +37,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
             return AnnotationProblem.NotFound;
         }

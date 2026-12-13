@@ -33,7 +33,7 @@ public sealed partial class PasswordRecovery(
                     await mail.SendAsync(Compose(link, language), stoppingToken);
                 }
             }
-            catch (Exception exception) when (exception is not OperationCanceledException)
+            catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
             {
                 RecoveryFailed(exception);
             }

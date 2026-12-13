@@ -66,6 +66,11 @@ the host itself, refuses it if any address is private, loopback, link-local, met
 addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first
 bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` stops all of it. The page shows a globe until an icon is known.
 
+**Shares.** `Features/Shares`: `ShareGate` guards everything below `/s/`, `SharePage` shows the report pages listed in `SharedPages` (ADR-0013). A new report page is
+not shared until it has a `ShareSection` and an entry there. A part of a page that shows single visitors asks `SiteContext.ShowsVisitors`; a link that
+filters comes from `ReportAddress.NarrowUrl` or `UrlOf`, which give nothing where filters are not allowed; a link to another page starts with
+`SiteContext.Root`. `SharedBoard` shows a board through `BoardView`; a new kind of part needs an entry in `SharedParts`.
+
 **Links and pixels.** They are sites of another kind (ADR-0009), so every report page works with their id. `Features/Tracked` holds the lists, the
 form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name
 other domains that lead to the collector; without them the address starts with `Collector:PublicUrl`.

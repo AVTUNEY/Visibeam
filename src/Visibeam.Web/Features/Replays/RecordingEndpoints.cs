@@ -48,7 +48,7 @@ internal static class RecordingEndpoints
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (await RecordingQuery.FindAsync(session, siteId, visitId, cancellationToken) is null)
+        if (await RecordingQuery.RunAsync(session, siteId, visitId, cancellationToken) is null)
         {
             http.Response.StatusCode = StatusCodes.Status404NotFound;
             return;
@@ -56,7 +56,9 @@ internal static class RecordingEndpoints
 
         Describe(http.Response);
         var head = new byte[sizeof(uint) + GuidLength];
-        await foreach (var piece in RecordingContentQuery.RunAsync(session, siteId, visitId, cancellationToken))
+        await RecordingContentQuery.RunAsync(session, siteId, visitId, WriteAsync, cancellationToken);
+
+        async Task WriteAsync(RecordingPiece piece)
         {
             BinaryPrimitives.WriteUInt32BigEndian(head, (uint)piece.Content.Length);
             piece.PageId.TryWriteBytes(head.AsSpan(sizeof(uint)));
@@ -74,7 +76,7 @@ internal static class RecordingEndpoints
         }
 
         await using var session = await sessions.OpenAsync(access, http.RequestAborted);
-        if (await PageSnapshotQuery.ContentAsync(session, siteId, path, (WidthClass)width, http.RequestAborted) is not { } content)
+        if (await PageContentQuery.RunAsync(session, siteId, path, (WidthClass)width, http.RequestAborted) is not { } content)
         {
             return Results.NotFound();
         }

@@ -1,0 +1,126 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="head">
+    <div class="title">
+        <h1 data-page-title tabindex="-1">@Context.Site.Name</h1>
+        <p class="quiet small">
+            @if (Context.Site.Kind == SiteKind.Website)
+            {
+                <a href="https://@Context.Site.Domain" rel="noreferrer" target="@(Context.Share is null ? null : "_blank")">@Context.Site.Domain</a>
+            }
+            else
+            {
+                <TrackedAddress Site="Context.Site" />
+            }
+            @if (Activity is { FirstEventAt: not null } activity)
+            {
+                <span class="now" data-active="@(activity.ActiveVisitors > 0 ? "true" : null)">@Text["ActiveNow", Context.Format.Number(activity.ActiveVisitors)]</span>
+            }
+            @if (Context.Access.CanManageSites)
+            {
+                <a href="@SiteSection.Settings.Path(Context)" aria-current="@(Section == SiteSection.Settings ? "page" : null)">@Text["Settings"]</a>
+            }
+        </p>
+    </div>
+    <div class="controls">
+        @if (ExportHref is not null && IsReady && Context.Share is null)
+        {
+            <a class="export" href="@ExportHref" download><VbIcon Name="IconName.Download" Size="14" /> @Text["DownloadCsv"]</a>
+        }
+        @if (Range is { } fixedRange && HasPeriod && Context.Share is { Range: not null })
+        {
+            <p class="quiet small">@Context.Format.Span(fixedRange)</p>
+        }
+        else if (Range is { } range && HasPeriod)
+        {
+            <PeriodControls Address="Address" CustomName="@Context.Format.Span(range)" Range="range" Zone="Context.Zone" HasComparison="HasComparison" />
+        }
+    </div>
+</div>
+@if (Context.Share is not { Sections.Count: 1 })
+{
+    <SectionNavigation Context="Context" Address="Address" Section="Section" />
+}
+@if (Context.Site.MovedFrom is not null)
+{
+    <p role="status" class="moving">@Text[Context.Share is null ? "MoveRunning" : "ShareMoving"]</p>
+}
+@if (Activity is { FirstEventAt: null } && Context.Share is not null)
+{
+    <VbNotice Title="@Text["ShareWaiting"]"><p>@Text["ShareWaitingHelp"]</p></VbNotice>
+}
+else if (Activity is { FirstEventAt: null } && Context.Site.Kind != SiteKind.Website)
+{
+    <TrackedWaiting Site="Context.Site" />
+}
+else if (Activity is { FirstEventAt: null })
+{
+    <VbNotice Title="@Text["WaitingForData"]">
+        <p>@Text["InstallIntro", Context.Site.Name]</p>
+        <TrackingCode SiteId="Context.Site.Id" />
+        <p>@Text["WaitingHelp", Context.Site.Domain]</p>
+    </VbNotice>
+}
+else
+{
+    @if (HasFilters && Address.AllowsFilters)
+    {
+        <FilterBar Address="Address" Context="Context" OnAudiencesChanged="OnAudiencesChanged" />
+    }
+    @if (Context.Misses(Address))
+    {
+        <VbNotice IsProblem="true" Title="@Text["AudienceGone"]">
+            <p>@Text["AudienceGoneHelp"]</p>
+            <p><VbButton Href="@((Address with { Segment = null, Cohort = null }).Url)">@Text["ShowEverybody"]</VbButton></p>
+        </VbNotice>
+    }
+    else if (IsReady)
+    {
+        <div aria-busy="@(IsLoading ? "true" : "false")" class="report">@ChildContent</div>
+    }
+    else
+    {
+        <VbPlaceholder Rows="14" />
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteSection Section { get; set; }
+
+    [Parameter]
+    public Visibeam.Analytics.Activity.SiteActivity? Activity { get; set; }
+
+    [Parameter]
+    public DateRange? Range { get; set; }
+
+    [Parameter]
+    public bool IsLoading { get; set; }
+
+    [Parameter]
+    public bool IsReady { get; set; }
+
+    [Parameter]
+    public bool HasPeriod { get; set; } = true;
+
+    [Parameter]
+    public bool HasComparison { get; set; } = true;
+
+    [Parameter]
+    public bool HasFilters { get; set; } = true;
+
+    [Parameter]
+    public string? ExportHref { get; set; }
+
+    [Parameter]
+    public EventCallback OnAudiencesChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+}

@@ -1,3 +1,3 @@
 namespace Visibeam.Storage.Tenancy;
 
-public sealed class AccessChangedException() : Exception("The person no longer has this access to the workspace.");
+public sealed class AccessChangedException() : Exception("This access to the workspace has ended or changed.");

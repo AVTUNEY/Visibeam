@@ -1,4 +1,5 @@
 @inject BrandingOptions Branding
+@inject ShareVisit Visit
 
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@Theme">
@@ -12,7 +13,10 @@
     <link rel="stylesheet" href="@Assets["_content/Visibeam.Components/css/base.css"]" />
     <link rel="stylesheet" href="@Assets["Visibeam.Web.styles.css"]" />
     <ImportMap nonce="@HttpContext.ScriptNonce()" />
-    <script nonce="@HttpContext.ScriptNonce()">@((MarkupString)BrowserTimeZone.Script)</script>
+    @if (!ShareGate.Covers(HttpContext))
+    {
+        <script nonce="@HttpContext.ScriptNonce()">@((MarkupString)BrowserTimeZone.Script)</script>
+    }
     <HeadOutlet @rendermode="PageMode" />
 </head>
 <body data-enhance-nav="false">
@@ -27,7 +31,7 @@
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = null!;
 
-    private string Theme => ViewerPreferences.Read(HttpContext).Theme;
+    private string Theme => ShareGate.Covers(HttpContext) ? Visit.Theme : ViewerPreferences.Read(HttpContext).Theme;
 
-    private IComponentRenderMode? PageMode => HttpContext.AcceptsInteractiveRouting() ? InteractiveServer : null;
+    private IComponentRenderMode? PageMode => HttpContext.AcceptsInteractiveRouting() && (!ShareGate.Covers(HttpContext) || Visit.IsOpen) ? InteractiveServer : null;
 }

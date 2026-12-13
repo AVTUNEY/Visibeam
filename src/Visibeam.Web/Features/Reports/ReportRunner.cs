@@ -10,8 +10,9 @@ namespace Visibeam.Web.Features.Reports;
 
 public sealed partial class ReportRunner(TenantSessions sessions, TimeProvider clock, ILogger<ReportRunner> logger)
 {
-    public async Task<ReportRequest> PrepareAsync(SiteContext context, ReportAddress address, CancellationToken cancellationToken)
+    public async Task<ReportRequest> PrepareAsync(SiteContext context, ReportAddress wanted, CancellationToken cancellationToken)
     {
+        var address = context.Limit(wanted);
         var now = clock.GetUtcNow();
         var activity = await TryAsync(context, session => SiteActivityQuery.RunAsync(session, context.Site.Id, now, cancellationToken), cancellationToken);
         var range = Resolve(address.Range, context, now, activity?.FirstEventAt);

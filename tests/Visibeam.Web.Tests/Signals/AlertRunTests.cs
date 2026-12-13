@@ -58,6 +58,30 @@ public sealed class AlertRunTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Rules_AndReportsWaitUntilAMovingSiteIsComplete()
+    {
+        await using var signals = await SignalCase.CreateAsync(database, "2026-05-04 08:00");
+        await signals.Site.StoreAsync(signals.View("2026-05-01 12:00"), signals.View("2026-05-04 09:00"), signals.View("2026-05-04 09:30"));
+        await signals.AddRuleAsync(AlertTest.Below, 1, AlertPeriod.Day, "UTC");
+        await signals.AddRuleAsync(AlertTest.Above, 1, AlertPeriod.Day, "UTC");
+        await signals.AddScheduleAsync(ReportRhythm.Weekly, 8, "UTC");
+        var site = signals.Site.Tenant.SiteId;
+        await database.ExecuteAsync($"update sites set moved_from = gen_random_uuid(), moved_at = now() where id = '{site}'");
+
+        await signals.RunAtAsync("2026-05-05 08:00");
+        Assert.Empty(await signals.FiredAsync());
+        await signals.RunAtAsync("2026-05-11 08:00");
+        Assert.Empty(signals.Mail.To(signals.Address));
+
+        await database.ExecuteAsync($"update sites set moved_from = null, moved_at = null where id = '{site}'");
+        await signals.RunAtAsync("2026-05-11 08:05");
+
+        Assert.Contains("05-04 00:00 05-05 00:00 2", await signals.FiredAsync());
+        Assert.DoesNotContain("05-04 00:00 05-05 00:00 0", await signals.FiredAsync());
+        Assert.Contains(signals.Mail.To(signals.Address), static mail => mail.Text.Contains("Visitors: 2", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task PausedRule_AndDeletedSiteStaySilent()
     {
         await using var signals = await SignalCase.CreateAsync(database, "2026-05-04 08:00");

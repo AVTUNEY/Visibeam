@@ -4,6 +4,7 @@ public enum WorkspaceRight
 {
     ViewReports,
     ManageSites,
+    ShareReports,
     MoveSites,
     ManageMembers,
     ViewAuditLog,

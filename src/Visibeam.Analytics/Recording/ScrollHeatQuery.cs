@@ -13,6 +13,7 @@ public static class ScrollHeatQuery
     public static async Task<ScrollHeat> RunAsync(
         TenantSession session, ReportScope scope, string path, WidthClass width, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var heat = HeatSql.For(scope);
         var sql = heat.Sql;
         await using var command = sql.Command(

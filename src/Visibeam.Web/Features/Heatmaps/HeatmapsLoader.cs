@@ -28,7 +28,7 @@ public sealed class HeatmapsLoader(ReportRunner runner, RecorderService recorder
             context, session => HeatWidthsQuery.RunAsync(session, scope, choices.Kind, path, cancellationToken), cancellationToken);
         var width = choices.Width ?? (widths is [var usual, ..] ? usual.Width : WidthClass.Wide);
         var snapshot = runner.TryAsync(
-            context, async session => new SnapshotLookup(await PageSnapshotQuery.FindAsync(session, context.Site.Id, path, width, cancellationToken)), cancellationToken);
+            context, async session => new SnapshotLookup(await PageSnapshotQuery.RunAsync(session, context.Site.Id, path, width, cancellationToken)), cancellationToken);
         var clicks = choices.Kind == InteractionKind.Click
             ? runner.TryAsync(context, session => ClickHeatQuery.RunAsync(session, scope, path, width, cancellationToken), cancellationToken)
             : null;

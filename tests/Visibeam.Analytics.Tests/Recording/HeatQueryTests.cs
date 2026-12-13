@@ -60,8 +60,8 @@ public sealed class HeatQueryTests(TestDatabase database)
         Assert.Equal(0, (await mine.QueryAsync(session => ClickHeatQuery.RunAsync(session, scope, "/cups", WidthClass.Wide, Token))).Clicks);
         Assert.Equal(0, (await mine.QueryAsync(session => ScrollHeatQuery.RunAsync(session, scope, "/cups", WidthClass.Wide, Token))).Visits);
         Assert.Empty(await mine.QueryAsync(session => HeatWidthsQuery.RunAsync(session, scope, InteractionKind.Click, "/cups", Token)));
-        Assert.Null((await mine.QueryAsync(async session => (Content: await PageSnapshotQuery.ContentAsync(session, scope.SiteId, "/cups", WidthClass.Wide, Token), 0))).Content);
-        Assert.NotNull((await theirs.QueryAsync(async session => (Content: await PageSnapshotQuery.ContentAsync(session, scope.SiteId, "/cups", WidthClass.Wide, Token), 0))).Content);
+        Assert.Null((await mine.QueryAsync(async session => (Content: await PageContentQuery.RunAsync(session, scope.SiteId, "/cups", WidthClass.Wide, Token), 0))).Content);
+        Assert.NotNull((await theirs.QueryAsync(async session => (Content: await PageContentQuery.RunAsync(session, scope.SiteId, "/cups", WidthClass.Wide, Token), 0))).Content);
         Assert.Equal([new(WidthClass.Wide, 1), new(WidthClass.Narrow, 1)], await theirs.QueryAsync(session => HeatWidthsQuery.RunAsync(session, scope, InteractionKind.Click, "/cups", Token)));
     }
 

@@ -35,7 +35,7 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
                     format.Percent(fraction),
                     fraction,
                     row.Country is { } country ? ValueNames.Country(country) : null,
-                    address.Narrow(ListFields.Of(kind), row.Value, row.Country).Url,
+                    address.NarrowUrl(ListFields.Of(kind), row.Value, row.Country),
                     ValueMarks.Of(kind, row));
             }),
         ];

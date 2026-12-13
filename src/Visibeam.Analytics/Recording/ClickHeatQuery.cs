@@ -14,6 +14,7 @@ public static class ClickHeatQuery
     public static async Task<ClickHeat> RunAsync(
         TenantSession session, ReportScope scope, string path, WidthClass width, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var (count, visits) = await TotalsAsync(
             Command(static clicks => $"select count(*), count(distinct page_interactions.visit_id) from page_interactions where {clicks}"), cancellationToken);
         var spots = await RowsAsync(

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Signals;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Signals;
@@ -35,7 +36,7 @@ public sealed class AlertService(TenantSessions sessions, TimeProvider clock)
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
             return SignalProblem.NotFound;
         }

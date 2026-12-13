@@ -19,6 +19,7 @@
 | `Monitoring` | Status of an issue |
 | `Recording` | Settings of the recorder, recordings, clicks, pictures of pages, and their expiry (ADR-0014). `RecordingService` saves and deletes a recording |
 | `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
+| `Shares` | `ShareDirectory` finds a share and checks its password, `ShareService` manages shares, `SharedView` is what an access of a share may see (ADR-0013) |
 | `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
@@ -26,5 +27,7 @@
 `IsolationTests` fails. Sessions are locked in id order before visits are assigned.
 
 A person's `WorkspaceAccess` is checked by the database whenever a session opens; one that no longer holds sees and changes nothing (ADR-0012).
+
+Shares read through the role `visibeam_share`: a new table is closed to them until a script grants it and adds the policy `share_boundary`.
 
 **Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts, 2201 to 2299 erasing, 2301 to 2399 moving, 2401 to 2499 recordings.

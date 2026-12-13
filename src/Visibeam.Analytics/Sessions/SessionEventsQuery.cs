@@ -27,6 +27,7 @@ public static class SessionEventsQuery
     public static async Task<IReadOnlyList<SessionEvent>> RunAsync(
         TenantSession session, Guid siteId, Guid sessionId, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = session.Command(_text);
         foreach (var value in new object[] { siteId, sessionId, page.Skip, page.Size })
         {

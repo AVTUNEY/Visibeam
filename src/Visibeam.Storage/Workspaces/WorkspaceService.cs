@@ -86,13 +86,12 @@ public sealed class WorkspaceService(WebDataSource database, TenantSessions sess
             }
 
             await WorkspaceRemoval.MarkAsync(session, workspace, now, cancellationToken);
+            var deleted = AuditWriter.Entry(null, now, new(access.PersonId, access.PersonName), new(AuditAction.WorkspaceDeleted, name));
+            await session.ElsewhereAsync(null, context => context.Add(deleted), cancellationToken);
             await session.CommitAsync(cancellationToken);
         }
 
         erasures.Wake();
-        await using var installation = await DatabaseSession.OpenAsync(database, cancellationToken);
-        installation.Record(now, new(access.PersonId, access.PersonName), new(AuditAction.WorkspaceDeleted, name));
-        await installation.CommitAsync(cancellationToken);
         return WorkspaceProblem.None;
     }
 

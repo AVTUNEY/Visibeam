@@ -15,12 +15,12 @@ Boards, sharing and the life of a site.
 | W9 | Clone a board | `api/boards/[boardId]/clone` | M4 | done |
 | W10 | Personal dashboard and its editor | `api/dashboard`, `(main)/dashboard` | M4 | done |
 | W11 | Annotations on charts: all-day or timed, edit, delete | `queries/prisma/annotation.ts` | M2 | done |
-| W12 | Share links for sites, boards, links and pixels, several per item, with a name and slug | `queries/prisma/share.ts`, `api/share` | M4 | planned |
-| W13 | Choose which sections a share shows | `permissions/share.ts` | M4 | planned |
-| W14 | Allow or forbid filtering in a share; fix its theme | `lib/share.ts` | M4 | planned |
-| W15 | Shares never show other sites, and board shares never show individual visitors | `permissions/share.ts` | M4 | planned |
+| W12 | Share links for sites, boards, links and pixels, several per item, with a name and slug | `queries/prisma/share.ts`, `api/share` | M4 | done |
+| W13 | Choose which sections a share shows | `permissions/share.ts` | M4 | done |
+| W14 | Allow or forbid filtering in a share; fix its theme | `lib/share.ts` | M4 | done |
+| W15 | Shares never show other sites, and board shares never show individual visitors | `permissions/share.ts` | M4 | done |
 | W16 | Owner's logo on share pages | `share/[slug]/ShareBranding.tsx` | M6 | planned |
 | W17 | CSV export in one archive, protected against spreadsheet formulas | `api/websites/[websiteId]/export` | M2 | done |
 | W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | partial |
-| W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | planned |
+| W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | done |
 | W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | done |

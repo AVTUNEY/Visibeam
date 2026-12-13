@@ -9,6 +9,7 @@ internal static class RevenueReader
 {
     private const string AmountKey = "revenue";
     private const string CurrencyKey = "currency";
+    private const int StoredDecimals = 4;
     private const decimal AmountLimit = 100_000_000_000_000m;
 
     public static RevenueAmount? Read(List<EventProperty> properties)
@@ -31,5 +32,7 @@ internal static class RevenueReader
     }
 
     private static decimal? ParseAmount(string? text) =>
-        decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var amount) ? amount : null;
+        decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var amount)
+            ? Math.Round(amount, StoredDecimals, MidpointRounding.AwayFromZero)
+            : null;
 }

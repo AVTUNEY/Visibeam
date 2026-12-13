@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using Npgsql;
@@ -30,6 +31,7 @@ using Visibeam.Web.Features.Revenue;
 using Visibeam.Web.Features.SavedReports;
 using Visibeam.Web.Features.Schedules;
 using Visibeam.Web.Features.Sessions;
+using Visibeam.Web.Features.Shares;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Features.Sites;
@@ -49,7 +51,8 @@ services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section)
 services.AddAccountPages();
 services.AddRazorComponents().AddInteractiveServerComponents(static options =>
         options.JSInteropDefaultCallTimeout = options.DisconnectedCircuitRetentionPeriod + TimeSpan.FromMinutes(1))
-    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
+    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage)
+    .RegisterPersistentService<ShareVisit>(RenderMode.InteractiveServer);
 services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
 services.AddLocalization();
 services.AddHttpContextAccessor();
@@ -60,6 +63,7 @@ services.AddAuthorization();
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
+services.AddSingleton<ShareAttempts>().AddScoped<ShareVisit>().AddScoped<ShareableProperties>();
 services.AddScoped<ViewerMoments>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
@@ -92,7 +96,7 @@ services.Configure<RequestLocalizationOptions>(static options =>
 });
 var telemetry = services.AddOpenTelemetry()
     .WithMetrics(static metrics => metrics.AddAspNetCoreInstrumentation())
-    .WithTracing(static traces => traces.AddAspNetCoreInstrumentation().AddNpgsql());
+    .WithTracing(static traces => traces.AddAspNetCoreInstrumentation(ShareGate.HideTokens).AddNpgsql());
 if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
 {
     telemetry.UseOtlpExporter();
@@ -108,6 +112,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseSecurityHeaders();
+app.UseShares();
 app.UseRequestLocalization();
 app.UseAuthentication();
 app.UsePersonCulture();
@@ -121,6 +126,7 @@ app.MapExports();
 app.MapAuditExports();
 app.MapIcons();
 app.MapRecordings();
+app.MapShares();
 app.MapSchedules();
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode(static options => options.ContentSecurityFrameAncestorsPolicy = null);
 await app.RunAsync();

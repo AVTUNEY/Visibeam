@@ -26,6 +26,7 @@ public static class VisitMomentsQuery
     public static async Task<IReadOnlyList<VisitMoment>> RunAsync(
         TenantSession session, Guid siteId, RecordingRow recording, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = session.Command(_text);
         foreach (var value in new object[] { siteId, recording.VisitId, (recording.FirstViewAt ?? recording.StartedAt).UtcDateTime, recording.EndedAt.UtcDateTime })
         {

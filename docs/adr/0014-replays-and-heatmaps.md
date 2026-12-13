@@ -64,6 +64,11 @@ ran and no request left in either case. Recordings are handed out as `applicatio
 The stage has the origin of the dashboard, because a browser gives a frame inside an opaque one another origin, and rrweb could not reach it. A second
 domain for it would be a further barrier.
 
+## Shares
+
+A share (ADR-0013) shows neither replays nor heatmaps: its database role has no grant on these tables, and every query of them refuses it. Showing
+heatmaps there would be a decision of its own.
+
 ## Rejected
 
 - Settings fetched by the tracker: a request from every page of every site.

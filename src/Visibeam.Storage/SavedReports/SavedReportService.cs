@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Behaviour;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.SavedReports;
@@ -16,6 +17,16 @@ public sealed class SavedReportService(TenantSessions sessions, TimeProvider clo
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyDictionary<Guid, IReadOnlyList<string>>> PropertiesAsync(
+        WorkspaceAccess access, IReadOnlyList<Guid> reportIds, CancellationToken cancellationToken)
+    {
+        await using var session = await sessions.OpenAsync(access, cancellationToken);
+        var reports = await session.Configuration.SavedReports.AsNoTracking().Where(report => reportIds.Contains(report.Id)).ToListAsync(cancellationToken);
+        return reports.ToDictionary(
+            static report => report.Id,
+            static IReadOnlyList<string> (report) => [.. report.Definition.Steps.SelectMany(static step => step.ToConditions()).Select(static condition => condition.Key)]);
+    }
+
     public async Task<SavedReportChange> SaveAsync(
         WorkspaceAccess access, Guid siteId, Guid? reportId, SavedReportKind kind, string name, SavedReportDefinition definition, CancellationToken cancellationToken)
     {
@@ -26,7 +37,7 @@ public sealed class SavedReportService(TenantSessions sessions, TimeProvider clo
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
             return new(null, SavedReportProblem.NotFound);
         }

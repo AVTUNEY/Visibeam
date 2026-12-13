@@ -59,9 +59,12 @@ else if (Data.Series is null)
     @Panel("QuestionDevices", "", [FilterField.Device])
     @Panel("QuestionDevices", RevenueChoices.SoftwareKey, RevenueChoices.SoftwareLists)
 </Question>
-<Question Id="buyers" Title="@Text["QuestionBuyers"]" IsWide="true">
-    <BuyersTable Buyers="Data.Buyers" Choices="_choices" Address="Address" Context="Context" Money="_presenter.Money" />
-</Question>
+@if (Context.ShowsVisitors)
+{
+    <Question Id="buyers" Title="@Text["QuestionBuyers"]" IsWide="true">
+        <BuyersTable Buyers="Data.Buyers" Choices="_choices" Address="Address" Context="Context" Money="_presenter.Money" />
+    </Question>
+}
 
 @code {
     private RevenueChoices _choices = null!;

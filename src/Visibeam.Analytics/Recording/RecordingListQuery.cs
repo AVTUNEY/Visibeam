@@ -10,6 +10,7 @@ public static class RecordingListQuery
     public static async Task<RecordingList> RunAsync(
         TenantSession session, ReportScope scope, RecordingSearch search, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var counting = ReportSql.For(scope);
         await using var total = counting.Command(session, $"select count(*) {Found(counting, search)}");
         var count = (long)(await total.ExecuteScalarAsync(cancellationToken))!;

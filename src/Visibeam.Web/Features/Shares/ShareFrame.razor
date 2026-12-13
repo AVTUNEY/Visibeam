@@ -1,0 +1,17 @@
+@inject BrandingOptions Branding
+@inject IStringLocalizer<Text> Text
+
+<a class="skip" href="#content">@Text["SkipToContent"]</a>
+<header class="bar">
+    <span class="brand"><img src="@Branding.LogoPath" alt="" width="26" height="26" /> @Branding.ProductName</span>
+    <span class="quiet small zone">@Text["ShareZone", Zone.Id]</span>
+</header>
+<main id="content" class="page" data-live="@(RendererInfo.IsInteractive || AssignedRenderMode is null ? "true" : null)">@ChildContent</main>
+
+@code {
+    [Parameter, EditorRequired]
+    public required TimeZoneInfo Zone { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+}
