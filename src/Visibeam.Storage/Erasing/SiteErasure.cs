@@ -45,6 +45,11 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
             }
         }
 
+        while (await InPieceAsync(target, piece => ErasureSteps.EraseRecordingsAsync(piece, limits.RecordingsPerPiece), cancellationToken))
+        {
+            continue;
+        }
+
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseSessionsAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseIssuesAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseReceiptsAsync(piece, after, limits.RowsPerPiece), cancellationToken);
@@ -83,6 +88,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
     private async Task<bool> FinishAsync(ErasurePiece piece)
     {
+        await piece.ExecuteAsync("delete from recording_usage where site_id = $1 and day <= $2::timestamptz::date");
         if (piece.Target.DeletedAt is null)
         {
             await piece.ExecuteAsync(FinishReset);

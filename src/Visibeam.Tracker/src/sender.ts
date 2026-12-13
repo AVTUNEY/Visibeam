@@ -1,13 +1,13 @@
-import type { Payload, Settings } from './types';
+import type { Payload, Recorder, Settings } from './types';
 
 const retryDelays = [1000, 5000, 15000];
 const busy = 503;
 const unknownSite = 404;
 
-export const createSender = (settings: Settings) => {
+export const createSender = (settings: Settings, onView: (recorder?: Recorder) => void) => {
   let isStopped = false;
 
-  const post = async (body: string, attempt: number): Promise<number | undefined> => {
+  const post = async (body: string, attempt: number, isView: boolean): Promise<number | undefined> => {
     let shouldRetry = true;
     let status: number | undefined;
     try {
@@ -20,12 +20,15 @@ export const createSender = (settings: Settings) => {
       status = response.status;
       isStopped = isStopped || status === unknownSite;
       shouldRetry = status === busy;
+      if (isView && response.ok) {
+        response.json().then(answer => onView(answer.recorder), () => undefined);
+      }
     } catch {
       shouldRetry = true;
     }
 
     if (shouldRetry && attempt < retryDelays.length) {
-      setTimeout(() => void post(body, attempt + 1), retryDelays[attempt]);
+      setTimeout(() => void post(body, attempt + 1, isView), retryDelays[attempt]);
     }
     return status;
   };
@@ -50,7 +53,7 @@ export const createSender = (settings: Settings) => {
     }
 
     if (edited) {
-      return post(JSON.stringify(edited), 0);
+      return post(JSON.stringify(edited), 0, edited.kind === 'view');
     }
     return undefined;
   };

@@ -68,12 +68,23 @@ export interface Settings {
   environment?: string;
 }
 
+export interface Recorder {
+  pass: string;
+  replay: boolean;
+  heatmap: boolean;
+  strict: boolean;
+  longest: number;
+  leftOut: string;
+}
+
 export interface Parts {
   settings: Settings;
   submit: (kind: Kind, details: Partial<Payload>) => Promise<number | undefined>;
   url: () => string;
   view?: { url: string; title: string; at: number };
   onView?: () => void;
+  recorder?: Recorder;
+  onRecorder?: () => void;
   report?: (error: unknown, details?: ErrorDetails) => void;
   waiting: [unknown, ErrorDetails?][];
 }

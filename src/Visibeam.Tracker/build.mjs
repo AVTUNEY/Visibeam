@@ -7,6 +7,7 @@ const scripts = [
   { entry: 'index', output: 'tracker', limit: 3 * kilobyte },
   { entry: 'vitals', output: 'tracker.vitals', limit: 2 * kilobyte },
   { entry: 'errors', output: 'tracker.errors', limit: 2.5 * kilobyte },
+  { entry: 'recorder/index', output: 'tracker.recorder', limit: 32 * kilobyte },
 ];
 
 let isTooLarge = false;

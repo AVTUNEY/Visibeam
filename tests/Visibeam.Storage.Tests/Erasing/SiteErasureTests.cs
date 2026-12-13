@@ -14,7 +14,7 @@ namespace Visibeam.Storage.Tests.Erasing;
 public sealed class SiteErasureTests(TestDatabase database)
 {
     private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences"];
-    private static readonly ErasureLimits _small = new(3, 2);
+    private static readonly ErasureLimits _small = new(3, 2, 2);
 
     private readonly FakeTimeProvider _clock = new(EventBuilder.Start) { AutoAdvanceAmount = TimeSpan.Zero };
 

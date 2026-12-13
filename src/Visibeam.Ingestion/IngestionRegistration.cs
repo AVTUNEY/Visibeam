@@ -7,6 +7,7 @@ using Visibeam.Ingestion.Identity;
 using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Payloads;
 using Visibeam.Ingestion.Queueing;
+using Visibeam.Ingestion.Recording;
 using Visibeam.Ingestion.Sites;
 using Visibeam.Ingestion.Spooling;
 
@@ -36,6 +37,9 @@ public static class IngestionRegistration
             provider.GetRequiredService<IPlaceFinder>(),
             new NetworkList(options.BlockedNetworks),
             provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton(provider => new RecorderPasses(secret, provider.GetRequiredService<TimeProvider>()));
+        services.TryAddSingleton(new RecordingOptions());
+        services.AddSingleton<RecordingReader>();
         services.AddSingleton<ErrorAllowance>();
         services.AddSingleton<EventIntake>();
         services.AddSingleton<CollectorHealth>();

@@ -21,6 +21,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Site> Sites => Set<Site>();
 
+    public DbSet<SiteRecorder> SiteRecorders => Set<SiteRecorder>();
+
     public DbSet<Audience> Audiences => Set<Audience>();
 
     public DbSet<SavedReport> SavedReports => Set<SavedReport>();
@@ -35,6 +37,7 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Workspace>().ToTable("workspaces");
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
+        modelBuilder.Entity<SiteRecorder>().ToTable("site_recorders").HasKey(static recorder => recorder.SiteId);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
