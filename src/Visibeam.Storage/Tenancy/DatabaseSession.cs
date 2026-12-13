@@ -47,7 +47,7 @@ internal sealed class DatabaseSession : IAsyncDisposable
     {
         if (access.Share is { } share)
         {
-            return await EnterSharedAsync(access.WorkspaceId, share, cancellationToken);
+            return await EnterSharedAsync(share, cancellationToken);
         }
 
         if (access.PersonId is not { } personId)
@@ -56,51 +56,24 @@ internal sealed class DatabaseSession : IAsyncDisposable
             return true;
         }
 
-        await using var batch = new NpgsqlBatch(Connection, Transaction)
+        await using var command = new NpgsqlCommand("select open_workspace($1, $2, $3)", Connection, Transaction)
         {
-            BatchCommands =
-            {
-                new("select set_config($1, $2, true)")
-                {
-                    Parameters = { new() { Value = DatabaseScopes.Workspace }, new() { Value = access.WorkspaceId.ToString() } },
-                },
-                new("select role from memberships where workspace_id = $1 and person_id = $2")
-                {
-                    Parameters = { new() { Value = access.WorkspaceId }, new() { Value = personId } },
-                },
-            },
+            Parameters = { new() { Value = access.WorkspaceId }, new() { Value = personId }, new() { Value = (short)access.Role } },
         };
-        await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
-        await reader.NextResultAsync(cancellationToken);
-        return await reader.ReadAsync(cancellationToken) && reader.GetInt16(0) >= (short)access.Role;
+        return await command.ExecuteScalarAsync(cancellationToken) is true;
     }
 
-    private async Task<bool> EnterSharedAsync(Guid workspaceId, SharedView share, CancellationToken cancellationToken)
+    private async Task<bool> EnterSharedAsync(SharedView share, CancellationToken cancellationToken)
     {
         await using var batch = new NpgsqlBatch(Connection, Transaction)
         {
             BatchCommands =
             {
-                new("select set_config($1, $2::text, true), set_config($3, $4::uuid[]::text, true), set_config($5, $6::text[]::text, true), set_config($7, $8::boolean::text, true)")
-                {
-                    Parameters =
-                    {
-                        new() { Value = DatabaseScopes.Workspace }, new() { Value = workspaceId.ToString() },
-                        new() { Value = DatabaseScopes.SharedSites }, new() { Value = share.Sites.ToArray() },
-                        new() { Value = DatabaseScopes.SharedProperties }, new() { Value = share.Properties.ToArray() },
-                        new() { Value = DatabaseScopes.SharesNotes }, new() { Value = share.ShowsNotes },
-                    },
-                },
-                new("select exists (select from shares where id = $1 and revision = $2 and share_is_open(shares))")
-                {
-                    Parameters = { new() { Value = share.Id }, new() { Value = share.Revision } },
-                },
+                new("select open_share($1, $2)") { Parameters = { new() { Value = share.Id }, new() { Value = share.Revision } } },
                 new($"set local role {DatabaseRoles.Share}"),
             },
         };
-        await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
-        await reader.NextResultAsync(cancellationToken);
-        return await reader.ReadAsync(cancellationToken) && reader.GetBoolean(0);
+        return await batch.ExecuteScalarAsync(cancellationToken) is true;
     }
 
     public async Task CommitAsync(CancellationToken cancellationToken)

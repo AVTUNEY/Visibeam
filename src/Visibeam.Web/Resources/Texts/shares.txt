@@ -62,3 +62,10 @@ ShareBlockedHelp|Wait 15 minutes and try again.|დაელოდეთ 15 წ�
 SharePasswordTitle|Enter the password|შეიყვანეთ პაროლი
 SharePasswordWrong|The password is not correct.|პაროლი არასწორია.
 ShareOpen|Open|გახსნა
+ShareMoving|Some numbers are still being copied. They are complete when this note disappears.|რიცხვების ნაწილი ჯერ კიდევ კოპირდება. ისინი სრული იქნება, როცა ეს შეტყობინება გაქრება.
+RightShareReports|Share reports by link with people who have no account|ანგარიშების ბმულით გაზიარება მათთვის, ვისაც ანგარიში არ აქვს
+AuditShareCreated|Created a shared link|შექმნა გაზიარებული ბმული
+AuditShareChanged|Changed a shared link|შეცვალა გაზიარებული ბმული
+AuditShareDeleted|Deleted a shared link|წაშალა გაზიარებული ბმული
+AuditShareSwitchedOn|Switched a shared link on|ჩართო გაზიარებული ბმული
+AuditShareSwitchedOff|Switched a shared link off|გამორთო გაზიარებული ბმული

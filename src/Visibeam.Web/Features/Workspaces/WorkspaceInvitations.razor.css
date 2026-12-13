@@ -1,0 +1,9 @@
+.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+
+.made { display: grid; gap: var(--s3); min-width: 0; }
+
+.wide ::deep .invite { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); padding-bottom: var(--s3); }
+
+.wide ::deep .invite .field { flex: 1 1 180px; max-width: 280px; }
+
+.wide ::deep .invite .button { min-height: 44px; }

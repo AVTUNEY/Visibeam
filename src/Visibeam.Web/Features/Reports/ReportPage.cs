@@ -134,7 +134,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     private async Task ShowAddressAsync()
     {
-        var wanted = ReportAddress.Parse(new Uri(Navigation.Uri));
+        var wanted = ReportAddress.Parse(new Uri(Navigation.Uri), Visit is null ? await Contexts.StandardRangeAsync() : null);
         Address = Context?.Limit(wanted) ?? wanted;
         if (Context is null || (Visit is null && (Context.Access.Slug != Slug || Context.Site.Id != SiteId)))
         {

@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Visibeam.Domain.Sharing;
+using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
@@ -15,7 +17,7 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
 
     public async Task<IReadOnlyList<Share>> ListAsync(WorkspaceAccess access, Guid siteId, CancellationToken cancellationToken)
     {
-        if (!access.CanManageSites)
+        if (!access.Allows(WorkspaceRight.ShareReports))
         {
             return [];
         }
@@ -29,7 +31,7 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
 
     public async Task<ShareChange> SaveAsync(WorkspaceAccess access, Guid siteId, Guid? shareId, ShareDraft draft, CancellationToken cancellationToken)
     {
-        if ((access.CanManageSites ? ShareRules.Check(draft) : ShareProblem.NotAllowed) is var problem and not ShareProblem.None)
+        if ((access.Allows(WorkspaceRight.ShareReports) ? ShareRules.Check(draft) : ShareProblem.NotAllowed) is var problem and not ShareProblem.None)
         {
             return new(null, problem);
         }
@@ -54,20 +56,23 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
             return new(null, ShareProblem.NotFound);
         }
 
+        var earlier = shareId is null ? null : share.Name;
         Apply(draft, share);
+        session.Record(share.UpdatedAt, new(shareId is null ? AuditAction.ShareCreated : AuditAction.ShareChanged, share.Name, earlier == share.Name ? null : earlier));
         return await CommitAsync(session, share, cancellationToken);
     }
 
     public Task<ShareProblem> SwitchAsync(WorkspaceAccess access, Guid siteId, Guid shareId, bool isOn, CancellationToken cancellationToken) =>
-        TouchAsync(access, siteId, shareId, (session, share) => Touch(share).IsOn = isOn, cancellationToken);
+        TouchAsync(
+            access, siteId, shareId, isOn ? AuditAction.ShareSwitchedOn : AuditAction.ShareSwitchedOff, (session, share) => Touch(share).IsOn = isOn, cancellationToken);
 
     public Task<ShareProblem> DeleteAsync(WorkspaceAccess access, Guid siteId, Guid shareId, CancellationToken cancellationToken) =>
-        TouchAsync(access, siteId, shareId, static (session, share) => session.Configuration.Remove(share), cancellationToken);
+        TouchAsync(access, siteId, shareId, AuditAction.ShareDeleted, static (session, share) => session.Configuration.Remove(share), cancellationToken);
 
     private async Task<ShareProblem> TouchAsync(
-        WorkspaceAccess access, Guid siteId, Guid shareId, Action<TenantSession, Share> change, CancellationToken cancellationToken)
+        WorkspaceAccess access, Guid siteId, Guid shareId, AuditAction action, Action<TenantSession, Share> change, CancellationToken cancellationToken)
     {
-        if (!access.CanManageSites)
+        if (!access.Allows(WorkspaceRight.ShareReports))
         {
             return ShareProblem.NotAllowed;
         }
@@ -79,6 +84,7 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         }
 
         change(session, share);
+        session.Record(clock.GetUtcNow(), new(action, share.Name));
         await session.CommitAsync(cancellationToken);
         signal.Raise(shareId);
         return ShareProblem.None;

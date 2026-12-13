@@ -14,10 +14,10 @@ public sealed class ShareRefusalTests(TestDatabase database)
     private static readonly string[] _summaries =
     [
         "AttributionQuery", "BreakdownQuery", "ChangeQuery", "DateQuery", "ErrorSeriesQuery", "ErrorTotalsQuery", "ErrorValuesQuery", "EventNamesQuery",
-        "EventSeriesQuery", "EventTotalsQuery", "FunnelQuery", "GoalQuery", "HeadlineQuery", "JourneyQuery", "ListQuery", "NumberQuery", "PropertyBreakdownQuery",
+        "EventSeriesQuery", "EventTotalsQuery", "ExplanationQuery", "FunnelQuery", "GoalQuery", "HeadlineQuery", "JourneyQuery", "ListQuery", "MovementQuery", "NumberQuery", "PropertyBreakdownQuery",
         "PropertyNamesQuery", "PropertySeriesQuery", "PropertyTotalsQuery", "RetentionQuery", "RevenueBreakdownQuery", "RevenueCurrenciesQuery", "RevenueEventsQuery",
         "RevenueSeriesQuery", "RevenueTotalsQuery", "SeriesQuery", "SessionTotalsQuery", "SiteActivityQuery", "SiteTrendQuery", "ValueQuery", "VitalsListQuery",
-        "VitalsSeriesQuery", "VitalsSummaryQuery", "WeeklyQuery",
+        "VitalsSeriesQuery", "VitalsSummaryQuery", "WeeklyQuery", "WindowQuery",
     ];
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;

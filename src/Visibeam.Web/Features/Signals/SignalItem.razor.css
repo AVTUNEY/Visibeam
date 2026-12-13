@@ -1,0 +1,25 @@
+.item { display: grid; gap: var(--s2) var(--s5); padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+
+.about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); min-width: 0; }
+
+h3 { font-weight: 500; overflow-wrap: anywhere; }
+
+.paused { padding: 0 var(--s2); border-radius: var(--pill); background: var(--sunk); color: var(--ink-2); font-size: var(--size-1); line-height: 20px; }
+
+.detail { flex-basis: 100%; color: var(--ink-2); font-size: var(--size-2); overflow-wrap: anywhere; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
+
+.tools ::deep button, .tools ::deep a { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: var(--link); font-size: var(--size-2); text-decoration: none; cursor: pointer; }
+
+.tools ::deep button:hover, .tools ::deep a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.tools ::deep button:disabled { color: var(--ink-3); cursor: default; text-decoration: none; }
+
+@media (width >= 720px) {
+  .item { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+@media (pointer: coarse) {
+  .tools ::deep button, .tools ::deep a { min-height: 44px; }
+}

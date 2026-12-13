@@ -1,6 +1,6 @@
 @inject IStringLocalizer<Text> Text
 
-<nav class="groups" aria-label="@Text["Reports"]">
+<nav class="groups" data-reveals aria-label="@Text["Reports"]">
     @foreach (var group in Context.Groups)
     {
         <a href="@Address.On(group.Sections[0].Path(Context)).Url" aria-current="@(group == _group ? "true" : null)">@Text[group.TextKey]</a>
@@ -8,7 +8,7 @@
 </nav>
 @if (_group is { } current)
 {
-    <nav class="sections" aria-label="@Text[current.TextKey]">
+    <nav class="sections" data-reveals aria-label="@Text[current.TextKey]">
         @foreach (var section in current.Sections)
         {
             <a href="@Address.On(section.Path(Context)).Url" aria-current="@(section == Section ? "page" : null)">@Text[section.TextKey]</a>

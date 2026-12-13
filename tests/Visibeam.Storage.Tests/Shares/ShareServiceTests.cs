@@ -1,5 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Visibeam.Domain.Sharing;
 using Visibeam.Domain.Workspaces;
+using Visibeam.Storage.Auditing;
+using Visibeam.Storage.Moving;
 using Visibeam.Storage.Shares;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Testing;
@@ -134,6 +138,42 @@ public sealed class ShareServiceTests(TestDatabase database)
         }
 
         Assert.Equal(share.Revision, Assert.Single(await _shares.Service.ListAsync(theirs.Access, theirs.SiteId, Token)).Revision);
+    }
+
+    [Fact]
+    public async Task AuditLog_NamesEveryChangeButNoAddress()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var share = await _shares.CreateAsync(tenant, TestShares.Everything with { Password = Password });
+        await _shares.Service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything with { Name = "Investors" }, Token);
+        await _shares.Service.SwitchAsync(tenant.Access, tenant.SiteId, share.Id, false, Token);
+        await _shares.Service.SwitchAsync(tenant.Access, tenant.SiteId, share.Id, true, Token);
+        await _shares.Service.DeleteAsync(tenant.Access, tenant.SiteId, share.Id, Token);
+
+        await using var session = await database.Sessions.OpenAsync(tenant.Access, Token);
+        var entries = await session.Configuration.AuditEntries.Where(entry => entry.WorkspaceId == tenant.Access.WorkspaceId).OrderBy(static entry => entry.Id).ToListAsync(Token);
+
+        Assert.Equal(
+            [AuditAction.ShareCreated, AuditAction.ShareChanged, AuditAction.ShareSwitchedOff, AuditAction.ShareSwitchedOn, AuditAction.ShareDeleted],
+            entries.Select(static entry => entry.Action));
+        Assert.Equal(("Board meeting", "Investors", "Board meeting"), (entries[0].Subject, entries[1].Subject, entries[1].Earlier));
+        Assert.DoesNotContain(entries, entry => $"{entry.Subject}{entry.Earlier}{entry.Later}".Contains(share.Slug, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Share_FollowsItsSiteIntoAnotherWorkspace()
+    {
+        var mine = await database.CreateTenantAsync();
+        var theirs = await database.CreateTenantAsync();
+        await database.JoinAsync(theirs, mine.PersonId, WorkspaceRole.Manager);
+        var share = await _shares.CreateAsync(mine);
+
+        Assert.Equal(MoveProblem.None, await new SiteMove(database.Web, database.Sessions, database.Workspaces, new(), TimeProvider.System, NullLogger<SiteMove>.Instance).RequestAsync(mine.Access, mine.SiteId, theirs.Access.WorkspaceId, Token));
+
+        Assert.Empty(await _shares.Service.ListAsync(mine.Access, mine.SiteId, Token));
+        Assert.Equal(share.Id, Assert.Single(await _shares.Service.ListAsync(theirs.Access, mine.SiteId, Token)).Id);
+        var opening = await _shares.Directory.OpenAsync(share.Slug, null, Token);
+        Assert.Equal(theirs.Access.WorkspaceId, opening!.Access!.WorkspaceId);
     }
 
     private async Task<ShareProblem> ProblemAsync(TestTenant tenant, ShareDraft draft) =>

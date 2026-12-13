@@ -25,4 +25,8 @@ public sealed class Site
     public DateTimeOffset? ResetRequestedAt { get; set; }
 
     public DateTimeOffset? DeletedAt { get; set; }
+
+    public Guid? MovedFrom { get; init; }
+
+    public DateTimeOffset? MovedAt { get; init; }
 }

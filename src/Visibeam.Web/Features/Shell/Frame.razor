@@ -4,8 +4,12 @@
 
 <a class="skip" href="#content">@Text["SkipToContent"]</a>
 <header class="bar">
-    <a href="@Paths.Workspace(Access.Slug)" class="mark" aria-label="@Text["AllSites"]"><img src="@Branding.LogoPath" alt="" width="26" height="26" /></a>
-    @if (_workspaces.Count > 1)
+    <a href="@(Access is null ? Paths.Home : Paths.Workspace(Access.Slug))" class="mark" aria-label="@Text["AllSites"]"><img src="@Branding.LogoPath" alt="" width="26" height="26" /></a>
+    @if (Access is null)
+    {
+        <a href="@Paths.Home" class="workspace">@Branding.ProductName</a>
+    }
+    else if (_workspaces.Count > 1)
     {
         <VbMenu Id="workspace-menu" Label="@Text["Workspaces"]" Plain="true" Items="@WorkspaceItems"><Opener>@Access.Name</Opener></VbMenu>
     }
@@ -13,29 +17,43 @@
     {
         <a href="@Paths.Workspace(Access.Slug)" class="workspace">@Access.Name</a>
     }
-    <nav class="places" aria-label="@Text["Workspace"]">
-        @foreach (var kind in Enum.GetValues<SiteKind>())
-        {
-            <a href="@Paths.Places(Access.Slug, kind)" aria-current="@(kind == Kind ? "true" : null)">@Text[kind == SiteKind.Website ? "Sites" : $"{kind}s"]</a>
-        }
-    </nav>
+    @if (Access is not null)
+    {
+        <nav class="places" aria-label="@Text["Workspace"]">
+            @foreach (var kind in Enum.GetValues<SiteKind>())
+            {
+                <a href="@Paths.Places(Access.Slug, kind)" aria-current="@(kind == Kind ? "true" : null)">@Text[kind == SiteKind.Website ? "Sites" : $"{kind}s"]</a>
+            }
+            <a href="@Paths.WorkspaceSettings(Access.Slug)" aria-current="@(IsWorkspaceSettings ? "true" : null)">@Text["Members"]</a>
+        </nav>
+    }
     <div class="tools">
-        <button type="button" class="find" data-opens="command">
-            <VbIcon Name="IconName.Search" />
-            <span>@Text["GoTo"]</span>
-            <kbd>⌘K</kbd>
-        </button>
+        @if (Access is not null)
+        {
+            <button type="button" class="find" data-opens="command">
+                <VbIcon Name="IconName.Search" />
+                <span>@Text["GoTo"]</span>
+                <kbd>⌘K</kbd>
+            </button>
+        }
         <AccountMenu />
     </div>
 </header>
 <main id="content" class="page" data-live="@(RendererInfo.IsInteractive || AssignedRenderMode is null ? "true" : null)">@ChildContent</main>
-<CommandPalette Access="Access" Sites="Sites" Commands="Commands" />
+@if (Access is not null)
+{
+    <CommandPalette Access="Access" Sites="Sites" Commands="Commands" />
+    <AccessWatch Access="Access" />
+}
 
 @code {
     private IReadOnlyList<WorkspaceAccess> _workspaces = [];
 
     [Parameter, EditorRequired]
-    public required WorkspaceAccess Access { get; set; }
+    public required WorkspaceAccess? Access { get; set; }
+
+    [Parameter]
+    public bool IsWorkspaceSettings { get; set; }
 
     [Parameter]
     public SiteKind? Kind { get; set; }
@@ -50,7 +68,7 @@
     public required RenderFragment ChildContent { get; set; }
 
     private IReadOnlyList<MenuItem> WorkspaceItems =>
-        [.. _workspaces.Select(item => new MenuItem(item.Name, Paths.Workspace(item.Slug), item.Slug == Access.Slug))];
+        [.. _workspaces.Select(item => new MenuItem(item.Name, Paths.Workspace(item.Slug), item.Slug == Access?.Slug))];
 
     protected override async Task OnInitializedAsync() => _workspaces = await Workspaces.ListAsync(CancellationToken.None);
 }

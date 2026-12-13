@@ -1,0 +1,71 @@
+@page "/admin/workspaces"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject WorkspaceAdministration Service
+@inject ViewerMoments Moments
+
+@if (IsAllowed)
+{
+    <AdministrationFrame>
+        <Outcome Problem="@AdministrationWords.Of(_problem, Text)" Done="@DoneText" />
+        <Question Id="workspaces" Title="@Text["Workspaces"]">
+            <div class="wide">
+                <p class="help">@Text["AdministratorSeesNoReports"]</p>
+                <FindForm Label="@Text["FindWorkspace"]" Value="@Search" />
+                <VbTable Caption="@Text["Workspaces"]">
+                    <Head>
+                        <th scope="col">@Text["Workspace"]</th>
+                        <th scope="col" class="later">@Text["Owners"]</th>
+                        <th scope="col" class="number">@Text["Members"]</th>
+                        <th scope="col" class="number">@Text["Sites"]</th>
+                        <th scope="col" class="late">@Text["CreatedAt"]</th>
+                        <th scope="col"><span class="hidden-text">@Text["Delete"]</span></th>
+                    </Head>
+                    <Body>
+                        @foreach (var workspace in Found)
+                        {
+                            <tr>
+                                <th scope="row">@workspace.Name</th>
+                                <td class="later">@string.Join(", ", workspace.Owners)</td>
+                                <td class="number">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td class="number">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td class="late">@Moments.Show(workspace.CreatedAt)</td>
+                                <td class="number">
+                                    <ConfirmDialog Id="@($"delete-{workspace.Id}")" Title="@Text["DeleteNamed", workspace.Name]" Action="@Text["Delete"]" Label="@Text["DeleteNamed", workspace.Name]" Help="@Text["DeleteWorkspaceHelp"]" OnConfirm="() => DeleteAsync(workspace.Id)">
+                                        <VbField Id="@($"name-{workspace.Id}")" Name="Form.Name" Label="@Text["TypeNameToConfirm", workspace.Name]" autocomplete="off" spellcheck="false" required />
+                                    </ConfirmDialog>
+                                </td>
+                            </tr>
+                        }
+                    </Body>
+                </VbTable>
+            </div>
+        </Question>
+    </AdministrationFrame>
+}
+
+@code {
+    private IReadOnlyList<WorkspaceRow> _workspaces = [];
+    private AdministrationProblem _problem;
+
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Search { get; set; }
+
+    [SupplyParameterFromForm]
+    private AdministrationForm? Form { get; set; }
+
+    private IEnumerable<WorkspaceRow> Found =>
+        _workspaces.Where(item => FindForm.Matches(Search, [item.Name, .. item.Owners])).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase);
+
+    protected override async Task LoadAsync() => _workspaces = await Service.ListAsync(PersonId, Aborted);
+
+    private async Task DeleteAsync(Guid workspaceId)
+    {
+        _problem = await Service.DeleteAsync(PersonId, workspaceId, Form?.Name ?? "", Aborted);
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
+}

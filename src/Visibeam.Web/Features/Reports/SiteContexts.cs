@@ -1,5 +1,5 @@
-using System.Globalization;
 using Microsoft.Extensions.Localization;
+using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Sites;
@@ -43,9 +43,8 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
     private SiteContext Create(WorkspaceAccess access, Site site, IReadOnlyList<Site> all, IReadOnlyList<Audience> audiences, string zoneId)
     {
         var zone = TimeZoneInfo.FindSystemTimeZoneById(zoneId);
-        return new(access, site, all, audiences, zone, new(CultureInfo.CurrentCulture, zone, Units()));
+        return new(access, site, all, audiences, zone, ReportFormats.In(zone, text));
     }
 
-    private Components.Formatting.DurationUnits Units() => new(
-        text["UnitHour"], text["UnitMinute"], text["UnitSecond"], text["UnitThousand"], text["UnitMillion"], text["UnitBillion"], text["UnitPoints"]);
+    public Task<RangeSelection?> StandardRangeAsync() => workspaces.StandardRangeAsync();
 }

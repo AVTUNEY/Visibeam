@@ -7,7 +7,7 @@ Boards, sharing and the life of a site.
 | W1 | Sites: create, rename, change domain, delete | `api/websites`, `queries/prisma/website.ts` | M1 (create), M2 (rest) | done |
 | W2 | Tracking code with copy button | `websites/[websiteId]/settings` | M1 | done |
 | W3 | Reset a site's data | `api/websites/[websiteId]/reset` | M2 | done |
-| W4 | Transfer a site between a person and a team | `api/websites/[websiteId]/transfer` | M6 | planned |
+| W4 | Transfer a site between a person and a team | `api/websites/[websiteId]/transfer` | M6 | done |
 | W5 | Boards: create, describe, edit, delete | `queries/prisma/board.ts`, `(main)/boards` | M4 | planned |
 | W6 | Board editor: rows and columns, drag and drop, resize | `(main)/boards/[boardId]/BoardEdit*` | M4 | planned |
 | W7 | Board components: headline numbers, charts, tables, map, weekly traffic, realtime, goal, funnel, UTM, revenue, event properties, text | `(main)/boards/boardComponentRegistry.tsx` | M4 | planned |
@@ -23,4 +23,4 @@ Boards, sharing and the life of a site.
 | W17 | CSV export in one archive, protected against spreadsheet formulas | `api/websites/[websiteId]/export` | M2 | done |
 | W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | partial |
 | W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | planned |
-| W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | partial |
+| W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | done |

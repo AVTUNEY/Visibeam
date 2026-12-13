@@ -25,6 +25,7 @@ services:
     environment:
       <<: *connections
       Collector__PublicUrl: http://localhost:5181
+      Mail__Folder: /tmp/mail
     ports: ["127.0.0.1:5180:8080"]
     depends_on:
       database: { condition: service_healthy }

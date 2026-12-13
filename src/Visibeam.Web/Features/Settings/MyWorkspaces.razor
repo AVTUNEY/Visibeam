@@ -1,0 +1,38 @@
+@inherits PersonPage
+@inject CurrentWorkspace Workspaces
+
+<Question Id="workspaces" Title="@Text["Workspaces"]">
+    <div class="wide">
+        @if (_workspaces.Count == 0)
+        {
+            <p class="quiet">@Text["NoWorkspaces"]</p>
+        }
+        else
+        {
+            <VbTable Caption="@Text["Workspaces"]">
+                <Head>
+                    <th scope="col">@Text["Workspace"]</th>
+                    <th scope="col">@Text["Role"]</th>
+                    <th scope="col"><span class="hidden-text">@Text["Settings"]</span></th>
+                </Head>
+                <Body>
+                    @foreach (var workspace in _workspaces)
+                    {
+                        <tr>
+                            <th scope="row"><a href="@Paths.Workspace(workspace.Slug)">@workspace.Name</a></th>
+                            <td>@Text[$"Role{workspace.Role}"]</td>
+                            <td class="number"><a class="text-button" href="@Paths.WorkspaceSettings(workspace.Slug)" aria-label="@Text["SettingsOf", workspace.Name]">@Text["Settings"]</a></td>
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+        }
+        <p class="after"><VbButton Href="@Paths.Join">@Text["JoinOrCreate"]</VbButton></p>
+    </div>
+</Question>
+
+@code {
+    private IReadOnlyList<WorkspaceAccess> _workspaces = [];
+
+    protected override async Task OnInitializedAsync() => _workspaces = await Workspaces.ListAsync(Aborted);
+}

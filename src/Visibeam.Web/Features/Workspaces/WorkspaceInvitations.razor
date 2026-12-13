@@ -1,0 +1,87 @@
+@inherits PersonPage
+@inject InvitationService Invitations
+@inject ViewerMoments Moments
+
+<Question Id="invitations" Title="@Text["Invitations"]">
+    <div class="wide">
+        @if (WorkspaceWords.Of(_problem, Text) is { } problem)
+        {
+            <div class="after"><VbNotice IsProblem="true" Title="@problem" /></div>
+        }
+        @if (_code is { } secret)
+        {
+            <div class="made" role="status">
+                <p><strong>@Text["InvitationReady"]</strong> @Text["ShownOnce"]</p>
+                <VbCopy Id="invitation-link" Value="@(Navigation.ToAbsoluteUri(Paths.JoinWith(secret)).ToString())" Label="@Text["CopyLink"]" CopyText="@Text["CopyLink"]" CopiedText="@Text["Copied"]" />
+                <VbCopy Id="invitation-code" Value="@secret" Label="@Text["CopyCode"]" CopyText="@Text["CopyCode"]" CopiedText="@Text["Copied"]" />
+            </div>
+        }
+        <p class="quiet">@Text["InvitationsHelp"]</p>
+        <PostForm Name="invite" Class="invite" OnSubmit="CreateAsync">
+            <VbSelect Id="invite-role" Name="Form.Role" Label="@Text["Role"]" Value="@(Form?.Role ?? $"{WorkspaceRole.Member}")" Options="RoleOptions" />
+            <VbSelect Id="invite-lifetime" Name="Form.Lifetime" Label="@Text["ValidFor"]" Value="@(Form?.Lifetime ?? $"{InvitationLifetime.Week}")" Options="LifetimeOptions" />
+            <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["CreateInvitation"]</VbButton>
+        </PostForm>
+        @if (_invitations.Count > 0)
+        {
+            <VbTable Caption="@Text["OpenInvitations"]">
+                <Head>
+                    <th scope="col">@Text["Role"]</th>
+                    <th scope="col" class="later">@Text["CreatedBy"]</th>
+                    <th scope="col">@Text["ValidUntil"]</th>
+                    <th scope="col"><span class="hidden-text">@Text["Revoke"]</span></th>
+                </Head>
+                <Body>
+                    @foreach (var invitation in _invitations)
+                    {
+                        <tr>
+                            <th scope="row">@Text[$"Role{invitation.Role}"]</th>
+                            <td class="later">@invitation.CreatedBy, @Moments.Show(invitation.CreatedAt)</td>
+                            <td>@(invitation.ExpiresAt is { } end ? Moments.Show(end) : Text["LifetimeUnlimited"])</td>
+                            <td class="number">
+                                <PostForm Name="@($"revoke-{invitation.Id}")" OnSubmit="() => RevokeAsync(invitation.Id)">
+                                    <button type="submit" class="text-button" aria-label="@Text["RevokeOf", Text[$"Role{invitation.Role}"]]">@Text["Revoke"]</button>
+                                </PostForm>
+                            </td>
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+        }
+    </div>
+</Question>
+
+@code {
+    private IReadOnlyList<InvitationRow> _invitations = [];
+    private WorkspaceProblem _problem;
+    private string? _code;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [SupplyParameterFromForm]
+    private WorkspaceForm? Form { get; set; }
+
+    private IReadOnlyList<SelectOption> RoleOptions => [.. WorkspaceWords.Roles(WorkspaceRole.Manager, Text)];
+
+    private IReadOnlyList<SelectOption> LifetimeOptions =>
+        [.. new[] { InvitationLifetime.Day, InvitationLifetime.Week, InvitationLifetime.Month, InvitationLifetime.Unlimited }
+            .Select(lifetime => new SelectOption($"{lifetime}", Text[$"Lifetime{lifetime}"]))];
+
+    protected override async Task OnInitializedAsync() => _invitations = await Invitations.ListAsync(Access, Aborted);
+
+    private async Task CreateAsync()
+    {
+        (_code, _problem) = await Invitations.CreateAsync(Access, Form?.ChosenRole ?? default, Form?.ChosenLifetime ?? InvitationLifetime.Week, Aborted);
+        _invitations = await Invitations.ListAsync(Access, Aborted);
+    }
+
+    private async Task RevokeAsync(Guid invitationId)
+    {
+        _problem = await Invitations.RevokeAsync(Access, invitationId, Aborted);
+        if (_problem == WorkspaceProblem.None)
+        {
+            Finish(Paths.WorkspaceSettings(Access.Slug));
+        }
+    }
+}

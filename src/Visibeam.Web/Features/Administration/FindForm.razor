@@ -1,0 +1,17 @@
+@inject IStringLocalizer<Text> Text
+
+<form method="get" class="find">
+    <VbField Id="find" Name="q" Type="search" Label="@Label" Value="@Value" autocomplete="off" spellcheck="false" />
+    <VbButton Type="submit">@Text["Find"]</VbButton>
+</form>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    public static bool Matches(string? search, params string?[] texts) =>
+        string.IsNullOrWhiteSpace(search) || texts.Any(text => text?.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase) == true);
+}

@@ -1,0 +1,125 @@
+GroupSignals|Notifications|სიგნალები
+QuestionWhy|What changed?|რა შეიცვალა?
+WhyList|Largest movements|ყველაზე დიდი ცვლილებები
+WhyShare|Share|წილი
+WhyMethod|Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.|მხოლოდ ცვლილებები, რომლებსაც შემთხვევითობა ვერ ხსნის და რომლებიც დანარჩენი ტრაფიკისგან განსხვავდება. სტრიქონები შეიძლება იკვეთებოდეს.
+ExplainRose|{0} rose by {1} ({2}), from {3} to {4}.|{0}: ზრდა {1} ({2}), იყო {3}, გახდა {4}.
+ExplainFell|{0} fell by {1} ({2}), from {3} to {4}.|{0}: კლება {1} ({2}), იყო {3}, გახდა {4}.
+ExplainLargest|The largest part is {0} “{1}”: {2}, or {3} of the difference.|ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.
+ExplainOver|{0} “{1}” alone changed by {2}, more than the whole difference. Other values made up for a part of it.|მხოლოდ {0} „{1}“ შეიცვალა {2}-ით, რაც მთლიან სხვაობაზე მეტია. ნაწილი სხვა მნიშვნელობებმა დააბალანსა.
+ExplainAgainst|{0} “{1}” moved the other way: {2}. The rest is spread over many values.|{0} „{1}“ საპირისპიროდ შეიცვალა: {2}. დანარჩენი ბევრ მნიშვნელობაზე ნაწილდება.
+ExplainSpread|No single value stands out: the movement is spread over all of them.|ცალკე არცერთი მნიშვნელობა არ გამოირჩევა: ცვლილება ყველაზე ნაწილდება.
+ExplainSteady|{0} went from {1} to {2}. A difference of up to {3} is normal here.|{0}: იყო {1}, გახდა {2}. აქ {3}-მდე სხვაობა ჩვეულებრივია.
+ExplainNothing|Nothing stands out.|გამორჩეული არაფერია.
+ExplainShifted|The total hardly moved, but these values did.|ჯამი თითქმის არ შეცვლილა, ეს მნიშვნელობები კი შეიცვალა.
+ExplainNothingBefore|{0}: {1}. The period before has no data to compare with.|{0}: {1}. წინა პერიოდში შესადარებელი მონაცემები არ არის.
+Alerts|Alerts|გაფრთხილებები
+RecentAlerts|Alerts of the last 24 hours|ბოლო 24 საათის გაფრთხილებები
+ShowAlerts|Show alerts|გაფრთხილებების ნახვა
+AlertRules|Alert rules|გაფრთხილების წესები
+AlertRulesHelp|A rule watches one number. When an hour or a day is over and the rule applies, it is listed here and sent by email.|წესი ერთ რიცხვს აკვირდება. როცა საათი ან დღე დასრულდება და წესი შესრულდება, ის აქ ჩაიწერება და ელფოსტით გაიგზავნება.
+NewAlertRule|New rule|ახალი წესი
+EditAlertRule|Edit rule|წესის შეცვლა
+NoAlertRules|No rules yet. Add one to hear about unusual days.|წესები ჯერ არ არის. დაამატეთ, რომ უჩვეულო დღეების შესახებ გაიგოთ.
+AlertRuleDetailHour|Checked after every hour, {0}. Recipients: {1}|მოწმდება ყოველი საათის შემდეგ, {0}. მიმღებები: {1}
+AlertRuleDetailDay|Checked after every day, {0}. Recipients: {1}|მოწმდება ყოველი დღის შემდეგ, {0}. მიმღებები: {1}
+DeleteAlertRule|Delete this rule?|წაიშალოს ეს წესი?
+DeleteAlertRuleHelp|Its past alerts are deleted with it. Pause it to keep them.|მისი წარსული გაფრთხილებებიც წაიშლება. მათ შესანარჩუნებლად შეაჩერეთ წესი.
+FiredAlerts|Past alerts|წარსული გაფრთხილებები
+NoFiredAlerts|No alert has fired yet.|გაფრთხილება ჯერ არ ყოფილა.
+AlertHeader|Alert|გაფრთხილება
+AlertWindow|When|როდის
+AlertValue|Value|მნიშვნელობა
+AlertExpected|Compared with|შედარებულია
+AlertNormal|normal {0} to {1}|ჩვეულებრივ {0}–{1}
+AlertLimit|limit {0}|ზღვარი {0}
+AlertEventNamed|Event “{0}”|ღონისძიება „{0}“
+AlertMetricEvent|A custom event|ღონისძიება
+AlertAbove|{0} above {1} in {2}|{0}: {1}-ზე მეტი, {2}
+AlertBelow|{0} below {1} in {2}|{0}: {1}-ზე ნაკლები, {2}
+AlertInHour|an hour|საათში
+AlertInDay|a day|დღეში
+AlertUnusualHour|{0}: unusual hour|{0}: უჩვეულო საათი
+AlertUnusualDay|{0}: unusual day|{0}: უჩვეულო დღე
+AlertMetric|Watch|რას ვაკვირდებით
+AlertEventName|Name of the event|ღონისძიების სახელი
+AlertUnit|Counted over|პერიოდი
+AlertUnitHour|One hour|ერთი საათი
+AlertUnitDay|One day|ერთი დღე
+AlertTest|Alert when it is|გაფრთხილება, როცა არის
+AlertTestAbove|Above a number|რიცხვზე მეტი
+AlertTestBelow|Below a number|რიცხვზე ნაკლები
+AlertTestUnusual|Unusual|უჩვეულო
+AlertNumber|Number|რიცხვი
+AlertPercent|Percent|პროცენტი
+UnusualHelp|We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread, and never less than three times the square root of the middle value.|ვიღებთ ბოლო 8 კვირის იმავე დღეს და საათს. მათი შუა მნიშვნელობა ჩვეულებრივია. უჩვეულოა ის, რაც მას ჩვეულებრივ გაფანტვაზე სამჯერ მეტად სცილდება, და მინიმუმ შუა მნიშვნელობის კვადრატული ფესვის გასამმაგებულზე მეტად.
+UnusualRateHelp|We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread. With few visits chance is large, so the allowed distance grows.|ვიღებთ ბოლო 8 კვირის იმავე დღეს და საათს. მათი შუა მნიშვნელობა ჩვეულებრივია. უჩვეულოა ის, რაც მას ჩვეულებრივ გაფანტვაზე სამჯერ მეტად სცილდება. როცა ვიზიტები ცოტაა, შემთხვევითობა დიდია და დასაშვები მანძილი იზრდება.
+AlertTiming|Hours and days follow {0}. The check runs five minutes after they end.|საათები და დღეები მიჰყვება ზონას {0}. შემოწმება მათი დასრულებიდან ხუთ წუთში ხდება.
+AlertPreview|In the last 30 days|ბოლო 30 დღეში
+AlertWouldFireHour|This rule would have fired {0} times in {1} hours.|ეს წესი {1} საათში {0}-ჯერ შესრულდებოდა.
+AlertWouldFireDay|This rule would have fired {0} times in {1} days.|ეს წესი {1} დღეში {0}-ჯერ შესრულდებოდა.
+AlertOnlyLatest|The latest {0} are shown.|ნაჩვენებია ბოლო {0}.
+AlertPreviewWaiting|Complete the rule to see when it would have fired.|შეავსეთ წესი და ნახავთ, როდის შესრულდებოდა.
+AlertTooLittleHistory|There is too little history yet: at least {0} earlier weeks are needed.|ისტორია ჯერ ცოტაა: საჭიროა მინიმუმ {0} წინა კვირა.
+AlertMailIntro|{0}. Times are in {1}.|{0}. დრო მოცემულია ზონაში {1}.
+AlertMailReason|You get this because you were chosen as a recipient of this alert for {0}.|ამას იღებთ, რადგან არჩეული ხართ ამ გაფრთხილების მიმღებად: {0}.
+OpenReport|Open the report|ანგარიშის გახსნა
+Schedules|Email reports|ანგარიშები ელფოსტით
+SchedulesHelp|A summary of the last week or month, sent to the people you choose, each in their language.|ბოლო კვირის ან თვის შეჯამება თქვენს მიერ არჩეულ ადამიანებს ეგზავნება, თითოეულს თავის ენაზე.
+NewSchedule|New email report|ახალი ანგარიში
+EditSchedule|Edit email report|ანგარიშის შეცვლა
+NoSchedules|No email reports yet.|ანგარიშები ჯერ არ არის.
+ScheduleRhythm|How often|რა სიხშირით
+ScheduleHour|Send at|გაგზავნის დრო
+ScheduleWeekly|Weekly summary|კვირის შეჯამება
+ScheduleMonthly|Monthly summary|თვის შეჯამება
+ScheduleDetailWeekly|Every Monday at {0}, {1}.|ყოველ ორშაბათს {0}, {1}.
+ScheduleDetailMonthly|On the first of every month at {0}, {1}.|ყოველი თვის პირველ რიცხვში {0}, {1}.
+ScheduleNext|Next: {0}.|შემდეგი: {0}.
+ScheduleRecipients|Recipients: {0}|მიმღებები: {0}
+ScheduleCoversWeekly|Sent on Monday for Monday to Sunday of the week before. Times are in {0}.|იგზავნება ორშაბათს, წინა კვირის ორშაბათიდან კვირამდე. დრო მოცემულია ზონაში {0}.
+ScheduleCoversMonthly|Sent on the first for the month before. Times are in {0}.|იგზავნება პირველ რიცხვში, წინა თვისთვის. დრო მოცემულია ზონაში {0}.
+DeleteSchedule|Delete this email report?|წაიშალოს ეს ანგარიში?
+DeleteScheduleHelp|Nobody gets it any more, and its list of sent reports is deleted.|მას აღარავინ მიიღებს და გაგზავნილთა სიაც წაიშლება.
+Recipients|Recipients|მიმღებები
+RecipientsHelp|Members of this workspace. Each gets it in their own language.|ამ სივრცის წევრები. თითოეული თავის ენაზე იღებს.
+Preview|Preview|ნახვა
+PreviewNamed|Preview {0}|ნახვა: {0}
+SendNow|Send now|ახლა გაგზავნა
+SendNowNamed|Send now: {0}|ახლა გაგზავნა: {0}
+SendSent|Sent.|გაგზავნილია.
+SendNotAllowed|Your role in this workspace cannot send reports.|თქვენი როლი ამ სივრცეში ანგარიშის გაგზავნას არ ითვალისწინებს.
+SendNotFound|This email report no longer exists.|ეს ანგარიში აღარ არსებობს.
+SendMailIsOff|Email is not set up on this installation.|ამ ინსტალაციაზე ელფოსტა გამართული არ არის.
+SendNobodyToSendTo|Nobody is left to send it to. Edit the report to add recipients.|მიმღები აღარავინაა. დასამატებლად შეცვალეთ ანგარიში.
+SendFailed|The report could not be sent. Try again in a moment.|ანგარიში ვერ გაიგზავნა. ცადეთ ცოტა ხანში.
+Pause|Pause|შეჩერება
+PauseNamed|Pause {0}|შეჩერება: {0}
+Resume|Resume|გაგრძელება
+ResumeNamed|Resume {0}|გაგრძელება: {0}
+Paused|Paused|შეჩერებულია
+Deliveries|Sent reports|გაგზავნილი ანგარიშები
+NoDeliveries|Nothing has been sent yet.|ჯერ არაფერი გაგზავნილა.
+DeliveryPeriod|Period|პერიოდი
+DeliverySent|Sent|გაგზავნილია
+DeliveryReason|How|როგორ
+DeliveryScheduled|On schedule|გეგმით
+DeliveryByHand|By hand|ხელით
+MailIsOff|Email is not set up on this installation, so nothing is sent.|ამ ინსტალაციაზე ელფოსტა გამართული არ არის, ამიტომ არაფერი იგზავნება.
+SummaryTitleWeekly|{0}: your week|{0}: თქვენი კვირა
+SummaryTitleMonthly|{0}: your month|{0}: თქვენი თვე
+SummaryIntro|{0}, compared with the period before. Times are in {1}.|{0}, წინა პერიოდთან შედარებით. დრო მოცემულია ზონაში {1}.
+SummaryReasonWeekly|You get this every week because you were chosen as a recipient for {0}.|ამას ყოველ კვირა იღებთ, რადგან არჩეული ხართ მიმღებად: {0}.
+SummaryReasonMonthly|You get this every month because you were chosen as a recipient for {0}.|ამას ყოველთვიურად იღებთ, რადგან არჩეული ხართ მიმღებად: {0}.
+Unsubscribe|Unsubscribe|გამოწერის გაუქმება
+UnsubscribeReportHelp|You will no longer get this email report for {0}. Other recipients still do.|ამ ანგარიშს აღარ მიიღებთ: {0}. სხვა მიმღებები კვლავ მიიღებენ.
+UnsubscribeAlertHelp|You will no longer get emails of this alert for {0}. Other recipients still do.|ამ გაფრთხილების წერილებს აღარ მიიღებთ: {0}. სხვა მიმღებები კვლავ მიიღებენ.
+Unsubscribed|You are unsubscribed|გამოწერა გაუქმებულია
+UnsubscribedReportHelp|You no longer get this email report for {0}. A member of the workspace can add you again.|ამ ანგარიშს აღარ იღებთ: {0}. სივრცის წევრს შეუძლია ხელახლა დაგამატოთ.
+UnsubscribedAlertHelp|You no longer get emails of this alert for {0}. A member of the workspace can add you again.|ამ გაფრთხილების წერილებს აღარ იღებთ: {0}. სივრცის წევრს შეუძლია ხელახლა დაგამატოთ.
+SignalNotAllowed|Your role in this workspace cannot change this.|თქვენი როლი ამ სივრცეში ამის შეცვლას არ ითვალისწინებს.
+SignalNotFound|This no longer exists. Open the list again.|ეს აღარ არსებობს. გახსენით სია ხელახლა.
+SignalTooMany|This site has reached the limit. Delete one first.|ამ საიტმა ზღვარს მიაღწია. ჯერ ერთი წაშალეთ.
+SignalEventRequired|Enter the name of an event.|შეიყვანეთ ღონისძიების სახელი.
+SignalThresholdRequired|Enter a number from 0. A percentage goes up to 100.|შეიყვანეთ რიცხვი 0-დან. პროცენტი მაქსიმუმ 100-ია.
+SignalRecipientRequired|Choose at least one person.|აირჩიეთ მინიმუმ ერთი ადამიანი.

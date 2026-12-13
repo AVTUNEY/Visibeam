@@ -1,0 +1,30 @@
+@inject IStringLocalizer<Text> Text
+
+<li class="item">
+    <div class="about">
+        <h3>@Title</h3>
+        @if (IsPaused)
+        {
+            <p class="paused">@Text["Paused"]</p>
+        }
+        <p class="detail">@Detail</p>
+    </div>
+    @if (ChildContent is not null)
+    {
+        <div class="tools">@ChildContent</div>
+    }
+</li>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Detail { get; set; }
+
+    [Parameter]
+    public bool IsPaused { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

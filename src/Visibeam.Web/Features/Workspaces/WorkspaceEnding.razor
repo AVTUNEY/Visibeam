@@ -1,0 +1,54 @@
+@inherits PersonPage
+@inject WorkspaceService Service
+@inject MemberService Members
+
+<Question Id="leave" Title="@Text["LeaveWorkspace"]">
+    <div class="stack wide">
+        <Outcome Problem="@WorkspaceWords.Of(_leaving, Text)" />
+        <p>@Text["LeaveHelp"]</p>
+        <div><ConfirmDialog Id="leave-workspace" Title="@Text["LeaveNamed", Access.Name]" Action="@Text["LeaveWorkspace"]" Help="@Text["LeaveConfirm"]" OnConfirm="LeaveAsync" /></div>
+    </div>
+</Question>
+@if (Access.Allows(WorkspaceRight.DeleteWorkspace))
+{
+    <Question Id="delete" Title="@Text["DeleteWorkspace"]">
+        <div class="stack wide">
+            <Outcome Problem="@WorkspaceWords.Of(_deleting, Text)" />
+            <p>@Text["DeleteWorkspaceHelp"]</p>
+            <div>
+                <ConfirmDialog Id="delete-workspace" Title="@Text["DeleteWorkspace"]" Action="@Text["DeleteWorkspace"]" Help="@Text["CannotBeUndone"]" OnConfirm="DeleteAsync">
+                    <VbField Id="delete-name" Name="Form.Name" Label="@Text["TypeNameToConfirm", Access.Name]" autocomplete="off" spellcheck="false" required />
+                </ConfirmDialog>
+            </div>
+        </div>
+    </Question>
+}
+
+@code {
+    private WorkspaceProblem _leaving;
+    private WorkspaceProblem _deleting;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [SupplyParameterFromForm]
+    private WorkspaceForm? Form { get; set; }
+
+    private async Task LeaveAsync()
+    {
+        _leaving = await Members.LeaveAsync(Access, Aborted);
+        if (_leaving == WorkspaceProblem.None)
+        {
+            Navigation.NavigateTo(Paths.Account);
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        _deleting = await Service.DeleteAsync(Access, Form?.Name ?? "", Aborted);
+        if (_deleting == WorkspaceProblem.None)
+        {
+            Navigation.NavigateTo(Paths.Account);
+        }
+    }
+}

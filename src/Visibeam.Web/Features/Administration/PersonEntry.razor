@@ -1,0 +1,73 @@
+@inject IStringLocalizer<Text> Text
+
+<tr>
+    <th scope="row">
+        <span class="name">@Person.Name</span>
+        <span class="note">@Person.Email</span>
+        @if (Person.IsDisabled)
+        {
+            <span class="note">@Text["PersonIsDisabled"]</span>
+        }
+    </th>
+    <td>
+        <PostForm Name="@($"role-{Person.Id}")" Class="change" OnSubmit="OnRole">
+            <VbSelect Id="@($"role-of-{Person.Id}")" Name="Form.Role" Label="@Text["RoleOf", Person.Name]" HidesLabel="true" Value="@($"{Person.Role}")" Options="AdministrationWords.Roles(Text)" />
+            <button type="submit" class="text-button" aria-label="@Text["ChangeRoleOf", Person.Name]">@Text["ChangeRole"]</button>
+        </PostForm>
+    </td>
+    <td class="late">@LastSeen</td>
+    <td class="acts">
+        <div class="acts">
+            @if (!Person.IsDisabled)
+            {
+                <PostForm Name="@($"link-{Person.Id}")" OnSubmit="OnLink">
+                    <button type="submit" class="text-button" aria-label="@Text["NewLinkFor", Person.Name]">@Text["NewLink"]</button>
+                </PostForm>
+            }
+            @if (Person.IsDisabled)
+            {
+                <PostForm Name="@($"enable-{Person.Id}")" OnSubmit="OnEnable">
+                    <button type="submit" class="text-button" aria-label="@Text["EnableNamed", Person.Name]">@Text["Enable"]</button>
+                </PostForm>
+            }
+            else if (!IsSelf)
+            {
+                <PostForm Name="@($"disable-{Person.Id}")" OnSubmit="OnDisable">
+                    <button type="submit" class="text-button" aria-label="@Text["DisableNamed", Person.Name]">@Text["Disable"]</button>
+                </PostForm>
+            }
+            @if (!IsSelf)
+            {
+                <ConfirmDialog Id="@($"delete-{Person.Id}")" Title="@Text["DeleteNamed", Person.Name]" Action="@Text["Delete"]" Label="@Text["DeleteNamed", Person.Name]" Help="@Text["DeletePersonHelp"]" OnConfirm="OnDelete">
+                    <VbField Id="@($"email-{Person.Id}")" Name="Form.Email" Type="email" Label="@Text["TypeNameToConfirm", Person.Email]" autocomplete="off" required />
+                </ConfirmDialog>
+            }
+        </div>
+    </td>
+</tr>
+
+@code {
+    [Parameter, EditorRequired]
+    public required PersonRow Person { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool IsSelf { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string LastSeen { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnRole { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnLink { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnDisable { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnEnable { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnDelete { get; set; }
+}

@@ -1,0 +1,37 @@
+@inject IStringLocalizer<Text> Text
+
+<VbButton data-opens="@Id" aria-label="@Label">@Action</VbButton>
+<dialog id="@Id" aria-labelledby="@($"{Id}-title")">
+    <PostForm Name="@Id" Class="confirm" OnSubmit="OnConfirm">
+        <h2 id="@($"{Id}-title")">@Title</h2>
+        <p class="quiet">@Help</p>
+        @ChildContent
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong">@Action</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+        </div>
+    </PostForm>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Action { get; set; }
+
+    [Parameter]
+    public string? Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnConfirm { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

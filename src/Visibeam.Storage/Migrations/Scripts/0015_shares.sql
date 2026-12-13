@@ -39,11 +39,14 @@ language sql stable
 as $$
     select share.is_on
         and (share.last_day is null or now() < ((share.last_day + 1)::timestamp at time zone share.time_zone))
+        and not exists (select from sites where sites.id = share.site_id and sites.deleted_at is not null)
 $$;
 
 create policy share_lookup on shares for select to current_user using (true);
-create policy share_lookup on sites for select to current_user
-    using (exists (select from shares where shares.site_id = sites.id));
+
+create policy site_moves on shares to current_user
+    using (site_id in (select id from sites where moved_from is not null))
+    with check (true);
 
 create function find_share(wanted text) returns table (workspace_id uuid, share_id uuid)
 language sql stable
@@ -51,12 +54,33 @@ security definer
 set search_path = public, pg_temp
 as $$
     select shares.workspace_id, shares.id from shares
-    left join sites on sites.id = shares.site_id
-    where shares.slug = wanted and share_is_open(shares) and sites.deleted_at is null
+    where shares.slug = wanted and share_is_open(shares)
+$$;
+
+create function open_share(wanted uuid, known_revision integer) returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    nowhere constant uuid := '00000000-0000-0000-0000-000000000000';
+    found_share shares;
+begin
+    select shares.* into found_share from shares
+    where shares.id = wanted and shares.revision = known_revision and share_is_open(shares);
+    perform set_config('app.person_id', '', true);
+    perform set_config('app.workspace_id', coalesce(found_share.workspace_id, nowhere)::text, true);
+    perform set_config('app.shared_sites', array_remove(array[found_share.site_id], null)::text, true);
+    perform set_config('app.shared_properties', coalesce(found_share.properties, '{}')::text, true);
+    perform set_config('app.shares_notes', coalesce(found_share.shows_notes, false)::text, true);
+    return found_share.id is not null;
+end
 $$;
 
 revoke all on function find_share(text) from public;
 grant execute on function find_share(text) to visibeam_web;
+revoke all on function open_share(uuid, integer) from public;
+grant execute on function open_share(uuid, integer) to visibeam_web;
 
 create function shared_sites() returns uuid[]
 language sql stable parallel safe

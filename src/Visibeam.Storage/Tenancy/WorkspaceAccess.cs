@@ -5,13 +5,14 @@ namespace Visibeam.Storage.Tenancy;
 
 public sealed record WorkspaceAccess
 {
-    internal WorkspaceAccess(Guid workspaceId, string name, string slug, WorkspaceRole role, Guid? personId = null)
+    internal WorkspaceAccess(Guid workspaceId, string name, string slug, WorkspaceRole role, Guid? personId = null, string? personName = null)
     {
         WorkspaceId = workspaceId;
         Name = name;
         Slug = slug;
         Role = role;
         PersonId = personId;
+        PersonName = personName;
     }
 
     internal WorkspaceAccess(Guid workspaceId, SharedView share)
@@ -28,9 +29,13 @@ public sealed record WorkspaceAccess
 
     public WorkspaceRole Role { get; }
 
-    internal Guid? PersonId { get; }
+    public Guid? PersonId { get; }
 
     public SharedView? Share { get; }
 
-    public bool CanManageSites => Share is null && Role >= WorkspaceRole.Member;
+    public string? PersonName { get; }
+
+    public bool CanManageSites => Allows(WorkspaceRight.ManageSites);
+
+    public bool Allows(WorkspaceRight right) => Share is null && Role.Allows(right);
 }

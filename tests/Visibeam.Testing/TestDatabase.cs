@@ -1,6 +1,8 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Npgsql;
 using Testcontainers.PostgreSql;
+using Visibeam.Domain.Accounts;
+using Visibeam.Domain.Workspaces;
 using Visibeam.Storage;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Events;
@@ -64,6 +66,24 @@ public sealed class TestDatabase : IAsyncLifetime
         var access = await Workspaces.FindAsync(personId, slug, CancellationToken.None);
         return new(access!, personId, siteId);
     }
+
+    public async Task<Guid> AddPersonAsync(string name = "Test", InstallationRole role = InstallationRole.Standard)
+    {
+        var personId = Guid.CreateVersion7();
+        await ExecuteAsync(
+            $"insert into people (id, email, display_name, password_hash, role, created_at) values ('{personId}', '{personId:N}@example.test', '{name}', 'x', {(int)role}, now())");
+        return personId;
+    }
+
+    public async Task<WorkspaceAccess> JoinAsync(TestTenant tenant, Guid personId, WorkspaceRole role)
+    {
+        await ExecuteAsync(
+            $"insert into memberships (workspace_id, person_id, role, created_at) values ('{tenant.Access.WorkspaceId}', '{personId}', {(int)role}, now())");
+        return (await Workspaces.FindAsync(personId, tenant.Access.Slug, CancellationToken.None))!;
+    }
+
+    public async Task<WorkspaceAccess> JoinAsync(TestTenant tenant, WorkspaceRole role) =>
+        await JoinAsync(tenant, await AddPersonAsync($"{role}"), role);
 
     public async Task<T> ScalarAsync<T>(string sql)
     {

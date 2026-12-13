@@ -16,6 +16,8 @@
 | `SiteTrendQuery` | Visitors of every site of a workspace, per half day and in total, in one query |
 | `SessionTotalsQuery`, `SessionListQuery` | Totals and the paged, searchable list of sessions |
 | `SessionProfileQuery`, `SessionEventsQuery`, `SessionPropertiesQuery`, `LinkedSessionsQuery` | One session: facts, activity with properties, its own properties, other sessions of its identity. They take ids instead of a scope, because a profile has no range |
+| `Explaining/*` | What explains the movement of a headline number: `MovementQuery` counts the values of a field in both periods, `Explainer` decides what stands out |
+| `Alerts/*` | Numbers of many windows in one query, and which of them fire. The preview and the background check use the same code |
 | `WeeklyQuery` | Visitors by weekday and hour |
 | `RecentEventsQuery` | The latest events of a range; `RealtimeWindow` is the range of the realtime page |
 | `GoalQuery`, `FunnelQuery` | Totals, series by first activity or entry, and split of a goal or a funnel |
