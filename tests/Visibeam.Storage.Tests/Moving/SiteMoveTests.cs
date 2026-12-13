@@ -7,10 +7,12 @@ using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Moving;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Tests.Erasing;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Moving;
 
+[Collection(ErasureRuns.Name)]
 public sealed class SiteMoveTests(TestDatabase database)
 {
     private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts",
