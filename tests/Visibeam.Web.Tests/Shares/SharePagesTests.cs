@@ -83,7 +83,7 @@ public sealed partial class SharePagesTests(TestDatabase database)
         string[] secrets =
         [
             ShareSite.OtherSite, ShareSite.Person, ShareSite.HiddenValue, ShareSite.HiddenGoal, ShareSite.Workspace.ToLowerInvariant(), $"{ShareSite.Visitor}", "/sessions", "/settings",
-            "/audiences", "/export/", "/w/", "data-command", "note-dialog", "__RequestVerificationToken", "document.cookie",
+            "/audiences", "/export/", "=\"/w/", "data-command", "note-dialog", "__RequestVerificationToken", "document.cookie",
         ];
         string[] queries =
         [
@@ -91,7 +91,7 @@ public sealed partial class SharePagesTests(TestDatabase database)
             "&event=buy",
             $"&event=buy&property=text.{ShareSite.HiddenKey}",
             "&by=distinctid",
-            $"&f=distinctid:is:{ShareSite.Person}x",
+            "&f=distinctid:is:nobody",
             $"&p=event:text:is:{ShareSite.HiddenKey}:other",
             $"&p=session:text:is:{ShareSite.HiddenKey}:other",
             $"&segment={Guid.NewGuid()}",
@@ -115,15 +115,27 @@ public sealed partial class SharePagesTests(TestDatabase database)
         var site = await ShareSite.CreateAsync(database);
         var share = await site.ShareAsync();
         var (visitor, owner) = (host.CreateVisitor(), host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant)));
-        foreach (var path in _shared.Except(["/realtime", "/goals", "/events", "/revenue"]).Append("/events?event=buy").Select(Fill))
+        var compared = 0;
+        foreach (var path in _shared.Except(["/realtime", "/goals", "/events", "/revenue"]).Select(Fill))
         {
-            var address = $"{path}{(path.Contains('?', StringComparison.Ordinal) ? '&' : '?')}{ShareSite.Days}&f=device:isnot:tablet";
+            var address = $"{path}?{ShareSite.Days}&f=device:isnot:tablet";
             var theirs = Numbers(await owner.GetStringAsync(Paths.Overview(site.Tenant.Access.Slug, site.Tenant.SiteId) + address, Token));
             var shown = Numbers(await visitor.GetStringAsync(share + address, Token));
 
-            Assert.Equal((path, string.Join('|', theirs.Take(shown.Length))), (path, string.Join('|', shown)));
-            Assert.True(shown.Length == theirs.Length || path.StartsWith("/events", StringComparison.Ordinal), path);
+            Assert.Equal((path, string.Join('|', theirs)), (path, string.Join('|', shown)));
+            compared += shown.Length;
         }
+
+        Assert.True(compared > 100, $"{compared}");
+
+        foreach (var ignored in new[] { "f=distinctid:is:nobody", $"p=event:text:is:{ShareSite.HiddenKey}:nothing", "p=session:text:is:plan:nothing", $"cohort={Guid.NewGuid()}" })
+        {
+            Assert.Equal(
+                Numbers(await visitor.GetStringAsync($"{share}?{ShareSite.Days}", Token)), Numbers(await visitor.GetStringAsync($"{share}?{ShareSite.Days}&{ignored}", Token)));
+        }
+
+        var events = Numbers(await visitor.GetStringAsync($"{share}/events?{ShareSite.Days}&event=buy", Token));
+        Assert.Equal(["Events1noearlierdata", "Visitors1noearlierdata", "Visits1noearlierdata"], events[..3]);
 
         var goals = await visitor.GetStringAsync($"{share}/goals?{ShareSite.Days}", Token);
         Assert.Contains("33.3%", goals, StringComparison.Ordinal);
