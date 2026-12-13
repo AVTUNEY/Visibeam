@@ -47,6 +47,38 @@ public sealed class TrackedAddressServiceTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task EarlierSlugs_StayWithTheirWorkspace()
+    {
+        var (mine, theirs) = (await database.CreateTenantAsync(), await database.CreateTenantAsync());
+        var slug = $"printed-{mine.SiteId:N}";
+        var link = (await _addresses.CreateAsync(mine.Access, Link(slug), Token)).Site!;
+
+        Assert.Equal(TrackedAddressProblem.None, (await _addresses.ChangeAsync(mine.Access, link.Id, Link($"{slug}-2"), Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await _addresses.CreateAsync(theirs.Access, Link(slug), Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.None, (await _addresses.CreateAsync(mine.Access, Link(slug), Token)).Problem);
+
+        await database.ExecuteAsync($"delete from sites where kind = 1 and workspace_id = '{mine.Access.WorkspaceId}'");
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await _addresses.CreateAsync(theirs.Access, Link(slug), Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await _addresses.CreateAsync(theirs.Access, Link($"{slug}-2"), Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.None, (await _addresses.CreateAsync(mine.Access, Link(slug), Token)).Problem);
+
+        await database.ExecuteAsync($"delete from sites where workspace_id = '{mine.Access.WorkspaceId}'; delete from workspaces where id = '{mine.Access.WorkspaceId}'");
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await _addresses.CreateAsync(theirs.Access, Link(slug), Token)).Problem);
+    }
+
+    [Fact]
+    public async Task ReservedSlugs_AreClosedToTheHosts()
+    {
+        var tenant = await database.CreateTenantAsync();
+        await using var session = await database.Sessions.OpenAsync(tenant.Access, Token);
+        await using var command = session.Command("select count(*) from reserved_slugs");
+
+        var refusal = await Assert.ThrowsAsync<PostgresException>(() => command.ExecuteScalarAsync(Token));
+
+        Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, refusal.SqlState);
+    }
+
+    [Fact]
     public async Task Change_ReplacesNameSlugAndDestination()
     {
         var tenant = await database.CreateTenantAsync();

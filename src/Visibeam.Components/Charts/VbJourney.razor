@@ -35,6 +35,10 @@
         }
     </ol>
 </div>
+@if (OmittedText is not null && Columns.Index().Sum(column => Threads.Count(thread => thread.Column == column.Index) - Drawn(column.Index).Count()) is > 0 and var omitted)
+{
+    <p class="omitted">@OmittedText(omitted)</p>
+}
 
 @code {
     private const int Gap = 40;
@@ -51,6 +55,9 @@
 
     [Parameter, EditorRequired]
     public required string Description { get; set; }
+
+    [Parameter]
+    public Func<int, string>? OmittedText { get; set; }
 
     private int Height => Columns.Max(static column => column.Blocks.Count) * RowHeight;
 

@@ -8,6 +8,10 @@ ul { display: contents; }
 
 li { display: inline-flex; align-items: center; gap: var(--s1); min-height: 34px; max-width: 100%; padding: 0 6px 0 14px; border-radius: var(--pill); background: light-dark(#dcebfd, var(--beam-wash)); }
 
+.edit { display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; min-height: 34px; padding: 0; border: 0; background: none; color: inherit; font-size: inherit; cursor: pointer; }
+
+.edit:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
 li .quiet { color: var(--ink-2); }
 
 strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40ch; }
@@ -21,5 +25,5 @@ li a:hover { color: var(--ink); }
 .clear a, .mode a { color: var(--link); text-decoration: none; }
 
 @media (pointer: coarse) {
-  .add, li a { min-width: 44px; min-height: 44px; }
+  .add, .edit, li a { min-width: 44px; min-height: 44px; }
 }

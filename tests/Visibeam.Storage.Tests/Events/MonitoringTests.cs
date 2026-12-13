@@ -8,10 +8,12 @@ using Visibeam.Storage.Events;
 using Visibeam.Storage.Monitoring;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Tests.Erasing;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Events;
 
+[Collection(ErasureRuns.Name)]
 public sealed class MonitoringTests(TestDatabase database)
 {
     private static readonly Guid _issue = EventBuilder.IssueId("broken");

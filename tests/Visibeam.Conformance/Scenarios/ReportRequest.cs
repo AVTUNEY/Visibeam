@@ -39,4 +39,6 @@ public sealed record ReportRequest(
     public GrowthRequest? Growth { get; init; }
 
     public bool WantsVitals { get; init; }
+
+    public bool WantsRecording { get; init; }
 }

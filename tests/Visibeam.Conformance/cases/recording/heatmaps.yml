@@ -1,0 +1,39 @@
+description: Clicks and scroll depth per page and visit, and the length of replays. Clicks lie on corners of our grid, so the spots can be compared.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 81.2.69.143, agent: firefox-windows }
+  eve: { ip: 81.2.69.144, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/cups", recorded: { clicks: ["120,300", "120,300", "600,900"], depths: [20, 45], seconds: 20 } }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: "/thanks", recorded: { clicks: ["12,3"], depths: [100], seconds: 10 } }
+  - { at: 2026-03-10T11:00:00Z, visitor: ada, url: "/cups", recorded: { depths: [70], seconds: 40 } }
+  - { at: 2026-03-10T12:00:00Z, visitor: bob, url: "/cups", recorded: { clicks: ["600,900"], depths: [9], seconds: 5 } }
+  - { at: 2026-03-10T13:00:00Z, visitor: eve, url: "/quiet" }
+  - { at: 2026-03-11T13:00:00Z, visitor: eve, url: "/cups", recorded: { clicks: ["0,0"] } }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [recording] }
+  - { name: both, days: 2026-03-10..2026-03-11, show: [recording] }
+  - { name: chrome, days: 2026-03-10..2026-03-11, filters: [{ field: Browser, operator: Is, values: [Chrome] }], show: [recording] }
+  - { name: thanks, days: 2026-03-10..2026-03-10, filters: [{ field: Path, operator: Is, values: [/thanks] }], show: [recording] }
+  - { name: found, days: 2026-03-10..2026-03-10, find: firefox, show: [recording] }
+expected:
+  day/heat.clicks[/cups]: "4"
+  day/heat.clickingVisits[/cups]: "2"
+  day/heat.clicks[/thanks]: "1"
+  day/heat.spot[/cups, 120, 300]: "2"
+  day/heat.spot[/cups, 600, 900]: "2"
+  day/heat.scrollingVisits[/cups]: "3"
+  day/heat.depth[/cups, 0]: "1"
+  day/heat.depth[/cups, 40]: "1"
+  day/heat.depth[/cups, 70]: "1"
+  day/heat.depth[/thanks, 100]: "1"
+  day/replays.atLeast[0s]: "5, 40, 130"
+  day/replays.atLeast[30s]: "40, 130"
+  both/heat.clicks[/cups]: "5"
+  both/heat.clickingVisits[/cups]: "3"
+  chrome/heat.clicks[/cups]: "4"
+  chrome/heat.clickingVisits[/cups]: "2"
+  thanks/heat.clicks[/cups]: "<missing>"
+  thanks/heat.clicks[/thanks]: "1"
+  thanks/replays.atLeast[0s]: "130"
+  found/replays.atLeast[0s]: "5"

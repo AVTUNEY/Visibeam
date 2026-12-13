@@ -1,4 +1,5 @@
 using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Recording;
 using Visibeam.Domain.Sites;
 
 namespace Visibeam.Web;
@@ -15,6 +16,7 @@ public static class Paths
     public const string SignOut = "/sign-out";
     public const string Appearance = "/appearance";
     public const string Language = "/language";
+    public const string ReplayStage = "/replay-stage";
     public const string ReturnParameter = "to";
     public const string Editing = "/edit";
     public const string Forgotten = "/forgotten";
@@ -27,6 +29,7 @@ public static class Paths
     public const string AdministeredSites = "/admin/sites";
     public const string InstallationSettings = "/admin/settings";
     public const string InstallationLog = "/admin/log";
+    public const string TestConsole = "/dev/console";
     public const string InstallationLogExport = "/admin/log.csv";
 
     public static string SignInWithProvider(string target) => $"{Provider}?{ReturnParameter}={Uri.EscapeDataString(target)}";
@@ -80,6 +83,15 @@ public static class Paths
 
     public static string Unsubscribe(string token) => $"/unsubscribe/{token}";
 
+    public static string Replays(string slug, Guid siteId) => $"{Overview(slug, siteId)}/replays";
+
+    public static string Replay(string slug, Guid siteId, Guid visitId) => $"{Replays(slug, siteId)}/{visitId}";
+
+    public static string ReplayContent(string slug, Guid siteId, Guid visitId) => $"{Replay(slug, siteId, visitId)}/content";
+
+    public static string PageSnapshot(string slug, Guid siteId, string path, WidthClass width, DateTimeOffset takenAt) =>
+        $"{Overview(slug, siteId)}/heatmaps/snapshot?path={Uri.EscapeDataString(path)}&width={(int)width}&at={takenAt.ToUnixTimeSeconds()}";
+
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 
     public static string Share(string token) => $"/s/{token}";
@@ -103,6 +115,20 @@ public static class Paths
     public static string ExportCampaigns(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/campaigns.csv";
 
     public static string ExportComparison(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/comparison.csv";
+
+    public static string ExportEvents(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/events.csv";
+
+    public static string ExportEventProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/event-properties.csv";
+
+    public static string ExportSessions(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/sessions.csv";
+
+    public static string ExportVisitorProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/visitor-properties.csv";
+
+    public static string ExportRevenue(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/revenue.csv";
+
+    public static string ExportBuyers(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/buyers.csv";
+
+    public static string ExportAttribution(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/attribution.csv";
 
     public static string Code(ListKind kind) => kind.ToString().ToLowerInvariant();
 

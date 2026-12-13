@@ -1,9 +1,10 @@
 using Visibeam.Analytics.Errors;
+using Visibeam.Web.Features.Replays;
 using Visibeam.Web.Features.Reports;
 
 namespace Visibeam.Web.Features.Errors;
 
-public sealed class IssueLoader(ReportRunner runner)
+public sealed class IssueLoader(ReportRunner runner, ReplayLoader replays)
 {
     public async Task<IssueData> LoadAsync(ReportRequest request, Guid issueId, CancellationToken cancellationToken)
     {
@@ -26,6 +27,8 @@ public sealed class IssueLoader(ReportRunner runner)
             cancellationToken);
         var occurrence = runner.TryAsync(
             context, session => OccurrenceQuery.RunAsync(session, request.Scope, filter, choices.Occurrence, cancellationToken), cancellationToken);
+        var shown = await occurrence;
+        var recording = shown?.Occurrence is { } item ? await replays.FindAsync(context, item.VisitId, cancellationToken) : null;
         return new()
         {
             Issue = lookup?.Issue,
@@ -34,7 +37,8 @@ public sealed class IssueLoader(ReportRunner runner)
             Series = await series,
             SeriesBefore = await seriesBefore,
             Occurrences = await occurrences,
-            Occurrence = await occurrence,
+            Occurrence = shown,
+            Recording = recording?.Recording,
         };
     }
 }

@@ -3,11 +3,13 @@ using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Tests.Erasing;
 using Visibeam.Storage.Workspaces;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Workspaces;
 
+[Collection(ErasureRuns.Name)]
 public sealed class WorkspaceServiceTests(TestDatabase database)
 {
     private readonly FakeTimeProvider _clock = new(EventBuilder.Start) { AutoAdvanceAmount = TimeSpan.Zero };

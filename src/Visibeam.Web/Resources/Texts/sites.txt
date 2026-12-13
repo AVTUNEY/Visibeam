@@ -12,7 +12,7 @@ OptionDropHash|Removes everything after the hash sign from addresses.|მის�
 OptionAuto|Counts nothing by itself. Your own code sends the events.|თავისით არაფერს ითვლის. ღონისძიებებს თქვენი კოდი აგზავნის.
 ResetData|Reset data|მონაცემების განულება
 ResetDataButton|Reset all data|ყველა მონაცემის წაშლა
-ResetHelp|Removes all visits, events, properties, revenue, web vitals and errors collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.|შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელსა და შეცდომას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.
+ResetHelp|Removes all visits, events, properties, revenue, web vitals, errors, replays and heatmaps collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.|შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელს, შეცდომას, ჩანაწერსა და სითბურ რუკას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.
 ResetRunning|Removing the data. This can take a few minutes, and numbers fall until it is done.|მონაცემები იშლება. ამას შეიძლება რამდენიმე წუთი დასჭირდეს, მანამდე რიცხვები მცირდება.
 ResetDone|Data was last reset on {0}.|მონაცემები ბოლოს წაიშალა: {0}.
 DeleteSite|Delete site|საიტის წაშლა

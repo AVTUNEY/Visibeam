@@ -1,3 +1,4 @@
+using Visibeam.Analytics.Recording;
 using Visibeam.Analytics.Sessions;
 using Visibeam.Domain.Events;
 
@@ -16,6 +17,8 @@ public sealed record SessionProfileData
     public bool HasOlder { get; init; }
 
     public IReadOnlyList<EventProperty>? Properties { get; init; }
+
+    public IReadOnlyList<RecordingRow>? Replays { get; init; }
 
     public LinkedSessions? Linked { get; init; }
 }

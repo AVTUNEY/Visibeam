@@ -15,7 +15,7 @@ public sealed class OverviewChoices(ReportAddress address, SiteKind site)
     public static IReadOnlyList<ListKind> ReferrerLists { get; } = [ListKind.Referrers, ListKind.ReferrerBrands];
 
     public static IReadOnlyList<ListKind> PageLists { get; } =
-        [ListKind.EntryPages, ListKind.ExitPages, ListKind.Titles, ListKind.Queries, ListKind.Hostnames, ListKind.Tags];
+        [ListKind.EntryPages, ListKind.ExitPages, ListKind.FullPages, ListKind.Titles, ListKind.Queries, ListKind.Hostnames, ListKind.Tags];
 
     public bool HasPages => site == SiteKind.Website;
 

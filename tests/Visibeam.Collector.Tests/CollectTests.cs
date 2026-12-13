@@ -47,6 +47,22 @@ public sealed class CollectTests(TestDatabase database) : IDisposable
         Assert.Equal(0L, await CountAsync(tenant));
     }
 
+    [Theory]
+    [InlineData(null, "86400")]
+    [InlineData(600, "600")]
+    public async Task Preflight_IsKeptAsLongAsConfigured(int? seconds, string expected)
+    {
+        await using var host = new CollectorHost(Unreachable, _spool, preflightMaxAge: seconds);
+        using var question = new HttpRequestMessage(HttpMethod.Options, Path);
+        question.Headers.Add("Origin", "https://shop.example");
+        question.Headers.Add("Access-Control-Request-Method", "POST");
+
+        using var answer = await host.CreateBrowser().SendAsync(question, Token);
+
+        Assert.Equal(expected, Assert.Single(answer.Headers.GetValues("Access-Control-Max-Age")));
+        Assert.Equal("*", Assert.Single(answer.Headers.GetValues("Access-Control-Allow-Origin")));
+    }
+
     [Fact]
     public async Task Batch_StoresGoodEventsAndReportsBadOnes()
     {

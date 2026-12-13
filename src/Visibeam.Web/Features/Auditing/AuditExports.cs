@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.Extensions.Localization;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Administration;
@@ -12,7 +11,6 @@ namespace Visibeam.Web.Features.Auditing;
 internal static class AuditExports
 {
     private const int PieceSize = 1_000;
-    private const string MomentFormat = "yyyy-MM-dd HH:mm:ss";
 
     private static readonly string[] _columns = ["Moment", "AuditAction", "AuditSubject", "AuditPerson", "AuditDetails", "Workspace"];
 
@@ -63,7 +61,7 @@ internal static class AuditExports
 
     private static string[] Cells(AuditRow row, AuditWords words, TimeZoneInfo zone) =>
     [
-        CsvText.Words(TimeZoneInfo.ConvertTime(row.OccurredAt, zone).ToString(MomentFormat, CultureInfo.InvariantCulture)),
+        CsvText.Moment(row.OccurredAt, zone),
         CsvText.Words(words.Action(row.Fact.Action)),
         CsvText.Words(row.Fact.Subject ?? ""),
         CsvText.Words(row.Person ?? ""),

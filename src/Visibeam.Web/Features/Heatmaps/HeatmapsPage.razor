@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/heatmaps"
+@attribute [Authorize]
+@inherits ReportPage<HeatmapsData>
+@inject HeatmapsLoader Loader
+
+<PageTitle>@Text["Heatmaps"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Heatmaps" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" OnAudiencesChanged="ReloadContextAsync">
+        <HeatmapsView Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<HeatmapsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

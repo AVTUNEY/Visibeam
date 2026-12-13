@@ -1,0 +1,26 @@
+@using Visibeam.Analytics.Activity
+@inject IStringLocalizer<Text> Text
+
+@if (Activity is not { } activity)
+{
+    <PartFailed />
+}
+else if (activity.FirstEventAt is not { } first || activity.LastEventAt is not { } last)
+{
+    <p class="quiet">@Text["NothingRecorded"]</p>
+}
+else
+{
+    <dl>
+        <div><dt>@Text["FirstRecorded"]</dt><dd><time datetime="@first.ToString("O", CultureInfo.InvariantCulture)">@Format.Timestamp(first)</time></dd></div>
+        <div><dt>@Text["LastRecorded"]</dt><dd><time datetime="@last.ToString("O", CultureInfo.InvariantCulture)">@Format.Timestamp(last)</time></dd></div>
+    </dl>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public SiteActivity? Activity { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+}

@@ -1,6 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Http;
 using Visibeam.Collector.Collecting;
+using Visibeam.Domain.Networks;
 using Visibeam.Ingestion;
 using Visibeam.Ingestion.Enrichment;
 
@@ -34,6 +35,6 @@ public sealed class ClientRequestTests
             context.Request.Headers[name] = value;
         }
 
-        return new ClientRequest(new(new(options.TrustedProxies)), options).Origin(context).EdgePlace;
+        return new ClientRequest(new(new(PrivateNetworks.All)), options).Origin(context).EdgePlace;
     }
 }

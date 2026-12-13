@@ -11,10 +11,12 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Erasing;
 
+[Collection(ErasureRuns.Name)]
 public sealed class SiteErasureTests(TestDatabase database)
 {
-    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences"];
-    private static readonly ErasureLimits _small = new(3, 2);
+    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences",
+        "recordings", "recording_chunks", "page_interactions", "page_snapshots"];
+    private static readonly ErasureLimits _small = new(3, 2, 2);
 
     private readonly FakeTimeProvider _clock = new(EventBuilder.Start) { AutoAdvanceAmount = TimeSpan.Zero };
 
@@ -188,6 +190,7 @@ public sealed class SiteErasureTests(TestDatabase database)
                 events.Vitals(visitor + 1, new(2500, null, 0.1, null, 90), session),
                 events.Error(visitor + 2, $"failure {visitor}", session),
                 events.Identify(visitor + 2, $"person-{visitor}", session, new EventProperty("plan", PropertyKind.Text, "pro")));
+            await new RecordingBuilder(database, tenant).FillAsync(events.View(visitor, session, $"/{visitor}"));
         }
 
         await ReceiveEarlierAsync(tenant);

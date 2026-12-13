@@ -1,0 +1,26 @@
+<VbReplay StageHref="@Paths.ReplayStage" Source="@Nowhere" Happenings="_happenings" Words="_words" />
+<VbPageHeat StageHref="@Paths.ReplayStage" Model="_heat" Title="Example of a page" LoadingText="Loading" ReadyText="Ready" FailedText="The picture could not be shown." LowText="Fewer clicks" HighText="More clicks" />
+
+@code {
+    private const string Nowhere = "data:application/octet-stream,";
+
+    private static readonly Happening[] _happenings = [new(0, "view", "Opened /"), new(1200, "error", "Went wrong: TypeError")];
+
+    private static readonly PageHeatModel _heat = new(Nowhere, 1200, 800, 100, 1000, [new(50, 500, 3)], []);
+
+    private static readonly ReplayWords _words = new()
+    {
+        Frame = "Example of a recording",
+        Play = "Play",
+        Pause = "Pause",
+        Position = "Position",
+        Speed = "Speed",
+        SkipIdle = "Skip idle time",
+        Happenings = "What happened",
+        Click = "Clicked",
+        Input = "Typed",
+        Loading = "Loading",
+        Ready = "Ready",
+        Failed = "An empty recording cannot be played.",
+    };
+}

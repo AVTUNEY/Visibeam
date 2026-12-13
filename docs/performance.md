@@ -25,3 +25,19 @@ site are spread among those of all others, and the data is far larger than memor
 - The same measurements on Linux with storage like a customer's.
 
 **Required before a site with more than about a million views a month goes live:** the first target, met and measured.
+
+## What the recorder costs a page
+
+Measured on 2026-12-13 with `node recorder-cost.ts` in `tests/browser`: Chromium on the laptop above, a page of 4,500 elements that changes 50 of them
+every 100 ms, with moving, scrolling and clicking for 10 seconds. Medians of three rounds.
+
+| Page with | Main thread in 10 s | Of it scripts | Longest task | Sent |
+|---|---|---|---|---|
+| No tracker | 444 ms | 10 ms | under 50 ms | – |
+| Tracker | 433 ms | 15 ms | under 50 ms | one view |
+| Heatmap | 491 ms | 17 ms | under 50 ms | 59 KB, nearly all of it the picture of the page, once a week per page and width |
+| Replay and heatmap | 639 ms | 144 ms | under 50 ms | 216 KB |
+
+Scripts, gzipped: tracker 2.4 KB on every page, recorder 25.6 KB on recorded visits only, fetched after the first view was answered and started when the page is idle. One round with the processor slowed
+down four times: 1.7 s of main thread with the tracker alone and 3.0 s with replay and heatmap, the longest task 84 ms and 142 ms. That task takes the first picture
+of the page and grows with the number of its elements.

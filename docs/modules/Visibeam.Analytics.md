@@ -12,7 +12,7 @@
 | `BreakdownQuery` | All headline numbers for each value of one field, or each combination of several; searched, sorted, paged, or streamed whole |
 | `ChangeQuery` | The same for two periods, joined by value |
 | `Events/*` | Totals, series and names of custom events, for all or one name, and the log of events and views |
-| `Properties/*` | Names, values, values over time, number statistics, date distribution and table of the properties of events or visitors, chosen by `PropertySubject` |
+| `Properties/*` | Names, values, values over time, number statistics, date distribution and table of the properties of events or visitors, chosen by `PropertySubject`; `PropertyValueQuery` finds values by typing |
 | `SiteTrendQuery` | Visitors of every site of a workspace, per half day and in total, in one query |
 | `SessionTotalsQuery`, `SessionListQuery` | Totals and the paged, searchable list of sessions |
 | `SessionProfileQuery`, `SessionEventsQuery`, `SessionPropertiesQuery`, `LinkedSessionsQuery` | One session: facts, activity with properties, its own properties, other sessions of its identity. They take ids instead of a scope, because a profile has no range |
@@ -27,6 +27,7 @@
 | `AttributionQuery` | Visitors who reached a goal, and the first or last click credited for it |
 | `Vitals/*` | Percentiles and ratings of the web vitals: in total, over time, by one field |
 | `Errors/*` | Totals, series and values of errors; issues; occurrences of one issue and one occurrence whole |
+| `Recording/*` | The list of recordings, one recording with its content and moments; pages, clicks, elements, scroll depth and widths of heatmaps |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from

@@ -83,6 +83,7 @@ test('speaks Georgian', async ({ page }) => {
   await page.getByRole('button', { name: 'ქართული' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ka');
   await expect(page.getByRole('heading', { name: 'საიდან მოდიან ვიზიტორები?' })).toBeVisible();
+  await isLive(page);
   await page.locator('.who').click();
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -117,8 +118,10 @@ test('own dates are chosen and stepped through', async ({ page }) => {
   await page.getByLabel('Last day').fill('2026-03-08');
   await page.getByRole('button', { name: 'Show', exact: true }).click();
   await expect(page).toHaveURL(/range=2026-03-02\.\.2026-03-08/);
+  await expect(page.getByRole('button', { name: /^Period:.*Mar 2/ })).toBeVisible();
   await page.getByRole('link', { name: 'Earlier period' }).click();
   await expect(page).toHaveURL(/range=2026-02-23\.\.2026-03-01/);
+  await expect(page.getByRole('button', { name: /^Period:.*Feb 23/ })).toBeVisible();
   await page.getByRole('link', { name: 'Later period' }).click();
   await expect(page).toHaveURL(/range=2026-03-02\.\.2026-03-08/);
 });

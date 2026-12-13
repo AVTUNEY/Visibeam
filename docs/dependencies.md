@@ -34,6 +34,8 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Package | Version | Licence | Purpose | Ships |
 |---|---|---|---|---|
 | echarts | 6.1.0 | Apache-2.0 | Charts, bundled and self-hosted | yes |
+| @rrweb/record | 2.4.0 | MIT | Records a page for replays and pictures, bundled into the recorder script | yes |
+| @rrweb/replay | 2.4.0 | MIT | Plays recordings, bundled into the stage script | yes |
 | esbuild | 0.28.2 | MIT | Bundles the tracker and chart module | no |
 | typescript | 7.0.2 | Apache-2.0 | Type checking | no |
 | @playwright/test | 1.66.0 | Apache-2.0 | Browser tests | no |

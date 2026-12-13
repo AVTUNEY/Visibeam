@@ -1,0 +1,77 @@
+@using Visibeam.Storage.Recording
+@inject RecorderService Recorders
+@inject IStringLocalizer<Text> Text
+
+@if (_form is { } form)
+{
+    <form @onsubmit="SaveAsync" class="stack wide">
+        <p>@Text["RecorderIntro"]</p>
+        <VbCheck Id="recorder-replay" Label="@Text["RecorderReplay"]" Value="form.Replay" ValueChanged="value => Type(() => form.Replay = value)" />
+        <VbCheck Id="recorder-heatmap" Label="@Text["RecorderHeatmap"]" Value="form.Heatmap" ValueChanged="value => Type(() => form.Heatmap = value)" />
+        <div class="pair">
+            <VbField Id="recorder-replay-rate" Name="replay-rate" Type="number" Label="@Text["RecorderReplayRate"]" Value="@form.ReplayRate" Error="@Problem(RecorderProblem.InvalidRate, "RecorderRateInvalid")" min="1" max="100" @oninput="change => Type(() => form.ReplayRate = Typed(change))" />
+            <VbField Id="recorder-heatmap-rate" Name="heatmap-rate" Type="number" Label="@Text["RecorderHeatmapRate"]" Value="@form.HeatmapRate" min="1" max="100" @oninput="change => Type(() => form.HeatmapRate = Typed(change))" />
+        </div>
+        <VbSelect Id="recorder-masking" Label="@Text["RecorderMasking"]" Options="Levels" Value="@(form.IsModerate ? "moderate" : "strict")" ValueChanged="@(value => Type(() => form.IsModerate = value == "moderate"))" />
+        <p class="quiet small">@Text[form.IsModerate ? "MaskingModerateHelp" : "MaskingStrictHelp"]</p>
+        <div class="pair">
+            <VbSelect Id="recorder-longest" Label="@Text["RecorderLongest"]" Options="Durations" Value="@form.Longest" ValueChanged="value => Type(() => form.Longest = value)" />
+            <VbSelect Id="recorder-keep" Label="@Text["RecorderKeep"]" Options="Days" Value="@form.KeepDays" ValueChanged="value => Type(() => form.KeepDays = value)" />
+        </div>
+        <VbField Id="recorder-left-out" Name="left-out" Lines="3" Label="@Text["RecorderLeftOut"]" Hint="@Text["RecorderLeftOutHint"]" Value="@form.LeftOut" Error="@Problem(RecorderProblem.InvalidSelector, "RecorderLeftOutInvalid")" maxlength="500" spellcheck="false" autocapitalize="off" @oninput="change => Type(() => form.LeftOut = Typed(change))" />
+        <p class="quiet small">@Text["RecorderMarks"] <code>data-no-record</code></p>
+        @if (_problem is RecorderProblem.NotAllowed or RecorderProblem.NotFound)
+        {
+            <VbNotice IsProblem="true" Title="@Text["SiteChangeNotAllowed"]" />
+        }
+        <div class="actions">
+            <VbButton Type="submit">@Text["RecorderSave"]</VbButton>
+            <span role="status">@(_isSaved ? Text["RecorderSaved"].Value : null)</span>
+        </div>
+    </form>
+}
+
+@code {
+    private static readonly int[] _durations = [60, 300, 600, 1200, 1800, 3600];
+    private static readonly int[] _days = [7, 14, 30, 60, 90, 180, 365];
+
+    private RecorderForm? _form;
+    private RecorderProblem _problem;
+    private bool _isSaved;
+    private Guid? _shown;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<SelectOption> Levels => [new("strict", Text["MaskingStrict"]), new("moderate", Text["MaskingModerate"])];
+
+    private IReadOnlyList<SelectOption> Durations =>
+        [.. _durations.Select(seconds => new SelectOption(seconds.ToString(CultureInfo.InvariantCulture), Context.Format.Duration(seconds)))];
+
+    private IReadOnlyList<SelectOption> Days => [.. _days.Select(days => new SelectOption(days.ToString(CultureInfo.InvariantCulture), Text["RecorderDays", days]))];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_shown != Context.Site.Id)
+        {
+            _shown = Context.Site.Id;
+            _form = RecorderForm.Of(await Recorders.FindAsync(Context.Access, Context.Site.Id, CancellationToken.None));
+        }
+    }
+
+    private static string Typed(ChangeEventArgs change) => change.Value?.ToString() ?? "";
+
+    private string? Problem(RecorderProblem problem, string text) => _problem == problem ? Text[text].Value : null;
+
+    private void Type(Action change)
+    {
+        change();
+        _isSaved = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = await Recorders.ChangeAsync(Context.Access, Context.Site.Id, _form!.ToSettings(), CancellationToken.None);
+        _isSaved = _problem == RecorderProblem.None;
+    }
+}

@@ -1,0 +1,89 @@
+@using Visibeam.Analytics.Recording
+@using Visibeam.Web.Features.Sessions
+@inject IStringLocalizer<Text> Text
+
+<p class="back"><a href="@Address.On(SiteSection.Replays.Path(Context)).Url"><VbIcon Name="IconName.Left" Size="14" /> @Text["AllReplays"]</a></p>
+@if (Data.Recording is { } recording)
+{
+    <div class="head">
+        <h2>@(recording.Name ?? _names.Visitor(recording.SessionId, recording.Visitor.Identity))</h2>
+        <p class="facts">
+            <span>@Format.Moment(recording.StartedAt, BucketUnit.Minute)</span>
+            <span>@Format.Duration(recording.Seconds)</span>
+            @if (_names.Device(recording.Visitor) is { } device)
+            {
+                <span>@device, @_names.Software(recording.Visitor)</span>
+            }
+            @if (_names.Place(recording.Visitor) is { } place)
+            {
+                <span>@place</span>
+            }
+            <a href="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, recording.SessionId)).Url">@Text["ReplaySession"]</a>
+        </p>
+    </div>
+    <div class="card">
+        <VbReplay StageHref="@Paths.ReplayStage" Source="@Paths.ReplayContent(Context.Access.Slug, Context.Site.Id, recording.VisitId)" StartAt="@(_choices.StartSecond * 1000d)" Happenings="Happenings(recording)" Words="Words" />
+    </div>
+    @if (Data.Moments is null)
+    {
+        <PartFailed />
+    }
+    <p class="quiet small note">@Text["ReplayExplained"]</p>
+    @if (Context.Access.CanManageSites)
+    {
+        <Question Id="keep" Title="@Text["QuestionKeepReplay"]" IsWide="true">
+            <ReplaySaving Recording="recording" Context="Context" OnChanged="OnChanged" />
+        </Question>
+    }
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["ReplayFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+
+@code {
+    private SessionNames _names = null!;
+    private ReplayChoices _choices = null!;
+
+    [Parameter, EditorRequired]
+    public required ReplayData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private ReplayWords Words => new()
+    {
+        Frame = Text["ReplayFrame"],
+        Play = Text["ReplayPlay"],
+        Pause = Text["ReplayPause"],
+        Position = Text["ReplayPosition"],
+        Speed = Text["ReplaySpeed"],
+        SkipIdle = Text["ReplaySkipIdle"],
+        Happenings = Text["ReplayHappenings"],
+        Click = Text["ReplayClicked"],
+        Input = Text["ReplayTyped"],
+        Loading = Text["ReplayLoading"],
+        Ready = Text["ReplayReady"],
+        Failed = Text["ReplayNotPlayable"],
+    };
+
+    protected override void OnInitialized() => _names = new(Text);
+
+    protected override void OnParametersSet() => _choices = new(Address);
+
+    private Happening[] Happenings(RecordingRow recording) =>
+    [
+        .. (Data.Moments ?? []).Select(moment => new Happening(
+            Math.Max(0, (moment.At - recording.StartedAt).TotalMilliseconds),
+            moment.Kind.ToString().ToLowerInvariant(),
+            Text[$"ReplayMoment{moment.Kind}", moment.Text])),
+    ];
+}

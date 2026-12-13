@@ -9,7 +9,7 @@ internal static class TrackerEndpoints
     private const string CacheControl = "public, max-age=3600, stale-while-revalidate=86400";
     private const string Extension = ".js";
 
-    private static readonly string[] _parts = ["", ".vitals", ".errors"];
+    private static readonly string[] _parts = ["", ".vitals", ".errors", ".recorder"];
 
     public static void MapTracker(this IEndpointRouteBuilder routes, BrandingOptions branding, string collectPath)
     {

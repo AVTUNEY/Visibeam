@@ -31,5 +31,17 @@ public sealed record PayloadProblem(string Code, string Message)
 
     public static PayloadProblem TooManyProperties { get; } = new("properties_too_many", "The payload has too many properties.");
 
+    public static PayloadProblem InvalidPass { get; } = new("pass_invalid", "The recorder pass is missing, altered or too old.");
+
+    public static PayloadProblem RecorderOff { get; } = new("recorder_off", "The site does not record.");
+
+    public static PayloadProblem InvalidRecording { get; } = new("recording_invalid", "The body is not a valid part of a recording.");
+
+    public static PayloadProblem RecordingFinished { get; } = new("recording_finished", "The recording has reached its longest duration or size.");
+
+    public static PayloadProblem UnknownView { get; } = new("view_unknown", "No stored view belongs to this pass.");
+
+    public static PayloadProblem TooMuchRecorded { get; } = new("recordings_too_many", "The site recorded too much today.");
+
     public static PayloadProblem NumberOutOfRange { get; } = new("number_out_of_range", "A number is too large to store.");
 }

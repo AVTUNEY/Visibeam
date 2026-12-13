@@ -2,10 +2,11 @@ namespace Visibeam.Domain.Reporting;
 
 public static class FilterCode
 {
+    public const int MostValues = 50;
+
     private const char PartSeparator = ':';
     private const char ValueSeparator = ',';
     private const int Parts = 3;
-    private const int MostValues = 50;
 
     private static readonly Dictionary<FilterOperator, string> _operators = new()
     {

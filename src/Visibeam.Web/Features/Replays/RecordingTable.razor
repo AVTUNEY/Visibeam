@@ -1,0 +1,37 @@
+@using Visibeam.Analytics.Recording
+@using Visibeam.Web.Features.Sessions
+@inject IStringLocalizer<Text> Text
+
+<VbTable Caption="@Text["Replays"]">
+    <Head>
+        <th scope="col">@Text["SessionVisitor"]</th>
+        <th scope="col" class="later">@Text["FieldDevice"]</th>
+        <th scope="col" class="later">@Text["ReplayFirstPage"]</th>
+        <th scope="col" class="number late">@Text["ReplayPages"]</th>
+        <th scope="col" class="number">@Text["ReplayLength"]</th>
+        <th scope="col">@Text["ReplayStarted"]</th>
+    </Head>
+    <Body>
+        @foreach (var row in Rows)
+        {
+            <tr @key="row.VisitId">
+                <VisitorCells Id="row.SessionId" Visitor="row.Visitor" Href="@Address.On(Paths.Replay(Context.Access.Slug, Context.Site.Id, row.VisitId)).Url" Name="@row.Name" />
+                <td class="later path">@(row.FirstPath ?? "–")</td>
+                <td class="number late">@Context.Format.Number(row.Pages)</td>
+                <td class="number">@Context.Format.Duration(row.Seconds)</td>
+                <td>@Context.Format.Moment(row.StartedAt, BucketUnit.Minute)</td>
+            </tr>
+        }
+    </Body>
+</VbTable>
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<RecordingRow> Rows { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+}

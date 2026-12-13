@@ -47,3 +47,5 @@ a.entry:hover .name { color: var(--link); text-decoration: underline; text-under
 @media (forced-colors: active) {
   .threads path { stroke: CanvasText; }
 }
+
+.omitted { margin-top: var(--s3); color: var(--ink-3); font-size: var(--size-2); }

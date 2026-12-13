@@ -1,4 +1,5 @@
 using Visibeam.Analytics.Errors;
+using Visibeam.Analytics.Recording;
 
 namespace Visibeam.Web.Features.Errors;
 
@@ -19,4 +20,6 @@ public sealed record IssueData
     public OccurrenceList? Occurrences { get; init; }
 
     public OccurrenceLookup? Occurrence { get; init; }
+
+    public RecordingRow? Recording { get; init; }
 }

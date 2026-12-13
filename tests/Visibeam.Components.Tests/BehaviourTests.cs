@@ -23,6 +23,7 @@ public sealed class BehaviourTests : BunitContext
     {
         var journey = Render<VbJourney>(parameters => parameters
             .Add(item => item.Description, "Paths")
+            .Add(item => item.OmittedText, static count => $"{count} left out")
             .Add(item => item.Columns,
             [
                 new("Step 1", "3", null, [new("/", "3", 1, "/follow") { IsCurrent = true, Description = "Follow /" }]),
@@ -34,6 +35,7 @@ public sealed class BehaviourTests : BunitContext
         Assert.Equal(["18", "9"], journey.FindAll("path[stroke-width]").Select(static path => path.GetAttribute("stroke-width")));
         Assert.Equal("M0,22C20,22,20,74,40,74", journey.FindAll("path[stroke-width]")[1].GetAttribute("d"));
         Assert.Equal("Other", journey.Find("span.other .name").TextContent);
+        Assert.Equal("1 left out", journey.Find(".omitted").TextContent);
         Assert.Equal("0", journey.Find("[role=region]").GetAttribute("tabindex"));
     }
 

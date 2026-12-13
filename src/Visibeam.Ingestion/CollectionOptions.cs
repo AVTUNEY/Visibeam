@@ -6,6 +6,10 @@ public sealed class CollectionOptions
 {
     public const string Section = "Collection";
 
+    public string Path { get; set; } = "/api/collect";
+
+    public int PreflightMaxAge { get; set; } = 86_400;
+
     public string Secret { get; set; } = "";
 
     public SaltRotation SaltRotation { get; set; } = SaltRotation.Monthly;
@@ -22,7 +26,7 @@ public sealed class CollectionOptions
 
     public string[] BlockedNetworks { get; set; } = [];
 
-    public string[] TrustedProxies { get; set; } = ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"];
+    public string[] TrustedProxies { get; set; } = [];
 
     public string? ClientAddressHeader { get; set; }
 

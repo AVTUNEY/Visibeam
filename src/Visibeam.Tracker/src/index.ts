@@ -18,8 +18,17 @@ const start = () => {
     return;
   }
 
-  const send = createSender(settings);
+  const send = createSender(settings, recorder => {
+    parts.recorder = recorder;
+    if (parts.onRecorder) {
+      parts.onRecorder();
+    } else if (recorder && !isLoaded) {
+      isLoaded = true;
+      loadPart(script, 'recorder');
+    }
+  });
   let visitor = settings.visitor;
+  let isLoaded = false;
   let currentUrl = () => normalize(settings, location.href);
 
   const submit = async (kind: Kind, details: Partial<Payload>, onHook?: (hook: Promise<unknown>) => void) => {

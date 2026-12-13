@@ -10,7 +10,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 ARG HOST
 WORKDIR /app
 COPY --from=build /app .
-RUN mkdir /spool && chown "$APP_UID" /spool
+RUN mkdir /spool /mail && chown "$APP_UID" /spool /mail
 USER $APP_UID
 ENV ASPNETCORE_HTTP_PORTS=8080 HOST_ASSEMBLY="${HOST}.dll"
 EXPOSE 8080

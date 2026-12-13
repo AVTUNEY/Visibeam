@@ -6,7 +6,7 @@
 <PageTitle>@Text["Revenue"], @Context?.Site.Name</PageTitle>
 @if (Context is { } context && Address is { } address)
 {
-    <SiteFrame Context="context" Address="address" Section="SiteSection.Revenue" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Revenue" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" ExportHref="@(State?.Data?.Currency is null ? null : (address with { Path = Paths.ExportRevenue(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
         <RevenueView Data="State!.Data!" State="State!" Address="address" Context="context" />
     </SiteFrame>
 }

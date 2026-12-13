@@ -1,3 +1,4 @@
+@using Visibeam.Web.Features.Replays
 @inject IStringLocalizer<Text> Text
 
 <p class="back"><a href="@Address.On(SiteSection.Errors.Path(Context)).Url"><VbIcon Name="IconName.Left" Size="14" /> @Text["AllIssues"]</a></p>
@@ -37,7 +38,7 @@ else
 else if (lookup.Occurrence is { } occurrence)
 {
     <Question Id="occurrence" Title="@Text[_choices.Occurrence is null ? "QuestionLatest" : "QuestionOccurrence"]" IsWide="true">
-        <OccurrenceDetails Occurrence="occurrence" SessionHref="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, occurrence.SessionId)).Url" Format="Format" />
+        <OccurrenceDetails Occurrence="occurrence" SessionHref="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, occurrence.SessionId)).Url" ReplayHref="@ReplayHref(occurrence)" Format="Format" />
     </Question>
 }
 <Question Id="occurrences" Title="@Text["QuestionOccurrences"]" IsWide="true">
@@ -53,6 +54,8 @@ else if (lookup.Occurrence is { } occurrence)
 </Question>
 
 @code {
+    private const int LeadSeconds = 5;
+
     private ErrorChoices _choices = null!;
     private IssueNames _names = null!;
 
@@ -80,6 +83,17 @@ else if (lookup.Occurrence is { } occurrence)
     {
         _choices = new(Address);
         _names = new(Text);
+    }
+
+    private string? ReplayHref(Occurrence occurrence)
+    {
+        if (Data.Recording is not { } recording || occurrence.At < recording.StartedAt || occurrence.At > recording.EndedAt.AddSeconds(LeadSeconds))
+        {
+            return null;
+        }
+
+        var second = Math.Max(0, (int)(occurrence.At - recording.StartedAt).TotalSeconds - LeadSeconds);
+        return Address.On(Paths.Replay(Context.Access.Slug, Context.Site.Id, recording.VisitId)).ChoosePage(ReplayChoices.MomentKey, second).Url;
     }
 
     private TableRow Row(OccurrenceRow row) => new(

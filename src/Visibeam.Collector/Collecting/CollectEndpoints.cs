@@ -18,13 +18,16 @@ internal static class CollectEndpoints
         routes.MapPost($"{path}/batch", CollectManyAsync).WithMetadata(new RequestBodyLimit(BatchBodyLimit));
     }
 
+    public static Task WriteAsync(HttpContext context, CollectResult result) =>
+        WriteAsync(context, result.StatusCode, result.Response, CollectorResponseContext.Default.CollectResponse);
+
     private static async Task CollectOneAsync(HttpContext context, EventCollector collector, ClientRequest client)
     {
         var payload = await ReadAsync(context, CollectorJsonContext.Default.EventPayload);
         var result = payload is null
             ? new(StatusCodes.Status400BadRequest, CollectResponse.Unreadable)
             : await collector.CollectAsync(payload, client.Origin(context), context.RequestAborted);
-        await WriteAsync(context, result.StatusCode, result.Response, CollectorResponseContext.Default.CollectResponse);
+        await WriteAsync(context, result);
     }
 
     private static async Task CollectManyAsync(HttpContext context, EventCollector collector, ClientRequest client)

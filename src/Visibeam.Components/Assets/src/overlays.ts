@@ -133,7 +133,7 @@ const keepFocus = () => {
     return;
   }
 
-  const section = around.find(element => element.isConnected)?.closest('section');
+  const section = around.find(element => element.isConnected)?.closest('section, dialog');
   const next = section?.querySelector<HTMLElement>('a[href], button') ?? document.querySelector<HTMLElement>('[data-page-title]');
   next?.focus({ preventScroll: true });
 };

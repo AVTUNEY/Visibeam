@@ -17,7 +17,8 @@ public sealed class IsolationTests(TestDatabase database)
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     public static TheoryData<string> EventTables() =>
-        ["sites", "sessions", "visits", "events", "event_properties", "revenue", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences"];
+        ["sites", "sessions", "visits", "events", "event_properties", "revenue", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences",
+            "site_recorders", "recordings", "recording_chunks", "recording_usage", "page_interactions", "page_snapshots"];
 
     [Fact]
     public async Task EveryTable_ForcesRowSecurity_OrIsListedAsOutsideWorkspaces()
@@ -181,6 +182,7 @@ public sealed class IsolationTests(TestDatabase database)
                 events.Error(3, "broken"),
             ],
             Token);
+        await new RecordingBuilder(database, tenant).FillAsync(events.View(4));
         return tenant;
     }
 }

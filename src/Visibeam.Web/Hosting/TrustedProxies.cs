@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.HttpOverrides;
+using Visibeam.Domain.Networks;
 
 namespace Visibeam.Web.Hosting;
 
@@ -14,7 +15,7 @@ internal static class TrustedProxies
         };
         options.KnownProxies.Clear();
         options.KnownIPNetworks.Clear();
-        foreach (var network in proxies.Trusted)
+        foreach (var network in PrivateNetworks.OrChosen(proxies.Trusted))
         {
             options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
         }

@@ -20,12 +20,13 @@ public sealed class ScenarioBuilder
     private const string Behaviour = "behaviour";
     private const string Retention = "retention";
     private const string Vitals = "vitals";
+    private const string Recording = "recording";
     private const string Campaigns = "campaigns";
     private const string Revenue = "revenue";
     private const string Attribution = "attribution";
     private const string FullPrefix = "full.";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports, Behaviour, Retention, Campaigns, Revenue, Attribution, Vitals];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports, Behaviour, Retention, Campaigns, Revenue, Attribution, Vitals, Recording];
     private static readonly ListKind[] _allLists = [.. Enum.GetValues<ListKind>().Where(static kind => kind != ListKind.ReferrerBrands)];
     private static readonly string[] _fullLists = [.. Enum.GetValues<ListKind>().Select(FullName)];
 
@@ -77,6 +78,7 @@ public sealed class ScenarioBuilder
             IsIdentify = item.Identify,
             Properties = item.Properties,
             Vitals = item.Vitals,
+            Recorded = item.Recorded,
             StartsPage = item.NewPage,
             Sends = item.Sends,
         };
@@ -117,6 +119,7 @@ public sealed class ScenarioBuilder
                 : null,
             Growth = Growth(report),
             WantsVitals = report.Show.Contains(Vitals),
+            WantsRecording = report.Show.Contains(Recording),
         };
     }
 
