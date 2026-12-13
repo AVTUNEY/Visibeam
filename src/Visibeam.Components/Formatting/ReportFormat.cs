@@ -154,6 +154,6 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     private string Scaled(long value, long scale, string suffix)
     {
         var scaled = (double)value / scale;
-        return scaled.ToString(Math.Abs(scaled) < 100 ? "0.#" : "0", culture) + suffix;
+        return scaled.ToString(Math.Abs(scaled) < 100 ? "0.#" : "#,0", culture) + suffix;
     }
 }

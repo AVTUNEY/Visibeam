@@ -41,6 +41,7 @@
   <data name="AdministrationNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.</value></data>
   <data name="AdministrationNotAllowed" xml:space="preserve"><value>ეს მხოლოდ ადმინისტრატორს შეუძლია.</value></data>
   <data name="AdministrationNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
+  <data name="AdministrationNotMember" xml:space="preserve"><value>ამ სივრცეში ამ ელფოსტით არავინაა.</value></data>
   <data name="AdministrationOwnAccount" xml:space="preserve"><value>საკუთარ ანგარიშზე ამას ვერ გააკეთებთ.</value></data>
   <data name="AdministrationOwnsWorkspaces" xml:space="preserve"><value>ეს ადამიანი სამუშაო სივრცის ერთადერთი მფლობელია. სივრცეს ჯერ სხვა მფლობელი სჭირდება, ან უნდა წაიშალოს.</value></data>
   <data name="AdministratorSeesNoReports" xml:space="preserve"><value>ადმინისტრატორები მართავენ სივრცეებს. ანგარიშებს მხოლოდ იქ ხედავენ, სადაც წევრები არიან.</value></data>
@@ -101,6 +102,9 @@
   <data name="AnotherList" xml:space="preserve"><value>სხვა სია</value></data>
   <data name="Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="AppointOwner" xml:space="preserve"><value>მფლობელის დანიშვნა</value></data>
+  <data name="AppointOwnerHelp" xml:space="preserve"><value>წევრს მფლობელად აქცევს, მაგალითად, თუ ერთადერთი მფლობელი აღარ არის. ეს სივრცის ჟურნალში გამოჩნდება.</value></data>
+  <data name="AppointOwnerOf" xml:space="preserve"><value>მფლობელის დანიშვნა: {0}</value></data>
   <data name="Attribution" xml:space="preserve"><value>ატრიბუცია</value></data>
   <data name="AttributionConversions" xml:space="preserve"><value>რამდენჯერ</value></data>
   <data name="AttributionCredited" xml:space="preserve"><value>ცნობილი წყაროდან</value></data>
@@ -546,6 +550,7 @@
   <data name="Matches" xml:space="preserve"><value>ემთხვევა შაბლონს</value></data>
   <data name="MedianTime" xml:space="preserve"><value>მედიანური დრო</value></data>
   <data name="MemberDisabled" xml:space="preserve"><value>ანგარიში გათიშულია</value></data>
+  <data name="MemberEmail" xml:space="preserve"><value>წევრის ელფოსტა</value></data>
   <data name="MemberViewOnly" xml:space="preserve"><value>ყველა სივრცეში მხოლოდ ნახვა</value></data>
   <data name="Members" xml:space="preserve"><value>წევრები</value></data>
   <data name="MillisecondsValue" xml:space="preserve"><value>{0} მწმ</value></data>

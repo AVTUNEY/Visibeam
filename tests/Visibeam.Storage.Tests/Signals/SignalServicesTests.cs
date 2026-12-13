@@ -62,6 +62,23 @@ public sealed class SignalServicesTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Schedule_MovedToAnHourThatHasPassed_IsSentNowInsteadOfNextWeek()
+    {
+        var tenant = await database.CreateTenantAsync();
+        _clock.SetUtcNow(new(2026, 3, 16, 9, 0, 0, TimeSpan.Zero));
+        await Schedules.SaveAsync(tenant.Access, tenant.SiteId, null, new(ReportRhythm.Weekly, 10, [tenant.PersonId]), TimeZoneInfo.Utc, Token);
+        var schedule = Assert.Single(await Schedules.ListAsync(tenant.Access, tenant.SiteId, Token));
+        Assert.Equal(new(2026, 3, 16, 10, 0, 0, TimeSpan.Zero), schedule.DueAt);
+
+        await Schedules.SaveAsync(tenant.Access, tenant.SiteId, schedule.Id, new(ReportRhythm.Weekly, 8, [tenant.PersonId]), TimeZoneInfo.Utc, Token);
+        Assert.Equal(_clock.GetUtcNow(), Assert.Single(await Schedules.ListAsync(tenant.Access, tenant.SiteId, Token)).DueAt);
+
+        _clock.SetUtcNow(new(2026, 3, 18, 9, 0, 0, TimeSpan.Zero));
+        await Schedules.SaveAsync(tenant.Access, tenant.SiteId, schedule.Id, new(ReportRhythm.Weekly, 9, [tenant.PersonId]), TimeZoneInfo.Utc, Token);
+        Assert.Equal(new(2026, 3, 23, 9, 0, 0, TimeSpan.Zero), Assert.Single(await Schedules.ListAsync(tenant.Access, tenant.SiteId, Token)).DueAt);
+    }
+
+    [Fact]
     public async Task InvalidDrafts_AreRefused()
     {
         var tenant = await database.CreateTenantAsync();

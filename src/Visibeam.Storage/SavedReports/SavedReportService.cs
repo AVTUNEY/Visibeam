@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Behaviour;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.SavedReports;
@@ -26,7 +27,7 @@ public sealed class SavedReportService(TenantSessions sessions, TimeProvider clo
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
             return new(null, SavedReportProblem.NotFound);
         }

@@ -32,11 +32,13 @@ internal sealed class DatabaseSession : IAsyncDisposable
         }
     }
 
-    public async Task SetScopeAsync(string setting, Guid value, CancellationToken cancellationToken)
+    public Task SetScopeAsync(string setting, Guid value, CancellationToken cancellationToken) => SetScopeAsync(setting, $"{value}", cancellationToken);
+
+    public async Task SetScopeAsync(string setting, string value, CancellationToken cancellationToken)
     {
         await using var command = new NpgsqlCommand("select set_config($1, $2, true)", Connection, Transaction)
         {
-            Parameters = { new() { Value = setting }, new() { Value = value.ToString() } },
+            Parameters = { new() { Value = setting }, new() { Value = value } },
         };
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
@@ -61,6 +63,17 @@ internal sealed class DatabaseSession : IAsyncDisposable
             },
         };
         return await command.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
+    public Task EnterScopeAsync(Guid? workspaceId, CancellationToken cancellationToken) =>
+        SetScopeAsync(DatabaseScopes.Workspace, $"{workspaceId}", cancellationToken);
+
+    public async Task WriteInAsync(Guid? workspaceId, Action<ConfigurationContext> write, CancellationToken cancellationToken)
+    {
+        await Context.SaveChangesAsync(cancellationToken);
+        await EnterScopeAsync(workspaceId, cancellationToken);
+        write(Context);
+        await Context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task CommitAsync(CancellationToken cancellationToken)

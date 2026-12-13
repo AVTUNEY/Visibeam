@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Visibeam.Domain.Accounts;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Erasing;
@@ -69,6 +70,34 @@ public sealed class WorkspaceAdministration(WebDataSource database, TenantSessio
 
         erasures.Wake();
         return AdministrationProblem.None;
+    }
+
+    public async Task<AdministrationProblem> AppointOwnerAsync(Guid actorId, Guid workspaceId, string typedEmail, CancellationToken cancellationToken)
+    {
+        if ((await _administrators.WorkspacesAsync(actorId, cancellationToken)).FirstOrDefault(item => item.WorkspaceId == workspaceId) is not { } access
+            || await _administrators.OpenAsync(actorId, cancellationToken) is not { Session: var installation, Administrator: var actor })
+        {
+            return AdministrationProblem.NotAllowed;
+        }
+
+        await using (installation)
+        {
+            await using var session = await sessions.OpenAsync(access, cancellationToken);
+            var email = EmailAddress.Normalize(typedEmail);
+            var found = await session.Configuration.Memberships
+                .Join(session.Configuration.People, static member => member.PersonId, static person => person.Id, static (member, person) => new { member, person })
+                .SingleOrDefaultAsync(row => row.person.Email == email && row.person.DisabledAt == null, cancellationToken);
+            if (await MemberLock.TakeAsync(session, cancellationToken) is null || found is null)
+            {
+                return AdministrationProblem.NotMember;
+            }
+
+            var earlier = found.member.Role;
+            found.member.Role = WorkspaceRole.Owner;
+            session.Record(clock.GetUtcNow(), new(actor.Id, actor.DisplayName), new(AuditAction.MemberRoleChanged, found.person.DisplayName, $"{earlier}", $"{WorkspaceRole.Owner}"));
+            await session.CommitAsync(cancellationToken);
+            return AdministrationProblem.None;
+        }
     }
 
     public async Task<IReadOnlyList<AuditRow>?> AuditAsync(Guid actorId, AuditFilter filter, int most, CancellationToken cancellationToken)

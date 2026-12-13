@@ -191,3 +191,8 @@ AuditSiteDeleted|Deleted a site|წაშალა საიტი
 AuditSiteMovedAway|Moved a site to another workspace|გადაიტანა საიტი სხვა სივრცეში
 AuditSiteReceived|Moved a site here|გადმოიტანა საიტი აქ
 AuditDataExported|Exported data|გაიტანა მონაცემები
+AppointOwner|Appoint an owner|მფლობელის დანიშვნა
+AppointOwnerOf|Appoint an owner of {0}|მფლობელის დანიშვნა: {0}
+AppointOwnerHelp|Makes a member an owner, for example when the only owner is gone. The workspace sees it in its audit log.|წევრს მფლობელად აქცევს, მაგალითად, თუ ერთადერთი მფლობელი აღარ არის. ეს სივრცის ჟურნალში გამოჩნდება.
+MemberEmail|Email of a member|წევრის ელფოსტა
+AdministrationNotMember|Nobody in this workspace has this email address.|ამ სივრცეში ამ ელფოსტით არავინაა.

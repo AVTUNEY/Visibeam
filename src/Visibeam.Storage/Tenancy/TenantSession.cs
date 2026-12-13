@@ -21,5 +21,11 @@ public sealed class TenantSession : IAsyncDisposable
 
     public Task CommitAsync(CancellationToken cancellationToken) => _session.CommitAsync(cancellationToken);
 
+    internal async Task ElsewhereAsync(Guid? workspaceId, Action<ConfigurationContext> write, CancellationToken cancellationToken)
+    {
+        await _session.WriteInAsync(workspaceId, write, cancellationToken);
+        await _session.EnterScopeAsync(Access.WorkspaceId, cancellationToken);
+    }
+
     public ValueTask DisposeAsync() => _session.DisposeAsync();
 }

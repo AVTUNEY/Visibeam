@@ -41,6 +41,7 @@
   <data name="AdministrationNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
   <data name="AdministrationNotAllowed" xml:space="preserve"><value>Only an administrator can do this.</value></data>
   <data name="AdministrationNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
+  <data name="AdministrationNotMember" xml:space="preserve"><value>Nobody in this workspace has this email address.</value></data>
   <data name="AdministrationOwnAccount" xml:space="preserve"><value>You cannot do this to your own account.</value></data>
   <data name="AdministrationOwnsWorkspaces" xml:space="preserve"><value>This person is the only owner of a workspace. It needs another owner first, or must be deleted.</value></data>
   <data name="AdministratorSeesNoReports" xml:space="preserve"><value>Administrators manage workspaces. They see reports only where they are members.</value></data>
@@ -101,6 +102,9 @@
   <data name="AnotherList" xml:space="preserve"><value>Another list</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
+  <data name="AppointOwner" xml:space="preserve"><value>Appoint an owner</value></data>
+  <data name="AppointOwnerHelp" xml:space="preserve"><value>Makes a member an owner, for example when the only owner is gone. The workspace sees it in its audit log.</value></data>
+  <data name="AppointOwnerOf" xml:space="preserve"><value>Appoint an owner of {0}</value></data>
   <data name="Attribution" xml:space="preserve"><value>Attribution</value></data>
   <data name="AttributionConversions" xml:space="preserve"><value>Times</value></data>
   <data name="AttributionCredited" xml:space="preserve"><value>From a known source</value></data>
@@ -546,6 +550,7 @@
   <data name="Matches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="MedianTime" xml:space="preserve"><value>Median time</value></data>
   <data name="MemberDisabled" xml:space="preserve"><value>Account is disabled</value></data>
+  <data name="MemberEmail" xml:space="preserve"><value>Email of a member</value></data>
   <data name="MemberViewOnly" xml:space="preserve"><value>View only in every workspace</value></data>
   <data name="Members" xml:space="preserve"><value>Members</value></data>
   <data name="MillisecondsValue" xml:space="preserve"><value>{0} ms</value></data>

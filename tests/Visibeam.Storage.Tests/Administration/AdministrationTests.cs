@@ -51,6 +51,39 @@ public sealed class AdministrationTests(AdministrationTests.OwnDatabase own) : I
     }
 
     [Fact]
+    public async Task Workspaces_KeepAnOwnerWhoCanAct()
+    {
+        var administrator = await Database.AddPersonAsync("Root", InstallationRole.Administrator);
+        var tenant = await Database.CreateTenantAsync("Orphanage");
+        Assert.Equal(AdministrationProblem.None, await People.DisableAsync(administrator, tenant.PersonId, Token));
+        Assert.Equal(AdministrationProblem.None, await People.EnableAsync(administrator, tenant.PersonId, Token));
+        var member = await Database.AddPersonAsync("Ada");
+        await Database.ExecuteAsync($"update people set email = 'ada-{member:N}@example.test' where id = '{member}'");
+        await Database.JoinAsync(tenant, member, WorkspaceRole.Viewer);
+
+        Assert.Equal(AdministrationProblem.OwnsWorkspaces, await People.DisableAsync(administrator, tenant.PersonId, Token));
+        Assert.Equal(AdministrationProblem.OwnsWorkspaces, await People.ChangeRoleAsync(administrator, tenant.PersonId, InstallationRole.ViewOnly, Token));
+        Assert.Equal(AdministrationProblem.NotMember, await Workspaces.AppointOwnerAsync(administrator, tenant.Access.WorkspaceId, "stranger@example.test", Token));
+        Assert.Equal(AdministrationProblem.NotAllowed, await Workspaces.AppointOwnerAsync(member, tenant.Access.WorkspaceId, $"ada-{member:N}@example.test", Token));
+        Assert.Equal(AdministrationProblem.None, await Workspaces.AppointOwnerAsync(administrator, tenant.Access.WorkspaceId, $"ADA-{member:N}@example.test", Token));
+        Assert.Equal(AdministrationProblem.None, await People.DisableAsync(administrator, tenant.PersonId, Token));
+        Assert.Equal(WorkspaceRole.Owner, (await Database.Workspaces.FindAsync(member, tenant.Access.Slug, Token))!.Role);
+    }
+
+    [Fact]
+    public async Task PasswordLink_IsWrittenIntoTheLogOfThePersonsWorkspaces()
+    {
+        var administrator = await Database.AddPersonAsync("Root", InstallationRole.Administrator);
+        var tenant = await Database.CreateTenantAsync();
+
+        await People.CreatePasswordLinkAsync(administrator, tenant.PersonId, Token);
+
+        Assert.Equal(1L, await Database.ScalarAsync<long>(
+            $"select count(*) from audit_entries where workspace_id = '{tenant.Access.WorkspaceId}' and person_id = '{administrator}' and action = {(short)AuditAction.PasswordLinkCreated}"));
+        Assert.NotNull(await Database.Workspaces.FindAsync(tenant.PersonId, tenant.Access.Slug, Token));
+    }
+
+    [Fact]
     public async Task People_AreCreatedWithALinkInsteadOfAPassword()
     {
         var administrator = await Database.AddPersonAsync("Root", InstallationRole.Administrator);

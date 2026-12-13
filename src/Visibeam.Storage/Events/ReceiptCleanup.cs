@@ -24,7 +24,7 @@ internal sealed partial class ReceiptCleanup(CollectorDataSource database, TimeP
             {
                 await RunAsync(stoppingToken);
             }
-            catch (Exception exception) when (exception is not OperationCanceledException)
+            catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
             {
                 CleanupFailed(exception);
             }

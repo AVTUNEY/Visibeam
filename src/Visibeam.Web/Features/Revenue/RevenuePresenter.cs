@@ -36,7 +36,7 @@ public sealed class RevenuePresenter(RevenueData data, ReportState<RevenueData> 
     public IReadOnlyList<RankItem>? Events() => data.Events?.Select(row =>
     {
         var isCurrent = row.Name == _choices.Event;
-        return Item(row.Name, row.Sum, row.Orders, data.Events.Sum(static item => item.Sum)) with
+        return Item(row.Name, row.Sum, row.Orders, data.Totals?.Sum ?? 0) with
         {
             Href = _choices.Of(isCurrent ? null : row.Name).Url,
             IsCurrent = isCurrent,
