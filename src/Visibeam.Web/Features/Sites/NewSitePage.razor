@@ -9,7 +9,7 @@
 <PageTitle>@Text["AddSite"]</PageTitle>
 @if (_access is { } access)
 {
-    <Frame Access="access">
+    <Frame Access="access" Kind="SiteKind.Website">
         <form method="post" @formname="new-site" @onsubmit="SubmitAsync" class="stack narrow">
             <AntiforgeryToken />
             <h1>@Text["AddSite"]</h1>

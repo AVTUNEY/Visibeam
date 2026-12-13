@@ -1,3 +1,5 @@
+using Visibeam.Domain.Sites;
+
 namespace Visibeam.Conformance.Scenarios;
 
 public sealed class ConformanceCase
@@ -11,6 +13,8 @@ public sealed class ConformanceCase
     public bool CarryToken { get; set; }
 
     public string Host { get; set; } = DefaultHost;
+
+    public SiteKind Kind { get; set; }
 
     public Dictionary<string, CaseVisitor> Visitors { get; set; } = [];
 

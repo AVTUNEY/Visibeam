@@ -1,0 +1,10 @@
+@page "/w/{Slug}/pixels/new"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+
+<NewTracked Slug="@Slug" Kind="SiteKind.Pixel" />
+
+@code {
+    [Parameter]
+    public required string Slug { get; set; }
+}

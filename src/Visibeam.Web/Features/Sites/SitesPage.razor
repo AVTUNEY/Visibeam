@@ -10,7 +10,7 @@
 <PageTitle>@Text["Sites"]</PageTitle>
 @if (_access is { } access)
 {
-    <Frame Access="access" Sites="_sites">
+    <Frame Access="access" Kind="SiteKind.Website" Sites="_sites">
         <div class="head">
             <h1 data-page-title tabindex="-1">@Text["Sites"]</h1>
             @if (access.CanManageSites && _sites.Count > 0)

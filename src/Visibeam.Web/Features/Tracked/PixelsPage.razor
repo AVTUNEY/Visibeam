@@ -1,0 +1,9 @@
+@page "/w/{Slug}/pixels"
+@attribute [Authorize]
+
+<TrackedOverview Slug="@Slug" Kind="SiteKind.Pixel" />
+
+@code {
+    [Parameter]
+    public required string Slug { get; set; }
+}

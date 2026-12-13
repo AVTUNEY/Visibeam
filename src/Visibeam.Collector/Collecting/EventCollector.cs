@@ -21,7 +21,12 @@ internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, 
                 : new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
         }
 
-        var outcome = factory.Create(payload, lookup.Site, origin);
+        return await StoreAsync(payload, lookup.Site, origin);
+    }
+
+    public async Task<CollectResult> StoreAsync(EventPayload payload, CollectedSite site, RequestOrigin origin)
+    {
+        var outcome = factory.Create(payload, site, origin);
         if (outcome.Problem is not null)
         {
             return Reject(StatusCodes.Status400BadRequest, outcome.Problem);

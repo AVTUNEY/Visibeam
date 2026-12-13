@@ -34,10 +34,11 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
 
     private async Task<Dictionary<ListKind, IReadOnlyList<ListRow>?>> LoadListsAsync(ReportRequest request, CancellationToken cancellationToken)
     {
-        var choices = new OverviewChoices(request.Address);
+        var choices = new OverviewChoices(request.Address, request.Context.Site.Kind);
         ListKind[] kinds =
         [
-            ListKind.Channels, choices.Referrers, ListKind.Pages, choices.Pages, ListKind.Countries, choices.Places, ListKind.Devices, choices.Devices,
+            .. choices.HasPages ? [ListKind.Pages, choices.Pages] : Array.Empty<ListKind>(),
+            ListKind.Channels, choices.Referrers, ListKind.Countries, choices.Places, ListKind.Devices, choices.Devices,
         ];
         var lists = await Task.WhenAll(kinds.Distinct().Select(async kind => (
             kind,

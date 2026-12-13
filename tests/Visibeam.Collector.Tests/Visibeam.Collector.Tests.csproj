@@ -7,6 +7,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Visibeam.Collector/Visibeam.Collector.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />
     <ProjectReference Include="../../src/Visibeam.Ingestion/Visibeam.Ingestion.csproj" />
     <ProjectReference Include="../../src/Visibeam.Storage/Visibeam.Storage.csproj" />
     <ProjectReference Include="../Visibeam.Testing/Visibeam.Testing.csproj" />

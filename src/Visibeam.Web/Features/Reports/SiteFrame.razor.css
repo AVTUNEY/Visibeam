@@ -4,7 +4,7 @@
 
 .title h1 { overflow-wrap: anywhere; }
 
-.title p { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+.title p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
 
 .now { position: relative; font-variant-numeric: tabular-nums; }
 

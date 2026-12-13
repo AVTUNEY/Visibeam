@@ -26,6 +26,9 @@ else
     public HeadlineResult? Before { get; set; }
 
     [Parameter]
+    public string ViewsKey { get; set; } = "Views";
+
+    [Parameter]
     public bool IsCompared { get; set; }
 
     [Parameter]
@@ -46,7 +49,7 @@ else
     private IEnumerable<HeadlineFigure> Figures(HeadlineResult now)
     {
         yield return Figure("Visitors", now.Visitors, Before?.Visitors, Count, HeadlineMetric.Visitors, Metric == HeadlineMetric.Visitors);
-        yield return Figure("Views", now.Views, Before?.Views, Count, HeadlineMetric.Views, Metric == HeadlineMetric.Views);
+        yield return Figure(ViewsKey, now.Views, Before?.Views, Count, HeadlineMetric.Views, Metric == HeadlineMetric.Views);
         yield return Figure("Visits", now.Visits, Before?.Visits, Count);
         yield return Figure("BounceRate", now.BounceRate, Before?.BounceRate, value => Format.Percent(value), inPoints: true);
         yield return Figure("VisitDuration", now.AverageVisitSeconds, Before?.AverageVisitSeconds, Format.Duration);

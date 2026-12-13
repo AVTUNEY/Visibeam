@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using Visibeam.Conformance.Comparing;
+using Visibeam.Domain.Sites;
+using Visibeam.Storage.Sites;
 using Visibeam.Testing;
 
 namespace Visibeam.Conformance.Products;
@@ -15,6 +17,7 @@ internal sealed class VisibeamProduct(TestDatabase database, BucketLabels labels
 
     private CollectorHost? _host;
     private HttpClient? _collector;
+    private HttpClient? _visitor;
 
     public string Name => "visibeam";
 
@@ -22,12 +25,21 @@ internal sealed class VisibeamProduct(TestDatabase database, BucketLabels labels
     {
         _host = new(database.Options.CollectorConnection, _spool, geoDatabasePath: ReferenceContainer.GeoDatabasePath);
         _collector = _host.CreateClient();
+        _visitor = _host.CreateClient(new() { AllowAutoRedirect = false });
         return Task.CompletedTask;
     }
 
-    public async Task<ISite> CreateSiteAsync(string name, bool carriesToken, CancellationToken cancellationToken)
+    public async Task<ISite> CreateSiteAsync(string name, SiteKind kind, bool carriesToken, CancellationToken cancellationToken)
     {
         var tenant = await database.CreateTenantAsync();
+        if (kind != SiteKind.Website)
+        {
+            var service = new TrackedAddressService(database.Sessions, TimeProvider.System);
+            var site = (await service.CreateAsync(tenant.Access, new(kind, name, null, TrackedVisit.Destination), cancellationToken)).Site!;
+            return new TrackedSite(
+                _visitor!, TrackedPaths.Of(kind, site.Slug), new VisibeamSite(_collector!, database, tenant with { SiteId = site.Id }, labels));
+        }
+
         await WaitUntilKnownAsync(tenant.SiteId, cancellationToken);
         return new VisibeamSite(_collector!, database, tenant, labels);
     }
@@ -35,6 +47,7 @@ internal sealed class VisibeamProduct(TestDatabase database, BucketLabels labels
     public async ValueTask DisposeAsync()
     {
         _collector?.Dispose();
+        _visitor?.Dispose();
         if (_host is not null)
         {
             await _host.DisposeAsync();

@@ -1,0 +1,10 @@
+@page "/w/{Slug}/links/new"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+
+<NewTracked Slug="@Slug" Kind="SiteKind.Link" />
+
+@code {
+    [Parameter]
+    public required string Slug { get; set; }
+}

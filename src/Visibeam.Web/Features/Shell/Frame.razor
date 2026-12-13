@@ -13,6 +13,12 @@
     {
         <a href="@Paths.Workspace(Access.Slug)" class="workspace">@Access.Name</a>
     }
+    <nav class="places" aria-label="@Text["Workspace"]">
+        @foreach (var kind in Enum.GetValues<SiteKind>())
+        {
+            <a href="@Paths.Places(Access.Slug, kind)" aria-current="@(kind == Kind ? "true" : null)">@Text[kind == SiteKind.Website ? "Sites" : $"{kind}s"]</a>
+        }
+    </nav>
     <div class="tools">
         <button type="button" class="find" data-opens="command">
             <VbIcon Name="IconName.Search" />
@@ -30,6 +36,9 @@
 
     [Parameter, EditorRequired]
     public required WorkspaceAccess Access { get; set; }
+
+    [Parameter]
+    public SiteKind? Kind { get; set; }
 
     [Parameter]
     public IReadOnlyList<Storage.Configuration.Site> Sites { get; set; } = [];

@@ -1,0 +1,9 @@
+@page "/w/{Slug}/links"
+@attribute [Authorize]
+
+<TrackedOverview Slug="@Slug" Kind="SiteKind.Link" />
+
+@code {
+    [Parameter]
+    public required string Slug { get; set; }
+}
