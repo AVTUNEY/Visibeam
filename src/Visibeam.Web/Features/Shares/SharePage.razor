@@ -10,7 +10,7 @@
 
 @if (_view == ShareState.Password)
 {
-    <SharePassword Token="@Token" Denied="Denied" />
+    <SharePassword Token="@Token" Denied="@Denied" />
 }
 else if (_view is ShareState.Closed or ShareState.Blocked)
 {

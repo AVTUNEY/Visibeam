@@ -521,7 +521,7 @@
   <data name="MostFrequentOf" xml:space="preserve"><value>The {0} most frequent of {1} values.</value></data>
   <data name="MoveBusy" xml:space="preserve"><value>Its data is being removed or moved right now. Try again when that is done.</value></data>
   <data name="MoveConsequence" xml:space="preserve"><value>Members of this workspace lose it at once.</value></data>
-  <data name="MoveHelp" xml:space="preserve"><value>All its data, segments, cohorts and notes go with it. Collection does not stop.</value></data>
+  <data name="MoveHelp" xml:space="preserve"><value>All its data, segments, cohorts, notes and shared links go with it. Collection does not stop.</value></data>
   <data name="MoveNamed" xml:space="preserve"><value>Move {0}</value></data>
   <data name="MoveNotAllowed" xml:space="preserve"><value>Your role in one of the two workspaces does not allow this.</value></data>
   <data name="MoveNotFound" xml:space="preserve"><value>It no longer exists.</value></data>

@@ -18,6 +18,8 @@ public sealed class ShareVisit(ShareDirectory shares)
 
     public string Theme { get; private set; } = ViewerPreferences.SystemTheme;
 
+    public bool IsOpen { get; private set; }
+
     public async Task<ShareOpening?> OpenAsync(CancellationToken cancellationToken)
     {
         if (Token is not { } token || IsBlocked)
@@ -27,6 +29,7 @@ public sealed class ShareVisit(ShareDirectory shares)
 
         var opening = await shares.OpenAsync(token, Proof, cancellationToken);
         Theme = (opening?.Theme ?? ShareTheme.System).ToString().ToLowerInvariant();
+        IsOpen = opening is { NeedsPassword: false };
         return opening;
     }
 }

@@ -33,5 +33,5 @@
 
     private string Theme => ShareGate.Covers(HttpContext) ? Visit.Theme : ViewerPreferences.Read(HttpContext).Theme;
 
-    private IComponentRenderMode? PageMode => HttpContext.AcceptsInteractiveRouting() ? InteractiveServer : null;
+    private IComponentRenderMode? PageMode => HttpContext.AcceptsInteractiveRouting() && (!ShareGate.Covers(HttpContext) || Visit.IsOpen) ? InteractiveServer : null;
 }

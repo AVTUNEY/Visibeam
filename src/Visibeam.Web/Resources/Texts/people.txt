@@ -90,7 +90,7 @@ Continue|Continue|გაგრძელება
 CreateWorkspace|Create workspace|სამუშაო სივრცის შექმნა
 CreateNotAllowed|On this installation only administrators create workspaces.|ამ ინსტალაციაში სამუშაო სივრცეებს მხოლოდ ადმინისტრატორები ქმნიან.
 MoveTitle|Move to another workspace|სხვა სივრცეში გადატანა
-MoveHelp|All its data, segments, cohorts and notes go with it. Collection does not stop.|მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა და შენიშვნა. შეგროვება არ ჩერდება.
+MoveHelp|All its data, segments, cohorts, notes and shared links go with it. Collection does not stop.|მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა, შენიშვნა და გაზიარებული ბმული. შეგროვება არ ჩერდება.
 MoveRunning|The data is being moved from another workspace. Numbers are complete when this note disappears.|მონაცემები სხვა სივრციდან გადმოდის. რიცხვები სრული იქნება, როცა ეს შეტყობინება გაქრება.
 MoveNowhere|You have no other workspace where you may add sites.|სხვა სივრცე, სადაც საიტის დამატება შეგიძლიათ, არ გაქვთ.
 MoveSite|Move|გადატანა

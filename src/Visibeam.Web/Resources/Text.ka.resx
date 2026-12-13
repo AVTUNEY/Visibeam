@@ -521,7 +521,7 @@
   <data name="MostFrequentOf" xml:space="preserve"><value>ყველაზე ხშირი {0}, სულ {1}.</value></data>
   <data name="MoveBusy" xml:space="preserve"><value>მისი მონაცემები ახლა იშლება ან გადადის. სცადეთ, როცა დასრულდება.</value></data>
   <data name="MoveConsequence" xml:space="preserve"><value>ამ სივრცის წევრები მასზე წვდომას მაშინვე დაკარგავენ.</value></data>
-  <data name="MoveHelp" xml:space="preserve"><value>მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა და შენიშვნა. შეგროვება არ ჩერდება.</value></data>
+  <data name="MoveHelp" xml:space="preserve"><value>მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა, შენიშვნა და გაზიარებული ბმული. შეგროვება არ ჩერდება.</value></data>
   <data name="MoveNamed" xml:space="preserve"><value>გადატანა: {0}</value></data>
   <data name="MoveNotAllowed" xml:space="preserve"><value>ერთ-ერთ სივრცეში თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
   <data name="MoveNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
