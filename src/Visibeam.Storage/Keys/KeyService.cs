@@ -54,24 +54,7 @@ public sealed class KeyService(WebDataSource database, TimeProvider clock)
             return new(null, KeyProblem.TooMany);
         }
 
-        var secret = Prefix + AccessTokens.Create();
-        var key = new ApiKey
-        {
-            Id = Guid.CreateVersion7(now),
-            PersonId = personId,
-            Name = name,
-            KeyHash = AccessTokens.Hash(secret),
-            Hint = secret[..HintLength],
-            MayChange = draft.MayChange,
-            CreatedAt = now,
-            ExpiresAt = draft.ExpiresAt,
-        };
-        session.Context.Add(key);
-        await session.Context.SaveChangesAsync(cancellationToken);
-        session.Context.AddRange(workspaces.Select(workspace => new ApiKeyWorkspace { KeyId = key.Id, WorkspaceId = workspace.Id }));
-        session.Record(now, new(personId, person.DisplayName), new(AuditAction.KeyCreated, name, null, string.Join(", ", workspaces.Select(static workspace => workspace.Name))));
-        await session.CommitAsync(cancellationToken);
-        return new(secret, KeyProblem.None);
+        return new(await AddAsync(session, person, draft with { Name = name }, workspaces, now, cancellationToken), KeyProblem.None);
     }
 
     public async Task RevokeAsync(Guid personId, Guid keyId, CancellationToken cancellationToken)
@@ -86,6 +69,30 @@ public sealed class KeyService(WebDataSource database, TimeProvider clock)
         var person = await session.Context.People.Where(item => item.Id == personId).Select(static item => item.DisplayName).SingleAsync(cancellationToken);
         session.Record(clock.GetUtcNow(), new(personId, person), new(AuditAction.KeyRevoked, name));
         await session.CommitAsync(cancellationToken);
+    }
+
+    private static async Task<string> AddAsync(
+        DatabaseSession session, Person person, KeyDraft draft, IReadOnlyList<Workspace> workspaces, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var secret = Prefix + AccessTokens.Create();
+        var key = new ApiKey
+        {
+            Id = Guid.CreateVersion7(now),
+            PersonId = person.Id,
+            Name = draft.Name,
+            KeyHash = AccessTokens.Hash(secret),
+            Hint = secret[..HintLength],
+            MayChange = draft.MayChange,
+            CreatedAt = now,
+            ExpiresAt = draft.ExpiresAt,
+        };
+        session.Context.Add(key);
+        await session.Context.SaveChangesAsync(cancellationToken);
+        session.Context.AddRange(workspaces.Select(workspace => new ApiKeyWorkspace { KeyId = key.Id, WorkspaceId = workspace.Id }));
+        var names = string.Join(", ", workspaces.Select(static workspace => workspace.Name));
+        session.Record(now, new(person.Id, person.DisplayName), new(AuditAction.KeyCreated, draft.Name, null, names));
+        await session.CommitAsync(cancellationToken);
+        return secret;
     }
 
     private async Task<DatabaseSession> OpenAsync(Guid personId, CancellationToken cancellationToken)

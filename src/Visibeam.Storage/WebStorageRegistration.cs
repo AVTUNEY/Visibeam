@@ -30,13 +30,7 @@ public static class WebStorageRegistration
         services.AddSingleton<DatabaseMigrator>();
         services.AddSingleton<TenantSessions>();
         services.AddSingleton<SetupService>();
-        services.AddSingleton<SignInService>();
-        services.AddSingleton<SecondStepService>();
-        services.AddSingleton<SecondFactorService>();
-        services.AddSingleton<ProviderSignIn>();
-        services.AddSingleton<KeyService>();
-        services.AddSingleton<KeyDirectory>();
-        services.AddSingleton<ProtectionKeys>();
+        AddSignIn(services);
         services.AddSingleton<WorkspaceDirectory>();
         services.AddSingleton<SiteService>();
         services.AddSingleton<TrackedAddressService>();
@@ -66,5 +60,16 @@ public static class WebStorageRegistration
         services.AddSingleton<ReportScheduleService>();
         services.AddSingleton<SubscriptionService>();
         return services;
+    }
+
+    private static void AddSignIn(IServiceCollection services)
+    {
+        services.AddSingleton<SignInService>();
+        services.AddSingleton<SecondStepService>();
+        services.AddSingleton<SecondFactorService>();
+        services.AddSingleton<ProviderSignIn>();
+        services.AddSingleton<KeyService>();
+        services.AddSingleton<KeyDirectory>();
+        services.AddSingleton<ProtectionKeys>();
     }
 }

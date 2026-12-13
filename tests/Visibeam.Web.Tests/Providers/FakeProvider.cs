@@ -90,7 +90,7 @@ internal sealed class FakeProvider : HttpMessageHandler
             return new(HttpStatusCode.BadRequest) { Content = JsonContent.Create(new { error = "invalid_grant" }) };
         }
 
-        var now = DateTime.UtcNow;
+        var now = TimeProvider.System.GetUtcNow().UtcDateTime;
         var claims = new Dictionary<string, object>
         {
             ["iss"] = Issuer,
