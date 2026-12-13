@@ -17,6 +17,6 @@ Campaigns, money, links and pixels.
 | G11 | Tracking pixels: name, slug; image request records the view | `(collect)/p/[slug]`, `queries/prisma/pixel.ts` | M3 | done |
 | G12 | Pixel report with the site analytics set | `(main)/pixels/[pixelId]` | M3 | done |
 | G13 | Link and pixel lists with sparklines | `api/links/charts`, `api/pixels/charts` | M3 | done |
-| G14 | Paid-ad recognition from click IDs and parameters | `PAID_AD_PARAMS` | M1 | planned |
+| G14 | Paid-ad recognition from click IDs and parameters | `PAID_AD_PARAMS` | M1 | done |
 | G15 | Google Ads page. The reference has only the interface; ours works against a fake provider behind an integration interface | `websites/[websiteId]/google-ads` | M7 | planned |
 | G16 | Search Console page. The same | `websites/[websiteId]/search-console` | M7 | planned |

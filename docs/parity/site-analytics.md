@@ -4,21 +4,21 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 
 | # | Capability | Reference | Milestone | Status |
 |---|---|---|---|---|
-| S1 | Headline numbers: visitors, visits, page views, bounce rate, visit duration | `queries/sql/getWebsiteStats.ts` | M1 | planned |
-| S2 | Comparison of the headline numbers with the previous period or the year before; an unfinished period is compared like for like | `lib/date.ts` (`getCompareDate`) | M1 | planned |
-| S3 | Page views and visitors over time by minute, hour, day, month or year, in the viewer's time zone | `pageviews/getPageviewStats.ts`, `sessions/getSessionStats.ts` | M1 | planned |
-| S4 | Date ranges: rolling, calendar, all time, custom; step to the previous or next period | `lib/date.ts`, `WebsiteControls.tsx` | M1 | planned |
-| S5 | Top pages by path, path with query, title | `pageviews/getPageviewMetrics.ts` | M1 | planned |
-| S6 | Entry and exit pages | `pageviews/getPageviewMetrics.ts` | M1 | planned |
+| S1 | Headline numbers: visitors, visits, page views, bounce rate, visit duration | `queries/sql/getWebsiteStats.ts` | M1 | done |
+| S2 | Comparison of the headline numbers with the previous period or the year before; an unfinished period is compared like for like | `lib/date.ts` (`getCompareDate`) | M1 | done |
+| S3 | Page views and visitors over time by minute, hour, day, month or year, in the viewer's time zone | `pageviews/getPageviewStats.ts`, `sessions/getSessionStats.ts` | M1 | done |
+| S4 | Date ranges: rolling, calendar, all time, custom; step to the previous or next period | `lib/date.ts`, `WebsiteControls.tsx` | M1 | done |
+| S5 | Top pages by path, path with query, title | `pageviews/getPageviewMetrics.ts` | M1 | partial |
+| S6 | Entry and exit pages | `pageviews/getPageviewMetrics.ts` | M1 | done |
 | S7 | Referrers, and referrers grouped by known brand | `getPageviewMetrics.ts`, `GROUPED_DOMAINS` | M1 (list), M2 (groups) | done |
-| S8 | Channels: direct, paid ads, referral, affiliate, SMS, AI assistants, search, social, email, shopping, video | `getChannelMetrics.ts` | M1 | planned |
-| S9 | Browsers, operating systems, devices, screens | `sessions/getSessionMetrics.ts` | M1 | planned |
-| S10 | Countries, regions, cities, languages | `sessions/getSessionMetrics.ts` | M1 | planned |
+| S8 | Channels: direct, paid ads, referral, affiliate, SMS, AI assistants, search, social, email, shopping, video | `getChannelMetrics.ts` | M1 | done |
+| S9 | Browsers, operating systems, devices, screens | `sessions/getSessionMetrics.ts` | M1 | done |
+| S10 | Countries, regions, cities, languages | `sessions/getSessionMetrics.ts` | M1 | done |
 | S11 | Hostnames, tags, query strings | `getPageviewMetrics.ts` | M2 | done |
-| S12 | World map | `components/metrics/WorldMap.tsx` | M1 | planned |
+| S12 | World map | `components/metrics/WorldMap.tsx` | M1 | done |
 | S13 | Expanded lists with search, paging, sorting and visits, views, bounce and duration per row | `pageviews/getPageviewExpandedMetrics.ts`, `sessions/getSessionExpandedMetrics.ts`, `events/getEventExpandedMetrics.ts`, `getChannelExpandedMetrics.ts` | M2 | done |
 | S14 | Weekly traffic by weekday and hour | `getWeeklyTraffic.ts` | M2 | done |
-| S15 | Active visitors in the last five minutes | `getActiveVisitors.ts` | M1 | planned |
+| S15 | Active visitors in the last five minutes | `getActiveVisitors.ts` | M1 | done |
 | S16 | Realtime: last 30 minutes with live activity, pages, referrers, countries, refreshed every ten seconds | `getRealtimeData.ts`, `api/realtime` | M2 | done |
 | S17 | Event totals, unique event names, events over time by name | `events/getWebsiteEventStats.ts`, `events/getEventStats.ts` | M2 | done |
 | S18 | Event log with search and paging | `events/getWebsiteEvents.ts` | M2 | done |
@@ -32,4 +32,4 @@ What is happening on a site. Definitions are in `docs/metrics.md`.
 | S26 | Compare page: chart and tables for two periods with change per row | `websites/[websiteId]/compare` | M2 | done |
 | S27 | Breakdown: headline numbers by any combination of dimensions | `breakdown/getBreakdown.ts` | M2 | done |
 | S28 | Site list with sparklines and visitor totals; search; favicon | `getWebsiteListCharts.ts`, `api/websites/charts` | M1 (list), M2 (sparklines) | done |
-| S29 | First and last recorded event of a site | `getWebsiteDateRange.ts` | M1 | planned |
+| S29 | First and last recorded event of a site | `getWebsiteDateRange.ts` | M1 | done |
