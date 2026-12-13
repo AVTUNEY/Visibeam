@@ -60,7 +60,7 @@ test('the overview says what changed, and a row adds its filter', async ({ page 
   expect(await violations(page)).toEqual([]);
   await why.getByRole('link', { name: 'spring' }).click();
   await expect(page).toHaveURL(/campaign/i);
-  await expect(page.locator('.filters li')).toHaveCount(1);
+  await expect(page.locator('.filters')).toContainText('spring');
   await expect(why).toContainText('The period before has no data to compare with.');
   await page.goto(`${site}?range=7d&compare=none`);
   await isLive(page);
@@ -77,6 +77,7 @@ test('a rule shows when it would have fired, is saved, paused, changed and delet
   await page.getByLabel('Number').fill('20');
   await expect(page.getByText(/This rule would have fired 1 times in [789] days\./)).toBeVisible();
   await expect(page.getByRole('row', { name: /30 limit 20/ })).toBeVisible();
+  await page.mouse.move(0, 0);
   expect(await violations(page)).toEqual([]);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
 
@@ -110,6 +111,7 @@ test('a report is planned, previewed, sent and ended by its link', async ({ page
 
   const [preview] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Preview Weekly summary' }).click()]);
   await expect(preview.getByRole('heading', { name: 'Signal shop: your week' })).toBeVisible();
+  expect(await violations(preview)).toEqual([]);
   await preview.close();
 
   await page.getByRole('button', { name: 'Send Weekly summary now' }).click();
@@ -119,14 +121,15 @@ test('a report is planned, previewed, sent and ended by its link', async ({ page
   expect(part(letter, 'text/html')).toContain('<h1');
   const link = /List-Unsubscribe: <(.+)>/.exec(letter)![1];
 
-  const stranger = await browser.newPage();
+  const elsewhere = await browser.newContext();
+  const stranger = await elsewhere.newPage();
   await stranger.goto(link);
   await stranger.getByRole('button', { name: 'Unsubscribe' }).click();
   await expect(stranger.getByRole('heading', { name: 'You are unsubscribed' })).toBeVisible();
   expect(await violations(stranger)).toEqual([]);
-  await stranger.close();
+  await elsewhere.close();
   await page.getByRole('button', { name: 'Send Weekly summary now' }).click();
-  await expect(page.getByText('None of the recipients is a member any more.')).toBeVisible();
+  await expect(page.getByText('Nobody is left to send it to. Edit the report to add recipients.')).toBeVisible();
 });
 
 for (const theme of ['Light', 'Dark']) {

@@ -434,7 +434,8 @@
   <data name="ScheduleDetailWeekly" xml:space="preserve"><value>Every Monday at {0}, {1}.</value></data>
   <data name="ScheduleHour" xml:space="preserve"><value>Send at</value></data>
   <data name="ScheduleMonthly" xml:space="preserve"><value>Monthly summary</value></data>
-  <data name="ScheduleNext" xml:space="preserve"><value>Next: {0}</value></data>
+  <data name="ScheduleNext" xml:space="preserve"><value>Next: {0}.</value></data>
+  <data name="ScheduleRecipients" xml:space="preserve"><value>Recipients: {0}</value></data>
   <data name="ScheduleRhythm" xml:space="preserve"><value>How often</value></data>
   <data name="ScheduleWeekly" xml:space="preserve"><value>Weekly summary</value></data>
   <data name="Schedules" xml:space="preserve"><value>Email reports</value></data>
@@ -450,7 +451,7 @@
   <data name="SegmentsHelp" xml:space="preserve"><value>Filters saved under a name.</value></data>
   <data name="SendFailed" xml:space="preserve"><value>The report could not be sent. Try again in a moment.</value></data>
   <data name="SendMailIsOff" xml:space="preserve"><value>Email is not set up on this installation.</value></data>
-  <data name="SendNobodyToSendTo" xml:space="preserve"><value>None of the recipients is a member any more.</value></data>
+  <data name="SendNobodyToSendTo" xml:space="preserve"><value>Nobody is left to send it to. Edit the report to add recipients.</value></data>
   <data name="SendNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot send reports.</value></data>
   <data name="SendNotFound" xml:space="preserve"><value>This email report no longer exists.</value></data>
   <data name="SendNow" xml:space="preserve"><value>Send now</value></data>

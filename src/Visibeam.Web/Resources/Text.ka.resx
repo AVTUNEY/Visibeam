@@ -434,7 +434,8 @@
   <data name="ScheduleDetailWeekly" xml:space="preserve"><value>ყოველ ორშაბათს {0}, {1}.</value></data>
   <data name="ScheduleHour" xml:space="preserve"><value>გაგზავნის დრო</value></data>
   <data name="ScheduleMonthly" xml:space="preserve"><value>თვის შეჯამება</value></data>
-  <data name="ScheduleNext" xml:space="preserve"><value>შემდეგი: {0}</value></data>
+  <data name="ScheduleNext" xml:space="preserve"><value>შემდეგი: {0}.</value></data>
+  <data name="ScheduleRecipients" xml:space="preserve"><value>მიმღებები: {0}</value></data>
   <data name="ScheduleRhythm" xml:space="preserve"><value>რა სიხშირით</value></data>
   <data name="ScheduleWeekly" xml:space="preserve"><value>კვირის შეჯამება</value></data>
   <data name="Schedules" xml:space="preserve"><value>ანგარიშები ელფოსტით</value></data>
@@ -450,7 +451,7 @@
   <data name="SegmentsHelp" xml:space="preserve"><value>სახელით შენახული ფილტრები.</value></data>
   <data name="SendFailed" xml:space="preserve"><value>ანგარიში ვერ გაიგზავნა. ცადეთ ცოტა ხანში.</value></data>
   <data name="SendMailIsOff" xml:space="preserve"><value>ამ ინსტალაციაზე ელფოსტა გამართული არ არის.</value></data>
-  <data name="SendNobodyToSendTo" xml:space="preserve"><value>არცერთი მიმღები აღარ არის წევრი.</value></data>
+  <data name="SendNobodyToSendTo" xml:space="preserve"><value>მიმღები აღარავინაა. დასამატებლად შეცვალეთ ანგარიში.</value></data>
   <data name="SendNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში ანგარიშის გაგზავნას არ ითვალისწინებს.</value></data>
   <data name="SendNotFound" xml:space="preserve"><value>ეს ანგარიში აღარ არსებობს.</value></data>
   <data name="SendNow" xml:space="preserve"><value>ახლა გაგზავნა</value></data>

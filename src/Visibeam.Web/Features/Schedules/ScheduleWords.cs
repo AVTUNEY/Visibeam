@@ -12,6 +12,7 @@ public sealed class ScheduleWords(IStringLocalizer<Text> text)
     {
         var format = ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(schedule.TimeZone), text);
         var rhythm = text[$"ScheduleDetail{schedule.Rhythm}", format.Hour(schedule.Hour), schedule.TimeZone].Value;
-        return schedule.IsPaused ? rhythm : $"{rhythm} {text["ScheduleNext", format.Timestamp(schedule.DueAt)]}";
+        var next = schedule.IsPaused ? "" : $" {text["ScheduleNext", format.Timestamp(schedule.DueAt)]}";
+        return $"{rhythm}{next} {text["ScheduleRecipients", format.Number(schedule.Recipients.Length)]}";
     }
 }

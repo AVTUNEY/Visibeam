@@ -74,7 +74,8 @@ ScheduleWeekly|Weekly summary|კვირის შეჯამება
 ScheduleMonthly|Monthly summary|თვის შეჯამება
 ScheduleDetailWeekly|Every Monday at {0}, {1}.|ყოველ ორშაბათს {0}, {1}.
 ScheduleDetailMonthly|On the first of every month at {0}, {1}.|ყოველი თვის პირველ რიცხვში {0}, {1}.
-ScheduleNext|Next: {0}|შემდეგი: {0}
+ScheduleNext|Next: {0}.|შემდეგი: {0}.
+ScheduleRecipients|Recipients: {0}|მიმღებები: {0}
 ScheduleCoversWeekly|Sent on Monday for Monday to Sunday of the week before. Times are in {0}.|იგზავნება ორშაბათს, წინა კვირის ორშაბათიდან კვირამდე. დრო მოცემულია ზონაში {0}.
 ScheduleCoversMonthly|Sent on the first for the month before. Times are in {0}.|იგზავნება პირველ რიცხვში, წინა თვისთვის. დრო მოცემულია ზონაში {0}.
 DeleteSchedule|Delete this email report?|წაიშალოს ეს ანგარიში?
@@ -89,7 +90,7 @@ SendSent|Sent.|გაგზავნილია.
 SendNotAllowed|Your role in this workspace cannot send reports.|თქვენი როლი ამ სივრცეში ანგარიშის გაგზავნას არ ითვალისწინებს.
 SendNotFound|This email report no longer exists.|ეს ანგარიში აღარ არსებობს.
 SendMailIsOff|Email is not set up on this installation.|ამ ინსტალაციაზე ელფოსტა გამართული არ არის.
-SendNobodyToSendTo|None of the recipients is a member any more.|არცერთი მიმღები აღარ არის წევრი.
+SendNobodyToSendTo|Nobody is left to send it to. Edit the report to add recipients.|მიმღები აღარავინაა. დასამატებლად შეცვალეთ ანგარიში.
 SendFailed|The report could not be sent. Try again in a moment.|ანგარიში ვერ გაიგზავნა. ცადეთ ცოტა ხანში.
 Pause|Pause|შეჩერება
 PauseNamed|Pause {0}|შეჩერება: {0}
