@@ -4,9 +4,9 @@
 
 .workspace { font-size: var(--size-2); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.places { display: flex; align-items: center; gap: var(--s1); margin-left: var(--s3); }
+.places { display: flex; align-items: center; gap: var(--s1); min-width: 0; margin-block: -5px; margin-left: var(--s2); padding: 5px; overflow-x: auto; scrollbar-width: none; }
 
-.places a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s3); border-radius: var(--pill); color: var(--ink-2); font-size: var(--size-2); text-decoration: none; transition: background-color var(--quick); }
+.places a { display: inline-flex; flex: none; align-items: center; min-height: 32px; padding: 0 var(--s3); border-radius: var(--pill); color: var(--ink-2); font-size: var(--size-2); text-decoration: none; transition: background-color var(--quick); }
 
 .places a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 
@@ -25,10 +25,12 @@
 @media (width < 720px) {
   .bar { flex-wrap: wrap; row-gap: 0; padding-block: var(--s1); }
 
-  .places { order: 1; flex-basis: 100%; margin: 0 calc(var(--s2) * -1) var(--s1); overflow-x: auto; scrollbar-width: none; }
+  .places { order: 1; flex-basis: 100%; margin: -5px calc(var(--s2) * -1 - 5px) -1px; }
 
-  .places a { flex: none; min-height: 36px; }
+  .places a { min-height: 36px; }
+}
 
+@media (width < 1080px) {
   .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .find kbd { display: none; }
