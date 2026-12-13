@@ -6,7 +6,7 @@
 {
     <div class="warning"><VbNotice IsProblem="true" Title="@notice"><p>@Consequence</p></VbNotice></div>
 }
-<section aria-label="@Text["EventsThisMonth"]">
+<section class="usage" aria-label="@Text["EventsThisMonth"]">
     <div class="readouts">
         <VbReadout Label="@Text["EventsThisMonth"]" Value="@Format.Number(Usage.Total)" ChangeDescription="@OfLimit(Plan.MonthlyEvents)" ShowsBefore="true" />
         <VbReadout Label="@Text["UsageForecast"]" Value="@(_forecast is { } total ? Format.Number(total) : "–")" ChangeDescription="@Text[_forecast is null ? "ForecastTooEarly" : "ForecastHelp"]" ShowsBefore="true" />
@@ -19,7 +19,7 @@
     <div class="wide">
         @if (Catalogue.HasChoice)
         {
-            <PlanTable Current="Plan.Code" Format="Format" ChoiceFor="@(CanPay && Access.Allows(WorkspaceRight.ManageBilling) ? Access.Slug : null)" />
+            <PlanTable Current="@Plan.Code" Format="Format" ChoiceFor="@(CanPay && Access.Allows(WorkspaceRight.ManageBilling) ? Access.Slug : null)" />
         }
         else
         {

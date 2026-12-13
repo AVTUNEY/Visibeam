@@ -68,12 +68,12 @@ AuditVisitorErased|Erased a visitor|წაშალა ვიზიტორი
 AuditPlanChanged|Changed the plan|შეცვალა გეგმა
 AuditPaymentOverdue|Payment became overdue|გადახდა დაგვიანდა
 AuditPaymentReceived|Payment arrived|გადახდა შესრულდა
-AuditBrandingChanged|Changed the look|შეცვალა იერსახე
-AuditDomainVerified|Proved the own address|დაადასტურა საკუთარი მისამართი
+AuditBrandingChanged|Changed the branding|შეცვალა იერსახე
+AuditDomainVerified|Proved a custom domain|დაადასტურა საკუთარი მისამართი
 RowsErased|{0} rows|{0} ჩანაწერი
-OwnLook|Own look|საკუთარი იერსახე
+OwnLook|Branding|საკუთარი იერსახე
 OwnLookHelp|The logo, colour and address are used in the dashboard, in email and on shared pages of this workspace.|ლოგო, ფერი და მისამართი გამოიყენება ამ სივრცის პანელში, წერილებსა და გაზიარებულ გვერდებზე.
-OwnLookNotInPlan|Your plan does not include an own look|თქვენს გეგმაში საკუთარი იერსახე არ შედის
+OwnLookNotInPlan|Your plan does not include branding|თქვენს გეგმაში საკუთარი იერსახე არ შედის
 Logo|Logo|ლოგო
 LogoHelp|PNG, JPEG or WebP, at most 512 KB, 16 to 2048 pixels a side.|PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.
 LogoOnLight|Your logo in the light theme|თქვენი ლოგო ნათელ თემაში
@@ -89,7 +89,7 @@ AccentHelp|It colours charts and the bars behind rows. It is made darker or ligh
 AccentSample|Example text in this colour|ტექსტის მაგალითი ამ ფერში
 AccentAdjusted|Adjusted to {0} so that it stays readable.|შეიცვალა, რომ იკითხებოდეს: {0}.
 AccentAsChosen|Used as chosen: {0}.|გამოიყენება არჩეული ფერი: {0}.
-OwnAddress|Own address|საკუთარი მისამართი
+OwnAddress|Custom domain|საკუთარი მისამართი
 OwnAddressHelp|People can open this workspace under your own domain. First prove that it is yours with a DNS record.|ეს სივრცე შეიძლება თქვენი დომენით გაიხსნას. ჯერ DNS ჩანაწერით დაადასტურეთ, რომ ის თქვენია.
 OwnAddressHint|For example stats.example.com|მაგალითად, stats.example.com
 DomainRecordHelp|Add this TXT record where the domain is managed, then check it. New records can take an hour to appear.|დაამატეთ ეს TXT ჩანაწერი დომენის სამართავ პანელში და შეამოწმეთ. ახალი ჩანაწერის გამოჩენას შეიძლება ერთი საათი დასჭირდეს.
@@ -100,7 +100,7 @@ DomainVerified|{0} is yours.|{0} თქვენია.
 UseDomainInLinks|Use this address in email and shared links|ამ მისამართის გამოყენება წერილებსა და გაზიარებულ ბმულებში
 UseDomainHelp|Switch this on when the address opens this installation in a browser. Whoever runs the server has to accept the address and provide its certificate.|ჩართეთ, როცა ეს მისამართი ბრაუზერში ამ ინსტალაციას ხსნის. სერვერის მმართველმა მისამართი უნდა დაუშვას და სერტიფიკატით უზრუნველყოს.
 BrandNotAllowed|Your role does not allow this.|თქვენი როლი ამის უფლებას არ იძლევა.
-BrandNotInPlan|Your plan does not include an own look.|თქვენს გეგმაში საკუთარი იერსახე არ შედის.
+BrandNotInPlan|Your plan does not include branding.|თქვენს გეგმაში საკუთარი იერსახე არ შედის.
 BrandInvalidLogo|This file cannot be used. Choose a PNG, JPEG or WebP picture of at most 512 KB and 16 to 2048 pixels a side.|ეს ფაილი არ გამოდგება. აირჩიეთ PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.
 BrandInvalidAccent|Write the colour as # and six digits, for example #0071e3.|დაწერეთ ფერი # ნიშნითა და ექვსი სიმბოლოთი, მაგალითად #0071e3.
 BrandInvalidDomain|This is not a domain name.|ეს დომენის სახელი არ არის.
@@ -108,7 +108,7 @@ BrandDomainTaken|Another workspace already uses this address.|ამ მის�
 BrandRecordMissing|The record was not found yet. Check the name and value, or try again later.|ჩანაწერი ჯერ არ ჩანს. შეამოწმეთ სახელი და მნიშვნელობა ან სცადეთ მოგვიანებით.
 BrandLookupFailed|The domain could not be looked up. Try again in a moment.|დომენის შემოწმება ვერ მოხერხდა. სცადეთ ცოტა ხანში.
 KeepingTitle|How long data is kept|რამდენ ხანს ინახება მონაცემები
-KeepingHelp|Older events, sessions, errors and recordings are removed for good, once a day.|უფრო ძველი ღონისძიებები, სესიები, შეცდომები და ჩანაწერები დღეში ერთხელ სამუდამოდ იშლება.
+KeepingHelp|Everything older that was collected is removed for good, once a day.|ყველაფერი, რაც უფრო ადრე შეგროვდა, დღეში ერთხელ სამუდამოდ იშლება.
 KeepingPlan|The plan keeps data for at most {0} days.|გეგმა მონაცემებს არაუმეტეს {0} დღეს ინახავს.
 KeepDataFor|Keep data for|შენახვის ვადა
 KeepForever|No limit|ულიმიტო

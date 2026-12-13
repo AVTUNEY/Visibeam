@@ -1,4 +1,6 @@
-.warning { padding-bottom: var(--s5); }
+.warning { padding-top: var(--s5); }
+
+.usage { padding-top: var(--s5); }
 
 .readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 

@@ -12,7 +12,7 @@
         <PageHead Title="@Text["OwnLook"]" />
         @if (settings.IsInPlan)
         {
-            <p class="quiet">@Text["OwnLookHelp"]</p>
+            <p class="quiet intro">@Text["OwnLookHelp"]</p>
             <Question Id="logo" Title="@Text["Logo"]"><BrandLogoForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>
             <Question Id="accent" Title="@Text["AccentColour"]"><BrandAccentForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>
             <Question Id="domain" Title="@Text["OwnAddress"]"><BrandDomainForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>

@@ -523,7 +523,7 @@
   <data name="KeepAsPlan" xml:space="preserve"><value>გეგმის ვადით</value></data>
   <data name="KeepDataFor" xml:space="preserve"><value>შენახვის ვადა</value></data>
   <data name="KeepForever" xml:space="preserve"><value>ულიმიტო</value></data>
-  <data name="KeepingHelp" xml:space="preserve"><value>უფრო ძველი ღონისძიებები, სესიები, შეცდომები და ჩანაწერები დღეში ერთხელ სამუდამოდ იშლება.</value></data>
+  <data name="KeepingHelp" xml:space="preserve"><value>ყველაფერი, რაც უფრო ადრე შეგროვდა, დღეში ერთხელ სამუდამოდ იშლება.</value></data>
   <data name="KeepingPlan" xml:space="preserve"><value>გეგმა მონაცემებს არაუმეტეს {0} დღეს ინახავს.</value></data>
   <data name="KeepingRemoves" xml:space="preserve"><value>{0}-მდე მონაცემები სამუდამოდ წაიშლება. ამის გაუქმება შეუძლებელია.</value></data>
   <data name="KeepingTitle" xml:space="preserve"><value>რამდენ ხანს ინახება მონაცემები</value></data>

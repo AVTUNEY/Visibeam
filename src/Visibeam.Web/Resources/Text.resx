@@ -124,10 +124,10 @@
   <data name="AudienceNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
   <data name="Audiences" xml:space="preserve"><value>Segments and cohorts</value></data>
   <data name="AuditAction" xml:space="preserve"><value>Action</value></data>
-  <data name="AuditBrandingChanged" xml:space="preserve"><value>Changed the look</value></data>
+  <data name="AuditBrandingChanged" xml:space="preserve"><value>Changed the branding</value></data>
   <data name="AuditDataExported" xml:space="preserve"><value>Exported data</value></data>
   <data name="AuditDetails" xml:space="preserve"><value>Details</value></data>
-  <data name="AuditDomainVerified" xml:space="preserve"><value>Proved the own address</value></data>
+  <data name="AuditDomainVerified" xml:space="preserve"><value>Proved a custom domain</value></data>
   <data name="AuditInstallationRoleChanged" xml:space="preserve"><value>Changed a role for the installation</value></data>
   <data name="AuditInstallationSettingsChanged" xml:space="preserve"><value>Changed installation settings</value></data>
   <data name="AuditInvitationCreated" xml:space="preserve"><value>Created an invitation</value></data>
@@ -175,7 +175,7 @@
   <data name="BrandInvalidLogo" xml:space="preserve"><value>This file cannot be used. Choose a PNG, JPEG or WebP picture of at most 512 KB and 16 to 2048 pixels a side.</value></data>
   <data name="BrandLookupFailed" xml:space="preserve"><value>The domain could not be looked up. Try again in a moment.</value></data>
   <data name="BrandNotAllowed" xml:space="preserve"><value>Your role does not allow this.</value></data>
-  <data name="BrandNotInPlan" xml:space="preserve"><value>Your plan does not include an own look.</value></data>
+  <data name="BrandNotInPlan" xml:space="preserve"><value>Your plan does not include branding.</value></data>
   <data name="BrandRecordMissing" xml:space="preserve"><value>The record was not found yet. Check the name and value, or try again later.</value></data>
   <data name="Breakdown" xml:space="preserve"><value>Breakdown</value></data>
   <data name="BreakdownAdd" xml:space="preserve"><value>Add a field</value></data>
@@ -523,7 +523,7 @@
   <data name="KeepAsPlan" xml:space="preserve"><value>As long as the plan allows</value></data>
   <data name="KeepDataFor" xml:space="preserve"><value>Keep data for</value></data>
   <data name="KeepForever" xml:space="preserve"><value>No limit</value></data>
-  <data name="KeepingHelp" xml:space="preserve"><value>Older events, sessions, errors and recordings are removed for good, once a day.</value></data>
+  <data name="KeepingHelp" xml:space="preserve"><value>Everything older that was collected is removed for good, once a day.</value></data>
   <data name="KeepingPlan" xml:space="preserve"><value>The plan keeps data for at most {0} days.</value></data>
   <data name="KeepingRemoves" xml:space="preserve"><value>Data from before {0} is removed for good. This cannot be undone.</value></data>
   <data name="KeepingTitle" xml:space="preserve"><value>How long data is kept</value></data>
@@ -691,12 +691,12 @@
   <data name="Or" xml:space="preserve"><value>or</value></data>
   <data name="OverQuota" xml:space="preserve"><value>Refused over the plan</value></data>
   <data name="Overview" xml:space="preserve"><value>Overview</value></data>
-  <data name="OwnAddress" xml:space="preserve"><value>Own address</value></data>
+  <data name="OwnAddress" xml:space="preserve"><value>Custom domain</value></data>
   <data name="OwnAddressHelp" xml:space="preserve"><value>People can open this workspace under your own domain. First prove that it is yours with a DNS record.</value></data>
   <data name="OwnAddressHint" xml:space="preserve"><value>For example stats.example.com</value></data>
-  <data name="OwnLook" xml:space="preserve"><value>Own look</value></data>
+  <data name="OwnLook" xml:space="preserve"><value>Branding</value></data>
   <data name="OwnLookHelp" xml:space="preserve"><value>The logo, colour and address are used in the dashboard, in email and on shared pages of this workspace.</value></data>
-  <data name="OwnLookNotInPlan" xml:space="preserve"><value>Your plan does not include an own look</value></data>
+  <data name="OwnLookNotInPlan" xml:space="preserve"><value>Your plan does not include branding</value></data>
   <data name="Owners" xml:space="preserve"><value>Owners</value></data>
   <data name="PageFault" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="PageFaultHelp" xml:space="preserve"><value>What you did last may not be saved. Load the page again to see the current state.</value></data>

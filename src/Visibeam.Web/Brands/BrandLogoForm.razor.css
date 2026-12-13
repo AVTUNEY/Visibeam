@@ -12,4 +12,6 @@
 
 .file label { font-size: var(--size-2); font-weight: 500; }
 
+.file ::deep input::file-selector-button { min-height: 36px; margin-right: var(--s3); padding: 0 18px; border: 0; border-radius: var(--pill); background: var(--sunk); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+
 .file ::deep input { min-height: 44px; max-width: 100%; padding-top: var(--s2); font-size: var(--size-2); }

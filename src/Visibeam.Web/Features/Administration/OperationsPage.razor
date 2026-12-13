@@ -12,7 +12,7 @@
             <VbReadout Label="@Text["EventsPerMinute"]" Value="@_format.Number(overview.StoredLastMinute)" ChangeDescription="@Text["LastMinute"]" ShowsBefore="true" />
             <VbReadout Label="@Text["WaitingInQueues"]" Value="@_format.Number(overview.Collectors.Sum(static item => item.QueueDepth))" ChangeDescription="@Text["NotYetStored"]" ShowsBefore="true" />
             <VbReadout Label="@Text["DatabaseSize"]" Value="@_format.Bytes(overview.DatabaseBytes)" ChangeDescription="@Text["EventsTake", _format.Bytes(overview.EventBytes)]" ShowsBefore="true" />
-            <VbReadout Label="@Text["NextPartition"]" Value="@Month(overview.NextMonth)" ChangeDescription="@Text[overview.IsNextMonthReady ? "PartitionReady" : "PartitionLater"]" ShowsBefore="true" />
+            <VbReadout Label="@Text["NextPartition"]" Value="@overview.NextMonth.ToString("yyyy-MM", CultureInfo.InvariantCulture)" ChangeDescription="@Text[overview.IsNextMonthReady ? "PartitionReady" : "PartitionLater"]" ShowsBefore="true" />
         </section>
         <Question Id="collectors" Title="@Text["Collectors"]">
             @if (overview.Collectors.Count == 0)
