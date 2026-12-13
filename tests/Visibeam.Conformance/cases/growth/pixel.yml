@@ -5,7 +5,7 @@ kind: Pixel
 visitors:
   ada: { ip: 81.2.69.142, agent: chrome-windows }
   bob: { ip: 89.160.20.112, agent: chrome-mac }
-  eve: { ip: 216.160.83.56, agent: safari-iphone }
+  eve: { ip: 216.160.83.56, agent: chrome-android }
   bot: { ip: 81.2.69.150, agent: bot-google }
 events:
   - { at: now, visitor: ada, host: go.example, url: "/?utm_source=letter&utm_medium=email", referrer: "https://news.example/today" }
@@ -15,6 +15,11 @@ events:
   - { at: now, visitor: bot, host: go.example, url: / }
 reports:
   - { name: now, from: now-1h, until: now+1h, show: [headline, referrers, channels, browsers, devices, countries, queries, hostnames] }
+deviations:
+  - id: D70
+    facts:
+      - now/hostnames[go.example]
+      - now/hostnames[0.0.0.0]
 expected:
   now/headline.visitors: "3"
   now/headline.visits: "3"
@@ -25,4 +30,7 @@ expected:
   now/countries[GB]: "1"
   now/countries[SE]: "1"
   now/countries[US]: "1"
+  now/channels[Email]: "1"
+  now/queries[utm_source=letter&utm_medium=email]: "1"
   now/hostnames[go.example]: "3"
+  now/hostnames[0.0.0.0]: <missing>

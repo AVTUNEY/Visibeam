@@ -14,7 +14,7 @@ tbody tr:last-child > * { border-bottom-color: transparent; }
 
 .name:hover { text-decoration: underline; }
 
-.destination { color: var(--ink-3); font-size: var(--size-2); overflow-wrap: anywhere; }
+.destination { display: -webkit-box; overflow: hidden; color: var(--ink-3); font-size: var(--size-2); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); margin-top: var(--s1); }
 
@@ -25,3 +25,9 @@ tbody tr:last-child > * { border-bottom-color: transparent; }
 tbody .number { width: 1%; font-size: var(--size-4); font-weight: 600; }
 
 thead .number { white-space: normal; }
+
+@media (width < 720px) {
+  .entry { gap: var(--s3); }
+
+  .trend { width: 22%; padding-inline: var(--s3); }
+}

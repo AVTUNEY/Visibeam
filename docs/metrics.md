@@ -5,7 +5,8 @@ The single definition of every number Visibeam shows. Names in code follow these
 ## Building blocks
 
 - **Range**: the start is included, the end is not. Buckets are calendar units in the viewer's time zone, so a day can have 23 or 25 hours.
-- **Page view**: an event of kind `view`. Link clicks and pixel views count as views in the reports of their own link or pixel.
+- **Page view**: an event of kind `view`. Link clicks and pixel views count as views in the reports of their own link
+  or pixel, where they are called clicks and views. Every click is a view, so a visit with one click is a bounce of zero seconds.
 - **Custom event**: an event of kind `custom`. It has a name.
 - **Visitor**: a distinct session. Sessions are pseudonymous and rotate with the salt period (ADR-0003).
 - **Visit**: activity of one session without a gap of more than 30 minutes (ADR-0003). Visits are never merged afterwards: if a late event
