@@ -29,16 +29,19 @@ else
         }
     </div>
 </Question>
-<Question Id="feed" Title="@Text["QuestionFeed"]" IsWide="true">
-    @if (Data.Feed is { } feed)
-    {
-        <RealtimeFeed Events="feed" Address="Address" Context="Context" />
-    }
-    else
-    {
-        <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
-    }
-</Question>
+@if (Context.ShowsVisitors)
+{
+    <Question Id="feed" Title="@Text["QuestionFeed"]" IsWide="true">
+        @if (Data.Feed is { } feed)
+        {
+            <RealtimeFeed Events="feed" Address="Address" Context="Context" />
+        }
+        else
+        {
+            <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ListFailed"]</p>
+        }
+    </Question>
+}
 
 @code {
     private const string MetricKey = "show";
@@ -84,7 +87,7 @@ else
                 Format.Number(row.Visitors),
                 Format.Percent(fraction),
                 fraction,
-                Href: Address.With(new ReportFilter(FieldOf(kind), FilterOperator.Is, [row.Value])).Url,
+                Href: Address.UrlOf(new ReportFilter(FieldOf(kind), FilterOperator.Is, [row.Value])),
                 Mark: ValueMarks.Of(kind, row));
         }).ToArray();
     }

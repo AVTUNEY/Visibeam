@@ -15,7 +15,7 @@ public sealed class CompareChoices(ReportAddress address)
 
     public TableChoices Table { get; } = new(address);
 
-    public FilterField Field => BreakdownFields.Parse(address.Choice(FieldKey)) ?? FilterField.Path;
+    public FilterField Field => BreakdownFields.Parse(address.Choice(FieldKey)) is { } chosen && address.Shows(chosen) ? chosen : FilterField.Path;
 
     public HeadlineMetric Metric => address.Choice(HeadlineReadouts.MetricKey, HeadlineReadouts.Metrics);
 

@@ -12,4 +12,5 @@ public enum AdministrationProblem
     OwnAccount,
     OwnsWorkspaces,
     NameDoesNotMatch,
+    NotMember,
 }

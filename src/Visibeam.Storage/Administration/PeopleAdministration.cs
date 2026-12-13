@@ -5,6 +5,7 @@ using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.SecondFactors;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Storage.Workspaces;
 
@@ -35,7 +36,9 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                     person.Role,
                     person.DisabledAt != null,
                     person.CreatedAt,
-                    session.Context.SignInSessions.Where(item => item.PersonId == person.Id).Max(static item => (DateTimeOffset?)item.LastSeenAt)))
+                    session.Context.SignInSessions.Where(item => item.PersonId == person.Id).Max(static item => (DateTimeOffset?)item.LastSeenAt),
+                    session.Context.SecondFactors.Any(factor => factor.PersonId == person.Id && factor.ConfirmedAt != null),
+                    person.RequiresSecondFactor))
                 .ToListAsync(cancellationToken);
         }
     }
@@ -94,6 +97,11 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                     return (null, AdministrationProblem.LastAdministrator);
                 }
 
+                if (role == InstallationRole.ViewOnly && person.Role != role && await LeavesOthersWithoutOwnerAsync(person.Id, cancellationToken))
+                {
+                    return (null, AdministrationProblem.OwnsWorkspaces);
+                }
+
                 var earlier = person.Role;
                 person.Role = role;
                 return (earlier == role ? null : new(AuditAction.InstallationRoleChanged, person.DisplayName, $"{earlier}", $"{role}"), AdministrationProblem.None);
@@ -111,8 +119,13 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                     return (null, AdministrationProblem.OwnAccount);
                 }
 
+                if (person.DisabledAt is null && await LeavesOthersWithoutOwnerAsync(person.Id, cancellationToken))
+                {
+                    return (null, AdministrationProblem.OwnsWorkspaces);
+                }
+
                 person.DisabledAt ??= now;
-                await session.Context.SignInSessions.Where(item => item.PersonId == person.Id).ExecuteDeleteAsync(cancellationToken);
+                await SignInGate.EndAllAsync(session, person.Id, null, cancellationToken);
                 await session.Context.PasswordLinks.Where(link => link.PersonId == person.Id).ExecuteDeleteAsync(cancellationToken);
                 return (new(AuditAction.PersonDisabled, person.DisplayName), AdministrationProblem.None);
             },
@@ -126,6 +139,34 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             {
                 person.DisabledAt = null;
                 return Task.FromResult<(AuditFact?, AdministrationProblem)>((new(AuditAction.PersonEnabled, person.DisplayName), AdministrationProblem.None));
+            },
+            cancellationToken);
+
+    public Task<AdministrationProblem> RequireSecondFactorAsync(Guid actorId, Guid personId, bool isRequired, CancellationToken cancellationToken) =>
+        ChangeAsync(
+            actorId,
+            personId,
+            (_, person, _) =>
+            {
+                var isNew = person.RequiresSecondFactor != isRequired;
+                person.RequiresSecondFactor = isRequired;
+                return Task.FromResult<(AuditFact?, AdministrationProblem)>((isNew ? RequirementFact(isRequired, person.DisplayName) : null, AdministrationProblem.None));
+            },
+            cancellationToken);
+
+    public Task<AdministrationProblem> ResetSecondFactorAsync(Guid actorId, Guid personId, CancellationToken cancellationToken) =>
+        ChangeAsync(
+            actorId,
+            personId,
+            async (session, person, _) =>
+            {
+                if (person.Id == actorId)
+                {
+                    return (null, AdministrationProblem.OwnAccount);
+                }
+
+                await SecondFactorService.RemoveAsync(session, person, true, cancellationToken);
+                return (new(AuditAction.SecondFactorReset, person.DisplayName), AdministrationProblem.None);
             },
             cancellationToken);
 
@@ -151,6 +192,9 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             cancellationToken);
     }
 
+    internal static AuditFact RequirementFact(bool isRequired, string? subject = null) =>
+        new(isRequired ? AuditAction.SecondFactorRequired : AuditAction.SecondFactorNoLongerRequired, subject);
+
     private static async Task<bool> IsLastAdministratorAsync(DatabaseSession session, Person person, CancellationToken cancellationToken) =>
         person.Role == InstallationRole.Administrator
         && !await session.Context.People.AnyAsync(
@@ -166,6 +210,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             Email = email,
             DisplayName = name,
             PasswordHash = _passwords.HashOfNothing(),
+            HasPassword = false,
             Role = role,
             CreatedAt = now,
         };
@@ -213,6 +258,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
             if (fact is not null)
             {
                 session.Record(now, new(actor.Id, actor.DisplayName), fact);
+                await TellWorkspacesAsync(session, person, now, new(actor.Id, actor.DisplayName), fact, cancellationToken);
             }
 
             await session.CommitAsync(cancellationToken);
@@ -220,7 +266,36 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
         }
     }
 
-    private async Task<bool> IsOnlyOwnerAsync(Guid personId, CancellationToken cancellationToken)
+    private static async Task TellWorkspacesAsync(
+        DatabaseSession session, Person person, DateTimeOffset now, AuditActor actor, AuditFact fact, CancellationToken cancellationToken)
+    {
+        if (fact.Action != AuditAction.PasswordLinkCreated)
+        {
+            return;
+        }
+
+        await session.SetScopeAsync(DatabaseScopes.Person, person.Id, cancellationToken);
+        var workspaces = await session.Context.Memberships.AsNoTracking()
+            .Where(membership => membership.PersonId == person.Id).Select(static membership => membership.WorkspaceId).ToListAsync(cancellationToken);
+        foreach (var workspaceId in workspaces)
+        {
+            await session.WriteInAsync(workspaceId, context => context.Add(AuditWriter.Entry(workspaceId, now, actor, fact)), cancellationToken);
+        }
+
+        await session.EnterScopeAsync(null, cancellationToken);
+    }
+
+    private Task<bool> IsOnlyOwnerAsync(Guid personId, CancellationToken cancellationToken) =>
+        OwnsAsync(personId, async session => !await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken), cancellationToken);
+
+    private Task<bool> LeavesOthersWithoutOwnerAsync(Guid personId, CancellationToken cancellationToken) =>
+        OwnsAsync(
+            personId,
+            async session => await session.Configuration.Memberships.AnyAsync(member => member.PersonId != personId, cancellationToken)
+                && !await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken),
+            cancellationToken);
+
+    private async Task<bool> OwnsAsync(Guid personId, Func<TenantSession, Task<bool>> matters, CancellationToken cancellationToken)
     {
         List<Guid> owned;
         await using (var session = await DatabaseSession.OpenAsync(database, cancellationToken))
@@ -235,7 +310,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
         foreach (var workspaceId in owned)
         {
             await using var session = await sessions.OpenAsync(new(workspaceId, "", "", WorkspaceRole.Owner), cancellationToken);
-            if (!await MemberLock.HasOtherOwnerAsync(session, personId, cancellationToken))
+            if (await matters(session))
             {
                 return true;
             }

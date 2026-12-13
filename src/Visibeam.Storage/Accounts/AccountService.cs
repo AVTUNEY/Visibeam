@@ -63,7 +63,8 @@ public sealed class AccountService(WebDataSource database, TimeProvider clock)
         }
 
         person.PasswordHash = _passwords.Hash(replacement);
-        await session.Context.SignInSessions.Where(item => item.PersonId == personId && item.Id != sessionId).ExecuteDeleteAsync(cancellationToken);
+        person.HasPassword = true;
+        await SignInGate.EndAllAsync(session, personId, sessionId, cancellationToken);
         await session.Context.PasswordLinks.Where(link => link.PersonId == personId).ExecuteDeleteAsync(cancellationToken);
         session.Record(clock.GetUtcNow(), new(person.Id, person.DisplayName), new(AuditAction.PasswordChanged));
         await session.CommitAsync(cancellationToken);

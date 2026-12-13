@@ -24,6 +24,8 @@ export default defineConfig({
     { name: 'plans', testMatch: 'plans.spec.ts', dependencies: ['first-run'] },
     { name: 'people', testMatch: 'people.spec.ts', dependencies: ['first-run'] },
     { name: 'signals', testMatch: 'signals.spec.ts', dependencies: ['first-run'] },
+    { name: 'access', testMatch: 'access.spec.ts', dependencies: ['first-run'] },
     { name: 'boards', testMatch: 'boards.spec.ts', dependencies: ['first-run'] },
+    { name: 'shares', testMatch: 'shares.spec.ts', dependencies: ['first-run'] },
   ],
 });

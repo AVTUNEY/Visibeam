@@ -20,7 +20,10 @@ public static class ReportLedger
         var schedule = await session.Configuration.ReportSchedules
             .FromSql($"select * from report_schedules where id = {scheduleId} and not is_paused and due_at <= {now} for update skip locked")
             .SingleOrDefaultAsync(cancellationToken);
-        return schedule is not null && await session.Configuration.Sites.AnyAsync(site => site.Id == schedule.SiteId, cancellationToken) ? schedule : null;
+        return schedule is not null && await session.Configuration.Sites.AnyAsync(
+            site => site.Id == schedule.SiteId && site.ResetRequestedAt == null && site.MovedFrom == null, cancellationToken)
+            ? schedule
+            : null;
     }
 
     public static async Task<bool> RecordAsync(

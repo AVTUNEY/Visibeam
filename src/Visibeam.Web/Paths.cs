@@ -8,6 +8,10 @@ public static class Paths
     public const string Home = "/";
     public const string Setup = "/setup";
     public const string SignIn = "/sign-in";
+    public const string SignInCode = "/sign-in/code";
+    public const string SignInSetup = "/sign-in/two-factor";
+    public const string Provider = "/sign-in/provider";
+    public const string ProviderAnswer = "/sign-in/answer";
     public const string SignOut = "/sign-out";
     public const string Appearance = "/appearance";
     public const string Language = "/language";
@@ -16,6 +20,7 @@ public static class Paths
     public const string Forgotten = "/forgotten";
     public const string Password = "/password";
     public const string Account = "/settings";
+    public const string SecondFactor = "/settings/two-factor";
     public const string Join = "/join";
     public const string Administration = "/admin";
     public const string AdministeredWorkspaces = "/admin/workspaces";
@@ -24,6 +29,8 @@ public static class Paths
     public const string InstallationLog = "/admin/log";
     public const string InstallationLogExport = "/admin/log.csv";
     public const string Operations = "/admin/operations";
+
+    public static string SignInWithProvider(string target) => $"{Provider}?{ReturnParameter}={Uri.EscapeDataString(target)}";
 
     public static string NewPassword(string token) => $"{Password}?key={Uri.EscapeDataString(token)}";
 
@@ -70,6 +77,8 @@ public static class Paths
 
     public static string Board(string slug, Guid boardId) => $"{Boards(slug)}/{boardId}";
 
+    public static string BoardShares(string slug, Guid boardId) => $"{Board(slug, boardId)}/shares";
+
     public static string Dashboard(string slug) => $"/w/{slug}/dashboard";
 
     public static string Edited(string path) => $"{path}{Editing}";
@@ -89,6 +98,10 @@ public static class Paths
     public static string Unsubscribe(string token) => $"/unsubscribe/{token}";
 
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
+
+    public static string Share(string token) => $"/s/{token}";
+
+    public static string EnterShare(string token) => $"{Share(token)}/enter";
 
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
 

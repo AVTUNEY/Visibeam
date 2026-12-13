@@ -114,6 +114,11 @@ public sealed class InvitationService(WebDataSource database, TenantSessions ses
                 return new(null, WorkspaceProblem.InvitationNotValid);
             }
 
+            if (await IsRefusedAsync(session, personId, code, cancellationToken))
+            {
+                return new(null, WorkspaceProblem.InvitationNotValid);
+            }
+
             if (await session.Configuration.Memberships.AnyAsync(item => item.PersonId == personId, cancellationToken))
             {
                 return new(workspace.Slug, WorkspaceProblem.AlreadyMember);
@@ -139,6 +144,15 @@ public sealed class InvitationService(WebDataSource database, TenantSessions ses
             PlanProblem.PaymentOverdue => WorkspaceProblem.PaymentOverdue,
             _ => WorkspaceProblem.PlanLimitReached,
         };
+
+    private static async Task<bool> IsRefusedAsync(TenantSession session, Guid personId, string code, CancellationToken cancellationToken)
+    {
+        var hash = AccessTokens.HashCode(code);
+        return await session.Configuration.Invitations.AnyAsync(
+            invitation => invitation.CodeHash == hash
+                && session.Configuration.RefusedInvitations.Any(refused => refused.InvitationId == invitation.Id && refused.PersonId == personId),
+            cancellationToken);
+    }
 
     private static IQueryable<Invitation> Valid(TenantSession session, DateTimeOffset now) =>
         session.Configuration.Invitations.Where(invitation =>

@@ -10,6 +10,8 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | PostgreSQL | EF Core provider | yes |
 | Microsoft.EntityFrameworkCore.Relational | 10.0.16 | MIT | Accounts and configuration storage | yes |
 | Microsoft.Extensions.Identity.Core | 10.0.16 | MIT | Password hashing | yes |
+| Microsoft.AspNetCore.Authentication.OpenIdConnect | 10.0.16 | MIT | Single sign-on | yes |
+| Microsoft.Bcl.Cryptography | 10.0.16 | MIT | Comes with the package above; named because its older default has a known flaw | yes |
 | Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | Background services in libraries | yes |
 | DnsClient | 1.8.0 | Apache-2.0 | Looks up the TXT record that proves a custom domain; .NET resolves addresses only | yes |
 | MaxMind.Db | 5.3.0 | Apache-2.0 | Reading a local geolocation database | yes |

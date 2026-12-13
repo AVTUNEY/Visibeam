@@ -13,6 +13,7 @@ public static class RecentEventsQuery
     public static async Task<IReadOnlyList<RecentEvent>> RunAsync(
         TenantSession session, ReportScope scope, int limit, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         await using var command = sql.Command(
             session,

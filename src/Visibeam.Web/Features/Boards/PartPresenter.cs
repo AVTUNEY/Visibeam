@@ -127,7 +127,7 @@ internal sealed class PartPresenter(BoardPart part, PartData data, ReportAddress
             {
                 var share = Math.Min(1, (double)row.Numbers.Visitors / total);
                 return new RankItem(
-                    row.Key.Values[0], Format.Number(row.Numbers.Visitors), Format.Percent(share), share, Href: Section(SiteSection.Campaigns).Narrow(field, row.Key.Values[0], null).Url);
+                    row.Key.Values[0], Format.Number(row.Numbers.Visitors), Format.Percent(share), share, Href: Section(SiteSection.Campaigns).NarrowUrl(field, row.Key.Values[0], null));
             }),
         ];
     }

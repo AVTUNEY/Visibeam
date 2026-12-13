@@ -7,11 +7,16 @@ using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Boards;
 using Visibeam.Storage.Branding;
 using Visibeam.Storage.Erasing;
+using Visibeam.Storage.Keys;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Monitoring;
 using Visibeam.Storage.Moving;
 using Visibeam.Storage.Plans;
+using Visibeam.Storage.Protection;
+using Visibeam.Storage.Providers;
 using Visibeam.Storage.SavedReports;
+using Visibeam.Storage.SecondFactors;
+using Visibeam.Storage.Shares;
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
@@ -29,7 +34,7 @@ public static class WebStorageRegistration
         services.AddSingleton<DatabaseMigrator>();
         services.AddSingleton<TenantSessions>();
         services.AddSingleton<SetupService>();
-        services.AddSingleton<SignInService>();
+        AddSignIn(services);
         services.AddSingleton<WorkspaceDirectory>();
         services.AddSingleton<SiteService>();
         services.AddSingleton<TrackedAddressService>();
@@ -51,6 +56,7 @@ public static class WebStorageRegistration
         services.AddSingleton<InstallationService>();
         services.AddSingleton<SavedReportService>();
         services.AddSingleton<IssueService>();
+        services.AddSingleton<ShareSignal>().AddSingleton<ShareService>().AddSingleton<ShareDirectory>();
         services.AddSingleton<BoardService>();
         services.AddSingleton<PersonPreferences>();
         services.AddSingleton<SignalDirectory>();
@@ -75,5 +81,16 @@ public static class WebStorageRegistration
         services.AddSingleton<BrandingService>();
         services.AddSingleton<OperationsService>();
         return services;
+    }
+
+    private static void AddSignIn(IServiceCollection services)
+    {
+        services.AddSingleton<SignInService>();
+        services.AddSingleton<SecondStepService>();
+        services.AddSingleton<SecondFactorService>();
+        services.AddSingleton<ProviderSignIn>();
+        services.AddSingleton<KeyService>();
+        services.AddSingleton<KeyDirectory>();
+        services.AddSingleton<ProtectionKeys>();
     }
 }

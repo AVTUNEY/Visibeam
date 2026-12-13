@@ -16,7 +16,7 @@ internal sealed partial class SiteMoveService(SiteMove move, WorkSignal<SiteMove
             {
                 await move.RunAsync(stoppingToken);
             }
-            catch (Exception exception) when (exception is not OperationCanceledException)
+            catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
             {
                 MoveInterrupted(exception);
             }

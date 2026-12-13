@@ -1,5 +1,6 @@
 using System.Net;
 using Visibeam.Domain.Branding;
+using Visibeam.Domain.Plans;
 using Visibeam.Storage.Branding;
 using Visibeam.Testing;
 using Visibeam.Web.Brands;
@@ -25,7 +26,7 @@ public sealed class BrandEndpointTests(TestDatabase database) : IDomainRecords
     public async Task LogoAndColour_AreServedByTheirVersionWithTightHeaders()
     {
         await using var host = new WebHost(database);
-        var tenant = await database.CreateTenantAsync("Acme");
+        var tenant = await BrandedAsync("Acme");
         await Service.ChangeLogoAsync(tenant.Access, _logo, Token);
         await Service.ChangeAccentAsync(tenant.Access, "#ffe600", Token);
         var brand = (await Brands.OfAsync(tenant.Access.WorkspaceId, Token))!;
@@ -50,7 +51,7 @@ public sealed class BrandEndpointTests(TestDatabase database) : IDomainRecords
     public async Task SignIn_ShowsTheBrandOfAProvenDomainOnly()
     {
         await using var host = new WebHost(database);
-        var tenant = await database.CreateTenantAsync($"Acme-{Guid.NewGuid():N}");
+        var tenant = await BrandedAsync($"Acme-{Guid.NewGuid():N}");
         var address = $"stats-{Guid.NewGuid():N}.example";
         await Service.ChangeDomainAsync(tenant.Access, address, Token);
         Assert.DoesNotContain(tenant.Access.Name, await SignInPageAsync(host, address), StringComparison.Ordinal);
@@ -64,7 +65,7 @@ public sealed class BrandEndpointTests(TestDatabase database) : IDomainRecords
     [Fact]
     public async Task Mail_CarriesTheBrandAndItsAddress()
     {
-        var (tenant, plain) = (await database.CreateTenantAsync("Acme"), await database.CreateTenantAsync());
+        var (tenant, plain) = (await BrandedAsync("Acme"), await database.CreateTenantAsync());
         var address = $"stats-{Guid.NewGuid():N}.example";
         var mail = new BrandedMail(Brands, new() { PublicUrl = "https://visibeam.example/" });
         var document = new MailDocument("en", "Title", "", new("Open", "https://visibeam.example/w/acme"), "", new("Stop", "https://visibeam.example/unsubscribe/1"));
@@ -79,6 +80,13 @@ public sealed class BrandEndpointTests(TestDatabase database) : IDomainRecords
         Assert.Equal(($"https://{address}/w/acme", $"https://{address}/unsubscribe/1"), (branded.Action.Url, branded.Unsubscribe.Url));
         Assert.StartsWith($"https://{address}/brands/", branded.Brand!.LogoUrl, StringComparison.Ordinal);
         Assert.Same(document, await mail.ApplyAsync(plain.Access, document, Token));
+    }
+
+    private async Task<TestTenant> BrandedAsync(string name)
+    {
+        var tenant = await database.CreateTenantAsync(name);
+        await database.GiveAsync(tenant, new() { Features = [PlanFeature.WhiteLabel] });
+        return tenant;
     }
 
     private static async Task<string> SignInPageAsync(WebHost host, string address)

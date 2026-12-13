@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Visibeam.Domain.Reporting;
 using Visibeam.Domain.Signals;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Signals;
@@ -36,7 +38,7 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
             return SignalProblem.NotFound;
         }
@@ -58,7 +60,7 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
         schedule.Rhythm = draft.Rhythm;
         schedule.Hour = (short)Math.Clamp(draft.Hour, 0, HoursPerDay - 1);
         schedule.Recipients = recipients;
-        Plan(schedule);
+        PlanAgain(schedule, isNew: scheduleId is null);
         await session.CommitAsync(cancellationToken);
         return SignalProblem.None;
     }
@@ -121,6 +123,24 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
         var now = clock.GetUtcNow();
         schedule.DueAt = ReportCalendar.NextAfter(now, schedule.Rhythm, schedule.Hour, TimeZoneInfo.FindSystemTimeZoneById(schedule.TimeZone));
         schedule.UpdatedAt = now;
+    }
+
+    private void PlanAgain(ReportSchedule schedule, bool isNew)
+    {
+        var planned = schedule.DueAt;
+        Plan(schedule);
+        if (!isNew && !schedule.IsPaused && IsMissed(schedule, planned))
+        {
+            schedule.DueAt = schedule.UpdatedAt;
+        }
+    }
+
+    private static bool IsMissed(ReportSchedule schedule, DateTimeOffset planned)
+    {
+        var zone = TimeZoneInfo.FindSystemTimeZoneById(schedule.TimeZone);
+        var day = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(planned, zone).DateTime);
+        var sameDay = ReportCalendar.NextAfter(LocalTime.StartOfDay(day, zone).AddTicks(-1), schedule.Rhythm, schedule.Hour, zone);
+        return planned > schedule.UpdatedAt && sameDay <= schedule.UpdatedAt;
     }
 
     private static Task<ReportSchedule?> FindAsync(TenantSession session, Guid siteId, Guid scheduleId, CancellationToken cancellationToken) =>

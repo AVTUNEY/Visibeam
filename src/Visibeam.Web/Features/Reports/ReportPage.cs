@@ -2,7 +2,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.Extensions.Localization;
 using Visibeam.Storage;
+using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Shares;
 using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Reports;
@@ -34,6 +36,9 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     [Parameter]
     public Guid SiteId { get; set; }
+
+    [CascadingParameter]
+    public ShareVisit? Visit { get; set; }
 
     [PersistentState]
     public ReportState<TData>? State { get; set; }
@@ -86,7 +91,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
     protected async Task ReloadContextAsync()
     {
         ZoneId ??= ViewerPreferences.Read(Http.HttpContext).TimeZoneId;
-        Context = await Contexts.OpenAsync(Slug, SiteId, ZoneId, Closing);
+        Context = Visit is null ? await Contexts.OpenAsync(Slug, SiteId, ZoneId, Closing) : await Contexts.OpenAsync(Visit, Closing);
     }
 
     protected async Task RefreshAsync()
@@ -117,6 +122,10 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
                 await ShowAddressAsync();
             }
         }
+        catch (AccessChangedException)
+        {
+            Navigation.Refresh(forceReload: true);
+        }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             await DispatchExceptionAsync(exception);
@@ -125,8 +134,9 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     private async Task ShowAddressAsync()
     {
-        Address = ReportAddress.Parse(new Uri(Navigation.Uri), await Contexts.StandardRangeAsync());
-        if (Context?.Access.Slug != Slug || Context.Site.Id != SiteId)
+        var wanted = ReportAddress.Parse(new Uri(Navigation.Uri), Visit is null ? await Contexts.StandardRangeAsync() : null);
+        Address = Context?.Limit(wanted) ?? wanted;
+        if (Context is null || (Visit is null && (Context.Access.Slug != Slug || Context.Site.Id != SiteId)))
         {
             await ReloadContextAsync();
             if (Context is null)
@@ -134,6 +144,8 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
                 await LeaveAsync();
                 return;
             }
+
+            Address = Context.Limit(wanted);
         }
 
         if (State?.Url != Address.Url)
@@ -189,6 +201,10 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         catch (OperationCanceledException)
         {
             IsLoading = false;
+        }
+        catch (AccessChangedException)
+        {
+            Navigation.Refresh(forceReload: true);
         }
         catch (Exception exception)
         {

@@ -8,6 +8,9 @@
 |---|---|
 | `Hosting` | Start-up, security headers, rate limits, languages, health |
 | `Accounts` | Session cookie, authentication, `CurrentWorkspace`, small form actions |
+| `Protection` | Data protection: key ring in the database, encrypted with `Protection:Secret` (ADR-0016) |
+| `Providers` | Single sign-on with OpenID Connect (`SingleSignOn`) |
+| `Api` | Keys in `Authorization: Bearer`, and the endpoints under `/api` |
 | `Features/<Area>` | Pages. `Shell` has the frame, menus and command palette |
 | `Icons` | Icons of sites, fetched by the server. See below |
 | `Resources` | `Text.resx` and one file per language; `names.<language>.json` with country and language names from CLDR |
@@ -63,6 +66,11 @@ the host itself, refuses it if any address is private, loopback, link-local, met
 addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first
 bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` stops all of it. The page shows a globe until an icon is known.
 
+**Shares.** `Features/Shares`: `ShareGate` guards everything below `/s/`, `SharePage` shows the report pages listed in `SharedPages` (ADR-0013). A new report page is
+not shared until it has a `ShareSection` and an entry there. A part of a page that shows single visitors asks `SiteContext.ShowsVisitors`; a link that
+filters comes from `ReportAddress.NarrowUrl` or `UrlOf`, which give nothing where filters are not allowed; a link to another page starts with
+`SiteContext.Root`. `SharedBoard` shows a board through `BoardView`; a new kind of part needs an entry in `SharedParts`.
+
 **Links and pixels.** They are sites of another kind (ADR-0009), so every report page works with their id. `Features/Tracked` holds the lists, the
 form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name
 other domains that lead to the collector; without them the address starts with `Collector:PublicUrl`.
@@ -71,6 +79,13 @@ other domains that lead to the collector; without them the address starts with `
 plain forms, so every request checks the role anew. They inherit `PersonPage` or `AdministrationPage`; `PostForm` is a form with its anti-forgery
 token, `ConfirmDialog` asks before something is lost. Pages never decide about rights, services do (ADR-0012). `UsePersonCulture` applies the
 language and first day of the week of the person, `ReportAddress.StandardRange` the period.
+
+**Signing in.** `SignInService.BeginAsync` and the provider return a `SignInOutcome`; `SignInProgress.Continue` sets the right cookie and names the next
+page. Only a finished sign-in has a session (ADR-0016). Never set the session cookie anywhere else.
+
+**API endpoints.** Map them on the group that `MapKeyApi()` returns, never on the application. `http.KeyAccess()` gives the key with its `Workspaces`; find
+the `WorkspaceAccess` there and pass it to the services. A key has no person: `User.PersonId()` is null. `KeyApiTests` fails if a key opens
+anything outside `/api`.
 
 **Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
 
@@ -105,4 +120,4 @@ Other doors to the data, such as an API, must ask `PlanService.IsClosedAsync`.
 **Brands.** `Brands` has the page, the two public addresses and `BrandedMail`, which gives a letter logo, colour and address. `DnsDomainRecords` looks up
 TXT records; tests use their own `IDomainRecords`.
 
-**Log events.** 3001 to 3099 pages, 3101 to 3199 alerts and email reports, 3201 to 3299 brands.
+**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports, 3201 to 3299 brands.

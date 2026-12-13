@@ -8,6 +8,10 @@
         {
             <span class="note">@Text["PersonIsDisabled"]</span>
         }
+        @if (Person.HasSecondFactor || Person.RequiresSecondFactor)
+        {
+            <span class="note">@Text[Person.HasSecondFactor ? "SecondFactorOnShort" : "SecondFactorRequiredShort"]</span>
+        }
     </th>
     <td>
         <PostForm Name="@($"role-{Person.Id}")" Class="change" OnSubmit="OnRole">
@@ -23,6 +27,13 @@
                 <PostForm Name="@($"link-{Person.Id}")" OnSubmit="OnLink">
                     <button type="submit" class="text-button" aria-label="@Text["NewLinkFor", Person.Name]">@Text["NewLink"]</button>
                 </PostForm>
+            }
+            <PostForm Name="@($"require-{Person.Id}")" OnSubmit="OnRequire">
+                <button type="submit" class="text-button" aria-label="@Text[Person.RequiresSecondFactor ? "SecondFactorFreeFor" : "SecondFactorRequireFor", Person.Name]">@Text[Person.RequiresSecondFactor ? "SecondFactorFree" : "SecondFactorRequire"]</button>
+            </PostForm>
+            @if (Person.HasSecondFactor && !IsSelf)
+            {
+                <ConfirmDialog Id="@($"reset-{Person.Id}")" Title="@Text["SecondFactorResetFor", Person.Name]" Action="@Text["SecondFactorReset"]" Label="@Text["SecondFactorResetFor", Person.Name]" Help="@Text["SecondFactorResetHelp"]" OnConfirm="OnReset" />
             }
             @if (Person.IsDisabled)
             {
@@ -67,6 +78,12 @@
 
     [Parameter, EditorRequired]
     public EventCallback OnEnable { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnRequire { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnReset { get; set; }
 
     [Parameter, EditorRequired]
     public EventCallback OnDelete { get; set; }

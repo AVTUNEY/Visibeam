@@ -7,7 +7,7 @@
         <h2 id="filter-title">@Text["AddFilter"]</h2>
         <fieldset class="sources">
             <legend class="hidden-text">@Text["FilterBy"]</legend>
-            @foreach (var source in Enum.GetValues<FilterSource>())
+            @foreach (var source in Sources)
             {
                 <label><input type="radio" name="source" checked="@(_draft.Source == source)" @onchange="() => Change(() => _draft.Source = source)" /> @Text[$"Source{source}"]</label>
             }
@@ -19,7 +19,14 @@
         }
         else
         {
-            <VbField Id="filter-key" Name="key" Label="@Text["PropertyName"]" Value="@_draft.Key" @oninput="change => _draft.Key = change.Value?.ToString() ?? string.Empty" autocomplete="off" required />
+            @if (Context.Share is { } share)
+            {
+                <VbSelect Id="filter-key" Label="@Text["PropertyName"]" Value="@_draft.Key" Options="@([new("", ""), .. share.Properties.Select(static key => new SelectOption(key, key))])" ValueChanged="@(value => _draft.Key = value)" />
+            }
+            else
+            {
+                <VbField Id="filter-key" Name="key" Label="@Text["PropertyName"]" Value="@_draft.Key" @oninput="change => _draft.Key = change.Value?.ToString() ?? string.Empty" autocomplete="off" required />
+            }
             <VbSelect Id="filter-kind" Label="@Text["PropertyKind"]" Value="@_draft.Kind.ToString()" Options="@KindOptions" ValueChanged="@ChangeKind" />
             <VbSelect Id="filter-property-operator" Label="@Text["FilterCondition"]" Value="@_draft.PropertyOperator.ToString()" Options="@PropertyOperatorOptions" ValueChanged="@(value => _draft.PropertyOperator = Enum.Parse<PropertyOperator>(value))" />
         }
@@ -57,7 +64,12 @@
     [Parameter]
     public bool HasBounces { get; set; } = true;
 
-    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+    private IReadOnlyList<FilterSource> Sources =>
+        Context.Share is not { } shared ? Enum.GetValues<FilterSource>()
+        : shared.Properties.Count == 0 ? [FilterSource.Field]
+        : [FilterSource.Field, FilterSource.EventProperty];
+
+    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Where(Address.Shows).Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 
     private IReadOnlyList<SelectOption> OperatorOptions => [.. FilterDraft.OperatorsFor(_draft.Field).Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
 

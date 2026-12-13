@@ -8,12 +8,14 @@ public static class WorkspaceRights
     {
         [WorkspaceRight.ViewReports] = WorkspaceRole.Viewer,
         [WorkspaceRight.ManageSites] = WorkspaceRole.Member,
+        [WorkspaceRight.ShareReports] = WorkspaceRole.Member,
         [WorkspaceRight.MoveSites] = WorkspaceRole.Manager,
         [WorkspaceRight.ManageMembers] = WorkspaceRole.Manager,
         [WorkspaceRight.ViewAuditLog] = WorkspaceRole.Manager,
         [WorkspaceRight.ManageBranding] = WorkspaceRole.Manager,
         [WorkspaceRight.ManageOwners] = WorkspaceRole.Owner,
         [WorkspaceRight.ManageBilling] = WorkspaceRole.Owner,
+        [WorkspaceRight.RequireSecondFactor] = WorkspaceRole.Owner,
         [WorkspaceRight.DeleteWorkspace] = WorkspaceRole.Owner,
     }.ToFrozenDictionary();
 

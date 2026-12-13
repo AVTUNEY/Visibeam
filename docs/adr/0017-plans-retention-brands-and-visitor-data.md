@@ -43,8 +43,8 @@ Sites and members are counted under the lock of the workspace row, in the servic
 
 `IBilling` starts a payment and says where the person goes on. There are `NoBilling`, with which administrators assign plans, and `LocalBilling`
 (`Billing:Provider=local`), a practice page that moves no money. A real provider would confirm through `PlanService`, as the practice page does.
-After `PastDueDays` an unpaid plan does what `WhenPastDue` says: `KeepWorking`, `NothingNew` (no new sites, links, members) or `NoAccess` (reports and
-exports closed; plan and settings stay open). Collection continues in every case.
+After `PastDueDays` an unpaid plan does what `WhenPastDue` says: `KeepWorking`, `NothingNew` (no new sites, links, members) or `NoAccess` (reports,
+exports, boards and shared pages closed; plan and settings stay open). Collection continues in every case.
 
 ## Keeping data
 
@@ -62,7 +62,7 @@ again. Collectors also prepare the next month ten days ahead.
 ## Brands
 
 Logo, accent colour and custom domain per workspace. `WorkspaceBrands.OfAsync(workspace)` is the one place to ask; it returns nothing if the plan has no
-`WhiteLabel`. It holds nothing secret, so share pages may ask as well.
+`WhiteLabel`. It holds nothing secret. The dashboard, shared pages, mail and the sign-in page of a proven domain ask it.
 
 - **Logo.** PNG, JPEG or WebP, recognised by content, never by name or type. The file is taken apart and written again from the parts a still
   picture needs: checksums must fit, remarks, profiles, animation and whatever follows the picture are dropped. SVG can carry scripts and is refused.
@@ -70,7 +70,7 @@ Logo, accent colour and custom domain per workspace. `WorkspaceBrands.OfAsync(wo
 - **Colour.** It is mixed with black or white until it reaches 4.5 to 1 on page, card, control and its own light bar, in each theme. It replaces
   `--beam` and `--beam-wash` only; buttons and links stay blue as the design says. Mail uses it for button and links.
 - **Domain.** Proved by the TXT record `_verify.<domain>` with a token of this workspace. No certificate is requested and no address is routed: the
-  operator does that. Links in mail use the domain only after a person switches it on, because they would be dead until it is served.
+  operator does that. Links in mail and to shared pages use the domain only after a person switches it on, because they would be dead until it is served.
 
 ## Data of a visitor
 

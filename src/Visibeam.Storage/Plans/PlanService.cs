@@ -20,7 +20,7 @@ public sealed class PlanService(TenantSessions sessions, TimeProvider clock)
     }
 
     public async Task<bool> IsClosedAsync(WorkspaceAccess access, CancellationToken cancellationToken) =>
-        !(await StandingAsync(access, cancellationToken)).MayOpen(clock.GetUtcNow());
+        !(await StandingAsync(new(access.WorkspaceId, "", "", WorkspaceRole.Viewer), cancellationToken)).MayOpen(clock.GetUtcNow());
 
     public async Task<PlanOverview> ReadAsync(WorkspaceAccess access, CancellationToken cancellationToken)
     {

@@ -31,6 +31,25 @@ public sealed class SubscriptionTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Token_WorksAfterTheSiteMovedToAnotherWorkspace()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var destination = await database.CreateTenantAsync();
+        var schedules = new ReportScheduleService(database.Sessions, TimeProvider.System);
+        await schedules.SaveAsync(tenant.Access, tenant.SiteId, null, new(ReportRhythm.Weekly, 8, [tenant.PersonId]), TimeZoneInfo.Utc, Token);
+        var saved = Assert.Single(await schedules.ListAsync(tenant.Access, tenant.SiteId, Token));
+        var token = await _subscriptions.TokenAsync(new(SubscriptionKind.Report, tenant.Access.WorkspaceId, saved.Id, tenant.PersonId), Token);
+        foreach (var table in new[] { "sites", "report_schedules" })
+        {
+            await database.ExecuteAsync($"update {table} set workspace_id = '{destination.Access.WorkspaceId}' where {(table == "sites" ? "id" : "site_id")} = '{tenant.SiteId}'");
+        }
+
+        Assert.True(await _subscriptions.EndAsync(token, Token));
+
+        Assert.Empty(Assert.Single(await schedules.ListAsync(destination.Access, tenant.SiteId, Token)).Recipients);
+    }
+
+    [Fact]
     public void ChangedTokens_AreRefused()
     {
         byte[] key = [1, 2, 3];

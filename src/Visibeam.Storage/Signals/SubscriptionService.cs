@@ -20,7 +20,8 @@ public sealed class SubscriptionService(WebDataSource database, TenantSessions s
     private async Task<SubscriptionState?> OpenAsync(string token, Func<Guid[], Guid, bool> ends, CancellationToken cancellationToken)
     {
         if (SubscriptionTokens.Read(token, await KeyAsync(cancellationToken)) is not { } subscription
-            || await SignalDirectory.OpenAsync(sessions, subscription.WorkspaceId, cancellationToken) is not { } access)
+            || await WorkspaceOfAsync(subscription.ItemId, cancellationToken) is not { } workspaceId
+            || await SignalDirectory.OpenAsync(sessions, workspaceId, cancellationToken) is not { } access)
         {
             return null;
         }
@@ -55,6 +56,13 @@ public sealed class SubscriptionService(WebDataSource database, TenantSessions s
         var schedule = await session.Configuration.ReportSchedules
             .FromSql($"select * from report_schedules where id = {subscription.ItemId} for update").SingleOrDefaultAsync(cancellationToken);
         return schedule is null ? null : (schedule.SiteId, schedule.Recipients, left => schedule.Recipients = left);
+    }
+
+    private async Task<Guid?> WorkspaceOfAsync(Guid itemId, CancellationToken cancellationToken)
+    {
+        await using var command = database.Source.CreateCommand("select subscribed_workspace($1)");
+        command.Parameters.Add(new() { Value = itemId });
+        return await command.ExecuteScalarAsync(cancellationToken) as Guid?;
     }
 
     private async Task<byte[]> KeyAsync(CancellationToken cancellationToken)

@@ -4,6 +4,8 @@ namespace Visibeam.Storage.Migrations;
 
 internal sealed class DatabaseRoles(DatabaseOptions options)
 {
+    internal const string Share = "visibeam_share";
+
     private const string Web = "visibeam_web";
     private const string Collector = "visibeam_collector";
 
@@ -11,6 +13,24 @@ internal sealed class DatabaseRoles(DatabaseOptions options)
     {
         await EnsureRoleAsync(connection, Web, options.WebConnection, cancellationToken);
         await EnsureRoleAsync(connection, Collector, options.CollectorConnection, cancellationToken);
+        await EnsureShareRoleAsync(connection, cancellationToken);
+    }
+
+    private static async Task EnsureShareRoleAsync(NpgsqlConnection connection, CancellationToken cancellationToken)
+    {
+        await using var command = new NpgsqlCommand(
+            $"""
+            do $$
+            begin
+                if not exists (select from pg_roles where rolname = '{Share}') then
+                    create role {Share} nologin nosuperuser nobypassrls nocreatedb nocreaterole;
+                end if;
+            end
+            $$;
+            grant {Share} to {Web} with inherit false, set true;
+            """,
+            connection);
+        await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
     private static async Task EnsureRoleAsync(NpgsqlConnection connection, string role, string connectionString, CancellationToken cancellationToken)

@@ -1,0 +1,29 @@
+@inject BrandingOptions Branding
+@inject WorkspaceBrands Brands
+@inject IStringLocalizer<Text> Text
+
+@if (_brand is { Accent: not null } accented)
+{
+    <link rel="stylesheet" href="@Paths.BrandStyle(accented.Version)" />
+}
+<a class="skip" href="#content">@Text["SkipToContent"]</a>
+<header class="bar">
+    <span class="brand"><img src="@(_brand is { HasLogo: true } ? Paths.BrandLogo(_brand.Version) : Branding.LogoPath)" alt="" class="@(_brand is { HasLogo: true } ? "logo" : null)" height="26" /> @(_brand?.Name ?? Branding.ProductName)</span>
+    <span class="quiet small zone">@Text["ShareZone", Zone.Id]</span>
+</header>
+<main id="content" class="page" data-live="@(RendererInfo.IsInteractive || AssignedRenderMode is null ? "true" : null)">@ChildContent</main>
+
+@code {
+    private Brand? _brand;
+
+    [Parameter, EditorRequired]
+    public Guid WorkspaceId { get; set; }
+
+    [Parameter, EditorRequired]
+    public required TimeZoneInfo Zone { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    protected override async Task OnInitializedAsync() => _brand = await Brands.OfAsync(WorkspaceId, CancellationToken.None);
+}

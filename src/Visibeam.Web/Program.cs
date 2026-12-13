@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using Npgsql;
@@ -10,6 +10,7 @@ using OpenTelemetry.Trace;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Api;
 using Visibeam.Web.Billing;
 using Visibeam.Web.Brands;
 using Visibeam.Web.Features.Attribution;
@@ -30,6 +31,7 @@ using Visibeam.Web.Features.Revenue;
 using Visibeam.Web.Features.SavedReports;
 using Visibeam.Web.Features.Schedules;
 using Visibeam.Web.Features.Sessions;
+using Visibeam.Web.Features.Shares;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Features.Sites;
@@ -37,6 +39,8 @@ using Visibeam.Web.Features.Visitors;
 using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Icons;
+using Visibeam.Web.Protection;
+using Visibeam.Web.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
@@ -52,17 +56,18 @@ services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section)
 services.AddAccountPages();
 services.AddRazorComponents().AddInteractiveServerComponents(static options =>
         options.JSInteropDefaultCallTimeout = options.DisconnectedCircuitRetentionPeriod + TimeSpan.FromMinutes(1))
-    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
+    .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage)
+    .RegisterPersistentService<ShareVisit>(RenderMode.InteractiveServer);
 services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
 services.AddLocalization();
 services.AddHttpContextAccessor();
 services.AddCascadingAuthenticationState();
-services.AddAuthentication(SignInCookie.Scheme)
-    .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(SignInCookie.Scheme, null);
-services.AddAuthorization();
+services.AddProtection(builder.Configuration);
+services.AddSignIn(builder.Configuration);
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
+services.AddSingleton<ShareAttempts>().AddScoped<ShareVisit>().AddScoped<ShareableProperties>();
 services.AddScoped<ViewerMoments>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<WorkspaceShell>();
@@ -95,7 +100,7 @@ services.Configure<RequestLocalizationOptions>(static options =>
 });
 var telemetry = services.AddOpenTelemetry()
     .WithMetrics(static metrics => metrics.AddAspNetCoreInstrumentation())
-    .WithTracing(static traces => traces.AddAspNetCoreInstrumentation().AddNpgsql());
+    .WithTracing(static traces => traces.AddAspNetCoreInstrumentation(ShareGate.HideTokens).AddNpgsql());
 if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
 {
     telemetry.UseOtlpExporter();
@@ -111,6 +116,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseSecurityHeaders();
+app.UseShares();
 app.UseRequestLocalization();
 app.UseAuthentication();
 app.UsePersonCulture();
@@ -120,11 +126,14 @@ app.MapStaticAssets();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static _ => false });
 app.MapHealthChecks("/health/ready");
 app.MapAccountActions();
+app.MapProvider();
+app.MapKeyApi().MapMe();
 app.MapExports();
 app.MapAuditExports();
 app.MapIcons();
+app.MapShares();
 app.MapSchedules();
 app.MapBrands();
 app.MapVisitorData();
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode(static options => options.ContentSecurityFrameAncestorsPolicy = null);
 await app.RunAsync();

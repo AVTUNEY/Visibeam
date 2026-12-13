@@ -34,6 +34,7 @@ public static class SessionProfileQuery
 
     public static async Task<SessionProfile?> RunAsync(TenantSession session, Guid siteId, Guid sessionId, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = session.Command(_text);
         command.Parameters.Add(new() { Value = siteId });
         command.Parameters.Add(new() { Value = sessionId });

@@ -69,6 +69,29 @@ public sealed class InvitationServiceTests(TestDatabase database)
         Assert.Empty(await Invitations.ListAsync(tenant.Access, Token));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Invitation_DoesNotBringBackSomebodyWhoWasRemovedOrLeft(bool leaves)
+    {
+        var tenant = await database.CreateTenantAsync();
+        var person = await database.AddPersonAsync();
+        var used = (await Invitations.CreateAsync(tenant.Access, WorkspaceRole.Manager, InvitationLifetime.Unlimited, Token)).Code!;
+        var unused = (await Invitations.CreateAsync(tenant.Access, WorkspaceRole.Manager, InvitationLifetime.Unlimited, Token)).Code!;
+        await Invitations.AcceptAsync(person, used, Token);
+        var members = new MemberService(database.Sessions, _clock);
+        await members.ChangeRoleAsync(tenant.Access, person, WorkspaceRole.Viewer, Token);
+        var access = (await database.Workspaces.FindAsync(person, tenant.Access.Slug, Token))!;
+
+        Assert.Equal(WorkspaceProblem.None, leaves ? await members.LeaveAsync(access, Token) : await members.RemoveAsync(tenant.Access, person, Token));
+
+        Assert.Equal(WorkspaceProblem.InvitationNotValid, (await Invitations.AcceptAsync(person, used, Token)).Problem);
+        Assert.Equal(WorkspaceProblem.InvitationNotValid, (await Invitations.AcceptAsync(person, unused, Token)).Problem);
+        Assert.Equal(WorkspaceProblem.None, (await Invitations.AcceptAsync(await database.AddPersonAsync(), used, Token)).Problem);
+        var renewed = (await Invitations.CreateAsync(tenant.Access, WorkspaceRole.Viewer, InvitationLifetime.Week, Token)).Code!;
+        Assert.Equal(WorkspaceProblem.None, (await Invitations.AcceptAsync(person, renewed, Token)).Problem);
+    }
+
     [Fact]
     public async Task Invitations_NeedAManagerAndNeverMakeOwners()
     {

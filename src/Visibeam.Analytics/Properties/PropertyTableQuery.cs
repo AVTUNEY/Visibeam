@@ -11,6 +11,7 @@ public static class PropertyTableQuery
     public static async Task<PropertyTable> RunAsync(
         TenantSession session, ReportScope scope, PropertySubject subject, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var total = await CountAsync(session, scope, subject, cancellationToken);
         return new(total == 0 ? [] : await RowsAsync(session, scope, subject, page.Within(total), cancellationToken), total);
     }

@@ -5,3 +5,5 @@ td ::deep .change { display: flex; flex-wrap: wrap; align-items: center; gap: va
 td ::deep .change .field { flex: 0 1 170px; min-width: 130px; }
 
 .help { padding-bottom: var(--s4); color: var(--ink-3); }
+
+.wide ::deep th .text-button { text-align: left; }

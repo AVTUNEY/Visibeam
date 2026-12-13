@@ -1,0 +1,100 @@
+@implements IDisposable
+@using Visibeam.Storage
+@using Visibeam.Storage.Boards
+@using Visibeam.Web.Features.Boards
+@inject BoardService Boards
+@inject ShareableProperties Properties
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+@if (_board is { } board && _layout is { } layout && _address is { } address)
+{
+    <PageTitle>@board.Name</PageTitle>
+    <ShareFrame Zone="TimeZoneInfo.FindSystemTimeZoneById(View.TimeZone)" WorkspaceId="Access.WorkspaceId">
+        <BoardHead Name="@board.Name" Description="@board.Description" Address="address" ZoneId="@View.TimeZone" HasPeriod="@(View.Range is null)" />
+        @if (layout.Parts.Count == 0)
+        {
+            <VbNotice Title="@Text["ShareBoardEmpty"]"><p>@Text["ShareBoardEmptyHelp"]</p></VbNotice>
+        }
+        else
+        {
+            <BoardView Access="_access!" Layout="layout" Address="address" ZoneId="@View.TimeZone" Renew="RenewAsync" LinksToReports="false" />
+        }
+    </ShareFrame>
+}
+else if (_isGone)
+{
+    <ShareClosed />
+}
+
+@code {
+    private readonly CancellationTokenSource _closing = new();
+
+    private WorkspaceAccess? _access;
+    private Storage.Configuration.Board? _board;
+    private BoardLayout? _layout;
+    private ReportAddress? _address;
+    private bool _isGone;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ShareVisit Visit { get; set; }
+
+    private SharedView View => _access!.Share!;
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_access?.Share?.Revision == Access.Share!.Revision && _access.Share.Id == Access.Share.Id)
+        {
+            return;
+        }
+
+        _access = Access;
+        _address = AddressOf(Navigation.Uri);
+        var board = View.BoardId is { } id ? await Boards.FindAsync(Access, id, _closing.Token) : null;
+        _layout = board is null ? null : await Properties.ReleasedAsync(Access, board.Layout, _closing.Token);
+        (_board, _isGone) = (board, board is null);
+    }
+
+    private ReportAddress AddressOf(string location)
+    {
+        var asked = ReportAddress.Parse(new Uri(location));
+        return View.Range is { } range
+            ? new() { Path = asked.Path, Range = range }
+            : new() { Path = asked.Path, Range = asked.Range, Comparison = asked.Comparison };
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs change) => _ = InvokeAsync(() =>
+    {
+        if (_address is { } shown && new Uri(change.Location).AbsolutePath == shown.Path)
+        {
+            _address = AddressOf(change.Location);
+            StateHasChanged();
+        }
+    });
+
+    private async Task<WorkspaceAccess?> RenewAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await Visit.OpenAsync(cancellationToken) is { Access: { } access }
+                && access.Share!.Revision == View.Revision
+                && (await Boards.FindAsync(access, _board!.Id, cancellationToken))?.UpdatedAt == _board.UpdatedAt ? access : null;
+        }
+        catch (Exception exception) when (StorageFaults.IsFault(exception))
+        {
+            return _access;
+        }
+    }
+}

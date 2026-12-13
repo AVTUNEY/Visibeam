@@ -32,7 +32,12 @@
                         @foreach (var workspace in Found)
                         {
                             <tr>
-                                <th scope="row">@workspace.Name</th>
+                                <th scope="row">
+                                    @workspace.Name
+                                    <PostForm Name="@($"require-{workspace.Id}")" OnSubmit="() => RequireAsync(workspace)">
+                                        <button type="submit" class="text-button" aria-label="@Text[workspace.RequiresSecondFactor ? "SecondFactorFreeFor" : "SecondFactorRequireFor", workspace.Name]">@Text[workspace.RequiresSecondFactor ? "SecondFactorFree" : "SecondFactorRequire"]</button>
+                                    </PostForm>
+                                </th>
                                 <td class="later">@string.Join(", ", workspace.Owners)</td>
                                 <td class="@Counted">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
                                 <td class="@Counted">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
@@ -42,6 +47,9 @@
                                 }
                                 <td class="late">@Moments.Show(workspace.CreatedAt)</td>
                                 <td class="number">
+                                    <ConfirmDialog Id="@($"owner-{workspace.Id}")" Title="@Text["AppointOwner"]" Action="@Text["AppointOwner"]" Label="@Text["AppointOwnerOf", workspace.Name]" Help="@Text["AppointOwnerHelp"]" OnConfirm="() => AppointAsync(workspace.Id)">
+                                        <VbField Id="@($"email-{workspace.Id}")" Name="Form.Email" Type="email" Label="@Text["MemberEmail"]" autocomplete="off" spellcheck="false" required />
+                                    </ConfirmDialog>
                                     <ConfirmDialog Id="@($"delete-{workspace.Id}")" Title="@Text["DeleteNamed", workspace.Name]" Action="@Text["Delete"]" Label="@Text["DeleteNamed", workspace.Name]" Help="@Text["DeleteWorkspaceHelp"]" OnConfirm="() => DeleteAsync(workspace.Id)">
                                         <VbField Id="@($"name-{workspace.Id}")" Name="Form.Name" Label="@Text["TypeNameToConfirm", workspace.Name]" autocomplete="off" spellcheck="false" required />
                                     </ConfirmDialog>
@@ -80,6 +88,24 @@
     private async Task AssignAsync(Guid workspaceId)
     {
         _problem = Catalogue.Find(Form?.Plan) is { } plan ? await Plans.AssignAsync(PersonId, workspaceId, plan, Aborted) : AdministrationProblem.NotFound;
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
+
+    private async Task RequireAsync(WorkspaceRow workspace)
+    {
+        _problem = await Service.RequireSecondFactorAsync(PersonId, workspace.Id, !workspace.RequiresSecondFactor, Aborted);
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
+
+    private async Task AppointAsync(Guid workspaceId)
+    {
+        _problem = await Service.AppointOwnerAsync(PersonId, workspaceId, Form?.Email ?? "", Aborted);
         if (_problem == AdministrationProblem.None)
         {
             Finish(Paths.AdministeredWorkspaces);

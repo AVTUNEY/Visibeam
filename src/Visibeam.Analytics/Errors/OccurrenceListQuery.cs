@@ -10,6 +10,7 @@ public static class OccurrenceListQuery
     public static async Task<OccurrenceList> RunAsync(
         TenantSession session, ReportScope scope, ErrorFilter filter, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         await using var command = sql.Command(
             session,

@@ -1,0 +1,26 @@
+@inject BrandingOptions Branding
+@inject IStringLocalizer<Text> Text
+
+<ol class="steps">
+    <li>
+        <p>@Text["SecondFactorScan"]</p>
+        <VbQrCode Value="@AuthenticatorAddress.Create(Branding.ProductName, Setup.Account, Setup.Key)" Label="@Text["SecondFactorPicture"]" />
+        <p class="quiet small">@Text["SecondFactorType"]</p>
+        <VbCopy Id="second-factor-key" Value="@Grouped" Label="@Text["CopyKey"]" CopyText="@Text["CopyKey"]" CopiedText="@Text["Copied"]" />
+    </li>
+    <li>
+        <VbField Id="code" Name="Form.Code" Label="@Text["SecondFactorFirstCode"]" Error="@SecondFactorWords.Of(Problem, Text)" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required />
+    </li>
+</ol>
+
+@code {
+    private const int GroupLength = 4;
+
+    [Parameter, EditorRequired]
+    public required SecondFactorKey Setup { get; set; }
+
+    [Parameter, EditorRequired]
+    public SecondFactorProblem Problem { get; set; }
+
+    private string Grouped => string.Join(' ', Setup.Key.Chunk(GroupLength).Select(static group => new string(group)));
+}

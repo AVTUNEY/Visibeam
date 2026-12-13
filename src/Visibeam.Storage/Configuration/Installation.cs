@@ -15,4 +15,6 @@ public sealed class Installation
     public bool PasswordSignIn { get; set; } = true;
 
     public WorkspaceCreation WorkspaceCreation { get; set; } = WorkspaceCreation.Everyone;
+
+    public bool RequiresSecondFactor { get; set; }
 }

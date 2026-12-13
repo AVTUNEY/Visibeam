@@ -1,0 +1,9 @@
+.head { display: grid; gap: var(--s1); padding: var(--s6) 0 var(--s5); overflow-wrap: anywhere; }
+
+.back { justify-self: start; display: inline-flex; align-items: center; gap: var(--s1); min-height: 32px; color: var(--link); font-size: var(--size-2); text-decoration: none; }
+
+.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (pointer: coarse) {
+  .back { min-height: 44px; }
+}

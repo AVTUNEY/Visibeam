@@ -75,7 +75,7 @@ else if (Data.Series is null)
         }
     }
 
-    private string All(ListKind kind) => Address.On(Paths.List(Context.Access.Slug, Context.Site.Id, kind)).Url;
+    private string All(ListKind kind) => Address.On(Context.ListPath(kind)).Url;
 
     private IReadOnlyList<MenuItem> Choices(string key, IReadOnlyList<ListKind> kinds, ListKind current) =>
         [.. kinds.Select(kind => new MenuItem(Text[kind.ToString()], Address.Choose(key, kind, kinds).Url, kind == current))];

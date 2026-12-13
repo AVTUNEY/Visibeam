@@ -10,8 +10,13 @@ internal static class VisitorDataEndpoints
 {
     private const string FileName = "visitor-data.json";
 
-    public static void MapVisitorData(this IEndpointRouteBuilder routes) =>
-        routes.MapPost("/w/{slug}/{siteId:guid}/settings/visitors/export", ExportAsync).RequireAuthorization();
+    private const string Route = "/w/{slug}/{siteId:guid}/settings/visitors/export";
+
+    public static void MapVisitorData(this IEndpointRouteBuilder routes)
+    {
+        routes.MapPost(Route, ExportAsync).RequireAuthorization();
+        routes.MapGet(Route, static (string slug, Guid siteId) => Results.LocalRedirect(Paths.VisitorData(slug, siteId))).RequireAuthorization();
+    }
 
     private static async Task<IResult> ExportAsync(
         HttpContext http, WorkspaceDirectory workspaces, VisitorDataService visitors, string slug, Guid siteId, [FromForm] string visitor)

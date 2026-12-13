@@ -12,6 +12,11 @@ public sealed class ValueSuggestions(ReportRunner runner, IStringLocalizer<Text>
     public async Task<IReadOnlyList<ValueSuggestion>> FindAsync(
         SiteContext context, ReportAddress address, FilterField field, string typed, CancellationToken cancellationToken)
     {
+        if (!address.AllowsFilters || !address.Shows(field))
+        {
+            return [];
+        }
+
         var request = await runner.PrepareAsync(context, address.WithoutAudience(), cancellationToken);
         var names = new ValueNames(text);
         var codes = names.Matching(field, typed.Trim());
