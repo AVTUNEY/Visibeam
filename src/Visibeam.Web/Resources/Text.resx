@@ -134,7 +134,7 @@
   <data name="ChangeNote" xml:space="preserve"><value>Edit note: {0}</value></data>
   <data name="ChangePassword" xml:space="preserve"><value>Change password</value></data>
   <data name="ChangeRole" xml:space="preserve"><value>Change role</value></data>
-  <data name="ChangeRoleOf" xml:space="preserve"><value>Change the role of {0}</value></data>
+  <data name="ChangeRoleOf" xml:space="preserve"><value>Change role of {0}</value></data>
   <data name="ChannelAffiliate" xml:space="preserve"><value>Affiliate</value></data>
   <data name="ChannelAssistant" xml:space="preserve"><value>AI assistants</value></data>
   <data name="ChannelDirect" xml:space="preserve"><value>Direct</value></data>

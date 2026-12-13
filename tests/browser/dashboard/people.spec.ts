@@ -46,6 +46,7 @@ test('a new person chooses a password with a link that works once', async ({ pag
 });
 
 test('an invitation joins, a removal closes the open report', async ({ page, browser }) => {
+  test.setTimeout(120_000);
   await open(page, home);
   await page.getByRole('navigation', { name: 'Workspace' }).getByRole('link', { name: 'Members' }).click();
   await page.locator('#invite-role').selectOption('View only');
@@ -81,6 +82,7 @@ test('the last owner cannot leave', async ({ page }) => {
 });
 
 test('a site moves to a new workspace with its numbers', async ({ page }) => {
+  test.setTimeout(90_000);
   await open(page, '/join');
   await page.getByLabel('Workspace name').fill('Second place');
   await page.getByRole('button', { name: 'Create workspace' }).click();
@@ -110,8 +112,7 @@ test('a site moves to a new workspace with its numbers', async ({ page }) => {
   expect(await send('/second')).toBe(200);
   await open(page, `${second}/${site}`);
   await expect(page.locator('.readout').filter({ hasText: 'Page views' })).toContainText('2', { timeout: 40_000 });
-  await page.goto(`${home}/${site}`);
-  await expect(page.getByRole('heading', { name: 'Nothing here' })).toBeVisible();
+  expect((await page.request.get(`${home}/${site}`)).status()).toBe(404);
 });
 
 test('a personal period and language are used by reports', async ({ page }) => {

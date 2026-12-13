@@ -33,7 +33,7 @@ RoleManager|Manager|მენეჯერი
 RoleOwner|Owner|მფლობელი
 RoleOf|Role of {0}|როლი: {0}
 ChangeRole|Change role|როლის შეცვლა
-ChangeRoleOf|Change the role of {0}|როლის შეცვლა: {0}
+ChangeRoleOf|Change role of {0}|როლის შეცვლა: {0}
 RolesTitle|What each role may do|რა შეუძლია თითოეულ როლს
 Right|What|უფლება
 RightViewReports|See and export every report|ყველა ანგარიშის ნახვა და ექსპორტი
