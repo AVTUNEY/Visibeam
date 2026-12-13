@@ -5,7 +5,7 @@
     <div class="readouts">
         @foreach (var figure in Figures(now))
         {
-            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@figure.Change" Rose="@figure.Rose" ChangeDescription="@figure.Before" ShowsBefore="ShowsBefore" Href="@(Address.Choose(MetricKey, figure.Metric, Metrics).Url)" IsCurrent="@(figure.IsCurrent)" />
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@figure.Change" Rose="@figure.Rose" ChangeDescription="@figure.Before" ShowsBefore="ShowsBefore" Href="@(IsStatic ? null : Address.Choose(MetricKey, figure.Metric, Metrics).Url)" IsCurrent="@(figure.IsCurrent && !IsStatic)" />
         }
     </div>
 }
@@ -33,6 +33,9 @@ else
 
     [Parameter]
     public bool ShowsBefore { get; set; }
+
+    [Parameter]
+    public bool IsStatic { get; set; }
 
     [Parameter, EditorRequired]
     public HeadlineMetric Metric { get; set; }

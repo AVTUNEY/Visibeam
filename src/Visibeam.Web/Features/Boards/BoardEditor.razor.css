@@ -1,0 +1,21 @@
+.bar { position: sticky; top: 53px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin: 0 calc(var(--gutter) * -1) var(--s4); padding: var(--s4) var(--gutter); background: var(--ground); }
+
+h1 { min-width: 0; font-size: var(--size-5); overflow-wrap: anywhere; }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.question { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); border-radius: var(--corner-card); background: var(--raised); }
+
+.question p { margin-right: auto; }
+
+.problem { display: flex; flex-basis: 100%; align-items: center; gap: var(--s2); color: var(--alarm); font-size: var(--size-2); }
+
+.words { display: grid; gap: var(--s4); margin-bottom: 20px; }
+
+@media (width >= 720px) {
+  .words { grid-template-columns: 1fr 2fr; align-items: start; }
+}
+
+@media (width < 720px) {
+  .bar { position: static; }
+}

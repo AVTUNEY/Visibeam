@@ -27,4 +27,6 @@ public enum IconName
     Pixel,
     Play,
     Pause,
+    Grip,
+    Undo,
 }

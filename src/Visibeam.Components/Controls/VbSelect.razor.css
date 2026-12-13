@@ -6,6 +6,12 @@ select { width: 100%; min-height: 44px; padding: var(--s2) 14px; border: 1px sol
 
 select:focus-visible { outline: none; border-color: var(--beam); box-shadow: 0 0 0 4px color-mix(in srgb, var(--beam) 24%, transparent); border-radius: var(--corner-control); }
 
+[data-compact] select { min-height: 32px; padding: 0 30px 0 12px; border-color: transparent; border-radius: var(--pill); background-color: var(--sunk); background-position: calc(100% - 17px) 54%, calc(100% - 12px) 54%; font-size: var(--size-2); }
+
+@media (pointer: coarse) {
+  [data-compact] select { min-height: 44px; }
+}
+
 @media (forced-colors: active) {
   select { appearance: auto; }
 }

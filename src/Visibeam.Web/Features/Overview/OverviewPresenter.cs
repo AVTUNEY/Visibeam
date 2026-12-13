@@ -16,7 +16,7 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
         ? chart with { Markers = NoteMarkers.For(data.Notes ?? [], [.. data.Series!.Select(static point => point.At)], zone, format) }
         : null;
 
-    public IReadOnlyList<RankItem>? Rows(ListKind kind)
+    public IReadOnlyList<RankItem>? Rows(ListKind kind, int most = OverviewLoader.RowsPerList)
     {
         if (data.Lists.GetValueOrDefault(kind) is not { } rows)
         {
@@ -26,7 +26,7 @@ public sealed class OverviewPresenter(OverviewData data, ReportState<OverviewDat
         var total = data.Headline?.Visitors ?? 0;
         return
         [
-            .. rows.Take(OverviewLoader.RowsPerList).Select(row =>
+            .. rows.Take(most).Select(row =>
             {
                 var fraction = total == 0 ? 0 : Math.Min(1, (double)row.Visitors / total);
                 return new RankItem(

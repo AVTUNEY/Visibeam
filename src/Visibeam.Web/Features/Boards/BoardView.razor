@@ -1,0 +1,95 @@
+@implements IDisposable
+@inject BoardReadings Readings
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<VbArrange TValue="BoardPart" Items="_items" Label="@Text["BoardParts"]" IsFixed="true">
+    <Content Context="item"><BoardPartView Part="item.Value" Reading="_reading" LinksToReports="LinksToReports" /></Content>
+</VbArrange>
+
+@code {
+    private static readonly TimeSpan _refreshInterval = TimeSpan.FromSeconds(30);
+
+    private readonly CancellationTokenSource _closing = new();
+    private IReadOnlyList<ArrangeItem<BoardPart>> _items = [];
+    private BoardLayout? _shown;
+    private BoardReading _reading = null!;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BoardLayout Layout { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Func<CancellationToken, Task<WorkspaceAccess?>> Renew { get; set; }
+
+    [Parameter]
+    public bool LinksToReports { get; set; } = true;
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_reading is null || _reading.Address.Url != Address.Url || _reading.Access.WorkspaceId != Access.WorkspaceId)
+        {
+            _reading = Readings.Open(Access, Address, ZoneId, _closing.Token);
+        }
+
+        if (!ReferenceEquals(_shown, Layout))
+        {
+            _shown = Layout;
+            _items = PartItems.Of(Layout.Parts, new(Text));
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ = InvokeAsync(KeepFreshAsync);
+        }
+    }
+
+    private async Task KeepFreshAsync()
+    {
+        try
+        {
+            while (!_closing.IsCancellationRequested)
+            {
+                await Task.Delay(_refreshInterval, _closing.Token);
+                if (!_reading.IsFinished)
+                {
+                    continue;
+                }
+
+                if (await Renew(_closing.Token) is not { } access)
+                {
+                    Navigation.Refresh(forceReload: true);
+                    return;
+                }
+
+                _reading = Readings.Open(access, Address, ZoneId, _closing.Token);
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            _shown = null;
+        }
+        catch (Exception exception)
+        {
+            await DispatchExceptionAsync(exception);
+        }
+    }
+}
