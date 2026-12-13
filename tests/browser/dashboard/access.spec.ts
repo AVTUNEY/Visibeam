@@ -10,6 +10,7 @@ const eve = { name: 'Eve Example', email: 'eve@example.test', state: 'test-resul
 let key = '';
 let backup: string[] = [];
 let lastStep = 0;
+let visitors = 0;
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -29,7 +30,8 @@ const nextCode = async () => {
   return compute(key, lastStep);
 };
 
-const stranger = async (browser: Browser) => (await browser.newContext({ storageState: { cookies: [], origins: [] } })).newPage();
+const stranger = async (browser: Browser, storageState: string | { cookies: []; origins: [] } = { cookies: [], origins: [] }) =>
+  (await browser.newContext({ storageState, extraHTTPHeaders: { 'x-forwarded-for': `198.51.100.${++visitors}` } })).newPage();
 
 const enter = async (page: Page, path = '/settings') => {
   await page.goto(`/sign-in?to=${encodeURIComponent(path)}`);
@@ -136,7 +138,7 @@ test('a key is shown once, opens the API, and stops when revoked', async ({ page
 for (const theme of ['Light', 'Dark']) {
   test(`the second factor meets WCAG 2.2 AA in the ${theme.toLowerCase()} theme`, async ({ page, browser }) => {
     test.setTimeout(60_000);
-    const other = await (await browser.newContext({ storageState: eve.state })).newPage();
+    const other = await stranger(browser, eve.state);
     for (const [visited, path] of [[page, '/settings/two-factor'], [other, '/settings/two-factor'], [page, '/settings']] as const) {
       await visited.goto(path);
       await switchTheme(visited, theme);
@@ -155,7 +157,7 @@ test('an administrator resets the second factor and the person sets it up again'
   await page.getByRole('dialog').getByRole('button', { name: 'Reset two-factor' }).click();
   await expect(page.getByRole('row', { name: new RegExp(eve.name) })).toContainText('Must set up two-factor sign-in');
 
-  const other = await (await browser.newContext({ storageState: eve.state })).newPage();
+  const other = await stranger(browser, eve.state);
   await other.goto('/settings');
   await expect(other).toHaveURL(/\/sign-in\?to=/);
   await enter(other);
