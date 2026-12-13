@@ -6,7 +6,7 @@ li { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr);
 
 .content { min-width: 0; }
 
-.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding-bottom: var(--s3); margin-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding-bottom: var(--s3); margin-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
 
 .grip { display: grid; place-items: center; width: 32px; height: 32px; margin-left: -6px; padding: 0; border: 0; border-radius: var(--corner); background: none; color: var(--ink-2); cursor: grab; touch-action: none; }
 

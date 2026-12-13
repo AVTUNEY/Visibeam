@@ -66,6 +66,7 @@ else
 
 @code {
     private readonly CancellationTokenSource _closing = new();
+    private CancellationToken _closed;
     private EditedBoard _board = null!;
     private BoardReading _reading = null!;
     private IReadOnlyList<ArrangeItem<BoardPart>> _items = [];
@@ -124,18 +125,22 @@ else
         _widths = [.. Enum.GetValues<BoardWidth>().Select(width => new SelectOption(width.ToString(), Text[$"Width{width}"]))];
         _heights = [.. Enum.GetValues<BoardHeight>().Select(height => new SelectOption(height.ToString(), Text[$"Height{height}"]))];
         _words = new(Text["PartMove"], Text["PartMoveHelp"], Text["PartTaken"], Text["PartMoved"], Text["PartPlaced"], Text["PartReturned"]);
+        _closed = _closing.Token;
+        Read();
         ShowParts();
-        _places = await Options.PlacesAsync(Access, _closing.Token);
+        _places = await Options.PlacesAsync(Access, _closed);
         _isReady = true;
     }
 
     protected override void OnParametersSet()
     {
-        if (_reading?.Address.Url != Address.Url)
+        if (_reading.Address.Url != Address.Url)
         {
-            _reading = Readings.Open(Access, Address, ZoneId, _closing.Token);
+            Read();
         }
     }
+
+    private void Read() => _reading = Readings.Open(Access, Address, ZoneId, _closed);
 
     private string? Error(BoardProblem problem) => _problem == problem ? Text[$"Board{problem}"].Value : null;
 
@@ -166,7 +171,7 @@ else
 
     private async Task SuggestAsync()
     {
-        var layout = await Suggestion.MakeAsync(Access, ZoneId, _closing.Token);
+        var layout = await Suggestion.MakeAsync(Access, ZoneId, _closed);
         Change(() => _board.Fill(layout));
     }
 

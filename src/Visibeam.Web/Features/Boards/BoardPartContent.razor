@@ -1,6 +1,6 @@
 @inject IStringLocalizer<Text> Text
 
-<div class="body">
+<div class="body" data-money="@(Part.Kind == BoardPartKind.Revenue ? "true" : null)">
     @switch (Part.Kind)
     {
         case BoardPartKind.Words:
