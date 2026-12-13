@@ -484,6 +484,7 @@
   <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
   <data name="KeyDayInThePast" xml:space="preserve"><value>Choose today or a later day.</value></data>
   <data name="KeyLastDay" xml:space="preserve"><value>Last day</value></data>
+  <data name="KeyLastDayOptional" xml:space="preserve"><value>Last day (optional)</value></data>
   <data name="KeyLastUsed" xml:space="preserve"><value>Last used</value></data>
   <data name="KeyMayChange" xml:space="preserve"><value>Read and change</value></data>
   <data name="KeyMayRead" xml:space="preserve"><value>Read only</value></data>

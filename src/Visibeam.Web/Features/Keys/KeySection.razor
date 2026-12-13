@@ -22,7 +22,7 @@
                 }
                 <VbField Id="key-name" Name="Draft.Name" Label="@Text["KeyName"]" Value="@Draft?.Name" Error="@Error(KeyProblem.NameRequired)" maxlength="@KeyService.LongestName" autocomplete="off" required />
                 <VbSelect Id="key-rights" Name="Draft.Rights" Label="@Text["KeyRights"]" Value="@(Draft?.Rights ?? NewKey.Read)" Options="Rights" />
-                <VbField Id="key-day" Name="Draft.LastDay" Type="date" Label="@Text["KeyLastDay"]" Value="@Draft?.LastDay" Error="@Error(KeyProblem.DayInThePast)" />
+                <VbField Id="key-day" Name="Draft.LastDay" Type="date" Label="@Text["KeyLastDayOptional"]" Value="@Draft?.LastDay" Error="@Error(KeyProblem.DayInThePast)" />
                 <fieldset class="all">
                     <legend>@Text["Workspaces"]</legend>
                     @if (Error(KeyProblem.WorkspaceRequired) is { } missing)

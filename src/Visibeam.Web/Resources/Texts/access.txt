@@ -53,6 +53,7 @@ KeyRights|Rights|უფლებები
 KeyMayRead|Read only|მხოლოდ წაკითხვა
 KeyMayChange|Read and change|წაკითხვა და შეცვლა
 KeyLastDay|Last day|ბოლო დღე
+KeyLastDayOptional|Last day (optional)|ბოლო დღე (არასავალდებულო)
 KeyNoLastDay|no end|უვადო
 KeyLastUsed|Last used|ბოლოს გამოყენებულია
 KeyReachesNothing|Reaches no workspace any more|აღარცერთ სივრცეს აღარ წვდება

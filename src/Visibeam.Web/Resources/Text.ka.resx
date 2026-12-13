@@ -484,6 +484,7 @@
   <data name="Journeys" xml:space="preserve"><value>გზები</value></data>
   <data name="KeyDayInThePast" xml:space="preserve"><value>აირჩიეთ დღევანდელი ან მომდევნო დღე.</value></data>
   <data name="KeyLastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
+  <data name="KeyLastDayOptional" xml:space="preserve"><value>ბოლო დღე (არასავალდებულო)</value></data>
   <data name="KeyLastUsed" xml:space="preserve"><value>ბოლოს გამოყენებულია</value></data>
   <data name="KeyMayChange" xml:space="preserve"><value>წაკითხვა და შეცვლა</value></data>
   <data name="KeyMayRead" xml:space="preserve"><value>მხოლოდ წაკითხვა</value></data>
