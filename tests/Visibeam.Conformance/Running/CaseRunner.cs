@@ -9,7 +9,7 @@ internal static class CaseRunner
     public static async Task<FactSet> RunAsync(IProduct product, string caseName, Scenario scenario, CancellationToken cancellationToken)
     {
         var facts = new FactSet();
-        var site = await product.CreateSiteAsync(caseName, scenario.CarriesToken, cancellationToken);
+        var site = await product.CreateSiteAsync(caseName, scenario.Kind, scenario.CarriesToken, cancellationToken);
         foreach (var item in scenario.Events)
         {
             facts.Add(item.Position, await SendAsync(site, item, cancellationToken));
