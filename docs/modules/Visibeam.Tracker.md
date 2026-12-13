@@ -2,7 +2,7 @@
 
 **Purpose.** The browser script. TypeScript, bundled to `src/Visibeam.Collector/Assets/tracker.js`, which the collector serves with the
 global name and collection path from its configuration. `npm run build` fails above 3 KB gzipped. `tracker.vitals.js` and `tracker.errors.js` are
-loaded by it from beside its own address (`beam.vitals.js`), only when asked for; their limits are 2 and 2.5 KB.
+loaded by it from beside its own address (`beam.vitals.js`), only when asked for; their limits are 2 and 2.5 KB. `tracker.recorder.js` (32 KB, rrweb inside) is loaded when the collector invites it, after the page has loaded and is idle.
 
 ```html
 <script defer src="https://collect.example/beam.js" data-site="SITE-ID"></script>
@@ -30,6 +30,10 @@ minute leave a page, the same object once a second, and none for a minute after 
 The same settings can come from `window.<global>Config` in camel case. The API is `track(name, properties)`, `view(page)` and
 `identify(id, properties)`. Calls made earlier can wait in `window.<global> = { q: [] }`. In HTML: `data-track="signup" data-track-plan="pro"`.
 A visitor opts out with `localStorage.setItem('<global>.off', '1')`.
+
+**Recording** is switched on in the settings of the site, not here (ADR-0014). `data-no-record` leaves an element out, `data-mask` hides its text at the moderate
+level. `src/recorder/cleaning.ts` holds the list of what may leave the browser; every change to it needs a secret in `recorder.spec.ts` that proves it.
+`node recorder-cost.ts` in `tests/browser` measures the cost for a busy page.
 
 **Invariants.** No cookies and nothing written to storage. An event id is created once and reused for every retry. Bodies are sent as plain
 text, so browsers send no preflight request. A view restored from the back-forward cache counts as a view.

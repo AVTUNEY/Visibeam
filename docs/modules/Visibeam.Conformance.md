@@ -67,6 +67,12 @@ drops the token. Our client holds no token, so for us both are the same traffic.
 With explicit times the reference never ends a visit while the token is carried, and without it ends the visit at the clock hour. Its third
 rule, 30 minutes from the visit's start by its own clock, applies only to live events and cannot be reached here.
 
+## Recordings
+
+An event can carry `recorded`: clicks, scroll depths and seconds of a replay. They go to the reference through its recorder address and to ours through
+the store, with the time of the event. Section `recording` compares heatmaps of the range and the lengths of all replays, because the reference selects replays by
+the moment they arrived. Clicks lie on corners of our grid of spots.
+
 ## Invariants
 
 - A difference is worked out by hand. If we are wrong, the product is fixed with a test; if not, it is declared and pinned.
