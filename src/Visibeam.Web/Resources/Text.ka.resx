@@ -236,6 +236,23 @@
   <data name="ConditionRemove" xml:space="preserve"><value>პირობის მოხსნა</value></data>
   <data name="ConditionWrong" xml:space="preserve"><value>შეავსეთ ეს პირობა ან მოხსენით.</value></data>
   <data name="ConnectionLost" xml:space="preserve"><value>კავშირი გაწყდა. გვერდზე მონაცემები შეიძლება მოძველებული იყოს.</value></data>
+  <data name="Console" xml:space="preserve"><value>სატესტო კონსოლი</value></data>
+  <data name="ConsoleAnswer" xml:space="preserve"><value>პასუხი</value></data>
+  <data name="ConsoleAnswers" xml:space="preserve"><value>რა უპასუხა მიმღებმა</value></data>
+  <data name="ConsoleChoose" xml:space="preserve"><value>ამ საიტის არჩევა</value></data>
+  <data name="ConsoleError" xml:space="preserve"><value>შეცდომა</value></data>
+  <data name="ConsoleEvent" xml:space="preserve"><value>ღონისძიება თვისებებით</value></data>
+  <data name="ConsoleIdentify" xml:space="preserve"><value>ვიზიტორის იდენტობა</value></data>
+  <data name="ConsoleIntro" xml:space="preserve"><value>ამ გვერდზე დაყენებულია თვალთვალის კოდი და ის ნამდვილ ღონისძიებებს უგზავნის არჩეულ საიტს, ტეგით „console“. ის მხოლოდ დეველოპმენტის რეჟიმში არსებობს.</value></data>
+  <data name="ConsoleRevenue" xml:space="preserve"><value>შემოსავალი</value></data>
+  <data name="ConsoleSend" xml:space="preserve"><value>გაგზავნა</value></data>
+  <data name="ConsoleSent" xml:space="preserve"><value>გაგზავნილი</value></data>
+  <data name="ConsoleSilent" xml:space="preserve"><value>პასუხი არ არის. ჩართულია მიმღები?</value></data>
+  <data name="ConsoleSite" xml:space="preserve"><value>საიტი</value></data>
+  <data name="ConsoleStatus" xml:space="preserve"><value>სტატუსი</value></data>
+  <data name="ConsoleView" xml:space="preserve"><value>გვერდის ნახვა</value></data>
+  <data name="ConsoleVitals" xml:space="preserve"><value>ვებ მაჩვენებლები</value></data>
+  <data name="ConsoleWaiting" xml:space="preserve"><value>ჯერ არაფერი გაგზავნილა.</value></data>
   <data name="Contains" xml:space="preserve"><value>შეიცავს</value></data>
   <data name="Continue" xml:space="preserve"><value>გაგრძელება</value></data>
   <data name="ConversionEvent" xml:space="preserve"><value>ღონისძიების სახელი</value></data>
@@ -396,6 +413,7 @@
   <data name="FirstDate" xml:space="preserve"><value>პირველი დღე</value></data>
   <data name="FirstDay" xml:space="preserve"><value>პირველი დღე</value></data>
   <data name="FirstDayOfWeek" xml:space="preserve"><value>კვირის პირველი დღე</value></data>
+  <data name="FirstRecorded" xml:space="preserve"><value>პირველი ღონისძიება</value></data>
   <data name="ForgottenPassword" xml:space="preserve"><value>დაგავიწყდათ პაროლი?</value></data>
   <data name="FullPages" xml:space="preserve"><value>გვერდები პარამეტრებით</value></data>
   <data name="Funnels" xml:space="preserve"><value>ძაბრები</value></data>
@@ -463,6 +481,7 @@
   <data name="JourneyViewPicture" xml:space="preserve"><value>სურათი</value></data>
   <data name="JourneyViewTable" xml:space="preserve"><value>ცხრილი</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} ვიზიტი</value></data>
+  <data name="JourneyWeakMoves" xml:space="preserve"><value>{0} სუსტი გადასვლა არ არის დახატული. ხაზს სჭირდება იმავე ორ ნაბიჯს შორის უძლიერესის ვიზიტების მეოთხედი მაინც.</value></data>
   <data name="Journeys" xml:space="preserve"><value>გზები</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>დიახ ან არა</value></data>
   <data name="KindDate" xml:space="preserve"><value>თარიღი</value></data>
@@ -475,6 +494,7 @@
   <data name="LargestRows" xml:space="preserve"><value>{0} უდიდესი.</value></data>
   <data name="LastDate" xml:space="preserve"><value>ბოლო დღე</value></data>
   <data name="LastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
+  <data name="LastRecorded" xml:space="preserve"><value>ბოლო ღონისძიება</value></data>
   <data name="LastSeen" xml:space="preserve"><value>ბოლოს ნანახია</value></data>
   <data name="LeaveConfirm" xml:space="preserve"><value>წვდომას მაშინვე დაკარგავთ.</value></data>
   <data name="LeaveHelp" xml:space="preserve"><value>დაკარგავთ წვდომას მის საიტებზე. დასაბრუნებლად ახალი მოწვევა დაგჭირდებათ.</value></data>
@@ -583,6 +603,7 @@
   <data name="NotesFailed" xml:space="preserve"><value>შენიშვნები ვერ ჩაიტვირთა.</value></data>
   <data name="NothingFound" xml:space="preserve"><value>ვერაფერი მოიძებნა.</value></data>
   <data name="NothingInPeriod" xml:space="preserve"><value>ამ პერიოდში არაფერია.</value></data>
+  <data name="NothingRecorded" xml:space="preserve"><value>ჯერ არაფერი ჩაწერილა.</value></data>
   <data name="NothingToCompare" xml:space="preserve"><value>შესადარებელი პერიოდი არ არის</value></data>
   <data name="NumbersFailed" xml:space="preserve"><value>მონაცემები ვერ ჩაიტვირთა</value></data>
   <data name="Occurrences" xml:space="preserve"><value>რაოდენობა</value></data>
@@ -727,6 +748,7 @@
   <data name="Recipients" xml:space="preserve"><value>მიმღებები</value></data>
   <data name="RecipientsHelp" xml:space="preserve"><value>ამ სივრცის წევრები. თითოეული თავის ენაზე იღებს.</value></data>
   <data name="Reconnect" xml:space="preserve"><value>გადატვირთვა</value></data>
+  <data name="RecordedData" xml:space="preserve"><value>ჩაწერილი მონაცემები</value></data>
   <data name="RecoveryHelp" xml:space="preserve"><value>შეიყვანეთ ელფოსტა. თუ ანგარიში არსებობს, გამოგიგზავნით ბმულს, რომელიც ერთხელ მუშაობს, ერთი საათის განმავლობაში.</value></data>
   <data name="RecoveryMailIgnore" xml:space="preserve"><value>თუ ეს არ მოგითხოვიათ, უგულებელყავით ეს შეტყობინება. თქვენი პაროლი არ შეიცვლება.</value></data>
   <data name="RecoveryMailIntro" xml:space="preserve"><value>გამარჯობა, {0}. გახსენით ბმული და აირჩიეთ ახალი პაროლი. ის ერთხელ მუშაობს, ერთი საათის განმავლობაში.</value></data>

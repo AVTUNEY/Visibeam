@@ -1,0 +1,9 @@
+dl { display: grid; gap: var(--s4) var(--s7); }
+
+dt { color: var(--ink-3); font-size: var(--size-2); }
+
+dd { margin: 0; font-weight: 500; }
+
+@media (width >= 720px) {
+  dl { grid-template-columns: repeat(2, max-content); }
+}

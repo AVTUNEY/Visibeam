@@ -22,7 +22,7 @@
     }
     else if (_choices.View == JourneyView.Picture)
     {
-        <div><VbJourney Columns="_presenter!.Columns()" Threads="_presenter.Threads()" Description="@Text["QuestionJourneys"]" /></div>
+        <div><VbJourney Columns="_presenter!.Columns()" Threads="_presenter.Threads()" Description="@Text["QuestionJourneys"]" OmittedText="@(count => Text["JourneyWeakMoves", Context.Format.Number(count)])" /></div>
     }
     else
     {

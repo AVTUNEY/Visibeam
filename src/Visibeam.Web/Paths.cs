@@ -21,6 +21,7 @@ public static class Paths
     public const string AdministeredSites = "/admin/sites";
     public const string InstallationSettings = "/admin/settings";
     public const string InstallationLog = "/admin/log";
+    public const string TestConsole = "/dev/console";
     public const string InstallationLogExport = "/admin/log.csv";
 
     public static string NewPassword(string token) => $"{Password}?key={Uri.EscapeDataString(token)}";

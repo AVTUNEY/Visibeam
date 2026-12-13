@@ -7,3 +7,25 @@ RemoveValue|Remove {0}|{0}: მოხსნა
 SessionId|Session ID|სესიის ID
 OtherProperties|Other properties|სხვა თვისებები
 ValueColumn|Value|მნიშვნელობა
+RecordedData|Recorded data|ჩაწერილი მონაცემები
+FirstRecorded|First event|პირველი ღონისძიება
+LastRecorded|Last event|ბოლო ღონისძიება
+NothingRecorded|Nothing recorded yet.|ჯერ არაფერი ჩაწერილა.
+JourneyWeakMoves|{0} weaker moves are not drawn. A line needs at least a quarter of the visits of the strongest one between the same two steps.|{0} სუსტი გადასვლა არ არის დახატული. ხაზს სჭირდება იმავე ორ ნაბიჯს შორის უძლიერესის ვიზიტების მეოთხედი მაინც.
+Console|Test console|სატესტო კონსოლი
+ConsoleIntro|This page has the tracker on it and sends real events to the site you choose, with the tag “console”. It exists only in development.|ამ გვერდზე დაყენებულია თვალთვალის კოდი და ის ნამდვილ ღონისძიებებს უგზავნის არჩეულ საიტს, ტეგით „console“. ის მხოლოდ დეველოპმენტის რეჟიმში არსებობს.
+ConsoleSite|Site|საიტი
+ConsoleChoose|Use this site|ამ საიტის არჩევა
+ConsoleSend|Send|გაგზავნა
+ConsoleView|Page view|გვერდის ნახვა
+ConsoleEvent|Event with properties|ღონისძიება თვისებებით
+ConsoleIdentify|Identify a visitor|ვიზიტორის იდენტობა
+ConsoleRevenue|Revenue|შემოსავალი
+ConsoleError|Error|შეცდომა
+ConsoleVitals|Web vitals|ვებ მაჩვენებლები
+ConsoleAnswers|What the collector answered|რა უპასუხა მიმღებმა
+ConsoleSent|Sent|გაგზავნილი
+ConsoleStatus|Status|სტატუსი
+ConsoleAnswer|Answer|პასუხი
+ConsoleWaiting|Nothing sent yet.|ჯერ არაფერი გაგზავნილა.
+ConsoleSilent|No answer. Is the collector running?|პასუხი არ არის. ჩართულია მიმღები?

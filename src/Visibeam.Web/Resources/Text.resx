@@ -236,6 +236,23 @@
   <data name="ConditionRemove" xml:space="preserve"><value>Remove condition</value></data>
   <data name="ConditionWrong" xml:space="preserve"><value>Complete this condition or remove it.</value></data>
   <data name="ConnectionLost" xml:space="preserve"><value>The connection was lost. The numbers on this page may be out of date.</value></data>
+  <data name="Console" xml:space="preserve"><value>Test console</value></data>
+  <data name="ConsoleAnswer" xml:space="preserve"><value>Answer</value></data>
+  <data name="ConsoleAnswers" xml:space="preserve"><value>What the collector answered</value></data>
+  <data name="ConsoleChoose" xml:space="preserve"><value>Use this site</value></data>
+  <data name="ConsoleError" xml:space="preserve"><value>Error</value></data>
+  <data name="ConsoleEvent" xml:space="preserve"><value>Event with properties</value></data>
+  <data name="ConsoleIdentify" xml:space="preserve"><value>Identify a visitor</value></data>
+  <data name="ConsoleIntro" xml:space="preserve"><value>This page has the tracker on it and sends real events to the site you choose, with the tag “console”. It exists only in development.</value></data>
+  <data name="ConsoleRevenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="ConsoleSend" xml:space="preserve"><value>Send</value></data>
+  <data name="ConsoleSent" xml:space="preserve"><value>Sent</value></data>
+  <data name="ConsoleSilent" xml:space="preserve"><value>No answer. Is the collector running?</value></data>
+  <data name="ConsoleSite" xml:space="preserve"><value>Site</value></data>
+  <data name="ConsoleStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ConsoleView" xml:space="preserve"><value>Page view</value></data>
+  <data name="ConsoleVitals" xml:space="preserve"><value>Web vitals</value></data>
+  <data name="ConsoleWaiting" xml:space="preserve"><value>Nothing sent yet.</value></data>
   <data name="Contains" xml:space="preserve"><value>contains</value></data>
   <data name="Continue" xml:space="preserve"><value>Continue</value></data>
   <data name="ConversionEvent" xml:space="preserve"><value>Event name</value></data>
@@ -396,6 +413,7 @@
   <data name="FirstDate" xml:space="preserve"><value>First day</value></data>
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
   <data name="FirstDayOfWeek" xml:space="preserve"><value>First day of the week</value></data>
+  <data name="FirstRecorded" xml:space="preserve"><value>First event</value></data>
   <data name="ForgottenPassword" xml:space="preserve"><value>Forgotten password?</value></data>
   <data name="FullPages" xml:space="preserve"><value>Pages with query</value></data>
   <data name="Funnels" xml:space="preserve"><value>Funnels</value></data>
@@ -463,6 +481,7 @@
   <data name="JourneyViewPicture" xml:space="preserve"><value>Picture</value></data>
   <data name="JourneyViewTable" xml:space="preserve"><value>Table</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} visits</value></data>
+  <data name="JourneyWeakMoves" xml:space="preserve"><value>{0} weaker moves are not drawn. A line needs at least a quarter of the visits of the strongest one between the same two steps.</value></data>
   <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>Yes or no</value></data>
   <data name="KindDate" xml:space="preserve"><value>Date</value></data>
@@ -475,6 +494,7 @@
   <data name="LargestRows" xml:space="preserve"><value>The {0} largest.</value></data>
   <data name="LastDate" xml:space="preserve"><value>Last day</value></data>
   <data name="LastDay" xml:space="preserve"><value>Last day</value></data>
+  <data name="LastRecorded" xml:space="preserve"><value>Last event</value></data>
   <data name="LastSeen" xml:space="preserve"><value>Last seen</value></data>
   <data name="LeaveConfirm" xml:space="preserve"><value>You lose access at once.</value></data>
   <data name="LeaveHelp" xml:space="preserve"><value>You lose access to its sites. To return you need a new invitation.</value></data>
@@ -583,6 +603,7 @@
   <data name="NotesFailed" xml:space="preserve"><value>The notes did not load.</value></data>
   <data name="NothingFound" xml:space="preserve"><value>Nothing found.</value></data>
   <data name="NothingInPeriod" xml:space="preserve"><value>Nothing in this period.</value></data>
+  <data name="NothingRecorded" xml:space="preserve"><value>Nothing recorded yet.</value></data>
   <data name="NothingToCompare" xml:space="preserve"><value>Nothing to compare with</value></data>
   <data name="NumbersFailed" xml:space="preserve"><value>The numbers did not load</value></data>
   <data name="Occurrences" xml:space="preserve"><value>Times</value></data>
@@ -727,6 +748,7 @@
   <data name="Recipients" xml:space="preserve"><value>Recipients</value></data>
   <data name="RecipientsHelp" xml:space="preserve"><value>Members of this workspace. Each gets it in their own language.</value></data>
   <data name="Reconnect" xml:space="preserve"><value>Reload</value></data>
+  <data name="RecordedData" xml:space="preserve"><value>Recorded data</value></data>
   <data name="RecoveryHelp" xml:space="preserve"><value>Enter your email. If there is an account, we send a link that works once, for an hour.</value></data>
   <data name="RecoveryMailIgnore" xml:space="preserve"><value>If you did not ask for it, ignore this message. Your password stays as it is.</value></data>
   <data name="RecoveryMailIntro" xml:space="preserve"><value>Hello {0}, open this link to choose a new password. It works once, for an hour.</value></data>

@@ -6,6 +6,10 @@ public sealed class CollectionOptions
 {
     public const string Section = "Collection";
 
+    public string Path { get; set; } = "/api/collect";
+
+    public int PreflightMaxAge { get; set; } = 86_400;
+
     public string Secret { get; set; } = "";
 
     public SaltRotation SaltRotation { get; set; } = SaltRotation.Monthly;

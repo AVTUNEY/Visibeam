@@ -1,0 +1,9 @@
+.intro { max-width: 65ch; padding-bottom: var(--s5); color: var(--ink-2); }
+
+.card { margin-bottom: var(--s5); }
+
+.card h2 { padding-bottom: var(--s4); font-size: var(--size-3); }
+
+.choice { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); }
+
+.samples { display: flex; flex-wrap: wrap; gap: var(--s3); }
