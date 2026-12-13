@@ -7,14 +7,18 @@ using Visibeam.Domain.Accounts;
 using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Behaviour;
 using Visibeam.Domain.Events;
+using Visibeam.Domain.Plans;
 using Visibeam.Domain.Reporting;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Administration;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Auditing;
+using Visibeam.Storage.Branding;
 using Visibeam.Storage.Moving;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.SavedReports;
+using Visibeam.Storage.Visitors;
 using Visibeam.Storage.Workspaces;
 using Visibeam.Web.Features.Journeys;
 using Visibeam.Web.Features.Reports;
@@ -63,6 +67,10 @@ public sealed partial class TextTests
             .. Enum.GetNames<WorkspaceProblem>().Skip(1).Select(static name => $"Workspace{name}"),
             .. Enum.GetNames<AdministrationProblem>().Skip(1).Select(static name => $"Administration{name}"),
             .. Enum.GetNames<MoveProblem>().Skip(1).Select(static name => $"Move{name}"),
+            .. Enum.GetNames<PlanProblem>().Skip(1).Select(static name => $"Plan{name}"), .. Enum.GetNames<BrandProblem>().Skip(1).Select(static name => $"Brand{name}"),
+            .. Enum.GetNames<VisitorProblem>().Skip(1).Select(static name => $"Visitor{name}"),
+            .. Enum.GetNames<PastDueRule>().Select(static name => $"PastDue{name}"),
+            .. Enum.GetNames<UsageLevel>().Skip(1).Select(static name => $"Usage{name}"),
             .. Enum.GetNames<CohortActionKind>().SelectMany(static name => new[] { $"Action{name}", $"Action{name}Words", $"Action{name}Value" }),
             .. Enum.GetNames<AudienceKind>().SelectMany(static name => new[] { name, $"{name}s", $"{name}sHelp", $"No{name}s", $"New{name}", $"Edit{name}", $"{name}Filters" }),
             .. Enum.GetNames<AudienceProblem>().Where(static name => name != nameof(AudienceProblem.None)).Select(static name => $"Audience{name}"),

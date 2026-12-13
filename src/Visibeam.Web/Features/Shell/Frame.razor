@@ -67,7 +67,7 @@
 </main>
 @if (Access is not null)
 {
-    <CommandPalette Access="Access" Sites="Sites" Commands="Commands" />
+    <CommandPalette Access="Access" Sites="@(_shell.IsClosed ? [] : Sites)" Commands="Commands" />
     <AccessWatch Access="Access" />
 }
 

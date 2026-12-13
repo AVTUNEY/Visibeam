@@ -15,7 +15,7 @@
         <Outcome Problem="@Problem" Done="@Erased" />
         <Question Id="find" Title="@Text["FindVisitor"]">
             <div class="wide">
-                <PostForm Name="find" Class="find" OnSubmit="FindAsync">
+                <PostForm Name="find" Class="find" OnSubmit="() => { }">
                     <VbField Id="visitor" Name="Form.Visitor" Label="@Text["VisitorId"]" Hint="@Text["VisitorIdHint"]" Value="@(_erasure is null ? Form?.Visitor : null)" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" required />
                     <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Find"]</VbButton>
                 </PostForm>
@@ -81,14 +81,17 @@
         {
             _site = null;
             Navigation.NotFound();
+            return;
         }
+
+        _found = Form?.Visitor is { Length: > 0 } visitor ? await Service.FindAsync(_access!, SiteId, visitor, Aborted) : null;
     }
 
     private static string Number(long value) => value.ToString("N0", CultureInfo.CurrentCulture);
 
-    private async Task FindAsync() =>
-        _found = Form?.Visitor is { Length: > 0 } visitor ? await Service.FindAsync(_access!, SiteId, visitor, Aborted) : null;
-
-    private async Task EraseAsync() =>
-        _erasure = Form?.Visitor is { Length: > 0 } visitor ? await Service.EraseAsync(_access!, SiteId, visitor, Aborted) : null;
+    private async Task EraseAsync()
+    {
+        _erasure = await Service.EraseAsync(_access!, SiteId, Form!.Visitor!, Aborted);
+        _found = null;
+    }
 }

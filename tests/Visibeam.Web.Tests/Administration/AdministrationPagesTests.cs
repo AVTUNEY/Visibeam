@@ -7,7 +7,7 @@ namespace Visibeam.Web.Tests.Administration;
 public sealed class AdministrationPagesTests(TestDatabase database)
 {
     private static readonly string[] _pages =
-        [Paths.Administration, Paths.AdministeredWorkspaces, Paths.AdministeredSites, Paths.InstallationSettings, Paths.InstallationLog, Paths.InstallationLogExport];
+        [Paths.Administration, Paths.AdministeredWorkspaces, Paths.AdministeredSites, Paths.InstallationSettings, Paths.InstallationLog, Paths.InstallationLogExport, Paths.Operations];
 
     [Fact]
     public async Task Pages_DoNotExistForOtherPeople()

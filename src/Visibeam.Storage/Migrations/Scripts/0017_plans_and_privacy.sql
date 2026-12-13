@@ -223,7 +223,7 @@ begin
     end if;
 
     for part in
-        select child.oid::regclass as name, parent.oid::regclass as parent,
+        select child.oid::regclass as name, parent.oid::regclass as parent, child.relname::text as label,
             (to_date(right(child.relname, 7), 'YYYY_MM') + interval '1 month') at time zone 'UTC' as month_end
         from pg_inherits
         join pg_class as child on child.oid = pg_inherits.inhrelid
@@ -236,7 +236,7 @@ begin
             execute format('lock table only %s in access exclusive mode', part.parent);
             if is_month_expired(part.name, part.month_end, moment) then
                 execute format('drop table %s', part.name);
-                return part.name::text;
+                return part.label;
             end if;
         exception when lock_not_available then
             continue;

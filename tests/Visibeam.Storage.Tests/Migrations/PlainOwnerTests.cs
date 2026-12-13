@@ -47,8 +47,21 @@ public sealed class PlainOwnerTests(TestDatabase database)
             Assert.Equal(1L, await ScalarAsync(administrator, null, $"select count(*) from {table} where workspace_id = '{_receiver}'"));
         }
 
+        await CheckPlansAsync(administrator, web);
         await ExecuteAsync(administrator, $"update workspaces set deleted_at = now() where id = '{_receiver}'");
         Assert.Equal(_receiver, await ScalarAsync(web, null, "select workspaces_to_remove()"));
+    }
+
+    private async Task CheckPlansAsync(NpgsqlDataSource administrator, NpgsqlDataSource web)
+    {
+        await ExecuteAsync(administrator, $"update sites set moved_from = null, kept_days = 30 where id = '{_site}'");
+        Assert.Equal(1L, await ScalarAsync(web, null, "select count(*) from sites_to_trim(now())"));
+        Assert.IsType<DBNull>(await ScalarAsync(web, null, "select drop_expired_month(now() + interval '20 days')"));
+        Assert.Matches("_[0-9]{4}_[0-9]{2}$", (string?)await ScalarAsync(web, null, "select drop_expired_month(now() + interval '3 months')"));
+        await using var collector = Connect(database.Options.CollectorConnection, null);
+        Assert.Equal(_receiver, await ScalarAsync(collector, null, "select workspaces_over_quota(now())"));
+        Assert.Equal(_receiver, await ScalarAsync(web, null, "select workspace_id from usage_to_notify(now())"));
+        Assert.Equal(_receiver, await ScalarAsync(web, null, "select find_domain('stats.example')"));
     }
 
     private static async Task FillAsync(NpgsqlDataSource administrator)
@@ -64,6 +77,10 @@ public sealed class PlainOwnerTests(TestDatabase database)
             $"insert into events (id, workspace_id, site_id, session_id, visit_id, occurred_at, kind, channel, path) values (gen_random_uuid(), '{_source}', '{_site}', '{_site}', '{_site}', now(), 1, 1, '/')",
             $"insert into sessions (id, workspace_id, site_id, first_seen_at, last_seen_at) values ('{_site}', '{_source}', '{_site}', now(), now())",
             $"insert into visits (id, workspace_id, site_id, session_id, started_at, ended_at, views, custom_events) values ('{_site}', '{_source}', '{_site}', '{_site}', now(), now(), 1, 0)",
+            $"insert into plans values ('small', 1, true, false, 5, 0, null, null, null, '{{}}', 0, 0)",
+            $"insert into workspace_billing (workspace_id, plan, plan_since, state, changed_at) values ('{_receiver}', 'small', now(), 1, now())",
+            $"insert into event_usage (workspace_id, day, slot, events) values ('{_receiver}', (now() at time zone 'UTC')::date, 0, 5)",
+            $"insert into workspace_brands (workspace_id, version, domain, domain_token, domain_verified_at, uses_domain, changed_at) values ('{_receiver}', gen_random_uuid(), 'stats.example', 'x', now(), false, now())",
             $"insert into event_receipts (workspace_id, site_id, event_id, received_at) values ('{_source}', '{_site}', '{_site}', now())",
         })
         {

@@ -41,7 +41,7 @@ public sealed class DataTrimTests(TestDatabase database)
         Assert.Equal(0L, await CountAsync(mine, "visits where ended_at < '2004-05-21Z'"));
         Assert.Equal(0L, await CountAsync(mine, "session_properties where updated_at < '2004-05-21Z'"));
         Assert.Equal(1L, await CountAsync(mine, "sessions"));
-        Assert.Null(await database.ScalarAsync<object>($"select coalesce(data_from::text, '') from sites where id = '{theirs.SiteId}'") as string is "" ? null : "set");
+        Assert.Equal("", await database.ScalarAsync<string>($"select coalesce(data_from::text, '') from sites where id = '{theirs.SiteId}'"));
     }
 
     [Fact]
