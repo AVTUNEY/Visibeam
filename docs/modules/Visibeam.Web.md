@@ -66,7 +66,7 @@ bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` sto
 **Shares.** `Features/Shares`: `ShareGate` guards everything below `/s/`, `SharePage` shows the report pages listed in `SharedPages` (ADR-0013). A new report page is
 not shared until it has a `ShareSection` and an entry there. A part of a page that shows single visitors asks `SiteContext.ShowsVisitors`; a link that
 filters comes from `ReportAddress.NarrowUrl` or `UrlOf`, which give nothing where filters are not allowed; a link to another page starts with
-`SiteContext.Root`.
+`SiteContext.Root`. `SharedBoard` shows a board through `BoardView`; a new kind of part needs an entry in `SharedParts`.
 
 **Links and pixels.** They are sites of another kind (ADR-0009), so every report page works with their id. `Features/Tracked` holds the lists, the
 form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name

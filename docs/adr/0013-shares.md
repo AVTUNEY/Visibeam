@@ -2,7 +2,7 @@
 
 Status: proposed (M4).
 
-A share shows chosen reports of one site, link or pixel at `/s/{token}` to people without an account. It can only be read.
+A share shows chosen reports of one site, link or pixel, or one board, at `/s/{token}` to people without an account. It can only be read.
 
 ## Finding a share
 
@@ -16,7 +16,7 @@ not past its last day in its own time zone, its site not deleted.
 it inside its limits. Each one refuses what it does not know, so something added later is refused until somebody decides otherwise.
 
 1. **Database role.** `TenantSessions` opens it through `open_share(share, revision)`, beside `open_workspace` for people, and then switches the
-   transaction to the role `visibeam_share`. That role may read nine tables and change none. Its policies show the shared sites only, and only those event
+   transaction to the role `visibeam_share`. That role may read ten tables and change none. Its policies show the shared sites only, and only those event
    properties and notes that the owner released. These come from the row of the share, not from the caller. It may not read `sessions.distinct_id`, session
    properties, errors, segments, shares, people or workspaces. A new table has no grant.
 2. **Queries.** A query that returns single visitors or single events calls `TenantSession.RefuseShares`. `ShareRefusalTests` runs every query class and
@@ -62,8 +62,15 @@ minutes per share. A circuit can open only the share of the request it began wit
 
 ## Boards
 
-`shares.kind` says what is shared. A board adds a value to `SharedKind`, a column beside `site_id`, its case in the check `shares_kind`, and the sites of
-the board to `app.shared_sites` in `open_share`. The policies compare with a list of sites already.
+A share names what it shows through `shares.kind` and `SharedTarget`: a site, link or pixel, or a board (ADR-0015). Personal dashboards cannot be shared.
+A board differs in four points:
+
+- `open_share` takes the sites from the layout as it is now, so a part added later brings its site and a removed one takes it away. A site of another
+  workspace stays closed, because the policies compare the workspace as well.
+- `SharedParts` lists the kinds of parts that may be shown; a new kind is left out until it is added. No kind shows single visitors. A part, goal or funnel
+  that uses an event property is left out until the owner releases the property. Releasing is a decision of its own: a board is made for colleagues.
+- Titles and values are not links, because the reports behind them are not shared. There are no sections, filters or notes; the period can be fixed.
+- An open page loads again when the board has changed.
 
 ## Changes to other decisions
 

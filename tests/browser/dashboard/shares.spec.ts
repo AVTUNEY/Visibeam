@@ -176,3 +176,56 @@ test('switching a link off ends pages that are open', async ({ page, browser }) 
   await expect(visitor.getByRole('heading', { name: 'This link does not work' })).toBeVisible({ timeout: 3_000 });
   await visitor.context().close();
 });
+
+test('a board is shared with its numbers, without its reports, and closes at once', async ({ page, browser }) => {
+  const workspace = site.split('/').slice(0, 3).join('/');
+  await open(page, `${workspace}/boards/new`);
+  await page.getByLabel('Name', { exact: true }).fill('Weekly numbers');
+  await page.getByRole('button', { name: 'Create board' }).click();
+  await expect(page.getByRole('heading', { name: 'Edit Weekly numbers' })).toBeVisible();
+  await isLive(page);
+  const form = page.getByRole('dialog');
+  for (const kind of ['Key figures', 'List']) {
+    await page.getByRole('button', { name: 'Add part' }).click();
+    await form.getByLabel('What it shows').selectOption({ label: kind });
+    await form.getByLabel('Site, link or pixel').selectOption({ label: 'Shared shop' });
+    if (kind === 'List') {
+      await form.getByLabel('List of').selectOption({ label: 'Pages' });
+    }
+    await form.getByRole('button', { name: 'Add to board' }).click();
+    await expect(page.locator('main h2').filter({ hasText: kind === 'List' ? 'Pages' : kind })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('link', { name: 'Shared links' }).click();
+  await page.getByRole('link', { name: 'New shared link' }).click();
+  await expect(page.getByText('What it shows')).toHaveCount(0);
+  await page.getByLabel('Name', { exact: true }).fill('Everybody');
+  expect(await violations(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Create link' }).click();
+  await expect(page.getByRole('heading', { name: 'Everybody', exact: true })).toBeVisible();
+  const address = await addressOf(page, 'Everybody');
+
+  const visitor = await stranger(browser);
+  await open(visitor, address);
+  await expect(visitor.getByRole('heading', { level: 1 })).toHaveText('Weekly numbers');
+  await expect(visitor.locator('.readout').filter({ hasText: 'Page views' })).toContainText('2');
+  await expect(visitor.getByRole('row', { name: /\/cups/ })).toBeVisible();
+  await expect(visitor.locator('main a[href*="/w/"], main h2 a, main table a')).toHaveCount(0);
+  await visitor.getByRole('button', { name: /^Period/ }).click();
+  await visitor.getByRole('menuitemradio', { name: 'Yesterday' }).click();
+  await expect(visitor.locator('.readout').filter({ hasText: 'Page views' })).toContainText('0');
+  expect(await visitor.context().cookies()).toEqual([]);
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await visitor.emulateMedia({ colorScheme });
+    await open(visitor, address);
+    await expect(visitor.getByRole('row', { name: /\/cups/ })).toBeVisible();
+    expect(await violations(visitor)).toEqual([]);
+    for (const width of [390, 1080, 2560]) {
+      await visitor.setViewportSize({ width, height: 900 });
+      await expect.poll(() => visitor.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  }
+  await page.getByRole('button', { name: 'Switch off Everybody' }).click();
+  await expect(visitor.getByRole('heading', { name: 'This link does not work' })).toBeVisible({ timeout: 3_000 });
+  await visitor.context().close();
+});
