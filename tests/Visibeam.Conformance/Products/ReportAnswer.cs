@@ -39,4 +39,6 @@ public sealed record ReportAnswer
     public EventFacts? Growth { get; init; }
 
     public EventFacts? Vitals { get; init; }
+
+    public EventFacts? Recording { get; init; }
 }

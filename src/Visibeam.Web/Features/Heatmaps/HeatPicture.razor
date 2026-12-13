@@ -14,7 +14,7 @@
     else if (_model is { } model)
     {
         <VbPageHeat StageHref="@Paths.ReplayStage" Model="model" Title="@Text["HeatFrame", Path]" LoadingText="@Text["HeatLoading"]" ReadyText="@Text["HeatReady"]" FailedText="@Text["HeatFailed"]" LowText="@Text[IsClicks ? "HeatFewer" : "HeatFewerVisits"]" HighText="@Text[IsClicks ? "HeatMore" : "HeatMoreVisits"]" />
-        <p class="quiet small">@Text["HeatPictureOf", Context.Format.Moment(Data.Snapshot.TakenAt, BucketUnit.Minute)]</p>
+        <p class="quiet small">@Text[IsClicks ? "HeatPictureOf" : "HeatPictureTaken", Context.Format.Moment(Data.Snapshot.TakenAt, BucketUnit.Minute)]</p>
     }
 </Question>
 @if (Data.Clicks is { } clicks)

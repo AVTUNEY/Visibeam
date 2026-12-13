@@ -7,7 +7,7 @@
 <form class="stack" @onsubmit="SaveAsync">
     <VbField Id="replay-name" Name="name" Label="@Text["ReplayName"]" Hint="@Text[Recording.IsSaved ? "ReplaySavedHint" : "ReplaySaveHint"]" Value="@_name" Error="@(_problem is null ? null : Text[_problem].Value)" maxlength="100" autocomplete="off" @oninput="change => _name = change.Value?.ToString() ?? string.Empty" />
     <div class="actions">
-        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text[Recording.IsSaved ? "ReplayRename" : "ReplaySave"]</VbButton>
+        <VbButton Type="submit">@Text[Recording.IsSaved ? "ReplayRename" : "ReplaySave"]</VbButton>
         @if (Recording.IsSaved)
         {
             <VbButton @onclick="ReleaseAsync">@Text["ReplayRelease"]</VbButton>

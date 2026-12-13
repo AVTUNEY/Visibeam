@@ -36,6 +36,8 @@ public sealed record TrafficEvent
 
     public IReadOnlyDictionary<string, double>? Vitals { get; init; }
 
+    public CaseRecording? Recorded { get; init; }
+
     public bool StartsPage { get; init; }
 
     public int Sends { get; init; } = 1;

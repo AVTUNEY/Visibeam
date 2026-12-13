@@ -2,7 +2,7 @@ import type { PageView } from './types';
 
 const drawnWidth = 600;
 const tallest = 12_000;
-const reach = 22;
+const reach = 16;
 const faint = 0.12;
 const colours: [number, number, number][] = [
   [255, 204, 0],

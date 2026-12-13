@@ -424,6 +424,7 @@
   <data name="HeatMore" xml:space="preserve"><value>More clicks</value></data>
   <data name="HeatMoreVisits" xml:space="preserve"><value>More visits</value></data>
   <data name="HeatPictureOf" xml:space="preserve"><value>The picture was taken {0}. Clicks on windows of another width are scaled to it.</value></data>
+  <data name="HeatPictureTaken" xml:space="preserve"><value>The picture was taken {0}.</value></data>
   <data name="HeatReached" xml:space="preserve"><value>At least {0}</value></data>
   <data name="HeatReady" xml:space="preserve"><value>The picture is ready</value></data>
   <data name="HeatScroll" xml:space="preserve"><value>Scroll depth</value></data>
@@ -818,7 +819,7 @@
   <data name="ReplayLeastLength" xml:space="preserve"><value>Least length</value></data>
   <data name="ReplayLength" xml:space="preserve"><value>Length</value></data>
   <data name="ReplayLoading" xml:space="preserve"><value>Loading the replay…</value></data>
-  <data name="ReplayMomentError" xml:space="preserve"><value>Error {0}</value></data>
+  <data name="ReplayMomentError" xml:space="preserve"><value>Went wrong: {0}</value></data>
   <data name="ReplayMomentEvent" xml:space="preserve"><value>Event {0}</value></data>
   <data name="ReplayMomentView" xml:space="preserve"><value>Opened {0}</value></data>
   <data name="ReplayName" xml:space="preserve"><value>Name</value></data>
@@ -851,7 +852,7 @@
   <data name="ResetData" xml:space="preserve"><value>Reset data</value></data>
   <data name="ResetDataButton" xml:space="preserve"><value>Reset all data</value></data>
   <data name="ResetDone" xml:space="preserve"><value>Data was last reset on {0}.</value></data>
-  <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties, revenue, web vitals and errors collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
+  <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties, revenue, web vitals, errors, replays and heatmaps collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>Removing the data. This can take a few minutes, and numbers fall until it is done.</value></data>
   <data name="ResolveIssue" xml:space="preserve"><value>Resolve</value></data>
   <data name="Resume" xml:space="preserve"><value>Resume</value></data>

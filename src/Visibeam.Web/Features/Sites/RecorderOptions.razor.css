@@ -1,3 +1,7 @@
+.wide { grid-column: 1 / -1; min-width: 0; }
+
+.wide > ::deep .field, .wide > ::deep .notice, .pair { max-width: 720px; }
+
 .pair { display: grid; gap: var(--s4); align-items: end; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }

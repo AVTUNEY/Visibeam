@@ -424,6 +424,7 @@
   <data name="HeatMore" xml:space="preserve"><value>მეტი დაწკაპუნება</value></data>
   <data name="HeatMoreVisits" xml:space="preserve"><value>მეტი ვიზიტი</value></data>
   <data name="HeatPictureOf" xml:space="preserve"><value>სურათი გადაღებულია: {0}. სხვა სიგანის ფანჯრების დაწკაპუნებები მასზეა მორგებული.</value></data>
+  <data name="HeatPictureTaken" xml:space="preserve"><value>სურათი გადაღებულია: {0}.</value></data>
   <data name="HeatReached" xml:space="preserve"><value>სულ მცირე {0}</value></data>
   <data name="HeatReady" xml:space="preserve"><value>სურათი მზად არის</value></data>
   <data name="HeatScroll" xml:space="preserve"><value>გადახვევის სიღრმე</value></data>
@@ -851,7 +852,7 @@
   <data name="ResetData" xml:space="preserve"><value>მონაცემების განულება</value></data>
   <data name="ResetDataButton" xml:space="preserve"><value>ყველა მონაცემის წაშლა</value></data>
   <data name="ResetDone" xml:space="preserve"><value>მონაცემები ბოლოს წაიშალა: {0}.</value></data>
-  <data name="ResetHelp" xml:space="preserve"><value>შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელსა და შეცდომას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.</value></data>
+  <data name="ResetHelp" xml:space="preserve"><value>შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელს, შეცდომას, ჩანაწერსა და სითბურ რუკას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>მონაცემები იშლება. ამას შეიძლება რამდენიმე წუთი დასჭირდეს, მანამდე რიცხვები მცირდება.</value></data>
   <data name="ResolveIssue" xml:space="preserve"><value>გადაჭრილია</value></data>
   <data name="Resume" xml:space="preserve"><value>გაგრძელება</value></data>

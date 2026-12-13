@@ -1,6 +1,6 @@
 .replay { display: grid; gap: var(--s4); }
 
-.screen { position: relative; overflow: hidden; height: min(62vh, 640px); border-radius: var(--corner-control); background: var(--sunk); }
+.screen { position: relative; overflow: hidden; aspect-ratio: 16 / 10; width: 100%; max-height: min(62vh, 640px); border-radius: var(--corner-control); background: var(--sunk); }
 
 iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: light; }
 
@@ -40,13 +40,15 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: trans
 
 .time { color: var(--ink-2); font-size: var(--size-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.speed, .skip { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-size: var(--size-2); white-space: nowrap; }
+.speed, .idle { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-size: var(--size-2); white-space: nowrap; }
 
 .speed { grid-column: 1 / 3; }
 
+.idle { grid-column: 1 / -1; }
+
 .speed select { min-height: 36px; padding: 0 var(--s3); border: 1px solid var(--rule-2); border-radius: var(--corner-control); background: var(--raised); }
 
-.skip input { width: 18px; height: 18px; margin: 0; accent-color: var(--fill); }
+.idle input { width: 18px; height: 18px; margin: 0; accent-color: var(--fill); }
 
 .happenings { display: grid; gap: var(--s2); }
 
@@ -67,7 +69,7 @@ ol { max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: non
 @media (width >= 720px) {
   .bar { grid-template-columns: auto minmax(0, 1fr) auto auto auto; }
 
-  .speed { grid-column: auto; }
+  .speed, .idle { grid-column: auto; }
 }
 
 @media (pointer: coarse) {

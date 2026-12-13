@@ -39,7 +39,7 @@ ReplayClicked|Clicked|დააწკაპუნა
 ReplayTyped|Typed into a field|ჩაწერა ველში
 ReplayMomentView|Opened {0}|გახსნა {0}
 ReplayMomentEvent|Event {0}|მოვლენა {0}
-ReplayMomentError|Error {0}|შეცდომა {0}
+ReplayMomentError|Went wrong: {0}|შეცდომა {0}
 ReplayLoading|Loading the replay…|ჩანაწერი იტვირთება…
 ReplayReady|The replay is ready|ჩანაწერი მზად არის
 ReplayNotPlayable|This replay cannot be played. Its beginning may not have arrived.|ამ ჩანაწერის დაკვრა შეუძლებელია. შესაძლოა, მისმა დასაწყისმა ვერ მოაღწია.
@@ -81,6 +81,7 @@ HeatMore|More clicks|მეტი დაწკაპუნება
 HeatFewerVisits|Fewer visits|ნაკლები ვიზიტი
 HeatMoreVisits|More visits|მეტი ვიზიტი
 HeatPictureOf|The picture was taken {0}. Clicks on windows of another width are scaled to it.|სურათი გადაღებულია: {0}. სხვა სიგანის ფანჯრების დაწკაპუნებები მასზეა მორგებული.
+HeatPictureTaken|The picture was taken {0}.|სურათი გადაღებულია: {0}.
 QuestionHeatElements|Most clicked elements|ყველაზე ხშირად დაწკაპუნებული ელემენტები
 HeatElement|Element|ელემენტი
 HeatShare|Share|წილი

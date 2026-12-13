@@ -48,7 +48,8 @@ public sealed class FactSet
 
         AddNumbers($"{report}/breakdown", answer.Breakdown);
         AddSite(report, answer);
-        foreach (var (name, value) in (answer.Events?.Values ?? _nothing).Concat(answer.Growth?.Values ?? _nothing).Concat(answer.Vitals?.Values ?? _nothing))
+        foreach (var (name, value) in (answer.Events?.Values ?? _nothing).Concat(answer.Growth?.Values ?? _nothing).Concat(answer.Vitals?.Values ?? _nothing)
+            .Concat(answer.Recording?.Values ?? _nothing))
         {
             _facts.Add($"{report}/{name}", value);
         }

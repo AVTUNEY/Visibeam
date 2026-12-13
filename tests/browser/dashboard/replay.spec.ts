@@ -119,7 +119,7 @@ test('a visit is listed, found, and played with what happened in it', async ({ p
 
   await openFirst(page);
   const list = page.getByRole('region', { name: 'What happened' });
-  for (const text of ['Opened /cups', 'Event buy', 'Error Error: Cart is broken', 'Opened /thanks', 'Typed into a field']) {
+  for (const text of ['Opened /cups', 'Event buy', 'Went wrong: Error: Cart is broken', 'Opened /thanks', 'Typed into a field']) {
     await expect(list.getByRole('button', { name: text }).first()).toBeVisible();
   }
   await expect(recorded(page).getByRole('heading', { name: 'Blue cups' })).toBeVisible();
