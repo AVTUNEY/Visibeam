@@ -1,3 +1,4 @@
+using Npgsql;
 using Visibeam.Analytics.Querying;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Tenancy;
@@ -40,6 +41,11 @@ public static class AttributionQuery
             left join ranked on ranked.position <= {sql.Add(limit)}
             order by ranked.kind, ranked.position
             """);
+        return await ReadAsync(command, cancellationToken);
+    }
+
+    private static async Task<AttributionResult> ReadAsync(NpgsqlCommand command, CancellationToken cancellationToken)
+    {
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var rows = new List<AttributionRow>();
         AttributionResult? result = null;
