@@ -94,18 +94,32 @@ public sealed record ReportAddress
 
     public ReportAddress On(string path) => this with { Path = path, Choices = new(StringComparer.Ordinal) };
 
-    public ReportAddress With(ReportFilter filter) => Filters.Fields.Any(existing => FilterCode.Format(existing) == FilterCode.Format(filter))
+    public ReportAddress With(ReportFilter filter) => Filters.Fields.Any(existing => IsSame(existing, filter))
         ? this
         : this with { Filters = Filters with { Fields = [.. Filters.Fields, filter] } };
 
+    public ReportAddress With(PropertyFilter filter) => Filters.Properties.Contains(filter)
+        ? this
+        : this with { Filters = Filters with { Properties = [.. Filters.Properties, filter] } };
+
+    public ReportAddress Replace(ReportFilter earlier, ReportFilter later) => this with
+    {
+        Filters = Filters with { Fields = [.. Filters.Fields.Select(filter => IsSame(filter, earlier) ? later : filter).DistinctBy(FilterCode.Format)] },
+    };
+
+    public ReportAddress Replace(PropertyFilter earlier, PropertyFilter later) => this with
+    {
+        Filters = Filters with { Properties = [.. Filters.Properties.Select(filter => filter == earlier ? later : filter).Distinct()] },
+    };
+
     public ReportAddress Narrow(FilterField field, string value, string? country)
     {
-        var narrowed = With(new(field, FilterOperator.Is, [value]));
-        return field == FilterField.City && country is not null ? narrowed.With(new(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
+        var narrowed = With(new ReportFilter(field, FilterOperator.Is, [value]));
+        return field == FilterField.City && country is not null ? narrowed.With(new ReportFilter(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
     }
 
     public ReportAddress Without(ReportFilter filter) =>
-        this with { Filters = Filters with { Fields = [.. Filters.Fields.Where(existing => !ReferenceEquals(existing, filter))] } };
+        this with { Filters = Filters with { Fields = [.. Filters.Fields.Where(existing => !IsSame(existing, filter))] } };
 
     public ReportAddress Without(PropertyFilter filter) =>
         this with { Filters = Filters with { Properties = [.. Filters.Properties.Where(existing => existing != filter)] } };
@@ -129,6 +143,8 @@ public sealed record ReportAddress
             return QueryHelpers.AddQueryString(Path, query);
         }
     }
+
+    private static bool IsSame(ReportFilter one, ReportFilter other) => FilterCode.Format(one) == FilterCode.Format(other);
 
     private static void AddUnless(List<KeyValuePair<string, string?>> query, string key, string value, string standard)
     {

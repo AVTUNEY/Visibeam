@@ -9,6 +9,8 @@ public sealed class ValueSuggestions(ReportRunner runner, IStringLocalizer<Text>
 {
     private const int MostSuggestions = 12;
 
+    public static TimeSpan Pause { get; } = TimeSpan.FromMilliseconds(150);
+
     public async Task<IReadOnlyList<ValueSuggestion>> FindAsync(
         SiteContext context, ReportAddress address, FilterField field, string typed, CancellationToken cancellationToken)
     {

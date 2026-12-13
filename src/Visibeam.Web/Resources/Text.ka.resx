@@ -97,6 +97,7 @@
   <data name="And" xml:space="preserve"><value>და</value></data>
   <data name="AnonymousFunction" xml:space="preserve"><value>(უსახელო)</value></data>
   <data name="AnotherList" xml:space="preserve"><value>სხვა სია</value></data>
+  <data name="AnotherValue" xml:space="preserve"><value>კიდევ ერთი მნიშვნელობა</value></data>
   <data name="Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>გამოყენება</value></data>
   <data name="Attribution" xml:space="preserve"><value>ატრიბუცია</value></data>
@@ -208,6 +209,7 @@
   <data name="ChooseEvent" xml:space="preserve"><value>აირჩიეთ ღონისძიება მისი თვისებების სანახავად.</value></data>
   <data name="ChooseNewPassword" xml:space="preserve"><value>აირჩიეთ ახალი პაროლი</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>იმავე ხანგრძლივობის წინა პერიოდი არ არის. აირჩიეთ უფრო მოკლე.</value></data>
+  <data name="ChosenValues" xml:space="preserve"><value>არჩეული მნიშვნელობები</value></data>
   <data name="Cities" xml:space="preserve"><value>ქალაქები</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>ყველას მოხსნა</value></data>
   <data name="Clicks" xml:space="preserve"><value>დაწკაპუნებები</value></data>
@@ -312,6 +314,7 @@
   <data name="Edit" xml:space="preserve"><value>შეცვლა</value></data>
   <data name="EditAlertRule" xml:space="preserve"><value>წესის შეცვლა</value></data>
   <data name="EditCohort" xml:space="preserve"><value>კოჰორტის შეცვლა</value></data>
+  <data name="EditFilter" xml:space="preserve"><value>ფილტრის შეცვლა</value></data>
   <data name="EditFunnel" xml:space="preserve"><value>ძაბრის შეცვლა</value></data>
   <data name="EditGoal" xml:space="preserve"><value>მიზნის შეცვლა</value></data>
   <data name="EditNamed" xml:space="preserve"><value>შეცვლა: {0}</value></data>
@@ -365,6 +368,7 @@
   <data name="FieldEntryPage" xml:space="preserve"><value>შესვლის გვერდი</value></data>
   <data name="FieldEvent" xml:space="preserve"><value>ვიზიტი ღონისძიებით</value></data>
   <data name="FieldExitPage" xml:space="preserve"><value>გასვლის გვერდი</value></data>
+  <data name="FieldFullPath" xml:space="preserve"><value>გვერდი პარამეტრებით</value></data>
   <data name="FieldHostname" xml:space="preserve"><value>ჰოსტი</value></data>
   <data name="FieldLanguage" xml:space="preserve"><value>ენა</value></data>
   <data name="FieldOperatingSystem" xml:space="preserve"><value>სისტემა</value></data>
@@ -393,6 +397,7 @@
   <data name="FirstDay" xml:space="preserve"><value>პირველი დღე</value></data>
   <data name="FirstDayOfWeek" xml:space="preserve"><value>კვირის პირველი დღე</value></data>
   <data name="ForgottenPassword" xml:space="preserve"><value>დაგავიწყდათ პაროლი?</value></data>
+  <data name="FullPages" xml:space="preserve"><value>გვერდები პარამეტრებით</value></data>
   <data name="Funnels" xml:space="preserve"><value>ძაბრები</value></data>
   <data name="FunnelsHelp" xml:space="preserve"><value>ძაბრი არის ნაბიჯების რიგი. აჩვენებს, სად მიდიან ვიზიტორები.</value></data>
   <data name="GoTo" xml:space="preserve"><value>გადასვლა</value></data>
@@ -603,6 +608,7 @@
   <data name="OptionTag" xml:space="preserve"><value>ყველა ღონისძიებას ანიჭებს ტეგს, რომლითაც გაფილტრავთ.</value></data>
   <data name="OptionVitals" xml:space="preserve"><value>ზომავს, რამდენად სწრაფად იტვირთება და პასუხობს გვერდები. ტვირთავს მეორე პატარა სკრიპტს.</value></data>
   <data name="Or" xml:space="preserve"><value>ან</value></data>
+  <data name="OtherProperties" xml:space="preserve"><value>სხვა თვისებები</value></data>
   <data name="Overview" xml:space="preserve"><value>მიმოხილვა</value></data>
   <data name="Owners" xml:space="preserve"><value>მფლობელები</value></data>
   <data name="PageFault" xml:space="preserve"><value>რაღაც შეფერხდა</value></data>
@@ -735,6 +741,7 @@
   <data name="RemoveMember" xml:space="preserve"><value>მოცილება</value></data>
   <data name="RemoveMemberHelp" xml:space="preserve"><value>წვდომას მაშინვე დაკარგავს. მისი შექმნილი მოწვევები აღარ იმუშავებს.</value></data>
   <data name="RemoveNamed" xml:space="preserve"><value>მოცილება: {0}</value></data>
+  <data name="RemoveValue" xml:space="preserve"><value>{0}: მოხსნა</value></data>
   <data name="Report" xml:space="preserve"><value>ანგარიში</value></data>
   <data name="Reports" xml:space="preserve"><value>ანგარიშები</value></data>
   <data name="ResetData" xml:space="preserve"><value>მონაცემების განულება</value></data>
@@ -843,6 +850,7 @@
   <data name="SessionFirstActivity" xml:space="preserve"><value>პირველი აქტივობა</value></data>
   <data name="SessionFirstReferrer" xml:space="preserve"><value>პირველი წყარო</value></data>
   <data name="SessionFirstSeen" xml:space="preserve"><value>პირველად ნანახი</value></data>
+  <data name="SessionId" xml:space="preserve"><value>სესიის ID</value></data>
   <data name="SessionLastActivity" xml:space="preserve"><value>ბოლო აქტივობა</value></data>
   <data name="SessionLastSeen" xml:space="preserve"><value>ბოლოს ნანახი</value></data>
   <data name="SessionLinkedLimit" xml:space="preserve"><value>ბოლო {0}, სულ {1}.</value></data>
@@ -1011,6 +1019,7 @@
   <data name="UnusualRateHelp" xml:space="preserve"><value>ვიღებთ ბოლო 8 კვირის იმავე დღეს და საათს. მათი შუა მნიშვნელობა ჩვეულებრივია. უჩვეულოა ის, რაც მას ჩვეულებრივ გაფანტვაზე სამჯერ მეტად სცილდება. როცა ვიზიტები ცოტაა, შემთხვევითობა დიდია და დასაშვები მანძილი იზრდება.</value></data>
   <data name="ValidFor" xml:space="preserve"><value>მოქმედების ვადა</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>მოქმედებს</value></data>
+  <data name="ValueColumn" xml:space="preserve"><value>მნიშვნელობა</value></data>
   <data name="ValueNo" xml:space="preserve"><value>არა</value></data>
   <data name="ValueYes" xml:space="preserve"><value>დიახ</value></data>
   <data name="Values" xml:space="preserve"><value>მნიშვნელობები</value></data>

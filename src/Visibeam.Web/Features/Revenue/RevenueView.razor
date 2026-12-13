@@ -61,6 +61,7 @@ else if (Data.Series is null)
 </Question>
 <Question Id="buyers" Title="@Text["QuestionBuyers"]" IsWide="true">
     <BuyersTable Buyers="Data.Buyers" Choices="_choices" Address="Address" Context="Context" Money="_presenter.Money" />
+    <p><ExportLink Address="Address" Path="@Paths.ExportBuyers(Context.Access.Slug, Context.Site.Id)" Name="@Text["QuestionBuyers"]" /></p>
 </Question>
 
 @code {

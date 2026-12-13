@@ -1,0 +1,92 @@
+@inject IStringLocalizer<Text> Text
+@inject PropertySuggestions Suggestions
+
+<VbField Id="@($"{Id}-key")" Name="@($"{Id}-key")" Label="@Text["PropertyName"]" Value="@Draft.Key" Error="@Error" @oninput="change => Draft.Name(TextOf(change), _names)" @onfocus="LoadNamesAsync" list="@($"{Id}-keys")" autocomplete="off" required />
+<datalist id="@($"{Id}-keys")">
+    @foreach (var name in _names.GroupBy(static name => name.Key))
+    {
+        <option value="@name.Key">@string.Join(", ", name.Select(item => Text[$"Kind{item.Kind}"]))</option>
+    }
+</datalist>
+<VbSelect Id="@($"{Id}-kind")" Label="@Text["PropertyKind"]" Value="@Draft.Kind.ToString()" Options="@Kinds" ValueChanged="@ChangeKind" />
+<VbSelect Id="@($"{Id}-condition")" Label="@Text["FilterCondition"]" Value="@Draft.Operator.ToString()" Options="@Operators" ValueChanged="@(value => Draft.Operator = Enum.Parse<PropertyOperator>(value))" />
+<VbField Id="@($"{Id}-is")" Name="@($"{Id}-is")" Label="@Text["FilterValue"]" Value="@Draft.Value" Hint="@Hint" @oninput="TypeAsync" @onfocus="LoadValuesAsync" list="@($"{Id}-values")" autocomplete="off" required />
+<datalist id="@($"{Id}-values")">
+    @foreach (var value in _values)
+    {
+        <option value="@value"></option>
+    }
+</datalist>
+
+@code {
+    private IReadOnlyList<PropertyName> _names = [];
+    private IReadOnlyList<string> _values = [];
+    private PropertySubject? _known;
+    private int _typing;
+
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PropertyDraft Draft { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PropertySubject Subject { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter]
+    public string? Error { get; set; }
+
+    private IReadOnlyList<SelectOption> Kinds => [.. Enum.GetValues<PropertyKind>().Select(kind => new SelectOption(kind.ToString(), Text[$"Kind{kind}"]))];
+
+    private IReadOnlyList<SelectOption> Operators =>
+        [.. PropertyFilter.OperatorsFor(Draft.Kind).Select(value => new SelectOption(value.ToString(), Text[$"Property{value}"]))];
+
+    private string? Hint => Draft.Kind switch
+    {
+        PropertyKind.Date => Text["DateHint"].Value,
+        PropertyKind.Boolean => Text["BooleanHint"].Value,
+        _ => null,
+    };
+
+    private static string TextOf(ChangeEventArgs change) => change.Value?.ToString() ?? "";
+
+    private void ChangeKind(string kind)
+    {
+        Draft.Change(Enum.Parse<PropertyKind>(kind));
+        _values = [];
+    }
+
+    private async Task LoadNamesAsync()
+    {
+        if (_known == Subject)
+        {
+            return;
+        }
+
+        _known = Subject;
+        _names = await Suggestions.NamesAsync(Context, Address, Subject, CancellationToken.None);
+        Draft.Name(Draft.Key, _names);
+    }
+
+    private async Task TypeAsync(ChangeEventArgs change)
+    {
+        Draft.Value = TextOf(change);
+        await LoadValuesAsync();
+    }
+
+    private async Task LoadValuesAsync()
+    {
+        var current = ++_typing;
+        await Task.Delay(ValueSuggestions.Pause);
+        if (current == _typing && Draft.Key.Trim() is { Length: > 0 } key)
+        {
+            _values = await Suggestions.ValuesAsync(Context, Address, Subject, new(key, Draft.Kind), Draft.Value, CancellationToken.None);
+        }
+    }
+}

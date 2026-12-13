@@ -102,7 +102,7 @@ public sealed class ExportTests(TestDatabase database)
         {
             foreach (var path in ReportsAndExports(slug, id))
             {
-                using var response = await client.GetAsync($"{path}?{Days}", Token);
+                using var response = await client.GetAsync($"{path}{(path.Contains('?', StringComparison.Ordinal) ? "" : "?")}{Days}", Token);
                 Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
                 Assert.DoesNotContain("calc", await response.Content.ReadAsStringAsync(Token), StringComparison.Ordinal);
             }
@@ -149,6 +149,13 @@ public sealed class ExportTests(TestDatabase database)
         Paths.ExportBreakdown(slug, id),
         Paths.ExportCampaigns(slug, id),
         Paths.ExportComparison(slug, id),
+        Paths.ExportEvents(slug, id),
+        Paths.ExportSessions(slug, id),
+        Paths.ExportEventProperties(slug, id),
+        Paths.ExportVisitorProperties(slug, id),
+        Paths.ExportRevenue(slug, id),
+        Paths.ExportBuyers(slug, id),
+        $"{Paths.ExportAttribution(slug, id)}?is=buy&",
         Paths.List(slug, id, ListKind.Pages),
         $"{Paths.Overview(slug, id)}/breakdown",
         $"{Paths.Overview(slug, id)}/compare",

@@ -16,6 +16,7 @@ lists:
   Hostnames: hostname
   Tags: tag
   Queries: query
+  FullPages: fullPath
   ReferrerBrands: domain
 filters:
   Path: path

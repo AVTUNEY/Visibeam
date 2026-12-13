@@ -1,0 +1,14 @@
+@inject IStringLocalizer<Text> Text
+
+<a class="text-button" href="@((Address with { Path = Path }).Url)" download><VbIcon Name="IconName.Download" Size="14" /> @Text["DownloadCsv"]@if (Name is not null) {<span class="hidden-text">, @Name</span>}</a>
+
+@code {
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Path { get; set; }
+
+    [Parameter]
+    public string? Name { get; set; }
+}

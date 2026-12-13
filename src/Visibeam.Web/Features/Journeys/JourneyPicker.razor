@@ -43,7 +43,7 @@
         var typed = change.Value?.ToString() ?? "";
         set(typed);
         var current = ++_typing;
-        await Task.Delay(150);
+        await Task.Delay(ValueSuggestions.Pause);
         if (current == _typing)
         {
             var found = await Task.WhenAll(new[] { FilterField.Path, FilterField.Event }

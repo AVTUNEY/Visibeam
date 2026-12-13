@@ -97,6 +97,7 @@
   <data name="And" xml:space="preserve"><value>and</value></data>
   <data name="AnonymousFunction" xml:space="preserve"><value>(anonymous)</value></data>
   <data name="AnotherList" xml:space="preserve"><value>Another list</value></data>
+  <data name="AnotherValue" xml:space="preserve"><value>Add another value</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
   <data name="Attribution" xml:space="preserve"><value>Attribution</value></data>
@@ -208,6 +209,7 @@
   <data name="ChooseEvent" xml:space="preserve"><value>Choose an event to see its properties.</value></data>
   <data name="ChooseNewPassword" xml:space="preserve"><value>Choose a new password</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>There is no earlier period of the same length. Choose a shorter one.</value></data>
+  <data name="ChosenValues" xml:space="preserve"><value>Chosen values</value></data>
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
   <data name="Clicks" xml:space="preserve"><value>Clicks</value></data>
@@ -312,6 +314,7 @@
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="EditAlertRule" xml:space="preserve"><value>Edit rule</value></data>
   <data name="EditCohort" xml:space="preserve"><value>Edit cohort</value></data>
+  <data name="EditFilter" xml:space="preserve"><value>Change filter</value></data>
   <data name="EditFunnel" xml:space="preserve"><value>Edit funnel</value></data>
   <data name="EditGoal" xml:space="preserve"><value>Edit goal</value></data>
   <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
@@ -365,6 +368,7 @@
   <data name="FieldEntryPage" xml:space="preserve"><value>Entry page</value></data>
   <data name="FieldEvent" xml:space="preserve"><value>Visit with event</value></data>
   <data name="FieldExitPage" xml:space="preserve"><value>Exit page</value></data>
+  <data name="FieldFullPath" xml:space="preserve"><value>Page with query</value></data>
   <data name="FieldHostname" xml:space="preserve"><value>Hostname</value></data>
   <data name="FieldLanguage" xml:space="preserve"><value>Language</value></data>
   <data name="FieldOperatingSystem" xml:space="preserve"><value>System</value></data>
@@ -393,6 +397,7 @@
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
   <data name="FirstDayOfWeek" xml:space="preserve"><value>First day of the week</value></data>
   <data name="ForgottenPassword" xml:space="preserve"><value>Forgotten password?</value></data>
+  <data name="FullPages" xml:space="preserve"><value>Pages with query</value></data>
   <data name="Funnels" xml:space="preserve"><value>Funnels</value></data>
   <data name="FunnelsHelp" xml:space="preserve"><value>A funnel is a row of steps. It shows where visitors leave.</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
@@ -603,6 +608,7 @@
   <data name="OptionTag" xml:space="preserve"><value>Marks every event with a tag you can filter by.</value></data>
   <data name="OptionVitals" xml:space="preserve"><value>Measures how fast pages load, answer and settle. Loads a second small script.</value></data>
   <data name="Or" xml:space="preserve"><value>or</value></data>
+  <data name="OtherProperties" xml:space="preserve"><value>Other properties</value></data>
   <data name="Overview" xml:space="preserve"><value>Overview</value></data>
   <data name="Owners" xml:space="preserve"><value>Owners</value></data>
   <data name="PageFault" xml:space="preserve"><value>Something went wrong</value></data>
@@ -735,6 +741,7 @@
   <data name="RemoveMember" xml:space="preserve"><value>Remove</value></data>
   <data name="RemoveMemberHelp" xml:space="preserve"><value>They lose access at once. Invitations they made stop working.</value></data>
   <data name="RemoveNamed" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="RemoveValue" xml:space="preserve"><value>Remove {0}</value></data>
   <data name="Report" xml:space="preserve"><value>Report</value></data>
   <data name="Reports" xml:space="preserve"><value>Reports</value></data>
   <data name="ResetData" xml:space="preserve"><value>Reset data</value></data>
@@ -843,6 +850,7 @@
   <data name="SessionFirstActivity" xml:space="preserve"><value>First activity</value></data>
   <data name="SessionFirstReferrer" xml:space="preserve"><value>First referrer</value></data>
   <data name="SessionFirstSeen" xml:space="preserve"><value>First seen</value></data>
+  <data name="SessionId" xml:space="preserve"><value>Session ID</value></data>
   <data name="SessionLastActivity" xml:space="preserve"><value>Last activity</value></data>
   <data name="SessionLastSeen" xml:space="preserve"><value>Last seen</value></data>
   <data name="SessionLinkedLimit" xml:space="preserve"><value>The latest {0} of {1}.</value></data>
@@ -1011,6 +1019,7 @@
   <data name="UnusualRateHelp" xml:space="preserve"><value>We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread. With few visits chance is large, so the allowed distance grows.</value></data>
   <data name="ValidFor" xml:space="preserve"><value>Valid for</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>Valid until</value></data>
+  <data name="ValueColumn" xml:space="preserve"><value>Value</value></data>
   <data name="ValueNo" xml:space="preserve"><value>No</value></data>
   <data name="ValueYes" xml:space="preserve"><value>Yes</value></data>
   <data name="Values" xml:space="preserve"><value>Values</value></data>

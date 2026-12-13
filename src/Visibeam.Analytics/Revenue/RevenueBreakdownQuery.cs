@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using Npgsql;
 using Visibeam.Analytics.Querying;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Tenancy;
@@ -16,11 +18,38 @@ public static class RevenueBreakdownQuery
     public static async Task<IReadOnlyList<RevenueRow>> RunAsync(
         TenantSession session, ReportScope scope, RevenueRequest request, FilterField field, int limit, CancellationToken cancellationToken)
     {
+        var rows = new List<RevenueRow>();
+        await foreach (var row in StreamAsync(session, scope, request, field, limit, cancellationToken))
+        {
+            rows.Add(row);
+        }
+
+        return rows;
+    }
+
+    public static async IAsyncEnumerable<RevenueRow> StreamAsync(
+        TenantSession session, ReportScope scope, RevenueRequest request, FilterField field, int? limit, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await using var command = Command(session, scope, request, field, limit);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            yield return new(
+                reader.GetString(0),
+                reader.GetString(1) is { Length: > 0 } code ? code : null,
+                reader.GetDecimal(2),
+                reader.GetInt64(3),
+                reader.GetInt64(4));
+        }
+    }
+
+    private static NpgsqlCommand Command(TenantSession session, ReportScope scope, RevenueRequest request, FilterField field, int? limit)
+    {
         var sql = ReportSql.For(scope);
         var revenue = new RevenueSql(sql, scope);
         var dimension = Dimension(field, sql);
         var country = field is FilterField.Region or FilterField.City ? "coalesce(arrivals.country, '')" : "''";
-        await using var command = sql.Command(
+        return sql.Command(
             session,
             $"""
             with {revenue.Visitors},
@@ -36,21 +65,8 @@ public static class RevenueBreakdownQuery
             join arrivals on arrivals.session_id = buyers.session_id {dimension.Join}
             group by 1, 2
             order by 3 desc, 1, 2
-            limit {sql.Add(limit)}
+            {(limit is { } most ? $"limit {sql.Add(most)}" : "")}
             """);
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        var rows = new List<RevenueRow>();
-        while (await reader.ReadAsync(cancellationToken))
-        {
-            rows.Add(new(
-                reader.GetString(0),
-                reader.GetString(1) is { Length: > 0 } code ? code : null,
-                reader.GetDecimal(2),
-                reader.GetInt64(3),
-                reader.GetInt64(4)));
-        }
-
-        return rows;
     }
 
     private static DimensionSql Dimension(FilterField field, ReportSql sql) => field switch

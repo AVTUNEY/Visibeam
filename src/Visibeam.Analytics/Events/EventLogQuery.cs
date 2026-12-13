@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Npgsql;
 using Visibeam.Analytics.Querying;
 using Visibeam.Domain.Reporting;
@@ -25,25 +26,21 @@ public static class EventLogQuery
         return (long)(await command.ExecuteScalarAsync(cancellationToken))!;
     }
 
+    public static async IAsyncEnumerable<EventLogRow> StreamAsync(
+        TenantSession session, ReportScope scope, EventLogRequest request, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await using var command = Command(session, scope, request, page: null);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            yield return Row(reader);
+        }
+    }
+
     private static async Task<IReadOnlyList<EventLogRow>> RowsAsync(
         TenantSession session, ReportScope scope, EventLogRequest request, PageRequest page, CancellationToken cancellationToken)
     {
-        var sql = ReportSql.For(scope);
-        await using var command = sql.Command(
-            session,
-            $"""
-            with page as (
-                select events.id, events.session_id, events.occurred_at, events.name, events.path, events.country, events.city, events.browser, events.device
-                from events
-                where {sql.Matching}{Wanted(request, sql)}
-                order by events.occurred_at desc, events.id desc
-                limit {sql.Add(page.Size)} offset {sql.Add(page.Skip)})
-            select page.*, (
-                select count(*) from event_properties as property
-                where property.site_id = {sql.Site} and property.occurred_at = page.occurred_at and property.event_id = page.id)
-            from page
-            order by page.occurred_at desc, page.id desc
-            """);
+        await using var command = Command(session, scope, request, page);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var rows = new List<EventLogRow>();
         while (await reader.ReadAsync(cancellationToken))
@@ -52,6 +49,27 @@ public static class EventLogQuery
         }
 
         return rows;
+    }
+
+    private static NpgsqlCommand Command(TenantSession session, ReportScope scope, EventLogRequest request, PageRequest? page)
+    {
+        var sql = ReportSql.For(scope);
+        var part = page is { } shown ? $"limit {sql.Add(shown.Size)} offset {sql.Add(shown.Skip)}" : "";
+        return sql.Command(
+            session,
+            $"""
+            with page as (
+                select events.id, events.session_id, events.occurred_at, events.name, events.path, events.country, events.city, events.browser, events.device
+                from events
+                where {sql.Matching}{Wanted(request, sql)}
+                order by events.occurred_at desc, events.id desc
+                {part})
+            select page.*, (
+                select count(*) from event_properties as property
+                where property.site_id = {sql.Site} and property.occurred_at = page.occurred_at and property.event_id = page.id)
+            from page
+            order by page.occurred_at desc, page.id desc
+            """);
     }
 
     private static string Wanted(EventLogRequest request, ReportSql sql)

@@ -1,7 +1,7 @@
 @inject IStringLocalizer<Text> Text
 
 <div class="filters">
-    <button type="button" class="add" data-opens="filter-dialog"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddFilter"]</button>
+    <button type="button" class="add" data-opens="filter-dialog" @onclick="() => _dialog.Start()"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddFilter"]</button>
     @if (HasAudiences)
     {
         <AudienceMenu Address="Address" Context="Context" OnChanged="OnAudiencesChanged" />
@@ -24,20 +24,24 @@
             @foreach (var filter in Address.Filters.Fields)
             {
                 <li>
-                    <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
-                    @if (ValueMarks.Of(filter) is { } mark)
-                    {
-                        <VbMark Value="mark" />
-                    }
-                    <strong>@Values(filter)</strong>
+                    <button type="button" class="edit" data-opens="filter-dialog" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
+                        <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
+                        @if (ValueMarks.Of(filter) is { } mark)
+                        {
+                            <VbMark Value="mark" />
+                        }
+                        <strong>@Values(filter)</strong>
+                    </button>
                     <a href="@Address.Without(filter).Url" aria-label="@Text["RemoveFilter", Values(filter)]"><VbIcon Name="IconName.Close" Size="12" /></a>
                 </li>
             }
             @foreach (var filter in Address.Filters.Properties)
             {
                 <li>
-                    <span class="quiet">@filter.Key @Text[$"Property{filter.Operator}"]</span>
-                    <strong>@filter.Value</strong>
+                    <button type="button" class="edit" data-opens="filter-dialog" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
+                        <span class="quiet">@filter.Key @Text[$"Property{filter.Operator}"]</span>
+                        <strong>@filter.Value</strong>
+                    </button>
                     <a href="@Address.Without(filter).Url" aria-label="@Text["RemoveFilter", filter.Key]"><VbIcon Name="IconName.Close" Size="12" /></a>
                 </li>
             }
@@ -49,9 +53,11 @@
         </ul>
     }
 </div>
-<FilterDialog Address="Address" Context="Context" HasBounces="HasAudiences" />
+<FilterDialog @ref="_dialog" Address="Address" Context="Context" HasBounces="HasAudiences" />
 
 @code {
+    private FilterDialog _dialog = null!;
+
     [Parameter, EditorRequired]
     public required ReportAddress Address { get; set; }
 

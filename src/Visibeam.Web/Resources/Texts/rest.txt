@@ -1,0 +1,9 @@
+FullPages|Pages with query|გვერდები პარამეტრებით
+FieldFullPath|Page with query|გვერდი პარამეტრებით
+EditFilter|Change filter|ფილტრის შეცვლა
+AnotherValue|Add another value|კიდევ ერთი მნიშვნელობა
+ChosenValues|Chosen values|არჩეული მნიშვნელობები
+RemoveValue|Remove {0}|{0}: მოხსნა
+SessionId|Session ID|სესიის ID
+OtherProperties|Other properties|სხვა თვისებები
+ValueColumn|Value|მნიშვნელობა

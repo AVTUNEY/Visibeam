@@ -80,6 +80,20 @@ public static class Paths
 
     public static string ExportComparison(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/comparison.csv";
 
+    public static string ExportEvents(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/events.csv";
+
+    public static string ExportEventProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/event-properties.csv";
+
+    public static string ExportSessions(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/sessions.csv";
+
+    public static string ExportVisitorProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/visitor-properties.csv";
+
+    public static string ExportRevenue(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/revenue.csv";
+
+    public static string ExportBuyers(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/buyers.csv";
+
+    public static string ExportAttribution(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/attribution.csv";
+
     public static string Code(ListKind kind) => kind.ToString().ToLowerInvariant();
 
     public static string Local(string? target) =>
