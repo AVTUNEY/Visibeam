@@ -1,6 +1,6 @@
 @inject IStringLocalizer<Text> Text
 
-<HeadlineReadouts Now="Data.Headline" Before="Data.HeadlineBefore" IsCompared="@(State.ComparedRange is not null)" Metric="_choices.Metric" Address="Address" Format="Format" />
+<HeadlineReadouts Now="Data.Headline" Before="Data.HeadlineBefore" IsCompared="@(State.ComparedRange is not null)" Metric="_choices.Metric" ViewsKey="@_choices.ViewsKey" Address="Address" Format="Format" />
 @if (_chart is { } chart)
 {
     <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
@@ -14,10 +14,13 @@ else if (Data.Series is null)
     <RankPanel Label="@Text["Channels"]" ListName="@Text["Channels"]" Rows="_presenter.Rows(ListKind.Channels)" AllHref="@All(ListKind.Channels)" />
     <RankPanel Label="@Text["Referrers"]" ListName="@Text[_choices.Referrers.ToString()]" Rows="_presenter.Rows(_choices.Referrers)" AllHref="@All(_choices.Referrers)" Choices="@Choices(OverviewChoices.ReferrersKey, OverviewChoices.ReferrerLists, _choices.Referrers)" />
 </Question>
-<Question Id="pages" Title="@Text["QuestionPages"]">
-    <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="_presenter.Rows(ListKind.Pages)" AllHref="@All(ListKind.Pages)" />
-    <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[_choices.Pages.ToString()]" Rows="_presenter.Rows(_choices.Pages)" AllHref="@All(_choices.Pages)" Choices="@Choices(OverviewChoices.PagesKey, OverviewChoices.PageLists, _choices.Pages)" />
-</Question>
+@if (_choices.HasPages)
+{
+    <Question Id="pages" Title="@Text["QuestionPages"]">
+        <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="_presenter.Rows(ListKind.Pages)" AllHref="@All(ListKind.Pages)" />
+        <RankPanel Label="@Text["QuestionPages"]" ListName="@Text[_choices.Pages.ToString()]" Rows="_presenter.Rows(_choices.Pages)" AllHref="@All(_choices.Pages)" Choices="@Choices(OverviewChoices.PagesKey, OverviewChoices.PageLists, _choices.Pages)" />
+    </Question>
+}
 <Question Id="places" Title="@Text["QuestionPeople"]">
     @if (_places is { } places)
     {
@@ -27,11 +30,11 @@ else if (Data.Series is null)
     {
         <div></div>
     }
-    <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[_choices.Places.ToString()]" Rows="_presenter.Rows(_choices.Places)" AllHref="@All(_choices.Places)" Choices="@Choices(OverviewChoices.PlacesKey, OverviewChoices.PlaceLists, _choices.Places)" />
+    <RankPanel Label="@Text["QuestionPeople"]" ListName="@Text[_choices.Places.ToString()]" Rows="_presenter.Rows(_choices.Places)" AllHref="@All(_choices.Places)" Choices="@Choices(OverviewChoices.PlacesKey, _choices.PlaceLists, _choices.Places)" />
 </Question>
 <Question Id="devices" Title="@Text["QuestionDevices"]">
     <RankPanel Label="@Text["Devices"]" ListName="@Text["Devices"]" Rows="_presenter.Rows(ListKind.Devices)" AllHref="@All(ListKind.Devices)" />
-    <RankPanel Label="@Text["QuestionDevices"]" ListName="@Text[_choices.Devices.ToString()]" Rows="_presenter.Rows(_choices.Devices)" AllHref="@All(_choices.Devices)" Choices="@Choices(OverviewChoices.DevicesKey, OverviewChoices.DeviceLists, _choices.Devices)" />
+    <RankPanel Label="@Text["QuestionDevices"]" ListName="@Text[_choices.Devices.ToString()]" Rows="_presenter.Rows(_choices.Devices)" AllHref="@All(_choices.Devices)" Choices="@Choices(OverviewChoices.DevicesKey, _choices.DeviceLists, _choices.Devices)" />
 </Question>
 
 @code {
@@ -60,8 +63,8 @@ else if (Data.Series is null)
 
     protected override void OnParametersSet()
     {
-        _choices = new(Address);
-        _presenter = new(Data, State, Address, Format, new(Text), Text, Context.Zone);
+        _choices = new(Address, Context.Site.Kind);
+        _presenter = new(Data, State, Address, _choices, Format, new(Text), Text, Context.Zone);
         if (!ReferenceEquals(_shown, Data))
         {
             _chart = _presenter.Chart();

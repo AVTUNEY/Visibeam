@@ -2,13 +2,7 @@
 @inject CollectorAddress Collector
 @inject IStringLocalizer<Text> Text
 
-<div class="code">
-    <code id="tracking-code">@Snippet</code>
-    <button type="button" data-copy="tracking-code">
-        <span class="idle"><VbIcon Name="IconName.Copy" /> @Text["Copy"]</span>
-        <span class="done" role="status"><VbIcon Name="IconName.Check" /> @Text["Copied"]</span>
-    </button>
-</div>
+<VbCopy Id="tracking-code" Value="@Snippet" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" />
 
 @code {
     [Parameter, EditorRequired]

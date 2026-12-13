@@ -13,7 +13,9 @@
   <data name="ActionPageWords" xml:space="preserve"><value>გახსნეს {0}</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>ახლა აქ არის {0}</value></data>
   <data name="AddFilter" xml:space="preserve"><value>ფილტრის დამატება</value></data>
+  <data name="AddLink" xml:space="preserve"><value>ბმულის დამატება</value></data>
   <data name="AddNote" xml:space="preserve"><value>შენიშვნის დამატება</value></data>
+  <data name="AddPixel" xml:space="preserve"><value>პიქსელის დამატება</value></data>
   <data name="AddSite" xml:space="preserve"><value>საიტის დამატება</value></data>
   <data name="AllEvents" xml:space="preserve"><value>ყველა ღონისძიება</value></data>
   <data name="AllSites" xml:space="preserve"><value>ყველა საიტი</value></data>
@@ -69,6 +71,7 @@
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>იმავე ხანგრძლივობის წინა პერიოდი არ არის. აირჩიეთ უფრო მოკლე.</value></data>
   <data name="Cities" xml:space="preserve"><value>ქალაქები</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>ყველას მოხსნა</value></data>
+  <data name="Clicks" xml:space="preserve"><value>დაწკაპუნებები</value></data>
   <data name="CodeHeader" xml:space="preserve"><value>{0}, კოდი</value></data>
   <data name="CodeOptions" xml:space="preserve"><value>პარამეტრები, რომლებიც ხაზს ატრიბუტებად ემატება</value></data>
   <data name="Cohort" xml:space="preserve"><value>კოჰორტა</value></data>
@@ -90,7 +93,10 @@
   <data name="Contains" xml:space="preserve"><value>შეიცავს</value></data>
   <data name="Copied" xml:space="preserve"><value>დაკოპირდა</value></data>
   <data name="Copy" xml:space="preserve"><value>კოპირება</value></data>
+  <data name="CopyAddressOf" xml:space="preserve"><value>მისამართის კოპირება: {0}</value></data>
   <data name="Countries" xml:space="preserve"><value>ქვეყნები</value></data>
+  <data name="CreateLink" xml:space="preserve"><value>ბმულის შექმნა</value></data>
+  <data name="CreatePixel" xml:space="preserve"><value>პიქსელის შექმნა</value></data>
   <data name="CreateSite" xml:space="preserve"><value>საიტის შექმნა</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>ორ თარიღს შორის</value></data>
   <data name="DateHint" xml:space="preserve"><value>მაგალითად, 2026-03-10.</value></data>
@@ -98,8 +104,12 @@
   <data name="DatesTooFarApart" xml:space="preserve"><value>თარიღები გრაფიკისთვის ერთმანეთისგან მეტისმეტად შორსაა.</value></data>
   <data name="Delete" xml:space="preserve"><value>წაშლა</value></data>
   <data name="DeleteAudienceHelp" xml:space="preserve"><value>მისით გახსნილი ანგარიშები ყველას აჩვენებს.</value></data>
+  <data name="DeleteLink" xml:space="preserve"><value>ბმულის წაშლა</value></data>
+  <data name="DeleteLinkHelp" xml:space="preserve"><value>მისამართი რამდენიმე წამში აღარ იმუშავებს, იქაც, სადაც უკვე გაზიარებულია, მონაცემები კი ფონურად იშლება.</value></data>
   <data name="DeleteNamed" xml:space="preserve"><value>წაშლა: {0}</value></data>
   <data name="DeleteNote" xml:space="preserve"><value>შენიშვნის წაშლა: {0}</value></data>
+  <data name="DeletePixel" xml:space="preserve"><value>პიქსელის წაშლა</value></data>
+  <data name="DeletePixelHelp" xml:space="preserve"><value>სურათი რამდენიმე წამში აღარ ჩაიტვირთება, მონაცემები კი ფონურად იშლება.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>საიტის წაშლა</value></data>
   <data name="DeleteSiteHelp" xml:space="preserve"><value>საიტი მაშინვე ქრება, მონაცემები კი ფონურად იშლება. გვერდებიდან, სადაც კოდი დარჩა, ღონისძიებები აღარ მიიღება.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>კონსოლი</value></data>
@@ -162,6 +172,8 @@
   <data name="FilterField" xml:space="preserve"><value>რა</value></data>
   <data name="FilterValue" xml:space="preserve"><value>მნიშვნელობა</value></data>
   <data name="Filters" xml:space="preserve"><value>ფილტრები</value></data>
+  <data name="FindLink" xml:space="preserve"><value>ბმულის პოვნა</value></data>
+  <data name="FindPixel" xml:space="preserve"><value>პიქსელის პოვნა</value></data>
   <data name="FindSite" xml:space="preserve"><value>საიტის პოვნა</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>მფლობელის ანგარიშის შექმნა</value></data>
   <data name="FirstDay" xml:space="preserve"><value>პირველი დღე</value></data>
@@ -186,6 +198,9 @@
   <data name="Languages" xml:space="preserve"><value>ენები</value></data>
   <data name="LastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>შემდეგი პერიოდი</value></data>
+  <data name="Link" xml:space="preserve"><value>ბმული</value></data>
+  <data name="LinkAddress" xml:space="preserve"><value>გასაზიარებელი მისამართი</value></data>
+  <data name="Links" xml:space="preserve"><value>ბმულები</value></data>
   <data name="List" xml:space="preserve"><value>სია</value></data>
   <data name="ListFailed" xml:space="preserve"><value>სია ვერ ჩაიტვირთა.</value></data>
   <data name="LogKind" xml:space="preserve"><value>ჩვენება</value></data>
@@ -209,7 +224,13 @@
   <data name="NoCohorts" xml:space="preserve"><value>კოჰორტები ჯერ არ არის.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>წინა მონაცემები არ არის</value></data>
   <data name="NoEventsHelp" xml:space="preserve"><value>ამ პერიოდში ღონისძიებები არ არის. ჩასაწერად დაამატეთ ღილაკს ატრიბუტი:</value></data>
+  <data name="NoLinkFound" xml:space="preserve"><value>{0}: ასეთი ბმული არ არის.</value></data>
+  <data name="NoLinks" xml:space="preserve"><value>ბმულები ჯერ არ არის</value></data>
+  <data name="NoLinksHelp" xml:space="preserve"><value>ბმულს აქვს მოკლე მისამართი, რომელიც ნებისმიერ გვერდზე გადადის და ყველა დაწკაპუნებას ითვლის. გამოიყენეთ პოსტებში, წერილებსა და ქაღალდზე.</value></data>
   <data name="NoMatch" xml:space="preserve"><value>არაფერი მოიძებნა.</value></data>
+  <data name="NoPixelFound" xml:space="preserve"><value>{0}: ასეთი პიქსელი არ არის.</value></data>
+  <data name="NoPixels" xml:space="preserve"><value>პიქსელები ჯერ არ არის</value></data>
+  <data name="NoPixelsHelp" xml:space="preserve"><value>პიქსელი უხილავი სურათია, რომელიც ყოველ ჩვენებას ითვლის. გამოიყენეთ იქ, სადაც კოდი ვერ მუშაობს, მაგალითად, საინფორმაციო წერილში.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>სეგმენტები ჯერ არ არის.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>{0}: ასეთი საიტი არ არის.</value></data>
   <data name="NoSites" xml:space="preserve"><value>საიტები ჯერ არ არის</value></data>
@@ -230,6 +251,7 @@
   <data name="Occurrences" xml:space="preserve"><value>რაოდენობა</value></data>
   <data name="OnlyBefore" xml:space="preserve"><value>მხოლოდ მანამდე</value></data>
   <data name="OnlyNow" xml:space="preserve"><value>მხოლოდ ახლა</value></data>
+  <data name="Openings" xml:space="preserve"><value>ჩვენებები</value></data>
   <data name="OperatingSystems" xml:space="preserve"><value>სისტემები</value></data>
   <data name="OptionAuto" xml:space="preserve"><value>თავისით არაფერს ითვლის. ღონისძიებებს თქვენი კოდი აგზავნის.</value></data>
   <data name="OptionDoNotTrack" xml:space="preserve"><value>გამოტოვებს ბრაუზერებს, რომლებიც თვალთვალზე უარს აცხადებენ.</value></data>
@@ -246,6 +268,9 @@
   <data name="Password" xml:space="preserve"><value>პაროლი</value></data>
   <data name="PasswordHint" xml:space="preserve"><value>მინიმუმ 12 სიმბოლო.</value></data>
   <data name="Period" xml:space="preserve"><value>პერიოდი</value></data>
+  <data name="Pixel" xml:space="preserve"><value>პიქსელი</value></data>
+  <data name="PixelAddress" xml:space="preserve"><value>ჩასასმელი სურათი</value></data>
+  <data name="Pixels" xml:space="preserve"><value>პიქსელები</value></data>
   <data name="Place" xml:space="preserve"><value>ადგილი</value></data>
   <data name="PreviousPage" xml:space="preserve"><value>წინა</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>მანამდე</value></data>
@@ -426,6 +451,23 @@
   <data name="ThemeSystem" xml:space="preserve"><value>როგორც მოწყობილობაზე</value></data>
   <data name="ThisPeriod" xml:space="preserve"><value>ეს პერიოდი</value></data>
   <data name="Titles" xml:space="preserve"><value>სათაურები</value></data>
+  <data name="TrackedDestination" xml:space="preserve"><value>სად გადადის</value></data>
+  <data name="TrackedDestinationHint" xml:space="preserve"><value>გვერდის სრული მისამართი, მაგალითად, https://shop.example/sale.</value></data>
+  <data name="TrackedDetails" xml:space="preserve"><value>სახელი და მისამართი</value></data>
+  <data name="TrackedInvalidDestination" xml:space="preserve"><value>შეიყვანეთ სრული მისამართი, რომელიც იწყება http-ით ან https-ით.</value></data>
+  <data name="TrackedInvalidSlug" xml:space="preserve"><value>გამოიყენეთ 3-დან 64-მდე ლათინური ასო, ციფრი, დეფისი ან ქვედა ტირე.</value></data>
+  <data name="TrackedName" xml:space="preserve"><value>სახელი</value></data>
+  <data name="TrackedNameDoesNotMatch" xml:space="preserve"><value>ეს სახელი არ ემთხვევა.</value></data>
+  <data name="TrackedNameHint" xml:space="preserve"><value>ასე გამოჩნდება ანგარიშებში.</value></data>
+  <data name="TrackedNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.</value></data>
+  <data name="TrackedNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში ბმულებისა და პიქსელების შეცვლას არ ითვალისწინებს.</value></data>
+  <data name="TrackedNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
+  <data name="TrackedResetHelp" xml:space="preserve"><value>შლის ყველაფერს, რაც აქამდე დაითვალა. მისამართი კვლავ მუშაობს და ამ მომენტის შემდეგ მომხდარი შენარჩუნდება.</value></data>
+  <data name="TrackedSlug" xml:space="preserve"><value>მოკლე სახელი მისამართში</value></data>
+  <data name="TrackedSlugHint" xml:space="preserve"><value>შეცვლის შემდეგ ძველი მისამართი აღარ იმუშავებს.</value></data>
+  <data name="TrackedSlugNewHint" xml:space="preserve"><value>ლათინური ასოები, ციფრები, დეფისი და ქვედა ტირე. ცარიელი ველი მოგცემთ სახელს, რომლის გამოცნობაც ძნელია.</value></data>
+  <data name="TrackedSlugTaken" xml:space="preserve"><value>ეს მისამართი დაკავებულია. აირჩიეთ სხვა სახელი.</value></data>
+  <data name="TrackedTrendsFailed" xml:space="preserve"><value>რიცხვები ვერ ჩაიტვირთა. სია განახლებულია.</value></data>
   <data name="TrendsFailed" xml:space="preserve"><value>რიცხვები ვერ ჩაიტვირთა. საიტები მაინც იხსნება.</value></data>
   <data name="TryAgain" xml:space="preserve"><value>თავიდან ცდა</value></data>
   <data name="TryAgainHelp" xml:space="preserve"><value>გვერდის დანარჩენი ნაწილი განახლებულია. ცადეთ ცოტა ხანში.</value></data>
@@ -448,11 +490,16 @@
   <data name="VisitorsInLast30Days" xml:space="preserve"><value>ვიზიტორები, ბოლო 30 დღე</value></data>
   <data name="VisitorsLast7Days" xml:space="preserve"><value>ვიზიტორები, ბოლო 7 დღე</value></data>
   <data name="Visits" xml:space="preserve"><value>ვიზიტები</value></data>
+  <data name="WaitingForClick" xml:space="preserve"><value>პირველი დაწკაპუნების მოლოდინში</value></data>
+  <data name="WaitingForClickHelp" xml:space="preserve"><value>გააზიარეთ ეს მისამართი. ის გადადის აქ: {0}. ეს გვერდი თავად განახლდება.</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>პირველი ვიზიტის მოლოდინში</value></data>
+  <data name="WaitingForOpening" xml:space="preserve"><value>პირველი ნახვის მოლოდინში</value></data>
+  <data name="WaitingForOpeningHelp" xml:space="preserve"><value>ჩასვით ეს სურათი გვერდში ან წერილში. ეს გვერდი თავად განახლდება.</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>კოდის ჩასმის შემდეგ გახსენით {0} სხვა ჩანართში. ეს გვერდი თავად განახლდება.</value></data>
   <data name="WeeklyHour" xml:space="preserve"><value>საათი</value></data>
   <data name="WeeklyOf" xml:space="preserve"><value>ვიზიტორები კვირის დღეებისა და საათების მიხედვით, {0}</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
+  <data name="Workspace" xml:space="preserve"><value>სამუშაო სივრცე</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>ჩვეულებრივ, თქვენი კომპანია ან გუნდი.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>სამუშაო სივრცის სახელი</value></data>
   <data name="Workspaces" xml:space="preserve"><value>სამუშაო სივრცეები</value></data>

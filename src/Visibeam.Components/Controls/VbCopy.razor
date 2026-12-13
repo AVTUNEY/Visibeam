@@ -1,0 +1,27 @@
+<div class="copy" data-tone="@(IsPlain ? "plain" : null)">
+    <code id="@Id">@Value</code>
+    <button type="button" data-copy="@Id" aria-label="@Label">
+        <span class="idle"><VbIcon Name="IconName.Copy" /> @CopyText</span>
+        <span class="done" role="status"><VbIcon Name="IconName.Check" /> @CopiedText</span>
+    </button>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Id { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Value { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string CopyText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string CopiedText { get; set; }
+
+    [Parameter]
+    public string? Label { get; set; }
+
+    [Parameter]
+    public bool IsPlain { get; set; }
+}

@@ -1,0 +1,47 @@
+Links|Links|ბმულები
+Pixels|Pixels|პიქსელები
+Link|Link|ბმული
+Pixel|Pixel|პიქსელი
+AddLink|Add a link|ბმულის დამატება
+AddPixel|Add a pixel|პიქსელის დამატება
+CreateLink|Create link|ბმულის შექმნა
+CreatePixel|Create pixel|პიქსელის შექმნა
+FindLink|Find a link|ბმულის პოვნა
+FindPixel|Find a pixel|პიქსელის პოვნა
+NoLinkFound|No link matches {0}.|{0}: ასეთი ბმული არ არის.
+NoPixelFound|No pixel matches {0}.|{0}: ასეთი პიქსელი არ არის.
+NoLinks|No links yet|ბმულები ჯერ არ არის
+NoPixels|No pixels yet|პიქსელები ჯერ არ არის
+NoLinksHelp|A link has a short address that leads to any page and counts every click. Use it in posts, emails and on paper.|ბმულს აქვს მოკლე მისამართი, რომელიც ნებისმიერ გვერდზე გადადის და ყველა დაწკაპუნებას ითვლის. გამოიყენეთ პოსტებში, წერილებსა და ქაღალდზე.
+NoPixelsHelp|A pixel is an invisible image that counts every time it is shown. Use it where no script can run, such as a newsletter.|პიქსელი უხილავი სურათია, რომელიც ყოველ ჩვენებას ითვლის. გამოიყენეთ იქ, სადაც კოდი ვერ მუშაობს, მაგალითად, საინფორმაციო წერილში.
+TrackedTrendsFailed|The numbers did not load. The list is up to date.|რიცხვები ვერ ჩაიტვირთა. სია განახლებულია.
+TrackedName|Name|სახელი
+TrackedNameHint|How it appears in reports.|ასე გამოჩნდება ანგარიშებში.
+TrackedDestination|Destination|სად გადადის
+TrackedDestinationHint|The full address of the page, for example https://shop.example/sale.|გვერდის სრული მისამართი, მაგალითად, https://shop.example/sale.
+TrackedSlug|Short name in the address|მოკლე სახელი მისამართში
+TrackedSlugNewHint|Letters, digits, hyphens and underscores. Leave it empty to get one that is hard to guess.|ლათინური ასოები, ციფრები, დეფისი და ქვედა ტირე. ცარიელი ველი მოგცემთ სახელს, რომლის გამოცნობაც ძნელია.
+TrackedSlugHint|After a change the old address stops working.|შეცვლის შემდეგ ძველი მისამართი აღარ იმუშავებს.
+TrackedNotAllowed|Your role in this workspace cannot change links and pixels.|თქვენი როლი ამ სივრცეში ბმულებისა და პიქსელების შეცვლას არ ითვალისწინებს.
+TrackedNotFound|It no longer exists.|ის აღარ არსებობს.
+TrackedNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.
+TrackedInvalidDestination|Enter a full address that starts with http or https.|შეიყვანეთ სრული მისამართი, რომელიც იწყება http-ით ან https-ით.
+TrackedInvalidSlug|Use 3 to 64 letters, digits, hyphens or underscores.|გამოიყენეთ 3-დან 64-მდე ლათინური ასო, ციფრი, დეფისი ან ქვედა ტირე.
+TrackedSlugTaken|This address is taken. Choose another name.|ეს მისამართი დაკავებულია. აირჩიეთ სხვა სახელი.
+TrackedDetails|Name and address|სახელი და მისამართი
+LinkAddress|Address to share|გასაზიარებელი მისამართი
+PixelAddress|Image to place|ჩასასმელი სურათი
+CopyAddressOf|Copy the address of {0}|მისამართის კოპირება: {0}
+WaitingForClick|Waiting for the first click|პირველი დაწკაპუნების მოლოდინში
+WaitingForOpening|Waiting for the first view|პირველი ნახვის მოლოდინში
+WaitingForClickHelp|Share this address. It leads to {0}. This page updates by itself.|გააზიარეთ ეს მისამართი. ის გადადის აქ: {0}. ეს გვერდი თავად განახლდება.
+WaitingForOpeningHelp|Place this image in a page or an email. This page updates by itself.|ჩასვით ეს სურათი გვერდში ან წერილში. ეს გვერდი თავად განახლდება.
+Clicks|Clicks|დაწკაპუნებები
+Openings|Views|ჩვენებები
+DeleteLink|Delete link|ბმულის წაშლა
+DeletePixel|Delete pixel|პიქსელის წაშლა
+DeleteLinkHelp|The address stops working within seconds, also where it is already shared, and its data is removed in the background.|მისამართი რამდენიმე წამში აღარ იმუშავებს, იქაც, სადაც უკვე გაზიარებულია, მონაცემები კი ფონურად იშლება.
+DeletePixelHelp|The image stops loading within seconds, and its data is removed in the background.|სურათი რამდენიმე წამში აღარ ჩაიტვირთება, მონაცემები კი ფონურად იშლება.
+TrackedResetHelp|Removes everything counted so far. The address keeps working, and what happens from this moment on is kept.|შლის ყველაფერს, რაც აქამდე დაითვალა. მისამართი კვლავ მუშაობს და ამ მომენტის შემდეგ მომხდარი შენარჩუნდება.
+TrackedNameDoesNotMatch|This is not the name.|ეს სახელი არ ემთხვევა.
+Workspace|Workspace|სამუშაო სივრცე
