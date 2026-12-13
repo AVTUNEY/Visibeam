@@ -1,0 +1,14 @@
+@page "/settings"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+
+<PageTitle>@Text["AccountSettings"]</PageTitle>
+<Frame Access="null">
+    <PageHead Title="@Text["AccountSettings"]" />
+    <Outcome Done="@DoneText" />
+    <ProfileSection />
+    <PasswordSection />
+    <SessionSection />
+    <MyWorkspaces />
+</Frame>

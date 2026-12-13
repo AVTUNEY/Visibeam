@@ -1,0 +1,66 @@
+@inherits PersonPage
+@inject AccountService Accounts
+@inject ViewerMoments Moments
+
+<Question Id="sessions" Title="@Text["SignedInDevices"]">
+    <div class="wide">
+        <VbTable Caption="@Text["SignedInDevices"]">
+            <Head>
+                <th scope="col">@Text["FieldDevice"]</th>
+                <th scope="col" class="later">@Text["SignedInAt"]</th>
+                <th scope="col">@Text["LastSeen"]</th>
+                <th scope="col"><span class="hidden-text">@Text["EndSession"]</span></th>
+            </Head>
+            <Body>
+                @foreach (var session in _sessions)
+                {
+                    var name = session.Browser ?? Text["UnknownDevice"].Value;
+                    <tr>
+                        <th scope="row">@name</th>
+                        <td class="later">@Moments.Show(session.CreatedAt)</td>
+                        <td>@Moments.Show(session.LastSeenAt)</td>
+                        <td class="number">
+                            @if (session.Id == Http.User.SessionId())
+                            {
+                                <span class="quiet">@Text["ThisDevice"]</span>
+                            }
+                            else
+                            {
+                                <PostForm Name="@($"end-{session.Id}")" OnSubmit="() => EndAsync(session.Id)">
+                                    <button type="submit" class="text-button" aria-label="@Text["EndSessionOf", name]">@Text["EndSession"]</button>
+                                </PostForm>
+                            }
+                        </td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+        @if (_sessions.Count > 1)
+        {
+            <PostForm Name="end-others" Class="after" OnSubmit="EndOthersAsync">
+                <VbButton Type="submit">@Text["EndOtherSessions"]</VbButton>
+            </PostForm>
+        }
+    </div>
+</Question>
+
+@code {
+    private IReadOnlyList<OpenSession> _sessions = [];
+
+    protected override async Task OnInitializedAsync() => _sessions = await Accounts.SessionsAsync(PersonId, Aborted);
+
+    private async Task EndAsync(Guid sessionId)
+    {
+        await Accounts.EndSessionAsync(PersonId, sessionId, Aborted);
+        Finish(Paths.Account);
+    }
+
+    private async Task EndOthersAsync()
+    {
+        if (Http.User.SessionId() is { } session)
+        {
+            await Accounts.EndOtherSessionsAsync(PersonId, session, Aborted);
+            Finish(Paths.Account);
+        }
+    }
+}

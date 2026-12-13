@@ -4,6 +4,7 @@
 @inject SignInService SignIn
 @inject SetupService Setup
 @inject SignInAttempts Attempts
+@inject InstallationService Installation
 @inject NavigationManager Navigation
 @inject IStringLocalizer<Text> Text
 
@@ -19,20 +20,33 @@
     {
         <VbNotice IsProblem="true" Title="@Text["SignInFailed"]" />
     }
+    @if (Done == "password")
+    {
+        <p role="status">@Text["PasswordSaved"]</p>
+    }
+    @if (!_isOpen)
+    {
+        <p>@Text["OnlyAdministratorsSignIn"]</p>
+    }
     <VbField Id="email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="username" required autofocus />
     <VbField Id="password" Name="Form.Password" Type="password" Label="@Text["Password"]" autocomplete="current-password" required />
+    <p class="forgotten"><a href="@Paths.Forgotten">@Text["ForgottenPassword"]</a></p>
     <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["SignIn"]</VbButton></div>
 </form>
 
 @code {
     private bool _failed;
     private bool _limited;
+    private bool _isOpen = true;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = null!;
 
     [SupplyParameterFromQuery(Name = Paths.ReturnParameter)]
     private string? ReturnTo { get; set; }
+
+    [SupplyParameterFromQuery(Name = "done")]
+    private string? Done { get; set; }
 
     [SupplyParameterFromForm]
     private SignInForm? Form { get; set; }
@@ -43,6 +57,8 @@
         {
             Navigation.NavigateTo(Paths.Setup);
         }
+
+        _isOpen = (await Installation.ReadAsync(HttpContext.RequestAborted)).PasswordSignIn;
     }
 
     private async Task SubmitAsync()
@@ -54,7 +70,7 @@
             return;
         }
 
-        var token = await SignIn.SignInAsync(Form?.Email ?? "", Form?.Password ?? "", HttpContext.RequestAborted);
+        var token = await SignIn.SignInAsync(Form?.Email ?? "", Form?.Password ?? "", BrowserNames.Of(HttpContext.Request.Headers.UserAgent), HttpContext.RequestAborted);
         if (token is null)
         {
             _failed = true;

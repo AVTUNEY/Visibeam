@@ -1,0 +1,58 @@
+@page "/forgotten"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inherits PersonPage
+@inject PasswordRecovery Recovery
+@inject SignInAttempts Attempts
+
+<PageTitle>@Text["ForgottenPassword"]</PageTitle>
+@if (_sent)
+{
+    <div class="stack" role="status">
+        <h1>@Text["ForgottenPassword"]</h1>
+        <p>@Text["RecoverySent"]</p>
+        <div><VbButton Href="@Paths.SignIn">@Text["SignIn"]</VbButton></div>
+    </div>
+}
+else if (!Recovery.IsAvailable)
+{
+    <div class="stack">
+        <h1>@Text["ForgottenPassword"]</h1>
+        <p>@Text["RecoveryNotAvailable"]</p>
+        <div><VbButton Href="@Paths.SignIn">@Text["SignIn"]</VbButton></div>
+    </div>
+}
+else
+{
+    <PostForm Name="forgotten" OnSubmit="Send">
+        <h1>@Text["ForgottenPassword"]</h1>
+        @if (_limited)
+        {
+            <VbNotice IsProblem="true" Title="@Text["SignInLimited"]"><p>@Text["SignInLimitedHelp"]</p></VbNotice>
+        }
+        <p>@Text["RecoveryHelp"]</p>
+        <VbField Id="email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="username" required autofocus />
+        <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["SendLink"]</VbButton></div>
+    </PostForm>
+}
+
+@code {
+    private bool _sent;
+    private bool _limited;
+
+    [SupplyParameterFromForm]
+    private SignInForm? Form { get; set; }
+
+    private void Send()
+    {
+        if (!Attempts.TryTake(Http.Connection.RemoteIpAddress, Form?.Email))
+        {
+            _limited = true;
+            Http.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return;
+        }
+
+        Recovery.Request(Form?.Email ?? "");
+        _sent = true;
+    }
+}

@@ -20,8 +20,7 @@ internal static class MailFile
             $"Subject: {Encoded(message.Subject)}",
             $"Date: {sentAt.ToString("ddd, dd MMM yyyy HH:mm:ss +0000", CultureInfo.InvariantCulture)}",
             $"Message-ID: <{Plain(message.Id)}@{Plain(host)}>",
-            $"List-Unsubscribe: <{Plain(message.UnsubscribeUrl)}>",
-            "List-Unsubscribe-Post: List-Unsubscribe=One-Click",
+            .. Unsubscribing(message.UnsubscribeUrl),
             "MIME-Version: 1.0",
             $"Content-Type: multipart/alternative; boundary=\"{Boundary}\"",
             "",
@@ -38,6 +37,9 @@ internal static class MailFile
         var line = string.Concat(value.Select(static character => char.IsControl(character) || char.IsSeparator(character) ? ' ' : character));
         return string.Join(' ', line.Split(' ', StringSplitOptions.RemoveEmptyEntries));
     }
+
+    private static string[] Unsubscribing(string url) =>
+        url.Length == 0 ? [] : [$"List-Unsubscribe: <{Plain(url)}>", "List-Unsubscribe-Post: List-Unsubscribe=One-Click"];
 
     private static IEnumerable<string> Part(string type, string body) =>
     [

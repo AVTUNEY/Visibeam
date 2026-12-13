@@ -1,0 +1,47 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="roles" Title="@Text["RolesTitle"]">
+    <div class="wide">
+        <VbTable Caption="@Text["RolesTitle"]" StacksOnPhones="true">
+            <Head>
+                <th scope="col">@Text["Right"]</th>
+                @foreach (var role in _roles)
+                {
+                    <th scope="col" class="role" aria-current="@(role == Own ? "true" : null)">@Text[$"Role{role}"]</th>
+                }
+            </Head>
+            <Body>
+                @foreach (var right in Enum.GetValues<WorkspaceRight>())
+                {
+                    <tr>
+                        <th scope="row">@Text[$"Right{right}"]</th>
+                        @foreach (var role in _roles)
+                        {
+                            <td class="role">
+                                <span class="which" aria-hidden="true">@Text[$"Role{role}"]</span>
+                                @if (role.Allows(right))
+                                {
+                                    <VbIcon Name="IconName.Check" />
+                                    <span class="hidden-text">@Text["Allowed"]</span>
+                                }
+                                else
+                                {
+                                    <span aria-hidden="true" class="no">–</span>
+                                    <span class="hidden-text">@Text["NotAllowedShort"]</span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+        <p class="own">@Text["YourRole", Text[$"Role{Own}"]]</p>
+    </div>
+</Question>
+
+@code {
+    private static readonly WorkspaceRole[] _roles = Enum.GetValues<WorkspaceRole>();
+
+    [Parameter, EditorRequired]
+    public WorkspaceRole Own { get; set; }
+}

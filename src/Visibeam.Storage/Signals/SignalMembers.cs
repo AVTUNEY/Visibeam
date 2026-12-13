@@ -29,6 +29,7 @@ public sealed class SignalMembers(TenantSessions sessions)
         var members = session.Configuration.Memberships.Where(member => member.WorkspaceId == session.Access.WorkspaceId && (chosen == null || chosen.Contains(member.PersonId)));
         return await members
             .Join(session.Configuration.People, static member => member.PersonId, static person => person.Id, static (_, person) => person)
+            .Where(static person => person.DisabledAt == null)
             .OrderBy(static person => person.DisplayName).ThenBy(static person => person.Id)
             .Select(static person => new SignalMember(person.Id, person.DisplayName, person.Email, person.Culture))
             .ToListAsync(cancellationToken);

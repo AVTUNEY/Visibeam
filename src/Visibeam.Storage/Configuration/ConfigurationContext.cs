@@ -35,6 +35,12 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<ReportDelivery> ReportDeliveries => Set<ReportDelivery>();
 
+    public DbSet<PasswordLink> PasswordLinks => Set<PasswordLink>();
+
+    public DbSet<Invitation> Invitations => Set<Invitation>();
+
+    public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Installation>().ToTable("installation");
@@ -48,6 +54,9 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Alert>().ToTable("alerts").Ignore(static alert => alert.Condition);
         modelBuilder.Entity<ReportSchedule>().ToTable("report_schedules");
         modelBuilder.Entity<ReportDelivery>().ToTable("report_deliveries");
+        modelBuilder.Entity<PasswordLink>().ToTable("password_links");
+        modelBuilder.Entity<Invitation>().ToTable("invitations");
+        modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),

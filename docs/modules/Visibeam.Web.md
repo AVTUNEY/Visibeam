@@ -67,6 +67,13 @@ bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` sto
 form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name
 other domains that lead to the collector; without them the address starts with `Collector:PublicUrl`.
 
+**People and administration.** `Features/Settings`, `Features/Workspaces`, `Features/Administration` and `Features/Auditing` are static pages with
+plain forms, so every request checks the role anew. They inherit `PersonPage` or `AdministrationPage`; `PostForm` is a form with its anti-forgery
+token, `ConfirmDialog` asks before something is lost. Pages never decide about rights, services do (ADR-0012). `UsePersonCulture` applies the
+language and first day of the week of the person, `ReportAddress.StandardRange` the period.
+
+**Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
+
 **Segments and cohorts.** The editor keeps its filters in the address and uses the same filter bar as the reports.
 
 **Alerts and email reports.** `SignalWatcher` runs `SignalRun` every 30 seconds (`Signals:IntervalSeconds`; `Signals:Enabled=false` stops it). What is due

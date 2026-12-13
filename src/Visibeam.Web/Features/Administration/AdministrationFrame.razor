@@ -1,0 +1,26 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["Administration"]</PageTitle>
+<Frame Access="null">
+    <PageHead Title="@Text["Administration"]" />
+    <div class="parts"><VbChoice Label="@Text["Administration"]" Items="Parts" /></div>
+    @ChildContent
+</Frame>
+
+@code {
+    private static readonly (string Path, string TextKey)[] _parts =
+    [
+        (Paths.Administration, "People"),
+        (Paths.AdministeredWorkspaces, "Workspaces"),
+        (Paths.AdministeredSites, "Sites"),
+        (Paths.InstallationSettings, "Settings"),
+        (Paths.InstallationLog, "AuditLog"),
+    ];
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    private IReadOnlyList<MenuItem> Parts =>
+        [.. _parts.Select(part => new MenuItem(Text[part.TextKey], part.Path, new Uri(Navigation.Uri).AbsolutePath == part.Path))];
+}

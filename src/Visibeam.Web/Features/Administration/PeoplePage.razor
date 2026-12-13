@@ -1,0 +1,90 @@
+@page "/admin"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject PeopleAdministration Service
+@inject ViewerMoments Moments
+
+@if (IsAllowed)
+{
+    <AdministrationFrame>
+        <Outcome Problem="@AdministrationWords.Of(_problem, Text)" Done="@DoneText" />
+        @if (_link is { } link)
+        {
+            <Question Id="link" Title="@Text["OneTimeLink"]">
+                <div class="stack wide" role="status">
+                    <p>@Text["OneTimeLinkHelp", link.Name]</p>
+                    <VbCopy Id="one-time-link" Value="@Navigation.ToAbsoluteUri(Paths.NewPassword(link.Token)).ToString()" Label="@Text["CopyLink"]" CopyText="@Text["CopyLink"]" CopiedText="@Text["Copied"]" />
+                </div>
+            </Question>
+        }
+        <Question Id="add" Title="@Text["AddPerson"]">
+            <div class="wide">
+                <PostForm Name="add-person" Class="add" OnSubmit="CreateAsync">
+                    <VbField Id="new-name" Name="Form.Name" Label="@Text["PersonName"]" Value="@Form?.Name" maxlength="100" autocomplete="off" required />
+                    <VbField Id="new-email" Name="Form.Email" Type="email" Label="@Text["Email"]" Value="@Form?.Email" autocomplete="off" required />
+                    <VbSelect Id="new-role" Name="Form.Role" Label="@Text["Role"]" Value="@(Form?.Role ?? $"{InstallationRole.Standard}")" Options="AdministrationWords.Roles(Text)" />
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["AddPerson"]</VbButton>
+                </PostForm>
+            </div>
+        </Question>
+        <Question Id="people" Title="@Text["People"]">
+            <div class="wide">
+                <FindForm Label="@Text["FindPerson"]" Value="@Search" />
+                <VbTable Caption="@Text["People"]" StacksOnPhones="true">
+                    <Head>
+                        <th scope="col">@Text["PersonName"]</th>
+                        <th scope="col">@Text["Role"]</th>
+                        <th scope="col" class="late">@Text["LastSeen"]</th>
+                        <th scope="col"><span class="hidden-text">@Text["Actions"]</span></th>
+                    </Head>
+                    <Body>
+                        @foreach (var person in _people.Where(item => FindForm.Matches(Search, item.Name, item.Email)))
+                        {
+                            <PersonEntry @key="person.Id" Person="person" IsSelf="person.Id == PersonId" LastSeen="@(person.LastSeenAt is { } seen ? Moments.Show(seen) : Text["Never"])" OnRole="() => ActAsync(Service.ChangeRoleAsync(PersonId, person.Id, Form?.ChosenRole ?? default, Aborted))" OnLink="() => LinkAsync(person)" OnDisable="() => ActAsync(Service.DisableAsync(PersonId, person.Id, Aborted))" OnEnable="() => ActAsync(Service.EnableAsync(PersonId, person.Id, Aborted))" OnDelete="@(() => ActAsync(Service.DeleteAsync(PersonId, person.Id, Form?.Email ?? "", Aborted)))" />
+                        }
+                    </Body>
+                </VbTable>
+            </div>
+        </Question>
+    </AdministrationFrame>
+}
+
+@code {
+    private IReadOnlyList<PersonRow> _people = [];
+    private AdministrationProblem _problem;
+    private (string Name, string Token)? _link;
+
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Search { get; set; }
+
+    [SupplyParameterFromForm]
+    private AdministrationForm? Form { get; set; }
+
+    protected override async Task LoadAsync() => _people = await Service.ListAsync(PersonId, Aborted) ?? [];
+
+    private async Task CreateAsync()
+    {
+        var creation = await Service.CreateAsync(PersonId, Form?.Name ?? "", Form?.Email ?? "", Form?.ChosenRole ?? default, Aborted);
+        await ShowAsync(creation, Form?.Name ?? "");
+        Form = creation.Token is null ? Form : null;
+    }
+
+    private async Task LinkAsync(PersonRow person) => await ShowAsync(await Service.CreatePasswordLinkAsync(PersonId, person.Id, Aborted), person.Name);
+
+    private async Task ShowAsync(PersonCreation creation, string name)
+    {
+        _problem = creation.Problem;
+        _link = creation.Token is { } token ? (name, token) : null;
+        await LoadAsync();
+    }
+
+    private async Task ActAsync(Task<AdministrationProblem> action)
+    {
+        _problem = await action;
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.Administration);
+        }
+    }
+}

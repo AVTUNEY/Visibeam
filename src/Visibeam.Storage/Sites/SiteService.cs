@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Sites;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Sites;
 
-public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures, TimeProvider clock)
+public sealed class SiteService(TenantSessions sessions, WorkSignal<SiteErasure> erasures, TimeProvider clock)
 {
     internal const int LongestName = 100;
 
@@ -41,6 +42,7 @@ public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures,
         var site = new Site { Id = Guid.CreateVersion7(now), WorkspaceId = access.WorkspaceId, Name = name.Trim(), Domain = host, CreatedAt = now };
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         session.Configuration.Add(site);
+        session.Record(now, new(AuditAction.SiteCreated, site.Name));
         await session.CommitAsync(cancellationToken);
         return new(site, SiteProblem.None);
     }
@@ -64,20 +66,22 @@ public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures,
             return SiteProblem.NotFound;
         }
 
+        var earlier = $"{site.Name}, {site.Domain}";
         site.Name = name.Trim();
         site.Domain = host;
+        session.Record(clock.GetUtcNow(), new(AuditAction.SiteChanged, site.Name, earlier, $"{site.Name}, {site.Domain}"));
         await session.CommitAsync(cancellationToken);
         return SiteProblem.None;
     }
 
     public Task<SiteProblem> ResetAsync(WorkspaceAccess access, Guid siteId, string typedName, CancellationToken cancellationToken) =>
-        RequestErasureAsync(access, siteId, typedName, (site, now) => site.ResetRequestedAt = now, cancellationToken);
+        RequestErasureAsync(access, siteId, typedName, AuditAction.SiteReset, (site, now) => site.ResetRequestedAt = now, cancellationToken);
 
     public Task<SiteProblem> DeleteAsync(WorkspaceAccess access, Guid siteId, string typedName, CancellationToken cancellationToken) =>
-        RequestErasureAsync(access, siteId, typedName, (site, now) => site.DeletedAt = now, cancellationToken);
+        RequestErasureAsync(access, siteId, typedName, AuditAction.SiteDeleted, (site, now) => site.DeletedAt = now, cancellationToken);
 
     private async Task<SiteProblem> RequestErasureAsync(
-        WorkspaceAccess access, Guid siteId, string typedName, Action<Site, DateTimeOffset> request, CancellationToken cancellationToken)
+        WorkspaceAccess access, Guid siteId, string typedName, AuditAction action, Action<Site, DateTimeOffset> request, CancellationToken cancellationToken)
     {
         if (!access.CanManageSites)
         {
@@ -95,13 +99,15 @@ public sealed class SiteService(TenantSessions sessions, ErasureSignal erasures,
             return SiteProblem.NameDoesNotMatch;
         }
 
-        request(site, ToStoredPrecision(clock.GetUtcNow()));
+        var now = ToStoredPrecision(clock.GetUtcNow());
+        request(site, now);
+        session.Record(now, new(action, site.Name));
         await session.CommitAsync(cancellationToken);
         erasures.Wake();
         return SiteProblem.None;
     }
 
-    private static DateTimeOffset ToStoredPrecision(DateTimeOffset moment) => moment.AddTicks(-(moment.Ticks % TimeSpan.TicksPerMicrosecond));
+    internal static DateTimeOffset ToStoredPrecision(DateTimeOffset moment) => moment.AddTicks(-(moment.Ticks % TimeSpan.TicksPerMicrosecond));
 
     private static SiteProblem Validate(WorkspaceAccess access, string name) =>
         !access.CanManageSites ? SiteProblem.NotAllowed : name.Trim().Length is 0 or > LongestName ? SiteProblem.NameRequired : SiteProblem.None;

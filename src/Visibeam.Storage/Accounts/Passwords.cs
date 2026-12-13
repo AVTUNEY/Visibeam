@@ -17,6 +17,10 @@ internal sealed class Passwords
         _unknownPersonHash = new(() => Hash(AccessTokens.Create()));
     }
 
+    public static bool IsAcceptable(string password) => password.Length is >= ShortestPassword and <= LongestPassword;
+
+    public string HashOfNothing() => Hash(AccessTokens.Create());
+
     public string Hash(string password) => _hasher.HashPassword(_subject, password);
 
     public bool Verify(string? hash, string password, out bool needsRehash)

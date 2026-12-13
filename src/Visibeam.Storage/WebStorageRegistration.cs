@@ -1,14 +1,18 @@
 using Microsoft.Extensions.DependencyInjection;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Administration;
 using Visibeam.Storage.Annotations;
 using Visibeam.Storage.Audiences;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Monitoring;
+using Visibeam.Storage.Moving;
 using Visibeam.Storage.SavedReports;
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Workspaces;
 
 namespace Visibeam.Storage;
 
@@ -26,10 +30,21 @@ public static class WebStorageRegistration
         services.AddSingleton<SiteService>();
         services.AddSingleton<TrackedAddressService>();
         services.AddSingleton<SiteErasure>();
-        services.AddSingleton<ErasureSignal>();
+        services.AddSingleton(typeof(WorkSignal<>));
         services.AddHostedService<SiteErasureService>();
         services.AddSingleton<AnnotationService>();
         services.AddSingleton<AudienceService>();
+        services.AddSingleton<AccountService>();
+        services.AddSingleton<PasswordLinks>();
+        services.AddSingleton<AuditLog>();
+        services.AddSingleton<WorkspaceService>();
+        services.AddSingleton<MemberService>();
+        services.AddSingleton<InvitationService>();
+        services.AddSingleton<SiteMove>();
+        services.AddHostedService<SiteMoveService>();
+        services.AddSingleton<PeopleAdministration>();
+        services.AddSingleton<WorkspaceAdministration>();
+        services.AddSingleton<InstallationService>();
         services.AddSingleton<SavedReportService>();
         services.AddSingleton<IssueService>();
         services.AddSingleton<PersonPreferences>();
