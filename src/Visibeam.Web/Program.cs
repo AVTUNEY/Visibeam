@@ -13,6 +13,7 @@ using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
+using Visibeam.Web.Features.Errors;
 using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Export;
 using Visibeam.Web.Features.Overview;
@@ -22,6 +23,7 @@ using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Sites;
+using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Icons;
 
@@ -60,6 +62,7 @@ services.AddScoped<SessionsLoader>();
 services.AddScoped<SessionProfileLoader>();
 services.AddScoped<PropertyLoader>();
 services.AddScoped<EventsLoader>();
+services.AddScoped<VitalsLoader>().AddScoped<ErrorsLoader>().AddScoped<IssueLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {

@@ -1,0 +1,31 @@
+@inject IStringLocalizer<Text> Text
+
+<VbNotice Title="@Title">
+    <p>@Help</p>
+    <p><code>@Attribute</code></p>
+    @if (Address.HasAudience)
+    {
+        <p><VbButton Href="@Address.WithoutAudience().Url">@Text["ClearFilters"]</VbButton></p>
+    }
+    else if (Context.Access.CanManageSites)
+    {
+        <p><VbButton Href="@($"{SiteSection.Settings.Path(Context)}#code")">@Text["ShowTrackingCode"]</VbButton></p>
+    }
+</VbNotice>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Attribute { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+}

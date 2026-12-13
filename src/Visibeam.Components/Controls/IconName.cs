@@ -21,4 +21,5 @@ public enum IconName
     Left,
     Right,
     Download,
+    Minus,
 }

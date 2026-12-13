@@ -1,0 +1,5 @@
+.tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+
+.narrow { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s4); }
+
+.narrow ::deep .field { width: min(100%, 220px); }

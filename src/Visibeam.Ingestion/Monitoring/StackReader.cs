@@ -50,6 +50,7 @@ internal static class StackReader
 
         line = line.StartsWith(AsyncPrefix, StringComparison.Ordinal) ? line[AsyncPrefix.Length..] : line;
         function = function.StartsWith(AsyncPrefix, StringComparison.Ordinal) ? function[AsyncPrefix.Length..] : function;
+        line = line.TrimStart('(');
         return line.IsEmpty ? null : new(Cut(line, ErrorLengths.File)!, Cut(function.Trim(), ErrorLengths.Function), row, column);
     }
 

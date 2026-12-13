@@ -16,7 +16,7 @@ public sealed class IsolationTests(TestDatabase database)
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     public static TheoryData<string> EventTables() =>
-        ["sites", "sessions", "visits", "events", "event_properties", "revenue", "session_properties", "event_receipts"];
+        ["sites", "sessions", "visits", "events", "event_properties", "revenue", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences"];
 
     [Fact]
     public async Task EveryTable_ForcesRowSecurity_OrIsListedAsOutsideWorkspaces()
@@ -162,6 +162,8 @@ public sealed class IsolationTests(TestDatabase database)
             [
                 events.Custom(0, "buy") with { Properties = [new("a", Domain.Events.PropertyKind.Text, "b")], Revenue = new(1, "EUR") },
                 events.Identify(1, "ada", null, new Domain.Events.EventProperty("a", Domain.Events.PropertyKind.Text, "b")),
+                events.Vitals(2, new(1, 1, 1, 1, 1)),
+                events.Error(3, "broken"),
             ],
             Token);
         return tenant;

@@ -27,6 +27,12 @@ else
     public bool ShowsBefore { get; set; }
 
     [Parameter]
+    public string? Note { get; set; }
+
+    [Parameter]
+    public IconName? NoteIcon { get; set; }
+
+    [Parameter]
     public string? Href { get; set; }
 
     [Parameter]
@@ -48,6 +54,16 @@ else
                     }
                 }
             </span>
+            @if (Note is not null)
+            {
+                <span class="note">
+                    @if (NoteIcon is { } icon)
+                    {
+                        <VbIcon Name="icon" Size="14" />
+                    }
+                    @Note
+                </span>
+            }
             @if (Change.Length > 0 || ChangeDescription is not null)
             {
                 <span class="change">

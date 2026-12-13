@@ -224,3 +224,4 @@ SegmentName|Segment name|სეგმენტის სახელი
 GroupTraffic|Traffic|ტრაფიკი
 GroupBehaviour|Behaviour|ქცევა
 GroupGrowth|Growth|ზრდა
+GroupMonitoring|Monitoring|მონიტორინგი

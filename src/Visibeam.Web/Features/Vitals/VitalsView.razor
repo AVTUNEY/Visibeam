@@ -1,0 +1,140 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Data.Summary is not { } summary)
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+else if (summary.All(static item => item.Spread.Measured == 0))
+{
+    <MonitoringNotice Title="@Text["NoVitals"]" Help="@Text["NoVitalsHelp"]" Attribute="data-vitals=\"true\"" Address="Address" Context="Context" />
+}
+else
+{
+    <p class="lead">@Text["VitalsLead"]</p>
+    <div class="readouts">
+        @foreach (var item in summary)
+        {
+            <VbReadout @key="item.Vital" Label="@VitalNames.Code(item.Vital)" Value="@_names.Value(item.Vital, item.Spread.Typical)" Note="@_names.Grade(item.Grade)" NoteIcon="VitalNames.Icon(item.Grade)" Change="@Change(item)" Rose="@(Difference(item) >= 0)" ChangeDescription="@Before(item)" Href="@_choices.Of(item.Vital)" IsCurrent="@(item.Vital == _choices.Vital)" />
+        }
+    </div>
+    @if (_chart is { } chart)
+    {
+        <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+    }
+    else
+    {
+        <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+    }
+    <Question Id="vital" Title="@_names.Name(_choices.Vital)">
+        <div class="about">
+            <p>@_names.About(_choices.Vital)</p>
+            <VbChoice Label="@Text["Percentile"]" Items="@Percentiles" />
+            <p class="quiet small">@Text[$"About{_choices.Percentile}"]</p>
+        </div>
+        <RankPanel Label="@Text["VitalGrades"]" ListName="@Text["VitalGrades"]" ValueHeader="@Text["PageViews"]" Rows="@Grades(summary.First(item => item.Vital == _choices.Vital))" />
+    </Question>
+    <Question Id="all" Title="@Text["QuestionVitals"]" IsWide="true">
+        <VbDataTable Columns="@SpreadColumns(Text["VitalColumn"])" Rows="@summary.Select(Row).ToArray()" Caption="@Text["QuestionVitals"]" EmptyText="@Text["NothingInPeriod"]" />
+    </Question>
+    <Question Id="where" Title="@Text["QuestionSlow", VitalNames.Code(_choices.Vital)]" IsWide="true">
+        <div class="tools">
+            <VbChoice Label="@Text["VitalsBy"]" Items="@Fields" />
+            <VbChoice Label="@Text["VitalsOrder"]" Items="@Orders" />
+        </div>
+        @if (Data.Rows is { } rows)
+        {
+            <VbDataTable Columns="@SpreadColumns(Text[$"Field{_choices.Field}"])" Rows="@rows.Select(Row).ToArray()" Caption="@Text["QuestionSlow", VitalNames.Code(_choices.Vital)]" EmptyText="@Text["NothingInPeriod"]" />
+            @if (rows.Count == VitalsLoader.MostRows)
+            {
+                <p class="quiet small">@Text["VitalsLimit", Format.Number(VitalsLoader.MostRows)]</p>
+            }
+        }
+        else
+        {
+            <PartFailed />
+        }
+    </Question>
+}
+
+@code {
+    private VitalChoices _choices = null!;
+    private VitalNames _names = null!;
+    private ValueNames _values = null!;
+    private SeriesChartModel? _chart;
+
+    [Parameter, EditorRequired]
+    public required VitalsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<VitalsData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<MenuItem> Percentiles =>
+        [.. VitalChoices.ShownPercentiles.Select(item => new MenuItem(Text[$"Percentile{item}"], _choices.Of(item), item == _choices.Percentile))];
+
+    private IReadOnlyList<MenuItem> Fields =>
+        [.. VitalsListQuery.Fields.Select(item => new MenuItem(Text[$"Field{item}"], _choices.Of(item), item == _choices.Field))];
+
+    private IReadOnlyList<MenuItem> Orders =>
+        [.. VitalChoices.Orders.Select(order => new MenuItem(Text[$"VitalOrder{order}"], _choices.Of(order), order == _choices.Order))];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _names = new(Text, Format);
+        _values = new(Text);
+        var name = Text["VitalPercentileOf", Text[$"Percentile{_choices.Percentile}"].Value, VitalNames.Code(_choices.Vital)];
+        _chart = new SeriesCharts(Format, Address, Text, Context.Zone, State.LoadedAt, State.Range) { ValueText = value => _names.Value(_choices.Vital, value) }
+            .OverRange(name, Values(Data.Series), Values(Data.SeriesBefore), State.Unit);
+    }
+
+    private ChartValue[]? Values(IReadOnlyList<VitalPoint>? points) => points?.Select(point => new ChartValue(point.At, _choices.Value(point.Spread))).ToArray();
+
+    private IReadOnlyList<TableColumn> SpreadColumns(string first) =>
+        [new(first), new(Text["Rating"]), new(Text["PercentileP50"], true), new(Text["PercentileP75"], true), new(Text["PercentileP95"], true), new(Text["PageViews"], true)];
+
+    private TableRow Row(VitalSummary item) =>
+        new([new(VitalNames.Code(item.Vital), _choices.Of(item.Vital), Detail: _names.Name(item.Vital)), .. Cells(item.Vital, item.Spread)]);
+
+    private TableRow Row(VitalRow row)
+    {
+        var field = _choices.Field;
+        var first = row.Value.Length == 0
+            ? new TableCell(Text["NotSet"], IsQuiet: true)
+            : new(_values.Of(field, row.Value), Address.Narrow(field, row.Value, row.Country).Url, ValueMarks.Of(field, row.Value, row.Country));
+        return new([first, .. Cells(_choices.Vital, row.Spread)]);
+    }
+
+    private TableCell[] Cells(WebVital vital, VitalSpread spread) =>
+    [
+        _names.GradeCell(vital, spread.Typical),
+        new(_names.Value(vital, spread.Median)),
+        new(_names.Value(vital, spread.Typical)),
+        new(_names.Value(vital, spread.Slowest)),
+        new(Format.Number(spread.Measured)),
+    ];
+
+    private RankItem[] Grades(VitalSummary item)
+    {
+        var total = Math.Max(1, item.Spread.Measured);
+        return [.. new[] { (VitalGrade.Good, item.Good), (VitalGrade.Fair, item.Fair), (VitalGrade.Poor, item.Poor) }.Select(pair =>
+            new RankItem(_names.Grade(pair.Item1)!, Format.Number(pair.Item2), Format.Percent((double)pair.Item2 / total), (double)pair.Item2 / total))];
+    }
+
+    private double? Typical(VitalSummary now) => Data.SummaryBefore?.FirstOrDefault(item => item.Vital == now.Vital)?.Spread.Typical;
+
+    private double? Difference(VitalSummary now) => HeadlineReadouts.ChangeOf(now.Spread.Typical, Typical(now));
+
+    private string Change(VitalSummary now) => Format.Change(Difference(now));
+
+    private string? Before(VitalSummary now) => State.ComparedRange is null
+        ? null
+        : Change(now).Length == 0 ? Text["NoComparison"].Value : Text["ChangeFrom", _names.Value(now.Vital, Typical(now))].Value;
+}

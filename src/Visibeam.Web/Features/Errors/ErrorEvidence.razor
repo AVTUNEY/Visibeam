@@ -1,0 +1,77 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Totals is { } now)
+{
+    <div class="readouts" data-count="@(CountsIssues ? 3 : 2)">
+        <VbReadout Label="@Text["ErrorOccurrences"]" Value="@Format.Compact(now.Occurrences)" Change="@Change(now.Occurrences, Before?.Occurrences)" Rose="@(now.Occurrences >= Before?.Occurrences)" ChangeDescription="@Was(Before?.Occurrences)" Href="@Choices.Of(ErrorFigure.Occurrences)" IsCurrent="@(Choices.Figure == ErrorFigure.Occurrences)" />
+        <VbReadout Label="@Text["AffectedVisits"]" Value="@Format.Compact(now.Visits)" Change="@Change(now.Visits, Before?.Visits)" Rose="@(now.Visits >= Before?.Visits)" ChangeDescription="@Was(Before?.Visits)" Href="@Choices.Of(ErrorFigure.Visits)" IsCurrent="@(Choices.Figure == ErrorFigure.Visits)" />
+        @if (CountsIssues)
+        {
+            <VbReadout Label="@Text["Issues"]" Value="@Format.Compact(now.Issues)" Change="@Change(now.Issues, Before?.Issues)" Rose="@(now.Issues >= Before?.Issues)" ChangeDescription="@Was(Before?.Issues)" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+@if (_chart is { } chart)
+{
+    <SeriesEvidence Chart="chart" Range="Range" ComparedRange="ComparedRange" Format="Format" />
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+
+@code {
+    private SeriesChartModel? _chart;
+
+    [Parameter, EditorRequired]
+    public ErrorTotals? Totals { get; set; }
+
+    [Parameter, EditorRequired]
+    public ErrorTotals? Before { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ErrorPoint>? Series { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ErrorPoint>? SeriesBefore { get; set; }
+
+    [Parameter]
+    public bool CountsIssues { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateTimeOffset LoadedAt { get; set; }
+
+    [Parameter, EditorRequired]
+    public required DateRange Range { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateRange? ComparedRange { get; set; }
+
+    [Parameter, EditorRequired]
+    public BucketUnit Unit { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ErrorChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    protected override void OnParametersSet() => _chart = new SeriesCharts(Format, Address, Text, Context.Zone, LoadedAt, Range)
+        .OverRange(Text[Choices.Figure == ErrorFigure.Visits ? "AffectedVisits" : "ErrorOccurrences"], Values(Series), Values(SeriesBefore), Unit);
+
+    private ChartValue[]? Values(IReadOnlyList<ErrorPoint>? points) =>
+        points?.Select(point => new ChartValue(point.At, Choices.Figure == ErrorFigure.Visits ? point.Visits : point.Occurrences)).ToArray();
+
+    private string Change(long now, long? before) => Format.Change(HeadlineReadouts.ChangeOf(now, before));
+
+    private string? Was(long? before) => ComparedRange is null ? null : before is null or 0 ? Text["NoComparison"].Value : Text["ChangeFrom", Format.Compact(before.Value)].Value;
+}
