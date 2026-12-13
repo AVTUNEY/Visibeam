@@ -20,25 +20,21 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
 
     public async Task<SiteContext?> OpenAsync(WorkspaceAccess access, Guid siteId, string zoneId, CancellationToken cancellationToken)
     {
+        if (access.Share is { } share)
+        {
+            return await sites.FindAsync(access, siteId, cancellationToken) is { } shared ? Create(access, shared, [], [], share.TimeZone) : null;
+        }
+
         var all = await sites.ListAsync(access, cancellationToken);
-        if ((all.FirstOrDefault(site => site.Id == siteId) ?? await sites.FindAsync(access, siteId, cancellationToken)) is not { } site)
-        {
-            return null;
-        }
-
-        return Create(access, site, all, await audiences.ListAsync(access, siteId, cancellationToken), zoneId);
+        return (all.FirstOrDefault(site => site.Id == siteId) ?? await sites.FindAsync(access, siteId, cancellationToken)) is { } site
+            ? Create(access, site, all, await audiences.ListAsync(access, siteId, cancellationToken), zoneId)
+            : null;
     }
 
-    public async Task<SiteContext?> OpenAsync(ShareVisit visit, CancellationToken cancellationToken)
-    {
-        if (await visit.OpenAsync(cancellationToken) is not { Access: { Share: { } share } access }
-            || await sites.FindAsync(access, share.Sites[0], cancellationToken) is not { } site)
-        {
-            return null;
-        }
-
-        return Create(access, site, [], [], share.TimeZone);
-    }
+    public async Task<SiteContext?> OpenAsync(ShareVisit visit, CancellationToken cancellationToken) =>
+        await visit.OpenAsync(cancellationToken) is { Access: { Share: { SiteId: { } siteId } share } access }
+            ? await OpenAsync(access, siteId, share.TimeZone, cancellationToken)
+            : null;
 
     private SiteContext Create(WorkspaceAccess access, Site site, IReadOnlyList<Site> all, IReadOnlyList<Audience> audiences, string zoneId)
     {

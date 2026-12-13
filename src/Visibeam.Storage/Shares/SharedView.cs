@@ -6,13 +6,14 @@ namespace Visibeam.Storage.Shares;
 
 public sealed record SharedView
 {
-    internal SharedView(Share share, IReadOnlyList<Guid> sites)
+    internal SharedView(Share share)
     {
         Id = share.Id;
         Revision = share.Revision;
         Kind = share.Kind;
         Token = share.Slug;
-        Sites = sites;
+        SiteId = share.SiteId;
+        BoardId = share.BoardId;
         Sections = [.. share.Sections.Select(static name => Enum.TryParse<ShareSection>(name, out var section) ? section : (ShareSection?)null).OfType<ShareSection>()];
         Properties = share.Properties;
         AllowsFilters = share.AllowsFilters;
@@ -29,7 +30,9 @@ public sealed record SharedView
 
     public string Token { get; }
 
-    public IReadOnlyList<Guid> Sites { get; }
+    public Guid? SiteId { get; }
+
+    public Guid? BoardId { get; }
 
     public IReadOnlyList<ShareSection> Sections { get; }
 

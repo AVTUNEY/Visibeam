@@ -32,7 +32,7 @@ public sealed class ShareDirectory(WebDataSource database)
         return _passwords.Verify(share?.PasswordHash, password, out _) ? ProofOf(share!.PasswordHash!) : null;
     }
 
-    private static WorkspaceAccess AccessTo(Share share) => new(share.WorkspaceId, new SharedView(share, [share.SiteId!.Value]));
+    private static WorkspaceAccess AccessTo(Share share) => new(share.WorkspaceId, new SharedView(share));
 
     private static string ProofOf(string passwordHash) => Base64Url.EncodeToString(SHA256.HashData(Encoding.UTF8.GetBytes(passwordHash)));
 

@@ -31,7 +31,7 @@
         @if (context.Access.Allows(WorkspaceRight.ShareReports))
         {
             <Question Id="shares" Title="@Text["Shares"]" IsWide="true">
-                <ShareSettings Context="context" />
+                <ShareSettings Subject="new(context.Access, SharedTarget.Site(context.Site.Id), context.Site.Name, context.Zone.Id, Paths.Settings(Slug, SiteId))" />
             </Question>
         }
         @if (context.Access.Allows(WorkspaceRight.MoveSites) || context.Site.MovedFrom is not null)

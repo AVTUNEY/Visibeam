@@ -159,6 +159,7 @@
   <data name="AuditWorkspaceDeleted" xml:space="preserve"><value>Deleted a workspace</value></data>
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>Renamed the workspace</value></data>
   <data name="BackHome" xml:space="preserve"><value>Back to sites</value></data>
+  <data name="BackToBoard" xml:space="preserve"><value>Back to the board</value></data>
   <data name="BackToOverview" xml:space="preserve"><value>Back to overview</value></data>
   <data name="Board" xml:space="preserve"><value>Board</value></data>
   <data name="BoardChanged" xml:space="preserve"><value>Somebody saved this board while you were editing. Leave without saving to see the new version, then make your change again.</value></data>
@@ -1005,6 +1006,10 @@
   <data name="ShareAllowsFilters" xml:space="preserve"><value>Visitors may filter</value></data>
   <data name="ShareBlocked" xml:space="preserve"><value>Too many attempts</value></data>
   <data name="ShareBlockedHelp" xml:space="preserve"><value>Wait 15 minutes and try again.</value></data>
+  <data name="ShareBoardEmpty" xml:space="preserve"><value>This board shows nothing yet</value></data>
+  <data name="ShareBoardEmptyHelp" xml:space="preserve"><value>Its parts are not shared, or it has none.</value></data>
+  <data name="ShareBoardNoProperties" xml:space="preserve"><value>No part of this board uses event properties.</value></data>
+  <data name="ShareBoardPropertiesHint" xml:space="preserve"><value>Parts, goals and funnels that use a property are shown only if it is chosen here.</value></data>
   <data name="ShareClosed" xml:space="preserve"><value>This link does not work</value></data>
   <data name="ShareClosedHelp" xml:space="preserve"><value>It may have been switched off, or the address is not complete. Ask the person who gave it to you.</value></data>
   <data name="ShareFrameCode" xml:space="preserve"><value>Code for a frame on {0}:</value></data>
@@ -1057,6 +1062,7 @@
   <data name="ShareZone" xml:space="preserve"><value>Time zone: {0}</value></data>
   <data name="ShareZoneHint" xml:space="preserve"><value>Days begin at midnight in {0} for everybody who opens the link.</value></data>
   <data name="Shares" xml:space="preserve"><value>Shared links</value></data>
+  <data name="SharesBoardHelp" xml:space="preserve"><value>A shared link shows this board to anyone who has it, without an account. Nothing can be changed through it, and the reports behind the parts stay closed.</value></data>
   <data name="SharesHelp" xml:space="preserve"><value>A shared link shows chosen reports to anyone who has it, without an account. Nothing can be changed through it, and no other site is visible.</value></data>
   <data name="ShowAlerts" xml:space="preserve"><value>Show alerts</value></data>
   <data name="ShowAll" xml:space="preserve"><value>Show all {0}</value></data>

@@ -14,15 +14,15 @@ public static class ShareRules
 
     private const int MostProperties = 200;
 
-    internal static ShareProblem Check(ShareDraft draft) =>
+    internal static ShareProblem Check(SharedKind kind, ShareDraft draft) =>
         draft.Name.Trim().Length is 0 or > LongestName ? ShareProblem.NameRequired
         : !string.IsNullOrWhiteSpace(draft.Slug) && ShareToken.Normalize(draft.Slug) is null ? ShareProblem.InvalidSlug
         : draft.Password is { Length: > 0 and < ShortestPassword or > LongestPassword } ? ShareProblem.PasswordTooShort
-        : draft.Sections.Count == 0 || !draft.Sections.All(Enum.IsDefined) ? ShareProblem.SectionRequired
+        : (kind == SharedKind.Site && draft.Sections.Count == 0) || !draft.Sections.All(Enum.IsDefined) ? ShareProblem.SectionRequired
         : draft.FrameOrigins.Count > FrameOrigin.Most || draft.FrameOrigins.Any(static origin => FrameOrigin.Normalize(origin) is null) ? ShareProblem.InvalidFrameOrigin
         : ShareProblem.None;
 
-    internal static string[] Sections(ShareDraft draft) => [.. draft.Sections.Distinct().Order().Select(static section => section.ToString())];
+    internal static string[] Sections(SharedKind kind, ShareDraft draft) => kind != SharedKind.Site ? [] : [.. draft.Sections.Distinct().Order().Select(static section => section.ToString())];
 
     internal static string[] Properties(ShareDraft draft) =>
         [.. draft.Properties.Where(static key => key.Length is > 0 and <= FieldLengths.PropertyKey).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Take(MostProperties)];

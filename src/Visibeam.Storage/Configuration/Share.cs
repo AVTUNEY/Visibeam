@@ -12,6 +12,8 @@ public sealed class Share
 
     public Guid? SiteId { get; init; }
 
+    public Guid? BoardId { get; init; }
+
     public required string Name { get; set; }
 
     public required string Slug { get; set; }

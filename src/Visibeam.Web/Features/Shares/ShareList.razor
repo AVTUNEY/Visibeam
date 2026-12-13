@@ -19,9 +19,12 @@
             @if (share.FrameOrigins.Length > 0)
             {
                 <p class="quiet small">@Text["ShareFrameCode", string.Join(", ", share.FrameOrigins)]</p>
-                <VbCopy Id="@($"frame-{share.Id:N}")" Value="@($"<iframe src=\"{Address(share)}\" width=\"100%\" height=\"800\" title=\"{WebUtility.HtmlEncode(Context.Site.Name)}\"></iframe>")" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" Label="@Text["CopyFrameOf", share.Name]" />
+                <VbCopy Id="@($"frame-{share.Id:N}")" Value="@($"<iframe src=\"{Address(share)}\" width=\"100%\" height=\"800\" title=\"{WebUtility.HtmlEncode(Subject.Name)}\"></iframe>")" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" Label="@Text["CopyFrameOf", share.Name]" />
             }
-            <p class="quiet small">@string.Join(", ", Sections(share))</p>
+            @if (Subject.IsSite)
+            {
+                <p class="quiet small">@string.Join(", ", Sections(share))</p>
+            }
         </li>
     }
 </ul>
@@ -40,7 +43,7 @@
     private Storage.Configuration.Share? _doomed;
 
     [Parameter, EditorRequired]
-    public required SiteContext Context { get; set; }
+    public required ShareSubject Subject { get; set; }
 
     [Parameter, EditorRequired]
     public required IReadOnlyList<Storage.Configuration.Share> Shares { get; set; }

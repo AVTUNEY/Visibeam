@@ -28,6 +28,9 @@ public sealed class SavedReportLoader(ReportRunner runner, SavedReportService re
             : data with { Totals = await CountAsync(request, kind, data, cancellationToken) };
     }
 
+    internal static bool IsShown(SiteContext context, SavedReportDefinition definition) =>
+        definition.Steps.SelectMany(static step => step.ToConditions()).All(condition => context.Shows(condition.Key));
+
     private async Task<Dictionary<Guid, ConversionTotals?>> CountAsync(
         ReportRequest request, SavedReportKind kind, SavedReportsData data, CancellationToken cancellationToken)
     {
@@ -98,9 +101,6 @@ public sealed class SavedReportLoader(ReportRunner runner, SavedReportService re
 
     private Task<FunnelResult?> FunnelAsync(ReportRequest request, ReportScope scope, SavedReportDefinition definition, CancellationToken cancellationToken) =>
         runner.TryAsync(request.Context, session => FunnelQuery.RunAsync(session, scope, definition, cancellationToken), cancellationToken);
-
-    private static bool IsShown(SiteContext context, SavedReportDefinition definition) =>
-        definition.Steps.SelectMany(static step => step.ToConditions()).All(condition => context.Shows(condition.Key));
 
     private static Task<T?> Nothing<T>()
         where T : class => Task.FromResult<T?>(null);

@@ -16,6 +16,10 @@ else if (_view is ShareState.Closed or ShareState.Blocked)
 {
     <ShareClosed IsBlocked="_view == ShareState.Blocked" />
 }
+else if (_access is { Share.Kind: SharedKind.Board } board)
+{
+    <SharedBoard Access="board" Visit="Visit" />
+}
 else if (_page is { } page)
 {
     <CascadingValue Value="Visit" IsFixed="true">
@@ -31,6 +35,7 @@ else if (_page is { } page)
     private ShareState _view;
     private Type? _page;
     private Dictionary<string, object> _parameters = [];
+    private WorkspaceAccess? _access;
     private SharedView? _share;
 
     [CascadingParameter]
@@ -64,15 +69,16 @@ else if (_page is { } page)
         }
 
         var opening = await Visit.OpenAsync(_closing.Token);
-        _share = opening?.Access?.Share;
-        _page = _share is null ? null : Kind is null ? SharedPages.Find(_share, Section ?? "") : _share.Sections.Contains(ShareSection.Overview) ? typeof(ListPage) : null;
-        if (_share is { } share && _page is null && Section is null && Kind is null && share.Sections.Count > 0)
+        _access = opening?.Access;
+        _share = _access?.Share;
+        _page = _share is null ? null : PageOf(_share);
+        if (_share is { Kind: SharedKind.Site } share && _page is null && Section is null && Kind is null && share.Sections.Count > 0)
         {
             Navigation.NavigateTo($"{Paths.Share(share.Token)}/{SharedPages.Of(share.Sections[0]).Segment}");
             return;
         }
 
-        _view = Visit.IsBlocked ? ShareState.Blocked : opening is { NeedsPassword: true } ? ShareState.Password : _page is null ? ShareState.Closed : ShareState.Open;
+        _view = Visit.IsBlocked ? ShareState.Blocked : opening is { NeedsPassword: true } ? ShareState.Password : _page is null && !IsBoard ? ShareState.Closed : ShareState.Open;
         if (_view == ShareState.Closed && Http is { } http)
         {
             http.Response.OnStarting(() =>
@@ -82,15 +88,22 @@ else if (_page is { } page)
             });
         }
 
-        if (_view == ShareState.Open)
+        if (_view == ShareState.Open && _share?.SiteId is { } siteId)
         {
-            _parameters = new() { ["Slug"] = "", ["SiteId"] = _share!.Sites[0] };
+            _parameters = new() { ["Slug"] = "", ["SiteId"] = siteId };
             if (Kind is not null)
             {
                 _parameters["Kind"] = Kind;
             }
         }
     }
+
+    private bool IsBoard => _share is { Kind: SharedKind.Board } && Section is null && Kind is null;
+
+    private Type? PageOf(SharedView share) =>
+        share.Kind != SharedKind.Site ? null
+        : Kind is null ? SharedPages.Find(share, Section ?? "")
+        : share.Sections.Contains(ShareSection.Overview) ? typeof(ListPage) : null;
 
     protected override void OnAfterRender(bool firstRender)
     {

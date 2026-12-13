@@ -23,6 +23,12 @@ internal sealed class ShareSite(TestDatabase database, TestSite site)
 
     public TestTenant Tenant => site.Tenant;
 
+    public Guid Goal { get; private set; }
+
+    public Guid SecretGoal { get; private set; }
+
+    public Guid Funnel { get; private set; }
+
     public static async Task<ShareSite> CreateAsync(TestDatabase database)
     {
         var site = new TestSite(database, await database.CreateTenantAsync(Workspace));
@@ -40,20 +46,20 @@ internal sealed class ShareSite(TestDatabase database, TestSite site)
         await new TrackedAddressService(database.Sessions, TimeProvider.System).CreateAsync(
             site.Tenant.Access, new(SiteKind.Link, OtherSite, null, "unreleased.example"), CancellationToken.None);
         var result = new ShareSite(database, site);
-        await result.SaveGoalAsync("Purchase", []);
-        await result.SaveGoalAsync(HiddenGoal, [PropertyFilterCode.Format(new(PropertyOwner.Event, HiddenKey, PropertyKind.Text, PropertyOperator.Is, HiddenValue))]);
+        result.Goal = await result.SaveGoalAsync("Purchase", []);
+        result.SecretGoal = await result.SaveGoalAsync(HiddenGoal, [PropertyFilterCode.Format(new(PropertyOwner.Event, HiddenKey, PropertyKind.Text, PropertyOperator.Is, HiddenValue))]);
+        result.Funnel = await result.SaveAsync(
+            SavedReportKind.Funnel, "Way to buy", SavedReportDefinition.Funnel([new(CohortActionKind.Page, "/pricing"), new(CohortActionKind.Event, "buy")], 60));
         return result;
     }
 
     public async Task<string> ShareAsync(ShareDraft? draft = null) =>
         Paths.Share((await new TestShares(database).CreateAsync(site.Tenant, draft ?? TestShares.Everything with { Properties = ["plan"] })).Slug);
 
-    private Task<SavedReportChange> SaveGoalAsync(string name, string[] conditions) => new SavedReportService(database.Sessions, TimeProvider.System).SaveAsync(
-        site.Tenant.Access,
-        site.Tenant.SiteId,
-        null,
-        SavedReportKind.Goal,
-        name,
-        SavedReportDefinition.Goal(new(CohortActionKind.Event, "buy") { Properties = conditions }),
-        CancellationToken.None);
+    private Task<Guid> SaveGoalAsync(string name, string[] conditions) =>
+        SaveAsync(SavedReportKind.Goal, name, SavedReportDefinition.Goal(new(CohortActionKind.Event, "buy") { Properties = conditions }));
+
+    private async Task<Guid> SaveAsync(SavedReportKind kind, string name, SavedReportDefinition definition) =>
+        (await new SavedReportService(database.Sessions, TimeProvider.System).SaveAsync(
+            site.Tenant.Access, site.Tenant.SiteId, null, kind, name, definition, CancellationToken.None)).Report!.Id;
 }

@@ -15,7 +15,7 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
 
     private readonly Passwords _passwords = new();
 
-    public async Task<IReadOnlyList<Share>> ListAsync(WorkspaceAccess access, Guid siteId, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Share>> ListAsync(WorkspaceAccess access, SharedTarget target, CancellationToken cancellationToken)
     {
         if (!access.Allows(WorkspaceRight.ShareReports))
         {
@@ -23,34 +23,33 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        return await session.Configuration.Shares.AsNoTracking()
-            .Where(share => share.SiteId == siteId)
+        return await target.Of(session.Configuration.Shares).AsNoTracking()
             .OrderBy(static share => share.Name).ThenBy(static share => share.Id)
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<ShareChange> SaveAsync(WorkspaceAccess access, Guid siteId, Guid? shareId, ShareDraft draft, CancellationToken cancellationToken)
+    public async Task<ShareChange> SaveAsync(WorkspaceAccess access, SharedTarget target, Guid? shareId, ShareDraft draft, CancellationToken cancellationToken)
     {
-        if ((access.Allows(WorkspaceRight.ShareReports) ? ShareRules.Check(draft) : ShareProblem.NotAllowed) is var problem and not ShareProblem.None)
+        if ((access.Allows(WorkspaceRight.ShareReports) ? ShareRules.Check(target.Kind, draft) : ShareProblem.NotAllowed) is var problem and not ShareProblem.None)
         {
             return new(null, problem);
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        var shares = session.Configuration.Shares;
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId, cancellationToken))
+        var shares = target.Of(session.Configuration.Shares);
+        if (!await ExistsAsync(session, target, cancellationToken))
         {
             return new(null, ShareProblem.NotFound);
         }
 
-        if (shareId is null && await shares.CountAsync(item => item.SiteId == siteId, cancellationToken) >= ShareRules.MostShares)
+        if (shareId is null && await shares.CountAsync(cancellationToken) >= ShareRules.MostShares)
         {
             return new(null, ShareProblem.TooMany);
         }
 
         var share = shareId is { } id
-            ? await shares.SingleOrDefaultAsync(item => item.Id == id && item.SiteId == siteId, cancellationToken)
-            : shares.Add(Create(access, siteId, draft)).Entity;
+            ? await shares.SingleOrDefaultAsync(item => item.Id == id, cancellationToken)
+            : session.Configuration.Shares.Add(Create(access, target, draft)).Entity;
         if (share is null)
         {
             return new(null, ShareProblem.NotFound);
@@ -62,15 +61,19 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         return await CommitAsync(session, share, cancellationToken);
     }
 
-    public Task<ShareProblem> SwitchAsync(WorkspaceAccess access, Guid siteId, Guid shareId, bool isOn, CancellationToken cancellationToken) =>
+    public Task<ShareProblem> SwitchAsync(WorkspaceAccess access, SharedTarget target, Guid shareId, bool isOn, CancellationToken cancellationToken) =>
         TouchAsync(
-            access, siteId, shareId, isOn ? AuditAction.ShareSwitchedOn : AuditAction.ShareSwitchedOff, (session, share) => Touch(share).IsOn = isOn, cancellationToken);
+            access, target, shareId, isOn ? AuditAction.ShareSwitchedOn : AuditAction.ShareSwitchedOff, (session, share) => Touch(share).IsOn = isOn, cancellationToken);
 
-    public Task<ShareProblem> DeleteAsync(WorkspaceAccess access, Guid siteId, Guid shareId, CancellationToken cancellationToken) =>
-        TouchAsync(access, siteId, shareId, AuditAction.ShareDeleted, static (session, share) => session.Configuration.Remove(share), cancellationToken);
+    public Task<ShareProblem> DeleteAsync(WorkspaceAccess access, SharedTarget target, Guid shareId, CancellationToken cancellationToken) =>
+        TouchAsync(access, target, shareId, AuditAction.ShareDeleted, static (session, share) => session.Configuration.Remove(share), cancellationToken);
+
+    private static Task<bool> ExistsAsync(TenantSession session, SharedTarget target, CancellationToken cancellationToken) => target.Kind == SharedKind.Site
+        ? session.Configuration.Sites.AnyAsync(site => site.Id == target.Id, cancellationToken)
+        : session.Configuration.Boards.AnyAsync(board => board.Id == target.Id && board.PersonId == null, cancellationToken);
 
     private async Task<ShareProblem> TouchAsync(
-        WorkspaceAccess access, Guid siteId, Guid shareId, AuditAction action, Action<TenantSession, Share> change, CancellationToken cancellationToken)
+        WorkspaceAccess access, SharedTarget target, Guid shareId, AuditAction action, Action<TenantSession, Share> change, CancellationToken cancellationToken)
     {
         if (!access.Allows(WorkspaceRight.ShareReports))
         {
@@ -78,7 +81,7 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (await session.Configuration.Shares.SingleOrDefaultAsync(item => item.Id == shareId && item.SiteId == siteId, cancellationToken) is not { } share)
+        if (await target.Of(session.Configuration.Shares).SingleOrDefaultAsync(item => item.Id == shareId, cancellationToken) is not { } share)
         {
             return ShareProblem.NotFound;
         }
@@ -115,10 +118,10 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         share.PasswordHash = !string.IsNullOrEmpty(draft.Password) ? _passwords.Hash(draft.Password) : draft.RemovesPassword ? null : share.PasswordHash;
         share.LastDay = draft.LastDay;
         share.Range = ShareRules.Range(draft);
-        share.AllowsFilters = draft.AllowsFilters;
-        share.ShowsNotes = draft.ShowsNotes;
+        share.AllowsFilters = draft.AllowsFilters && share.Kind == SharedKind.Site;
+        share.ShowsNotes = draft.ShowsNotes && share.Kind == SharedKind.Site;
         share.Theme = draft.Theme;
-        share.Sections = ShareRules.Sections(draft);
+        share.Sections = ShareRules.Sections(share.Kind, draft);
         share.Properties = ShareRules.Properties(draft);
         share.FrameOrigins = ShareRules.FrameOrigins(draft);
         Touch(share);
@@ -131,15 +134,16 @@ public sealed class ShareService(TenantSessions sessions, ShareSignal signal, Ti
         return share;
     }
 
-    private Share Create(WorkspaceAccess access, Guid siteId, ShareDraft draft)
+    private Share Create(WorkspaceAccess access, SharedTarget target, ShareDraft draft)
     {
         var now = clock.GetUtcNow();
         return new()
         {
             Id = Guid.CreateVersion7(now),
             WorkspaceId = access.WorkspaceId,
-            Kind = SharedKind.Site,
-            SiteId = siteId,
+            Kind = target.Kind,
+            SiteId = target.Kind == SharedKind.Site ? target.Id : null,
+            BoardId = target.Kind == SharedKind.Board ? target.Id : null,
             Name = draft.Name,
             Slug = ShareToken.Create(),
             TimeZone = draft.TimeZone,

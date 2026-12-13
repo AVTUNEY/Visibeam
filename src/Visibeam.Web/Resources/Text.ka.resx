@@ -159,6 +159,7 @@
   <data name="AuditWorkspaceDeleted" xml:space="preserve"><value>წაშალა სამუშაო სივრცე</value></data>
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>გადაარქვა სამუშაო სივრცეს</value></data>
   <data name="BackHome" xml:space="preserve"><value>საიტებზე დაბრუნება</value></data>
+  <data name="BackToBoard" xml:space="preserve"><value>დაფაზე დაბრუნება</value></data>
   <data name="BackToOverview" xml:space="preserve"><value>მიმოხილვაზე დაბრუნება</value></data>
   <data name="Board" xml:space="preserve"><value>დაფა</value></data>
   <data name="BoardChanged" xml:space="preserve"><value>სანამ თქვენ ცვლიდით, სხვამ ეს დაფა შეინახა. ახალი ვერსიის სანახავად გადით შენახვის გარეშე და ცვლილება ხელახლა შეიტანეთ.</value></data>
@@ -1005,6 +1006,10 @@
   <data name="ShareAllowsFilters" xml:space="preserve"><value>ვიზიტორს შეუძლია ფილტრაცია</value></data>
   <data name="ShareBlocked" xml:space="preserve"><value>ძალიან ბევრი მცდელობა</value></data>
   <data name="ShareBlockedHelp" xml:space="preserve"><value>დაელოდეთ 15 წუთს და სცადეთ თავიდან.</value></data>
+  <data name="ShareBoardEmpty" xml:space="preserve"><value>ეს დაფა ჯერ არაფერს აჩვენებს</value></data>
+  <data name="ShareBoardEmptyHelp" xml:space="preserve"><value>მისი ნაწილები არ არის გაზიარებული, ან არ აქვს.</value></data>
+  <data name="ShareBoardNoProperties" xml:space="preserve"><value>ამ დაფის არცერთი ნაწილი მოვლენების თვისებებს არ იყენებს.</value></data>
+  <data name="ShareBoardPropertiesHint" xml:space="preserve"><value>ნაწილები, მიზნები და ძაბრები, რომლებიც თვისებას იყენებენ, გამოჩნდება მხოლოდ მაშინ, თუ ის აქ არჩეულია.</value></data>
   <data name="ShareClosed" xml:space="preserve"><value>ეს ბმული არ მუშაობს</value></data>
   <data name="ShareClosedHelp" xml:space="preserve"><value>შესაძლოა გამორთულია ან მისამართი სრული არ არის. ჰკითხეთ მას, ვინც ბმული მოგცათ.</value></data>
   <data name="ShareFrameCode" xml:space="preserve"><value>ჩარჩოს კოდი საიტისთვის {0}:</value></data>
@@ -1057,6 +1062,7 @@
   <data name="ShareZone" xml:space="preserve"><value>სასაათო სარტყელი: {0}</value></data>
   <data name="ShareZoneHint" xml:space="preserve"><value>ყველასთვის, ვინც ბმულს ხსნის, დღე იწყება შუაღამეს სარტყელში {0}.</value></data>
   <data name="Shares" xml:space="preserve"><value>გაზიარებული ბმულები</value></data>
+  <data name="SharesBoardHelp" xml:space="preserve"><value>გაზიარებული ბმული ამ დაფას ანახებს ყველას, ვისაც ის აქვს, ანგარიშის გარეშე. მისი მეშვეობით ვერაფერი შეიცვლება, ხოლო ნაწილების უკან მდგომი ანგარიშები დახურული რჩება.</value></data>
   <data name="SharesHelp" xml:space="preserve"><value>გაზიარებული ბმული არჩეულ ანგარიშებს ანახებს ყველას, ვისაც ის აქვს, ანგარიშის გარეშე. მისი მეშვეობით ვერაფერი შეიცვლება და სხვა საიტი არ ჩანს.</value></data>
   <data name="ShowAlerts" xml:space="preserve"><value>გაფრთხილებების ნახვა</value></data>
   <data name="ShowAll" xml:space="preserve"><value>ყველას ჩვენება ({0})</value></data>

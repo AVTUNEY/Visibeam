@@ -69,3 +69,9 @@ AuditShareChanged|Changed a shared link|შეცვალა გაზიარ
 AuditShareDeleted|Deleted a shared link|წაშალა გაზიარებული ბმული
 AuditShareSwitchedOn|Switched a shared link on|ჩართო გაზიარებული ბმული
 AuditShareSwitchedOff|Switched a shared link off|გამორთო გაზიარებული ბმული
+SharesBoardHelp|A shared link shows this board to anyone who has it, without an account. Nothing can be changed through it, and the reports behind the parts stay closed.|გაზიარებული ბმული ამ დაფას ანახებს ყველას, ვისაც ის აქვს, ანგარიშის გარეშე. მისი მეშვეობით ვერაფერი შეიცვლება, ხოლო ნაწილების უკან მდგომი ანგარიშები დახურული რჩება.
+ShareBoardPropertiesHint|Parts, goals and funnels that use a property are shown only if it is chosen here.|ნაწილები, მიზნები და ძაბრები, რომლებიც თვისებას იყენებენ, გამოჩნდება მხოლოდ მაშინ, თუ ის აქ არჩეულია.
+ShareBoardNoProperties|No part of this board uses event properties.|ამ დაფის არცერთი ნაწილი მოვლენების თვისებებს არ იყენებს.
+ShareBoardEmpty|This board shows nothing yet|ეს დაფა ჯერ არაფერს აჩვენებს
+ShareBoardEmptyHelp|Its parts are not shared, or it has none.|მისი ნაწილები არ არის გაზიარებული, ან არ აქვს.
+BackToBoard|Back to the board|დაფაზე დაბრუნება

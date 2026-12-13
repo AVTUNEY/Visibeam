@@ -53,6 +53,8 @@ public static class Paths
 
     public static string Board(string slug, Guid boardId) => $"{Boards(slug)}/{boardId}";
 
+    public static string BoardShares(string slug, Guid boardId) => $"{Board(slug, boardId)}/shares";
+
     public static string Dashboard(string slug) => $"/w/{slug}/dashboard";
 
     public static string Edited(string path) => $"{path}{Editing}";
@@ -76,8 +78,6 @@ public static class Paths
     public static string Share(string token) => $"/s/{token}";
 
     public static string EnterShare(string token) => $"{Share(token)}/enter";
-
-    public static string EditShare(string slug, Guid siteId, string share) => $"{Settings(slug, siteId)}?share={share}#shares";
 
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
 

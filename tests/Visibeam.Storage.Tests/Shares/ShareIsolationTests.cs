@@ -12,7 +12,7 @@ namespace Visibeam.Storage.Tests.Shares;
 public sealed class ShareIsolationTests(TestDatabase database)
 {
     private const string NotPermitted = "42501";
-    private const string ReadableTables = "annotations, event_properties, events, revenue, saved_reports, sites, visits, vitals";
+    private const string ReadableTables = "annotations, boards, event_properties, events, revenue, saved_reports, sites, visits, vitals";
 
     private readonly TestShares _shares = new(database);
 

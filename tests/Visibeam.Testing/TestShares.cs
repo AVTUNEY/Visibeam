@@ -19,12 +19,12 @@ public sealed class TestShares(TestDatabase database)
 
     public ShareDirectory Directory { get; } = new(database.Web);
 
-    public async Task<Share> CreateAsync(TestTenant tenant, ShareDraft? draft = null, Guid? siteId = null)
+    public async Task<Share> CreateAsync(TestTenant tenant, ShareDraft? draft = null, SharedTarget? target = null)
     {
-        var change = await Service.SaveAsync(tenant.Access, siteId ?? tenant.SiteId, null, draft ?? Everything, CancellationToken.None);
+        var change = await Service.SaveAsync(tenant.Access, target ?? SharedTarget.Site(tenant.SiteId), null, draft ?? Everything, CancellationToken.None);
         return change.Share ?? throw new InvalidOperationException(change.Problem.ToString());
     }
 
-    public async Task<WorkspaceAccess> OpenAsync(TestTenant tenant, ShareDraft? draft = null) =>
-        (await Directory.OpenAsync((await CreateAsync(tenant, draft)).Slug, null, CancellationToken.None))!.Access!;
+    public async Task<WorkspaceAccess> OpenAsync(TestTenant tenant, ShareDraft? draft = null, SharedTarget? target = null) =>
+        (await Directory.OpenAsync((await CreateAsync(tenant, draft, target)).Slug, null, CancellationToken.None))!.Access!;
 }

@@ -61,7 +61,7 @@ services.AddAuthorization();
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
-services.AddSingleton<ShareAttempts>().AddScoped<ShareVisit>();
+services.AddSingleton<ShareAttempts>().AddScoped<ShareVisit>().AddScoped<ShareableProperties>();
 services.AddScoped<ViewerMoments>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();

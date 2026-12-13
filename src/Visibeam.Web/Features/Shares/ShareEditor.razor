@@ -1,6 +1,5 @@
-@using Visibeam.Web.Features.Properties
 @inject ShareService Shares
-@inject ReportRunner Runner
+@inject ShareableProperties Properties
 @inject IStringLocalizer<Text> Text
 
 <form @onsubmit="SaveAsync" class="editor">
@@ -11,23 +10,26 @@
     }
     <VbField Id="share-name" Name="name" Label="@Text["ShareName"]" Hint="@Text["ShareNameHint"]" Value="@_form.Name" Error="@Error(ShareProblem.NameRequired, "ShareNameRequired")" @oninput="change => _form.Name = Read(change)" maxlength="@ShareRules.LongestName" autocomplete="off" required />
     <VbField Id="share-slug" Name="slug" Label="@Text["ShareSlug"]" Hint="@Text[Share is null ? "ShareSlugNewHint" : "ShareSlugHint"]" Value="@_form.Slug" Error="@(Error(ShareProblem.InvalidSlug, "ShareSlugInvalid") ?? Error(ShareProblem.SlugTaken, "ShareSlugTaken"))" @oninput="change => _form.Slug = Read(change)" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" />
-    <fieldset>
-        <legend>@Text["ShareSections"]</legend>
-        @if (_problem == ShareProblem.SectionRequired)
-        {
-            <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ShareSectionRequired"]</p>
-        }
-        <div class="checks">
-            @foreach (var section in Enum.GetValues<ShareSection>())
+    @if (Subject.IsSite)
+    {
+        <fieldset>
+            <legend>@Text["ShareSections"]</legend>
+            @if (_problem == ShareProblem.SectionRequired)
             {
-                <VbCheck @key="section" Id="@($"section-{section}")" Label="@Text[section.ToString()]" Value="@_form.Sections.Contains(section)" ValueChanged="@(value => Choose(_form.Sections, section, value))" />
+                <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ShareSectionRequired"]</p>
             }
-        </div>
-        <p class="hint">@Text["ShareNeverShown"]</p>
-    </fieldset>
+            <div class="checks">
+                @foreach (var section in Enum.GetValues<ShareSection>())
+                {
+                    <VbCheck @key="section" Id="@($"section-{section}")" Label="@Text[section.ToString()]" Value="@_form.Sections.Contains(section)" ValueChanged="@(value => Choose(_form.Sections, section, value))" />
+                }
+            </div>
+            <p class="hint">@Text["ShareNeverShown"]</p>
+        </fieldset>
+    }
     <fieldset>
         <legend>@Text["ShareProperties"]</legend>
-        <p class="hint">@Text["SharePropertiesHint"]</p>
+        <p class="hint">@Text[Subject.IsSite ? "SharePropertiesHint" : "ShareBoardPropertiesHint"]</p>
         <div class="checks">
             @foreach (var (key, index) in _known.Select(static (key, index) => (key, index)))
             {
@@ -36,14 +38,17 @@
         </div>
         @if (_known.Count == 0)
         {
-            <p class="quiet small">@Text["ShareNoProperties"]</p>
+            <p class="quiet small">@Text[Subject.IsSite ? "ShareNoProperties" : "ShareBoardNoProperties"]</p>
         }
     </fieldset>
     <fieldset>
         <legend>@Text["ShareFreedom"]</legend>
         <VbSelect Id="share-range" Label="@Text["Period"]" Value="@_form.Range" Options="@Ranges" ValueChanged="@(value => _form.Range = value)" />
-        <VbCheck Id="share-filters" Label="@Text["ShareAllowsFilters"]" Value="@_form.AllowsFilters" ValueChanged="@(value => _form.AllowsFilters = value)" />
-        <VbCheck Id="share-notes" Label="@Text["ShareShowsNotes"]" Value="@_form.ShowsNotes" ValueChanged="@(value => _form.ShowsNotes = value)" />
+        @if (Subject.IsSite)
+        {
+            <VbCheck Id="share-filters" Label="@Text["ShareAllowsFilters"]" Value="@_form.AllowsFilters" ValueChanged="@(value => _form.AllowsFilters = value)" />
+            <VbCheck Id="share-notes" Label="@Text["ShareShowsNotes"]" Value="@_form.ShowsNotes" ValueChanged="@(value => _form.ShowsNotes = value)" />
+        }
         <VbSelect Id="share-theme" Label="@Text["ShareTheme"]" Value="@_form.Theme.ToString()" Options="@Themes" ValueChanged="@(value => _form.Theme = Enum.Parse<ShareTheme>(value))" />
         <p class="hint">@Text["ShareZoneHint", Zone]</p>
     </fieldset>
@@ -69,7 +74,7 @@
     private IReadOnlyList<string> _known = [];
 
     [Parameter, EditorRequired]
-    public required SiteContext Context { get; set; }
+    public required ShareSubject Subject { get; set; }
 
     [Parameter, EditorRequired]
     public Storage.Configuration.Share? Share { get; set; }
@@ -79,7 +84,7 @@
 
     private bool HasPassword => Share?.PasswordHash is not null;
 
-    private string Zone => Share?.TimeZone ?? Context.Zone.Id;
+    private string Zone => Share?.TimeZone ?? Subject.ZoneId;
 
     private IReadOnlyList<SelectOption> Ranges =>
         [new("", Text["ShareRangeFree"]), .. Enum.GetValues<RangePreset>().Select(preset => new SelectOption(RangeSelection.Of(preset).Code, Text[$"Range{preset}"]))];
@@ -90,11 +95,8 @@
     {
         _form = Share is null ? new() : ShareForm.Of(Share);
         _known = [.. _form.Properties];
-        var recent = ReportAddress.Parse(new Uri("https://localhost/")) with { Range = RangeSelection.Of(RangePreset.Last12Months) };
-        var request = await Runner.PrepareAsync(Context, recent, CancellationToken.None);
-        var names = await Runner.TryAsync(
-            Context, session => PropertyNamesQuery.RunAsync(session, request.Scope, PropertySubject.Events(null), CancellationToken.None), CancellationToken.None);
-        _known = [.. _form.Properties.Union((names ?? []).Select(static name => name.Key)).Order(StringComparer.Ordinal)];
+        var found = await Properties.FindAsync(Subject, CancellationToken.None);
+        _known = [.. _form.Properties.Union(found).Order(StringComparer.Ordinal)];
     }
 
     private static string Read(ChangeEventArgs change) => change.Value?.ToString() ?? "";
@@ -105,7 +107,7 @@
 
     private async Task SaveAsync()
     {
-        _problem = (await Shares.SaveAsync(Context.Access, Context.Site.Id, Share?.Id, _form.ToDraft(Zone), CancellationToken.None)).Problem;
+        _problem = (await Shares.SaveAsync(Subject.Access, Subject.Target, Share?.Id, _form.ToDraft(Zone), CancellationToken.None)).Problem;
         if (_problem == ShareProblem.None)
         {
             await OnDone.InvokeAsync();
