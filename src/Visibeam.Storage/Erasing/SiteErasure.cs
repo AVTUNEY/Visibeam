@@ -9,6 +9,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 {
     private const string Pending = "select workspace_id, site_id from sites_to_erase()";
     private const string FinishReset = "update sites set data_from = reset_requested_at, reset_requested_at = null where id = $1 and reset_requested_at = $2";
+    private const string FinishTrim = "update sites set trimmed_until = $2 where id = $1";
     private const string FinishDeletion = "delete from sites where id = $1 and deleted_at < $2";
 
     private const string DeletedWorkspaces = "select workspaces_to_remove()";
@@ -55,6 +56,9 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
         await using var mark = session.Command("update sites set deleted_at = $1 where deleted_at is null");
         mark.Parameters.Add(new() { Value = clock.GetUtcNow().UtcDateTime });
         await mark.ExecuteNonQueryAsync(cancellationToken);
+        await using var usage = session.Command("delete from event_usage where workspace_id = $1 and not exists (select from sites)");
+        usage.Parameters.Add(new() { Value = access.WorkspaceId });
+        await usage.ExecuteNonQueryAsync(cancellationToken);
         await using var finish = session.Command(FinishWorkspace);
         finish.Parameters.Add(new() { Value = access.WorkspaceId });
         finish.Parameters.Add(new() { Value = (clock.GetUtcNow() - _graceForCollectors).UtcDateTime });
@@ -75,7 +79,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
         return deleted;
     }
 
-    private async Task EraseAsync(ErasureTarget target, ErasureLimits limits, CancellationToken cancellationToken)
+    internal async Task EraseAsync(ErasureTarget target, ErasureLimits limits, CancellationToken cancellationToken)
     {
         foreach (var table in ErasureSteps.EventTables)
         {
@@ -88,7 +92,11 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseSessionsAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseIssuesAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
-        await WalkAsync(target, (piece, after) => ErasureSteps.EraseReceiptsAsync(piece, after, limits.RowsPerPiece), cancellationToken);
+        if (target.KeptFrom is null)
+        {
+            await WalkAsync(target, (piece, after) => ErasureSteps.EraseReceiptsAsync(piece, after, limits.RowsPerPiece), cancellationToken);
+        }
+
         await InPieceAsync(target, FinishAsync, cancellationToken);
     }
 
@@ -101,7 +109,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
         }
     }
 
-    private async Task<T?> InPieceAsync<T>(ErasureTarget target, Func<ErasurePiece, Task<T>> step, CancellationToken cancellationToken)
+    internal async Task<T?> InPieceAsync<T>(ErasureTarget target, Func<ErasurePiece, Task<T>> step, CancellationToken cancellationToken)
     {
         var startedAt = clock.GetTimestamp();
         T result;
@@ -124,6 +132,12 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
     private async Task<bool> FinishAsync(ErasurePiece piece)
     {
+        if (piece.Target.KeptFrom is not null)
+        {
+            await piece.ExecuteAsync(FinishTrim);
+            return true;
+        }
+
         if (piece.Target.DeletedAt is null)
         {
             await piece.ExecuteAsync(FinishReset);

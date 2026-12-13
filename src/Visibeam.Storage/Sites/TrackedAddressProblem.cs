@@ -9,4 +9,5 @@ public enum TrackedAddressProblem
     InvalidDestination,
     InvalidSlug,
     SlugTaken,
+    PaymentOverdue,
 }

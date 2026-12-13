@@ -4,14 +4,17 @@ using Visibeam.Storage.Administration;
 using Visibeam.Storage.Annotations;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Auditing;
+using Visibeam.Storage.Branding;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Monitoring;
 using Visibeam.Storage.Moving;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.SavedReports;
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Visitors;
 using Visibeam.Storage.Workspaces;
 
 namespace Visibeam.Storage;
@@ -53,6 +56,16 @@ public static class WebStorageRegistration
         services.AddSingleton<AlertService>();
         services.AddSingleton<ReportScheduleService>();
         services.AddSingleton<SubscriptionService>();
+        services.AddSingleton<PlanRegistry>();
+        services.AddSingleton<PlanService>();
+        services.AddSingleton<PlanAdministration>();
+        services.AddSingleton<DataTrim>();
+        services.AddHostedService<DataTrimService>();
+        services.AddSingleton<SiteKeepingService>();
+        services.AddSingleton<VisitorDataService>();
+        services.AddSingleton<WorkspaceBrands>();
+        services.AddSingleton<BrandingService>();
+        services.AddSingleton<OperationsService>();
         return services;
     }
 }

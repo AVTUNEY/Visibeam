@@ -5,7 +5,7 @@ using Visibeam.Ingestion.Sites;
 
 namespace Visibeam.Collector.Collecting;
 
-internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics, ErrorAllowance errors)
+internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics, ErrorAllowance errors, TimeProvider clock)
 {
     public async Task<CollectResult> CollectAsync(EventPayload payload, RequestOrigin origin, CancellationToken cancellationToken)
     {
@@ -32,6 +32,11 @@ internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, 
 
     public async Task<CollectResult> StoreAsync(EventPayload payload, CollectedSite site, RequestOrigin origin)
     {
+        if (site.RefusedUntil is { } end && clock.GetUtcNow() < end)
+        {
+            return Reject(StatusCodes.Status402PaymentRequired, PayloadProblem.QuotaReached);
+        }
+
         var outcome = factory.Create(payload, site, origin);
         if (outcome.Problem is not null)
         {
@@ -56,7 +61,7 @@ internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, 
             case WriteResult.Refused:
                 return new(StatusCodes.Status500InternalServerError, CollectResponse.Failed);
             case WriteResult.QueueFull:
-                metrics.Rejected("queue_full");
+                metrics.QueueFull();
                 return new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
             default:
                 return new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);

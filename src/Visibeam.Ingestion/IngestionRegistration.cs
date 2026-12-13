@@ -7,6 +7,7 @@ using Visibeam.Ingestion.Identity;
 using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Payloads;
 using Visibeam.Ingestion.Queueing;
+using Visibeam.Ingestion.Reporting;
 using Visibeam.Ingestion.Sites;
 using Visibeam.Ingestion.Spooling;
 
@@ -39,6 +40,7 @@ public static class IngestionRegistration
         services.AddSingleton<ErrorAllowance>();
         services.AddSingleton<EventIntake>();
         services.AddSingleton<CollectorHealth>();
+        services.AddSingleton<CollectorTotals>();
         services.AddSingleton<CollectorMetrics>();
         services.AddSingleton<EventSpool>();
         services.AddSingleton<BatchWriter>();
@@ -46,6 +48,7 @@ public static class IngestionRegistration
         services.AddHostedService(static provider => provider.GetRequiredService<SiteDirectory>());
         services.AddHostedService<EventWriterService>();
         services.AddHostedService<SpoolReplayService>();
+        services.AddHostedService<CollectorReporter>();
         return services;
     }
 }

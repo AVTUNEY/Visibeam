@@ -29,5 +29,13 @@ public enum AuditAction : short
     SiteDeleted = 63,
     SiteMovedAway = 64,
     SiteReceived = 65,
+    SiteKeepingChanged = 66,
     DataExported = 80,
+    VisitorExported = 81,
+    VisitorErased = 82,
+    PlanChanged = 90,
+    PaymentOverdue = 91,
+    PaymentReceived = 92,
+    BrandingChanged = 100,
+    DomainVerified = 101,
 }

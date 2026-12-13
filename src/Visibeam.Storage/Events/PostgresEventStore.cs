@@ -9,7 +9,7 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
     private const string DataExceptionClass = "22";
     private const string IntegrityViolationClass = "23";
 
-    private static readonly string[] _ensurePartitions = ["select ensure_event_partitions($1)", "select ensure_monitoring_partitions($1)"];
+    public static IReadOnlyList<string> EnsurePartitions { get; } = ["select ensure_event_partitions($1)", "select ensure_monitoring_partitions($1)"];
 
     private readonly ConcurrentDictionary<DateOnly, bool> _knownMonths = new();
 
@@ -18,15 +18,28 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
         try
         {
             await using var connection = await database.Source.OpenConnectionAsync(cancellationToken);
-            await EnsurePartitionsAsync(connection, events, cancellationToken);
-            await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
-            await WriteAsync(new(connection, transaction, cancellationToken), events);
-            await transaction.CommitAsync(cancellationToken);
+            try
+            {
+                await StoreAsync(connection, events, cancellationToken);
+            }
+            catch (PostgresException exception) when (exception.SqlState == PostgresErrorCodes.CheckViolation && !_knownMonths.IsEmpty)
+            {
+                _knownMonths.Clear();
+                await StoreAsync(connection, events, cancellationToken);
+            }
         }
         catch (Exception exception) when (IsUnavailable(exception))
         {
             throw new EventStoreUnavailableException("The database did not accept the batch.", exception);
         }
+    }
+
+    private async Task StoreAsync(NpgsqlConnection connection, IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
+    {
+        await EnsurePartitionsAsync(connection, events, cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        await WriteAsync(new(connection, transaction, cancellationToken), events);
+        await transaction.CommitAsync(cancellationToken);
     }
 
     private static async Task WriteAsync(WriteScope scope, IReadOnlyList<CollectedEvent> events)
@@ -49,13 +62,14 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
         await PropertyTables.WriteAsync(scope, placed);
         await VitalsTable.WriteAsync(scope, placed);
         await ErrorTables.WriteAsync(scope, placed);
+        await UsageTable.CountAsync(scope, placed);
     }
 
     private async Task EnsurePartitionsAsync(NpgsqlConnection connection, IReadOnlyList<CollectedEvent> events, CancellationToken cancellationToken)
     {
         foreach (var month in events.Select(static item => MonthOf(item.OccurredAt)).Distinct().Where(month => !_knownMonths.ContainsKey(month)))
         {
-            foreach (var ensure in _ensurePartitions)
+            foreach (var ensure in EnsurePartitions)
             {
                 await using var command = new NpgsqlCommand(ensure, connection) { Parameters = { new() { Value = month } } };
                 await command.ExecuteNonQueryAsync(cancellationToken);

@@ -41,6 +41,12 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
+    public DbSet<StoredPlan> Plans => Set<StoredPlan>();
+
+    public DbSet<WorkspaceBilling> Billing => Set<WorkspaceBilling>();
+
+    public DbSet<WorkspaceBrand> Brands => Set<WorkspaceBrand>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Installation>().ToTable("installation");
@@ -57,6 +63,9 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<PasswordLink>().ToTable("password_links");
         modelBuilder.Entity<Invitation>().ToTable("invitations");
         modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");
+        modelBuilder.Entity<StoredPlan>().ToTable("plans").HasKey(static plan => plan.Code);
+        modelBuilder.Entity<WorkspaceBilling>().ToTable("workspace_billing").HasKey(static billing => billing.WorkspaceId);
+        modelBuilder.Entity<WorkspaceBrand>().ToTable("workspace_brands").HasKey(static brand => brand.WorkspaceId);
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),

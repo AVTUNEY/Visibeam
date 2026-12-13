@@ -3,6 +3,7 @@ using Visibeam.Domain.Sites;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Erasing;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Sites;
@@ -41,6 +42,16 @@ public sealed class SiteService(TenantSessions sessions, WorkSignal<SiteErasure>
         var now = clock.GetUtcNow();
         var site = new Site { Id = Guid.CreateVersion7(now), WorkspaceId = access.WorkspaceId, Name = name.Trim(), Domain = host, CreatedAt = now };
         await using var session = await sessions.OpenAsync(access, cancellationToken);
+        if (await PlanLimits.CheckSiteAsync(session, now, cancellationToken) is var limit and not PlanProblem.None)
+        {
+            return new(null, limit switch
+            {
+                PlanProblem.LimitReached => SiteProblem.PlanLimitReached,
+                PlanProblem.PaymentOverdue => SiteProblem.PaymentOverdue,
+                _ => SiteProblem.NotAllowed,
+            });
+        }
+
         session.Configuration.Add(site);
         session.Record(now, new(AuditAction.SiteCreated, site.Name));
         await session.CommitAsync(cancellationToken);

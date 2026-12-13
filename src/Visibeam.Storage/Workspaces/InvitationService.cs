@@ -5,6 +5,7 @@ using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Workspaces;
@@ -44,6 +45,11 @@ public sealed class InvitationService(WebDataSource database, TenantSessions ses
         }
 
         var now = clock.GetUtcNow();
+        if (await CheckPlanAsync(session, now, cancellationToken) is var limit and not WorkspaceProblem.None)
+        {
+            return new(null, limit);
+        }
+
         var code = AccessTokens.CreateCode();
         session.Configuration.Add(new Invitation
         {
@@ -114,12 +120,25 @@ public sealed class InvitationService(WebDataSource database, TenantSessions ses
             }
 
             var now = clock.GetUtcNow();
+            if (await CheckPlanAsync(session, now, cancellationToken) is var limit and not WorkspaceProblem.None)
+            {
+                return new(null, limit);
+            }
+
             session.Configuration.Add(new Membership { WorkspaceId = workspace.Id, PersonId = personId, Role = role, CreatedAt = now });
             session.Record(now, new(personId, name), new(AuditAction.MemberJoined, name, null, $"{role}"));
             await session.CommitAsync(cancellationToken);
             return new(workspace.Slug, WorkspaceProblem.None);
         }
     }
+
+    private static async Task<WorkspaceProblem> CheckPlanAsync(TenantSession session, DateTimeOffset now, CancellationToken cancellationToken) =>
+        await PlanLimits.CheckMemberAsync(session, now, cancellationToken) switch
+        {
+            PlanProblem.None => WorkspaceProblem.None,
+            PlanProblem.PaymentOverdue => WorkspaceProblem.PaymentOverdue,
+            _ => WorkspaceProblem.PlanLimitReached,
+        };
 
     private static IQueryable<Invitation> Valid(TenantSession session, DateTimeOffset now) =>
         session.Configuration.Invitations.Where(invitation =>
