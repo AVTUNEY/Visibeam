@@ -17,7 +17,10 @@
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue, web vitals and errors in one transaction (ADR-0002, 0003) |
 | `Monitoring` | Status of an issue |
 | `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
-| `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
+| `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008), and data older than a site keeps (`DataTrim`, ADR-0017) |
+| `Plans` | Plans, usage, limits (`PlanLimits`, asked by the services that add something), billing state, notices (ADR-0017) |
+| `Branding` | Settings of logo, colour and domain; `WorkspaceBrands` for everybody who shows them |
+| `Visitors` | Finds, exports and erases everything of one distinct id |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
 **Invariants.** An applied script is never edited; add a new one. A new tenant table gets a policy and grants in the same script, or

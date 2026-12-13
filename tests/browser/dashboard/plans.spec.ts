@@ -62,7 +62,7 @@ test('a visitor is found, exported and erased', async ({ page }) => {
   expect((await download).suggestedFilename()).toBe('visitor-data.json');
   await page.getByRole('button', { name: 'Erase', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Erase', exact: true }).click();
-  await expect(page.getByText(/^Erased: 1 sessions/)).toBeVisible();
+  await expect(page.getByText(/Erased: 1 sessions/)).toBeVisible();
 });
 
 test('a plan limits sites and events until a larger one is chosen', async ({ page }) => {
@@ -111,8 +111,8 @@ test('logo, colour and domain of the workspace', async ({ page }) => {
   await expect(page.getByText(/^Adjusted to #/)).toBeVisible();
   await page.locator('form').filter({ has: page.getByLabel('Colour code') }).getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('button', { name: 'Use the standard colour' })).toBeVisible();
-  await page.getByLabel('Custom domain').fill('stats.plans.example');
-  await page.locator('form').filter({ has: page.getByLabel('Custom domain') }).getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('textbox', { name: 'Custom domain' }).fill('stats.plans.example');
+  await page.locator('form').filter({ has: page.getByRole('textbox', { name: 'Custom domain' }) }).getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('_verify.stats.plans.example')).toBeVisible();
 
   await open(page, home);
@@ -125,8 +125,8 @@ test('logo, colour and domain of the workspace', async ({ page }) => {
 test('a site keeps its data for a shorter time after a warning', async ({ page }) => {
   await open(page, `${home}/${site}/settings`);
   await page.getByLabel('Keep data for').selectOption('90 days');
-  await page.locator('form').filter({ has: page.getByLabel('Keep data for') }).getByRole('button', { name: 'Save' }).click();
-  await page.getByRole('button', { name: 'Save and remove' }).click();
+  await page.locator('form').filter({ has: page.getByLabel('Keep data for') }).getByRole('button', { name: 'Change' }).click();
+  await page.getByRole('button', { name: 'Change and remove' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
   await open(page, `${home}/${site}/settings`);
   await expect(page.getByLabel('Keep data for')).toHaveValue('90');

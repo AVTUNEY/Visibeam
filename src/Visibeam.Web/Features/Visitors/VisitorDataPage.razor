@@ -69,7 +69,8 @@
     [SupplyParameterFromForm]
     private VisitorForm? Form { get; set; }
 
-    private string? Problem => _erasure is { Problem: not VisitorProblem.None } ? Text[$"Visitor{_erasure.Problem}"].Value : null;
+    private string? Problem => _site?.MovedFrom is not null ? Text["VisitorBusy"].Value
+        : _erasure is { Problem: not VisitorProblem.None } ? Text[$"Visitor{_erasure.Problem}"].Value : null;
 
     private string? Erased => _erasure is { Problem: VisitorProblem.None } ? Text["VisitorErased", Number(_erasure.Sessions), Number(_erasure.Rows)].Value : null;
 

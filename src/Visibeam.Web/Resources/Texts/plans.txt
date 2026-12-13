@@ -114,7 +114,7 @@ KeepDataFor|Keep data for|შენახვის ვადა
 KeepForever|No limit|ულიმიტო
 KeepAsPlan|As long as the plan allows|გეგმის ვადით
 KeepingRemoves|Data from before {0} is removed for good. This cannot be undone.|{0}-მდე მონაცემები სამუდამოდ წაიშლება. ამის გაუქმება შეუძლებელია.
-SaveAndRemove|Save and remove|შენახვა და წაშლა
+ChangeAndRemove|Change and remove|შეცვლა და წაშლა
 DataBeginsOn|The data begins on {0}. Older data was removed.|მონაცემები იწყება: {0}. უფრო ძველი წაშლილია.
 VisitorData|Data of a visitor|ვიზიტორის მონაცემები
 VisitorDataIntro|Find, export or erase everything stored for one identified visitor.|იპოვეთ, გაიტანეთ ან წაშალეთ ყველაფერი, რაც ერთ ამოცნობილ ვიზიტორზე ინახება.

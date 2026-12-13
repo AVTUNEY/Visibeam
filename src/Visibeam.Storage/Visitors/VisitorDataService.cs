@@ -23,13 +23,18 @@ public sealed class VisitorDataService(TenantSessions sessions, TimeProvider clo
 
     public async Task<VisitorSummary?> FindAsync(WorkspaceAccess access, Guid siteId, string distinctId, CancellationToken cancellationToken)
     {
-        if (await OpenAsync(access, siteId, cancellationToken) is not ({ } session, not null))
+        if (await OpenAsync(access, siteId, cancellationToken) is not ({ } session, { } site))
         {
             return null;
         }
 
         await using (session)
         {
+            if (site.MovedFrom is not null)
+            {
+                return null;
+            }
+
             var rows = new VisitorRows(session, siteId, cancellationToken);
             var ids = await rows.IdsAsync(AllSessions, distinctId.Trim());
             await using var command = session.Command(Times);

@@ -200,6 +200,7 @@
   <data name="Caught" xml:space="preserve"><value>დაიჭირა თქვენმა კოდმა</value></data>
   <data name="CaughtNo" xml:space="preserve"><value>არა</value></data>
   <data name="CaughtYes" xml:space="preserve"><value>დიახ, კოდმა გამოგზავნა</value></data>
+  <data name="ChangeAndRemove" xml:space="preserve"><value>შეცვლა და წაშლა</value></data>
   <data name="ChangeFrom" xml:space="preserve"><value>იყო {0}</value></data>
   <data name="ChangeHeader" xml:space="preserve"><value>ცვლილება</value></data>
   <data name="ChangeNote" xml:space="preserve"><value>შენიშვნის შეცვლა: {0}</value></data>
@@ -913,7 +914,6 @@
   <data name="RowsErased" xml:space="preserve"><value>{0} ჩანაწერი</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.</value></data>
   <data name="Save" xml:space="preserve"><value>შენახვა</value></data>
-  <data name="SaveAndRemove" xml:space="preserve"><value>შენახვა და წაშლა</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>ფილტრების სეგმენტად შენახვა</value></data>
   <data name="Saved" xml:space="preserve"><value>შენახულია</value></data>
   <data name="SavedReportNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.</value></data>

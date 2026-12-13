@@ -12,7 +12,7 @@
         }
         <form @onsubmit="AskAsync" class="choose">
             <VbSelect Id="kept-days" Label="@Text["KeepDataFor"]" Value="@_chosen" ValueChanged="Choose" Options="Options" />
-            <VbButton Type="submit">@Text["Save"]</VbButton>
+            <VbButton Type="submit">@Text["ChangePlan"]</VbButton>
             <span role="status">@(_isSaved ? Text["Saved"].Value : null)</span>
         </form>
         @if (_isAsking)
@@ -20,7 +20,7 @@
             <div class="sure" role="alert">
                 <p>@Text["KeepingRemoves", Context.Format.Date(DateOnly.FromDateTime(Clock.GetUtcNow().UtcDateTime).AddDays(-Chosen!.Value))]</p>
                 <div class="acts">
-                    <VbButton Tone="ButtonTone.Strong" @onclick="SaveAsync">@Text["SaveAndRemove"]</VbButton>
+                    <VbButton Tone="ButtonTone.Strong" @onclick="SaveAsync">@Text["ChangeAndRemove"]</VbButton>
                     <VbButton Tone="ButtonTone.Quiet" @onclick="() => _isAsking = false">@Text["Cancel"]</VbButton>
                 </div>
             </div>

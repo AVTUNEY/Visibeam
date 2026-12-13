@@ -33,6 +33,14 @@ public sealed class ReportFormatTests
     [InlineData(0.012, "+1.2%")]
     public void Change_HasASignUnlessNothingChanged(double? change, string expected) => Assert.Equal(expected, Format().Change(change));
 
+    [Theory]
+    [InlineData(0, "0\u00A0B")]
+    [InlineData(1_023, "1023\u00A0B")]
+    [InlineData(1_536, "1.5\u00A0KB")]
+    [InlineData(300L * 1024 * 1024, "300\u00A0MB")]
+    [InlineData(5_000L * 1024 * 1024 * 1024, "4.9\u00A0TB")]
+    public void Bytes_UseTheLargestUnit(long bytes, string expected) => Assert.Equal(expected, Format().Bytes(bytes));
+
     [Fact]
     public void Dates_FollowTheViewersZoneAndLanguage()
     {

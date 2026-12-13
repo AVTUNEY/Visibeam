@@ -6,7 +6,7 @@
 
 | Route | Answer |
 |---|---|
-| `POST /api/collect` (path configurable) | 200 stored or ignored, 400 invalid, 404 unknown site, 500 not storable, 503 send again with the same id, 429 too many errors of this site in this minute |
+| `POST /api/collect` (path configurable) | 200 stored or ignored, 400 invalid, 402 plan used up (ADR-0017), 404 unknown site, 500 not storable, 503 send again with the same id, 429 too many errors of this site in this minute |
 | `POST /api/collect/batch` | 200 with a list of problems by index; at most 500 events |
 | `GET /beam.js`, `/beam.vitals.js`, `/beam.errors.js` | The tracker and its two parts; the name comes from `Branding` |
 | `GET /q/{slug}` | 302 to the destination of a tracked link, 404 unknown, 503 while the list of links was never read (ADR-0009) |
