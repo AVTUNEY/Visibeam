@@ -8,11 +8,11 @@ Read `CLAUDE.md` first. This file says where the work stands and what comes next
 |---|---|---|---|
 | M0 | Rules, skills, inventory, architecture ADRs, solution skeleton, local check script | Builds clean; the inventory covers every reference page and endpoint | done |
 | M1 | Vertical slice: tracker, collector, storage, sign-in, workspace, one site, overview, design system | A real test page produces correct numbers on a polished overview; differential harness running | done 2026-12-13 |
-| M2 | Core analytics: events, properties, sessions, realtime, compare, breakdown, filters, segments, cohorts, annotations, export | Shared reports match the reference or the differences are documented | in progress |
-| M3 | Goals, funnels, journeys, retention, UTM, revenue, attribution, links, pixels | Same | not started |
-| M4 | Boards, dashboard, share links, "what changed", alerts, scheduled reports | End-to-end tests pass, including share isolation | not started |
+| M2 | Core analytics: events, properties, sessions, realtime, compare, breakdown, filters, segments, cohorts, annotations, export | Shared reports match the reference or the differences are documented | done 2026-12-13, except the rows marked partial in `docs/parity` |
+| M3 | Goals, funnels, journeys, retention, UTM, revenue, attribution, links, pixels | Same | built 2026-12-13, independent review open |
+| M4 | Boards, dashboard, share links, "what changed", alerts, scheduled reports | End-to-end tests pass, including share isolation | in progress |
 | M5 | Replay, heatmaps, web vitals, error tracking | Masking verified; recorder adds no visible slowdown to the test page | web vitals and errors done |
-| M6 | Teams, roles, API keys, two-factor, SSO, admin, audit log, plans and metering, white label | Cross-tenant test suite passes | not started |
+| M6 | Teams, roles, API keys, two-factor, SSO, admin, audit log, plans and metering, white label | Cross-tenant test suite passes | in progress |
 | M7 | REST API with OpenAPI, .NET and TypeScript clients, MCP server, integration interfaces | Both clients and the MCP server pass the cross-tenant tests | not started |
 | M8 | Localisation, performance, security review, accessibility, documentation, production compose file | Every parity row is done or deferred with a reason; a fresh clone starts by following the README alone | not started |
 

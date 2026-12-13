@@ -4,8 +4,8 @@ Who can do what.
 
 | # | Capability | Reference | Milestone | Status |
 |---|---|---|---|---|
-| U1 | Sign in and sign out; changing a password ends other sessions | `api/auth/login`, `api/auth/logout`, `lib/auth.ts` | M1 | planned |
-| U2 | First owner. The reference ships a default admin password; ours creates the owner on first run | `hasDefaultPassword` | M1 | planned |
+| U1 | Sign in and sign out; changing a password ends other sessions | `api/auth/login`, `api/auth/logout`, `lib/auth.ts` | M1 | done |
+| U2 | First owner. The reference ships a default admin password; ours creates the owner on first run | `hasDefaultPassword` | M1 | done |
 | U3 | Global roles: administrator, user, view only | `lib/constants.ts` (`ROLES`) | M6 | done |
 | U4 | Teams: create, rename, delete | `api/teams` | M6 | done |
 | U5 | Team roles: owner, manager, member, view only, and what each may do | `ROLE_PERMISSIONS`, `permissions/*` | M6 | done |
