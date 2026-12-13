@@ -1,0 +1,18 @@
+@page "/w/{Slug}/{SiteId:guid}/journeys"
+@attribute [Authorize]
+@inherits ReportPage<JourneyData>
+@inject JourneyLoader Loader
+
+<PageTitle>@Text["Journeys"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Journeys" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" OnAudiencesChanged="ReloadContextAsync">
+        <JourneyReport Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override TimeSpan RefreshInterval => TimeSpan.FromMinutes(1);
+
+    protected override Task<JourneyData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

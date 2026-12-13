@@ -36,5 +36,13 @@ public sealed class CaseReport
 
     public List<string> Properties { get; set; } = [];
 
+    public CaseStep? Goal { get; set; }
+
+    public CaseFunnel? Funnel { get; set; }
+
+    public FilterField? By { get; set; }
+
+    public CaseJourney? Journey { get; set; }
+
     public List<string> Show { get; set; } = [];
 }

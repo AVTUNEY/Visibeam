@@ -18,6 +18,14 @@ public sealed record SiteSection(string TextKey, string Segment)
 
     public static SiteSection Compare { get; } = new("Compare", "compare");
 
+    public static SiteSection Goals { get; } = new("Goals", "goals");
+
+    public static SiteSection Funnels { get; } = new("Funnels", "funnels");
+
+    public static SiteSection Journeys { get; } = new("Journeys", "journeys");
+
+    public static SiteSection Retention { get; } = new("Retention", "retention");
+
     public static SiteSection Campaigns { get; } = new("Campaigns", "campaigns");
 
     public static SiteSection Revenue { get; } = new("Revenue", "revenue");

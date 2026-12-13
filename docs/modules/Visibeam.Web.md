@@ -32,6 +32,9 @@ files; run it after every change and after merging. Each feature has its own fil
 **Properties.** `Features/Properties` shows the properties of events or visitors: `PropertyLoader` takes a `PropertySubject`, `PropertyNames`,
 `PropertyValues` and `PropertyRows` show the result. What is chosen lives in the address through `PropertyChoices`.
 
+**Goals and funnels.** Both are saved reports: `Features/SavedReports` has one loader, list, editor and view for the two kinds, and two thin pages.
+`new`, `edit` and `id` in the address choose what is shown. Roles are checked by `SavedReportService`, not by the page.
+
 **Realtime.** `RealtimePage` refreshes every ten seconds through `RefreshInterval` and `IsOutOfDate`. `VbVisibility` tells it when the tab is hidden, and
 it loads at once when the tab returns. The lists have a fixed height, so nothing below them moves.
 

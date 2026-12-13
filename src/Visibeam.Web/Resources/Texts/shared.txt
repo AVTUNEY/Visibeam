@@ -70,8 +70,8 @@ ComparePreviousPeriod|Period before|წინა პერიოდი
 CompareYearBefore|Year before|წინა წელი
 CompareNone|No comparison|შედარების გარეშე
 PreviousPeriodShort|before|მანამდე
-StepEarlier|Earlier period|წინა პერიოდი
-StepLater|Later period|შემდეგი პერიოდი
+RangeEarlier|Earlier period|წინა პერიოდი
+RangeLater|Later period|შემდეგი პერიოდი
 Visitors|Visitors|ვიზიტორები
 Visits|Visits|ვიზიტები
 Views|Page views|ნახვები

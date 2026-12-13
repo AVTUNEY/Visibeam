@@ -18,6 +18,9 @@
 | `SessionProfileQuery`, `SessionEventsQuery`, `SessionPropertiesQuery`, `LinkedSessionsQuery` | One session: facts, activity with properties, its own properties, other sessions of its identity. They take ids instead of a scope, because a profile has no range |
 | `WeeklyQuery` | Visitors by weekday and hour |
 | `RecentEventsQuery` | The latest events of a range; `RealtimeWindow` is the range of the realtime page |
+| `GoalQuery`, `FunnelQuery` | Totals, series by first activity or entry, and split of a goal or a funnel |
+| `JourneyQuery` | Paths of visits, and the places and moves of their picture |
+| `RetentionQuery` | Visitors by day of first activity, and how many came back on each later day |
 | `Revenue/*` | Totals, currencies, events, series, lists and buyers of one currency. `RevenueSql` selects the orders of matching visitors |
 | `AttributionQuery` | Visitors who reached a goal, and the first or last click credited for it |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
@@ -33,6 +36,10 @@ viewer's names for codes into the query, so that searching and sorting follow wh
 
 A query that reads `event_properties` or `revenue` names `events` first. Creating a month of partitions locks the tables in that order, and the
 opposite order can end in a deadlock.
+
+**Funnels.** `FunnelSql` reads the events that match any step once and walks them with one window function per step in the order of time, so the cost
+grows with the number of events and not with the pairs of them. A strict funnel reads every event of the visitors who entered. `StepSql` holds
+the one definition of a step, for goals too.
 
 **Properties.** `PropertySource` gives events and visitors the same columns, so every query works for both. A value of an event belongs to the moment
 of the event; a value of a visitor belongs to the visitor's first matching event in the range. `PropertyTableQuery` returns a page of rows with all

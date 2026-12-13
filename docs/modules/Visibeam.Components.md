@@ -7,9 +7,9 @@
 | Folder | Holds |
 |---|---|
 | `wwwroot/css` | `tokens.css` (fonts, colour, size, space, both themes) and `base.css` |
-| `Charts` | `VbSparkline` in plain SVG, `VbHourGrid` (weekday by hour) in plain HTML. `VbSeriesChart` with notes as `ChartMarker`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript` |
+| `Charts` | `VbSparkline` in plain SVG, `VbHourGrid` (weekday by hour), `VbStepBars` (a funnel) and `VbJourney` (columns of steps, linked by curves) in plain HTML. `VbSeriesChart` with notes as `ChartMarker`, `VbWorldMap`: typed models in, ECharts out, through `ChartScript` |
 | `Controls` | Button, field, checkbox, menu, choice, search, pager, icon, text to copy. `VbVisibility` tells a page when its tab is hidden |
-| `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines), `VbTable` (fixed columns, some hidden on small screens), `VbWideTable` (any number of columns, scrolls sideways), `VbDataTable` (typed rows with sorting and shares) |
+| `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines), `VbTable` (fixed columns, some hidden on small screens), `VbWideTable` (any number of columns, scrolls sideways), `VbDataTable` (typed rows with sorting and shares), `VbTintTable` (cells tinted by their share) |
 | `Marks` | Flags and product marks: `Mark` finds one for a value, `VbMark` draws it |
 | `Feedback` | Notice, placeholder |
 | `Formatting` | `ReportFormat` for one culture and time zone; `NiceScale` for axes |

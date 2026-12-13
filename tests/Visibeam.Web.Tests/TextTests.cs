@@ -4,10 +4,16 @@ using System.Resources;
 using System.Text.RegularExpressions;
 using Visibeam.Analytics.Lists;
 using Visibeam.Domain.Audiences;
+using Visibeam.Domain.Behaviour;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Audiences;
+using Visibeam.Storage.SavedReports;
+using Visibeam.Web.Features.Journeys;
+using Visibeam.Web.Features.Reports;
+using Visibeam.Web.Features.Retention;
+using Visibeam.Web.Features.SavedReports;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Resources;
 
@@ -47,6 +53,13 @@ public sealed partial class TextTests
             .. Enum.GetNames<AudienceProblem>().Where(static name => name != nameof(AudienceProblem.None)).Select(static name => $"Audience{name}"),
             .. Enum.GetValues<Channel>().Where(static channel => channel != Channel.Unknown).Select(static channel => $"Channel{channel}"),
             .. Enum.GetValues<SetupProblem>().Where(static problem => problem is not (SetupProblem.None or SetupProblem.AlreadyCompleted)).Select(static problem => $"Setup{problem}"),
+            .. SiteSection.All.Select(static section => section.TextKey),
+            .. Enum.GetNames<SavedReportKind>().SelectMany(static name => new[] { $"{name}s", $"{name}sHelp", $"No{name}s", $"No{name}sHelp", $"New{name}", $"Edit{name}", $"All{name}s", $"Delete{name}Help" }),
+            .. Enum.GetNames<SavedReportProblem>().Where(static name => name != nameof(SavedReportProblem.None)).Select(static name => $"SavedReport{name}"),
+            .. Enum.GetNames<CohortActionKind>().SelectMany(static name => new[] { $"StepKind{name}", $"Step{name}", $"Step{name}Hint", $"Step{name}Wrong" }),
+            .. Enum.GetNames<WindowUnit>().Select(static name => $"Window{name}"),
+            .. Enum.GetNames<JourneyView>().Select(static name => $"JourneyView{name}"),
+            .. Enum.GetNames<RetentionFigure>().Select(static name => $"Retention{name}"),
         ];
 
         Assert.Empty(names.Except(_english.Keys));

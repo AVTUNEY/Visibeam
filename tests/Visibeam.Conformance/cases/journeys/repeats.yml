@@ -1,0 +1,20 @@
+description: Ada reloads the first page. Her path is the same as Bob's, and the reload does not use up one of the three steps.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /plans }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /plans, name: buy }
+  - { at: 2026-03-10T10:10:00Z, visitor: bob, url: / }
+  - { at: 2026-03-10T10:12:00Z, visitor: bob, url: /plans }
+  - { at: 2026-03-10T10:15:00Z, visitor: bob, url: /plans, name: buy }
+reports:
+  - { name: three, days: 2026-03-10..2026-03-10, show: [behaviour], journey: { steps: 3 } }
+deviations:
+  - id: D51
+    facts: ["three/journey[/ > /plans > buy]", "three/journey[/ > /plans]"]
+expected:
+  three/journey[/ > /plans > buy]: "2"
+  three/journey[/ > /plans]: <missing>

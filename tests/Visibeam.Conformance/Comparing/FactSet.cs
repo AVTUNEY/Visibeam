@@ -53,6 +53,11 @@ public sealed class FactSet
             _facts.Add($"{report}/{name}", value);
         }
 
+        foreach (var (name, value) in answer.Behaviour?.Values ?? new Dictionary<string, string>())
+        {
+            _facts.Add($"{report}/{name}", value);
+        }
+
         foreach (var (name, value) in SessionFacts.Of(answer))
         {
             _facts.Add($"{report}/{name}", value);

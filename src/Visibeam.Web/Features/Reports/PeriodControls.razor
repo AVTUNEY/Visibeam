@@ -6,7 +6,7 @@
     <div class="range">
         @if (Earlier is { } earlier)
         {
-            <a class="step" href="@((Address with { Range = earlier }).Url)" aria-label="@Text["StepEarlier"]"><VbIcon Name="IconName.Left" Size="14" /></a>
+            <a class="step" href="@((Address with { Range = earlier }).Url)" aria-label="@Text["RangeEarlier"]"><VbIcon Name="IconName.Left" Size="14" /></a>
         }
         <VbMenu Id="period-menu" Label="@Text["Period"]" AlignEnd="true" Items="@Ranges">
             <Opener><VbIcon Name="IconName.Calendar" /> <span>@RangeName</span></Opener>
@@ -14,7 +14,7 @@
         </VbMenu>
         @if (Later is { } later)
         {
-            <a class="step" href="@((Address with { Range = later }).Url)" aria-label="@Text["StepLater"]"><VbIcon Name="IconName.Right" Size="14" /></a>
+            <a class="step" href="@((Address with { Range = later }).Url)" aria-label="@Text["RangeLater"]"><VbIcon Name="IconName.Right" Size="14" /></a>
         }
     </div>
     @if (HasComparison)

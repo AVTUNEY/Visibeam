@@ -1,0 +1,52 @@
+<div class="scroll" role="region" tabindex="0" aria-label="@Caption">
+    <table class="tints">
+        <caption class="hidden-text">@Caption</caption>
+        <thead>
+            <tr>
+                <th scope="col">@NameHeader</th>
+                <th scope="col">@TotalHeader</th>
+                @foreach (var column in Columns)
+                {
+                    <th scope="col">@column</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Rows)
+            {
+                <tr>
+                    <th scope="row">@row.Name</th>
+                    <td class="total">@row.Total</td>
+                    @foreach (var cell in row.Cells)
+                    {
+                        @if (cell is null)
+                        {
+                            <td></td>
+                        }
+                        else
+                        {
+                            <td class="tint" title="@cell.Description" style="--fraction: @cell.Fraction.ToString("0.###", CultureInfo.InvariantCulture)"><span>@cell.Text</span></td>
+                        }
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Caption { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string NameHeader { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string TotalHeader { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<string> Columns { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<TintRow> Rows { get; set; }
+}

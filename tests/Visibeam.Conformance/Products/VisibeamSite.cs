@@ -75,6 +75,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             Events = request.Events is { } events
                 ? await new VisibeamEventReports(session, scope, request.Unit, labels, cancellationToken).ReadAsync(events)
                 : null,
+            Behaviour = request.Behaviour is { } behaviour
+                ? await new VisibeamBehaviour(session, scope, request.Unit, labels, cancellationToken).ReadAsync(behaviour)
+                : null,
             Growth = request.Growth is { } growth
                 ? await new VisibeamGrowth(session, scope, compared, request.Unit, labels, cancellationToken).ReadAsync(growth)
                 : null,

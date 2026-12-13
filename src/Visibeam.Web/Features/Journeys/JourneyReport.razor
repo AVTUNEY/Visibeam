@@ -1,0 +1,85 @@
+@using Visibeam.Analytics.Journeys
+@inject IStringLocalizer<Text> Text
+
+<Question Id="journeys" Title="@Text["QuestionJourneys"]" IsWide="true">
+    <p class="explained">@Text["JourneyExplained"]</p>
+    <JourneyPicker Choices="_choices" Context="Context" Address="Address" />
+    <div class="tools">
+        <VbChoice Label="@Text["JourneySteps"]" Items="@Counts" />
+        <VbChoice Label="@Text["JourneyView"]" Items="@Views" />
+    </div>
+    @if (_choices.Followed is { Step: { } step } followed)
+    {
+        <p class="followed"><span class="quiet">@Text["JourneyFollowing", followed.Position]</span> <strong title="@step.Name">@step.Name</strong> <a href="@_choices.Follow(null)">@Text["JourneyShowAll"]</a></p>
+    }
+    @if (Data.Result is not { } result)
+    {
+        <PartFailed />
+    }
+    else if (result.Visits == 0)
+    {
+        <p class="quiet small" role="status">@Text["NothingInPeriod"]</p>
+    }
+    else if (_choices.View == JourneyView.Picture)
+    {
+        <div><VbJourney Columns="_presenter!.Columns()" Threads="_presenter.Threads()" Description="@Text["QuestionJourneys"]" /></div>
+    }
+    else
+    {
+        <div>
+            <VbTable Caption="@Text["QuestionJourneys"]">
+                <Head>
+                    <th scope="col">@Text["JourneyPath"]</th>
+                    <th scope="col" class="number">@Text["Visits"]</th>
+                    <th scope="col" class="number">@Text["ShareHeader"]</th>
+                </Head>
+                <Body>
+                    @foreach (var path in result.Common)
+                    {
+                        <tr>
+                            <th scope="row">
+                                <ol class="path">
+                                    @foreach (var part in path.Steps)
+                                    {
+                                        <li><VbIcon Name="@(part.IsEvent ? IconName.Event : IconName.Page)" Size="12" /> @part.Name</li>
+                                    }
+                                </ol>
+                            </th>
+                            <td class="number">@Context.Format.Number(path.Visits)</td>
+                            <td class="number">@Context.Format.Percent(_presenter!.Share(path.Visits), 1)</td>
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+            @if (result.Paths > result.Common.Count)
+            {
+                <p class="quiet small more">@Text["JourneyMostCommon", Context.Format.Number(result.Common.Count), Context.Format.Number(result.Paths)]</p>
+            }
+        </div>
+    }
+</Question>
+
+@code {
+    private JourneyChoices _choices = null!;
+    private JourneyPresenter? _presenter;
+
+    [Parameter, EditorRequired]
+    public required JourneyData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<MenuItem> Counts =>
+        [.. JourneyChoices.StepCounts.Select(steps => new MenuItem(Text["JourneyStepCount", steps], _choices.Of(steps), steps == _choices.Steps))];
+
+    private IReadOnlyList<MenuItem> Views => [.. JourneyChoices.Views.Select(view => new MenuItem(Text[$"JourneyView{view}"], _choices.Of(view), view == _choices.View))];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _presenter = Data.Result is { } result ? new(result, _choices, Context.Format, Text) : null;
+    }
+}

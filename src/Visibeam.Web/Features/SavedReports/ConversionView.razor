@@ -1,0 +1,102 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="head">
+    <div class="title">
+        <h2>@Report.Name</h2>
+        <p class="quiet">@_words.Describe(Choices.Kind, Report.Definition)@(IsFunnel ? $", {_words.Rules(Report.Definition)}" : "")</p>
+    </div>
+    <p class="links">
+        <a href="@Choices.ListUrl"><VbIcon Name="IconName.Left" Size="14" /> @Text[$"All{Choices.Kind}s"]</a>
+        @if (Choices.CanChange)
+        {
+            <a href="@Choices.EditUrl(Report.Id)" aria-label="@Text["EditNamed", Report.Name]">@Text["Edit"]</a>
+        }
+    </p>
+</div>
+@if (Data.Now is { } now)
+{
+    <div class="readouts" data-count="@(IsFunnel ? 4 : 5)">
+        @foreach (var figure in _presenter.Readouts(now, State.ComparedRange is not null))
+        {
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@figure.Change" Rose="figure.Rose" ChangeDescription="@figure.Before" Href="@figure.Href" IsCurrent="figure.IsCurrent" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+@if (_chart is { } chart)
+{
+    <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Context.Format" />
+}
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+@if (Data.Steps is { } steps)
+{
+    <Question Id="steps" Title="@Text["QuestionSteps"]" IsWide="true">
+        @if (steps[0].Visitors == 0)
+        {
+            <p class="quiet small" role="status">@Text["NothingInPeriod"]</p>
+        }
+        else
+        {
+            <VbStepBars Label="@Text["StepsOf", Report.Name]" Steps="_presenter.Steps()" />
+        }
+    </Question>
+}
+<Question Id="split" Title="@Text["QuestionConverts"]" IsWide="true">
+    <div><VbChoice Label="@Text["SplitBy"]" Items="@Fields" /></div>
+    @if (Data.Rows is null)
+    {
+        <PartFailed />
+    }
+    else
+    {
+        <div><VbDataTable Columns="_presenter.Columns()" Rows="_presenter.Rows()" Caption="@Text["QuestionConverts"]" EmptyText="@Text["NothingInPeriod"]" /></div>
+    }
+</Question>
+
+@code {
+    private ConversionPresenter _presenter = null!;
+    private StepWords _words = null!;
+    private SeriesChartModel? _chart;
+    private ConversionData? _shown;
+
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.SavedReport Report { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ConversionData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<SavedReportsData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SavedReportChoices Choices { get; set; }
+
+    private bool IsFunnel => Choices.Kind == SavedReportKind.Funnel;
+
+    private IReadOnlyList<MenuItem> Fields =>
+        [.. ConversionFields.All.Select(item => new MenuItem(Text[$"Field{item}"], Choices.Of(item), item == Choices.Field))];
+
+    protected override void OnParametersSet()
+    {
+        _words = new(Text);
+        _presenter = new(Data, Report.Definition, Choices, Address, Context.Format, Text);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = new SeriesCharts(Context.Format, Address, Text, Context.Zone, State.LoadedAt, State.Range)
+                .OverRange(_presenter.FigureName(Choices.Figure), _presenter.Values(Data.Series), _presenter.Values(Data.SeriesBefore), State.Unit);
+            _shown = Data;
+        }
+    }
+}

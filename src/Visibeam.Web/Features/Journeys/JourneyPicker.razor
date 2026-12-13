@@ -1,0 +1,54 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+@inject ValueSuggestions Suggestions
+
+<form class="picker" @onsubmit="() => Navigation.NavigateTo(Choices.Between(_start, _end))">
+    <VbField Id="journey-start" Name="start" Label="@Text["JourneyStart"]" Value="@_start" placeholder="@Text["JourneyHint"]" @oninput="change => TypeAsync(change, value => _start = value)" list="journey-values" maxlength="500" autocomplete="off" />
+    <VbField Id="journey-end" Name="end" Label="@Text["JourneyEnd"]" Value="@_end" placeholder="@Text["JourneyHint"]" @oninput="change => TypeAsync(change, value => _end = value)" list="journey-values" maxlength="500" autocomplete="off" />
+    <datalist id="journey-values">
+        @foreach (var value in _suggestions)
+        {
+            <option value="@value"></option>
+        }
+    </datalist>
+    <VbButton Type="submit">@Text["ApplyFilter"]</VbButton>
+</form>
+
+@code {
+    private string _start = "";
+    private string _end = "";
+    private (string, string)? _shown;
+    private IReadOnlyList<string> _suggestions = [];
+    private int _typing;
+
+    [Parameter, EditorRequired]
+    public required JourneyChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != (Choices.Start, Choices.End))
+        {
+            _shown = (_start, _end) = (Choices.Start, Choices.End);
+        }
+    }
+
+    private async Task TypeAsync(ChangeEventArgs change, Action<string> set)
+    {
+        var typed = change.Value?.ToString() ?? "";
+        set(typed);
+        var current = ++_typing;
+        await Task.Delay(150);
+        if (current == _typing)
+        {
+            var found = await Task.WhenAll(new[] { FilterField.Path, FilterField.Event }
+                .Select(field => Suggestions.FindAsync(Context, Address, field, typed, CancellationToken.None)));
+            _suggestions = [.. found.SelectMany(static values => values).Select(static value => value.Value).Distinct(StringComparer.Ordinal)];
+        }
+    }
+}

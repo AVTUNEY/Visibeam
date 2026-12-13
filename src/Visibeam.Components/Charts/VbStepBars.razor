@@ -1,0 +1,33 @@
+<ol class="steps" aria-label="@Label">
+    @foreach (var (index, step) in Steps.Index())
+    {
+        <li>
+            @if (step.Loss is not null)
+            {
+                <p class="loss"><VbIcon Name="IconName.Down" Size="14" /> <span>@step.Loss</span> @if (step.Wait is not null)
+                    {
+                        <span class="wait">@step.Wait</span>
+                    }</p>
+            }
+            <div class="head">
+                <span class="place" aria-hidden="true">@(index + 1)</span>
+                <VbIcon Name="@(step.IsEvent ? IconName.Event : IconName.Page)" Size="14" />
+                <span class="name" title="@step.Name">@step.Name</span>
+                <span class="value"><strong>@step.Value</strong> <span class="share">@step.Share</span></span>
+            </div>
+            @if (step.Detail is not null)
+            {
+                <p class="detail">@step.Detail</p>
+            }
+            <div class="track" aria-hidden="true"><span style="--fraction: @step.Fraction.ToString("0.####", CultureInfo.InvariantCulture)"></span></div>
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<StepBar> Steps { get; set; }
+}

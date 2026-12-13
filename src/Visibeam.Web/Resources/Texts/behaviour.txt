@@ -1,0 +1,95 @@
+Goals|Goals|მიზნები
+Funnels|Funnels|ძაბრები
+Journeys|Journeys|გზები
+Retention|Retention|დაბრუნება
+GoalsHelp|A goal is a page or an event you want visitors to reach.|მიზანი არის გვერდი ან ღონისძიება, სადაც გსურთ რომ ვიზიტორი მივიდეს.
+FunnelsHelp|A funnel is a row of steps. It shows where visitors leave.|ძაბრი არის ნაბიჯების რიგი. აჩვენებს, სად მიდიან ვიზიტორები.
+NoGoals|No goals yet|მიზნები ჯერ არ არის
+NoFunnels|No funnels yet|ძაბრები ჯერ არ არის
+NoGoalsHelp|Choose a page such as /thank-you or an event such as sign-up.|აირჩიეთ გვერდი, მაგალითად /thank-you, ან ღონისძიება, მაგალითად sign-up.
+NoFunnelsHelp|Name the pages and events that lead to a purchase or a sign-up, in order.|დაასახელეთ რიგით გვერდები და ღონისძიებები, რომლებსაც შესყიდვამდე ან რეგისტრაციამდე მიჰყავს.
+NoSavedReportsHelp|Somebody with the right to change this site can add the first one.|პირველს დაამატებს ის, ვისაც ამ საიტის შეცვლის უფლება აქვს.
+NewGoal|New goal|ახალი მიზანი
+NewFunnel|New funnel|ახალი ძაბრი
+EditGoal|Edit goal|მიზნის შეცვლა
+EditFunnel|Edit funnel|ძაბრის შეცვლა
+AllGoals|All goals|ყველა მიზანი
+AllFunnels|All funnels|ყველა ძაბრი
+DeleteGoalHelp|Only the goal goes. The visits it counted stay.|წაიშლება მხოლოდ მიზანი. დათვლილი ვიზიტები დარჩება.
+DeleteFunnelHelp|Only the funnel goes. The visits it counted stay.|წაიშლება მხოლოდ ძაბრი. დათვლილი ვიზიტები დარჩება.
+SavedReportNotAllowed|Your role in this workspace cannot change goals and funnels.|თქვენი როლი ამ სივრცეში მიზნებისა და ძაბრების შეცვლას არ ითვალისწინებს.
+SavedReportNotFound|It no longer exists.|ის აღარ არსებობს.
+SavedReportNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.
+SavedReportStepIncomplete|Complete every step.|შეავსეთ ყველა ნაბიჯი.
+SavedReportStepCount|A funnel has 2 to 8 steps.|ძაბრს აქვს 2-დან 8 ნაბიჯამდე.
+SavedReportWindowInvalid|Enter a whole number, up to 90 days.|შეიყვანეთ მთელი რიცხვი, მაქსიმუმ 90 დღე.
+SavedReportTooMany|A site can have up to 50 of these. Delete one first.|საიტს შეიძლება ჰქონდეს მაქსიმუმ 50. ჯერ წაშალეთ ერთი.
+SavedReportsFailed|The list did not load|სია ვერ ჩაიტვირთა
+StepNumber|Step {0}|ნაბიჯი {0}
+StepKind|What visitors do|რას აკეთებს ვიზიტორი
+StepKindPage|Open a page|ხსნის გვერდს
+StepKindEvent|Do an event|ასრულებს ღონისძიებას
+StepPage|Page|გვერდი
+StepPageHint|A star stands for anything: /plans/*|ვარსკვლავი ნიშნავს ნებისმიერს: /plans/*
+StepPageWrong|Start with / or a star.|დაიწყეთ /-ით ან ვარსკვლავით.
+StepEvent|Event name|ღონისძიების სახელი
+StepEventHint|A star stands for anything: sign-up*|ვარსკვლავი ნიშნავს ნებისმიერს: sign-up*
+StepEventWrong|Enter the name of the event.|შეიყვანეთ ღონისძიების სახელი.
+StepAdd|Add a step|ნაბიჯის დამატება
+StepRemove|Remove step {0}|ნაბიჯის მოხსნა: {0}
+StepEarlier|Move step {0} up|ნაბიჯის ზემოთ გადატანა: {0}
+StepLater|Move step {0} down|ნაბიჯის ქვემოთ გადატანა: {0}
+ConditionAdd|Add a condition|პირობის დამატება
+ConditionRemove|Remove condition|პირობის მოხსნა
+ConditionWrong|Complete this condition or remove it.|შეავსეთ ეს პირობა ან მოხსენით.
+Window|Time between two steps, at most|მაქსიმალური დრო ორ ნაბიჯს შორის
+WindowUnit|Unit|ერთეული
+WindowMinutes|Minutes|წუთი
+WindowHours|Hours|საათი
+WindowDays|Days|დღე
+WindowWords|up to {0} between steps|ნაბიჯებს შორის მაქსიმუმ {0}
+Strict|Each step must be the very next thing a visitor does|თითოეული ნაბიჯი უნდა იყოს ვიზიტორის მომდევნო მოქმედება
+StrictWords|with nothing in between|შუალედური მოქმედების გარეშე
+ConversionRate|Conversion rate|კონვერსია
+Converted|Converted|მიზანს მიაღწია
+Entered|Entered|დაიწყო
+Completed|Completed|დაასრულა
+Completions|Completions|შესრულება
+MedianTime|Median time|მედიანური დრო
+QuestionSteps|Where do they leave?|სად მიდიან?
+QuestionConverts|Who converts?|ვინ აღწევს მიზანს?
+StepsOf|Steps of {0}|{0}: ნაბიჯები
+StepLoss|{0} left ({1})|{0} წავიდა ({1})
+StepNoLoss|Nobody left|არავინ წასულა
+StepWait|Median {0} to this step|მედიანური დრო ამ ნაბიჯამდე: {0}
+SplitBy|Split by|დაყოფა
+QuestionJourneys|Which ways do visitors take?|რომელ გზებს ირჩევენ ვიზიტორები?
+JourneySteps|Number of steps|ნაბიჯების რაოდენობა
+JourneyStart|Starts with|იწყება
+JourneyEnd|Ends with|მთავრდება
+JourneyHint|A page such as /plans or an event name|გვერდი, მაგალითად /plans, ან ღონისძიების სახელი
+JourneyViewPicture|Picture|სურათი
+JourneyViewTable|Table|ცხრილი
+JourneyView|Show as|ჩვენება
+JourneyEnded|{0} visits ended before|{0} ვიზიტი მანამდე დასრულდა
+JourneyVisitCount|{0} visits|{0} ვიზიტი
+JourneyOther|Other steps|სხვა ნაბიჯები
+JourneyFollow|{0} {2} visits, step {1}. Follow|{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლა
+JourneyFollowed|{0} {2} visits, step {1}. Stop following|{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლის შეწყვეტა
+JourneyFollowing|Visits with step {0}|ვიზიტები, სადაც ნაბიჯი {0} არის
+JourneyShowAll|Show all visits|ყველა ვიზიტის ჩვენება
+JourneyExplained|The first steps of each visit. The same page several times in a row is one step. Click a step to follow it.|თითოეული ვიზიტის პირველი ნაბიჯები. ერთი და იგივე გვერდი ზედიზედ ერთი ნაბიჯია. დააჭირეთ ნაბიჯს, რომ გაჰყვეთ.
+JourneyPath|Path|გზა
+JourneyMostCommon|The {0} most common of {1} paths.|ყველაზე ხშირი {0} გზა, სულ {1}.
+QuestionRetention|Do visitors come back?|ბრუნდებიან ვიზიტორები?
+RetentionExplained|How many came back, by the day of their first visit in this period. Without an identity a visitor is recognised only within one calendar month by default; after that a return looks like a new visitor.|რამდენი დაბრუნდა, ამ პერიოდში პირველი ვიზიტის დღის მიხედვით. იდენტობის გარეშე ვიზიტორს ჩვეულებრივ მხოლოდ ერთი კალენდარული თვის ფარგლებში ვცნობთ; შემდეგ დაბრუნებული ახალ ვიზიტორად ითვლება.
+RetentionFirst|First visit|პირველი ვიზიტი
+RetentionDay|Day {0}|დღე {0}
+RetentionOf|{0} of {1}|{0}, სულ {1}
+RetentionShow|Show|ჩვენება
+RetentionShare|Share|წილი
+RetentionVisitors|Visitors|ვიზიტორები
+JourneyStepCount|{0} steps|{0} ნაბიჯი
+InMinutes|{0} min|{0} წთ
+InHours|{0} h|{0} სთ
+InDays|{0} d|{0} დღე

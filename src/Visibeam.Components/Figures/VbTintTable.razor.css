@@ -1,0 +1,19 @@
+.scroll { position: relative; overflow-x: auto; }
+
+.tints { border-collapse: collapse; font-size: var(--size-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+th, td { padding: 2px; font-weight: 400; text-align: center; }
+
+thead th { padding-bottom: var(--s2); color: var(--ink-3); font-size: var(--size-1); }
+
+th:first-child { position: sticky; left: 0; z-index: 1; padding-right: var(--s4); background: var(--raised); text-align: left; }
+
+th:nth-child(2), .total { padding-right: var(--s4); text-align: right; }
+
+.tint span { display: grid; place-items: center; min-width: 54px; height: 34px; border-radius: var(--corner); background: color-mix(in srgb, var(--beam) calc(4% + var(--fraction) * 46%), var(--raised)); }
+
+.tint:hover span { outline: 2px solid var(--ink-3); }
+
+@media (forced-colors: active) {
+  .tint span { border: 1px solid CanvasText; }
+}

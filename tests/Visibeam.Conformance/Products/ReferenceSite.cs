@@ -75,6 +75,9 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Events = request.Events is { } events
                 ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
                 : null,
+            Behaviour = request.Behaviour is { } behaviour
+                ? await reports.Behaviour(path => GetAsync(path, cancellationToken), (kind, item) => SaveAsync(kind, item, cancellationToken), query, request.Unit).ReadAsync(behaviour)
+                : null,
             Growth = request.Growth is { } growth ? await reports.Growth(path => GetAsync(path, cancellationToken), query, request).ReadAsync(growth) : null,
         };
     }
@@ -100,15 +103,15 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
 
     private async Task<string> SaveAudiencesAsync(ReportRequest request, CancellationToken cancellationToken)
     {
-        var segment = request.AsSegment ? $"&segment={await SaveAudienceAsync(reports.Segment(request), cancellationToken)}" : "";
+        var segment = request.AsSegment ? $"&segment={await SaveAsync("segments", reports.Segment(request), cancellationToken)}" : "";
         return request.Cohort is { } cohort
-            ? $"{segment}&cohort={await SaveAudienceAsync(reports.Cohort(request.Name, cohort), cancellationToken)}"
+            ? $"{segment}&cohort={await SaveAsync("segments", reports.Cohort(request.Name, cohort), cancellationToken)}"
             : segment;
     }
 
-    private async Task<string> SaveAudienceAsync(object audience, CancellationToken cancellationToken)
+    private async Task<string> SaveAsync(string kind, object item, CancellationToken cancellationToken)
     {
-        using var response = await http.PostAsJsonAsync($"/api/websites/{id}/segments", audience, cancellationToken);
+        using var response = await http.PostAsJsonAsync($"/api/websites/{id}/{kind}", item, cancellationToken);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetString()!;
     }
