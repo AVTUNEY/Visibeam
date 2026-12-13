@@ -993,7 +993,7 @@
   <data name="TrackedNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
   <data name="TrackedResetHelp" xml:space="preserve"><value>Removes everything counted so far. The address keeps working, and what happens from this moment on is kept.</value></data>
   <data name="TrackedSlug" xml:space="preserve"><value>Short name in the address</value></data>
-  <data name="TrackedSlugHint" xml:space="preserve"><value>After a change the old address stops working.</value></data>
+  <data name="TrackedSlugHint" xml:space="preserve"><value>After a change the old address stops working. It stays reserved for this workspace.</value></data>
   <data name="TrackedSlugNewHint" xml:space="preserve"><value>Letters, digits, hyphens and underscores. Leave it empty to get one that is hard to guess.</value></data>
   <data name="TrackedSlugTaken" xml:space="preserve"><value>This address is taken. Choose another name.</value></data>
   <data name="TrackedTrendsFailed" xml:space="preserve"><value>The numbers did not load. The list is up to date.</value></data>
