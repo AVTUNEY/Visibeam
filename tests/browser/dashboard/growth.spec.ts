@@ -67,6 +67,7 @@ test('campaigns show every headline number by value and by combination', async (
   await expect(rows).toHaveCount(1);
   await page.getByRole('link', { name: 'Source', exact: true }).click();
   await expect(page).toHaveURL(/campaigns$/);
+  await expect(rows).toHaveCount(3);
   await page.getByRole('link', { name: 'Bounce rate' }).click();
   await expect(page).toHaveURL(/sort=bounces/);
   await rows.getByRole('link', { name: 'letter' }).click();
