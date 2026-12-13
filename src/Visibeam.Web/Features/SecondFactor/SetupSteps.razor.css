@@ -1,0 +1,5 @@
+.steps { display: grid; gap: var(--s5); margin: 0; padding: 0 0 0 1.4em; }
+
+.steps li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-left: var(--s1); }
+
+.steps li::marker { color: var(--ink-3); font-weight: 600; }

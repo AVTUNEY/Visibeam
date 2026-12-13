@@ -1,0 +1,55 @@
+@page "/sign-in/two-factor"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inherits PersonPage
+@inject SecondStepService Steps
+
+<PageTitle>@Text["SecondFactor"]</PageTitle>
+@if (_codes.Count > 0)
+{
+    <div class="stack">
+        <h1>@Text["BackupCodes"]</h1>
+        <BackupCodeList Codes="_codes" />
+        <div><VbButton Href="@Paths.Local(ReturnTo)" Tone="ButtonTone.Strong">@Text["Continue"]</VbButton></div>
+    </div>
+}
+else if (_setup is { } setup)
+{
+    <PostForm Name="confirm" OnSubmit="ConfirmAsync">
+        <h1>@Text["SecondFactor"]</h1>
+        <p>@Text["SecondFactorDemanded"]</p>
+        <SetupSteps Setup="setup" Problem="_problem" />
+        <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["TurnOn"]</VbButton></div>
+    </PostForm>
+}
+
+@code {
+    private SecondFactorKey? _setup;
+    private SecondFactorProblem _problem;
+    private IReadOnlyList<string> _codes = [];
+
+    [SupplyParameterFromQuery(Name = Paths.ReturnParameter)]
+    private string? ReturnTo { get; set; }
+
+    [SupplyParameterFromForm]
+    private SecondFactorForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var pending = SignInProgress.Token(Http) is { } token ? await Steps.FindAsync(token, Aborted) : null;
+        _setup = pending is { NeedsSetup: true } ? await Steps.BeginSetupAsync(SignInProgress.Token(Http)!, Aborted) : null;
+        if (_setup is null)
+        {
+            Navigation.NavigateTo(SignInProgress.Next(pending is null ? Paths.SignIn : Paths.SignInCode, ReturnTo));
+        }
+    }
+
+    private async Task ConfirmAsync()
+    {
+        (_problem, _codes, var session) = await Steps.ConfirmSetupAsync(SignInProgress.Token(Http) ?? "", Form?.Code ?? "", Aborted);
+        if (session is not null)
+        {
+            SignInProgress.Finish(Http, session);
+        }
+    }
+}

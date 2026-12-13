@@ -1,0 +1,86 @@
+SecondFactor|Two-factor sign-in|ორფაქტორიანი შესვლა
+SecondFactorIsOn|On. After your password you enter a code from your app.|ჩართულია. პაროლის შემდეგ შეგყავთ კოდი აპიდან.
+SecondFactorIsOff|Off. With it, a stolen password is not enough to sign in.|გამორთულია. თუ ჩართავთ, მოპარული პაროლი შესასვლელად საკმარისი არ იქნება.
+SecondFactorIsRequired|It is required of you. You set it up now or at your next sign-in.|თქვენთვის სავალდებულოა. გამართავთ ახლა ან შემდეგი შესვლისას.
+SecondFactorDemanded|An administrator or a workspace requires it. Set it up to go on.|ამას ადმინისტრატორი ან სამუშაო სივრცე მოითხოვს. გასაგრძელებლად გამართეთ.
+SetUp|Set up|გამართვა
+SetUpApp|Set up your app|აპის გამართვა
+TurnOn|Turn on|ჩართვა
+TurnOff|Turn off|გამორთვა
+TurnOffTitle|Turn off or change phone|გამორთვა ან ტელეფონის შეცვლა
+TurnOffHelp|The key and the backup codes stop working. You can set it up again on another phone.|გასაღები და სარეზერვო კოდები აღარ იმუშავებს. შეგიძლიათ ხელახლა გამართოთ სხვა ტელეფონზე.
+TurnOffRequiredHelp|It is required of you. You are signed out everywhere and set it up again when you sign in.|თქვენთვის სავალდებულოა. ყველგან გამოხვალთ და შესვლისას ხელახლა გამართავთ.
+SecondFactorScan|Scan this picture with an authenticator app.|დაასკანერეთ ეს სურათი ავთენტიფიკატორის აპით.
+SecondFactorPicture|QR code with the key|QR კოდი გასაღებით
+SecondFactorType|Or type this key into the app.|ან შეიყვანეთ ეს გასაღები აპში.
+CopyKey|Copy key|გასაღების კოპირება
+SecondFactorFirstCode|The 6 digits the app shows now|6 ციფრი, რომელსაც აპი ახლა აჩვენებს
+SecondFactorEndsSessions|Every other device is signed out.|ყველა სხვა მოწყობილობა სისტემიდან გამოვა.
+SecondFactorAsk|Enter the code from your authenticator app.|შეიყვანეთ კოდი ავთენტიფიკატორის აპიდან.
+SecondFactorCode|Code from the app, or a backup code|კოდი აპიდან ან სარეზერვო კოდი
+SecondFactorLost|No phone and no backup codes? An administrator can reset this.|არც ტელეფონი გაქვთ და არც სარეზერვო კოდები? ადმინისტრატორს შეუძლია განულება.
+SecondFactorWrongCode|This code is not right or was used already. Wait for the next one.|კოდი არასწორია ან უკვე გამოყენებულია. დაელოდეთ შემდეგს.
+SecondFactorLocked|Too many wrong codes. Try again in 15 minutes.|ძალიან ბევრი არასწორი კოდი. სცადეთ 15 წუთში.
+SecondFactorWrongPassword|This is not your current password.|ეს არ არის თქვენი მიმდინარე პაროლი.
+SecondFactorAlreadyOn|It is on already. Reload the page.|უკვე ჩართულია. განაახლეთ გვერდი.
+SecondFactorNotOn|It is off already. Reload the page.|უკვე გამორთულია. განაახლეთ გვერდი.
+SecondFactorExpired|This took too long. Start again.|დრო ამოიწურა. დაიწყეთ თავიდან.
+BackupCodes|Backup codes|სარეზერვო კოდები
+BackupCodesReady|These are your backup codes.|ეს თქვენი სარეზერვო კოდებია.
+BackupCodesHelp|Each one replaces the app once. They are shown only now. Keep them somewhere safe.|თითოეული აპს ერთხელ ცვლის. ისინი მხოლოდ ახლა ჩანს. შეინახეთ უსაფრთხო ადგილას.
+BackupCodesLeft|Backup codes left: {0}|დარჩენილი სარეზერვო კოდები: {0}
+BackupCodesRenew|Make new codes|ახალი კოდების შექმნა
+BackupCodesRenewHelp|New codes replace all earlier ones.|ახალი კოდები ყველა ძველს ცვლის.
+CopyCodes|Copy codes|კოდების კოპირება
+SecondFactorForAll|Everybody needs two-factor sign-in|ორფაქტორიანი შესვლა ყველასთვის სავალდებულოა
+SecondFactorForMembers|Members need two-factor sign-in|ორფაქტორიანი შესვლა წევრებისთვის სავალდებულოა
+SecondFactorNextSignIn|Whoever does not have it sets it up at the next sign-in. Open sessions stay.|ვისაც არ აქვს, შემდეგი შესვლისას გამართავს. გახსნილი სესიები რჩება.
+SecondFactorOnShort|Two-factor sign-in is on|ორფაქტორიანი შესვლა ჩართულია
+SecondFactorRequiredShort|Must set up two-factor sign-in|უნდა გამართოს ორფაქტორიანი შესვლა
+SecondFactorRequire|Require two-factor|ორი ფაქტორის მოთხოვნა
+SecondFactorRequireFor|Require two-factor sign-in: {0}|ორფაქტორიანი შესვლის მოთხოვნა: {0}
+SecondFactorFree|Stop requiring two-factor|ორი ფაქტორის მოთხოვნის მოხსნა
+SecondFactorFreeFor|Stop requiring two-factor sign-in: {0}|ორფაქტორიანი შესვლის მოთხოვნის მოხსნა: {0}
+SecondFactorReset|Reset two-factor|ორი ფაქტორის განულება
+SecondFactorResetFor|Reset two-factor sign-in of {0}|ორფაქტორიანი შესვლის განულება: {0}
+SecondFactorResetHelp|Their app and backup codes stop working and they are signed out everywhere. Make sure that the person who asks is who they say.|აპი და სარეზერვო კოდები აღარ იმუშავებს და ადამიანი ყველგან გამოვა. დარწმუნდით, რომ მთხოვნელი ნამდვილად ის არის.
+RightRequireSecondFactor|Require two-factor sign-in of members|წევრებისგან ორფაქტორიანი შესვლის მოთხოვნა
+ApiKeys|API keys|API გასაღებები
+ApiKeysHelp|With a key a program reads or changes data for you. It never reaches your password, people or administration, and never does more than you can.|გასაღებით პროგრამა თქვენ ნაცვლად კითხულობს ან ცვლის მონაცემებს. ის ვერასოდეს მიწვდება თქვენს პაროლს, ადამიანებს ან ადმინისტრირებას და თქვენზე მეტს ვერ შეძლებს.
+KeyReady|The key is ready.|გასაღები მზადაა.
+KeyName|Name of the key|გასაღების სახელი
+KeyRights|Rights|უფლებები
+KeyMayRead|Read only|მხოლოდ წაკითხვა
+KeyMayChange|Read and change|წაკითხვა და შეცვლა
+KeyLastDay|Last day|ბოლო დღე
+KeyNoLastDay|no end|უვადო
+KeyLastUsed|Last used|ბოლოს გამოყენებულია
+KeyReachesNothing|Reaches no workspace any more|აღარცერთ სივრცეს აღარ წვდება
+KeyNeedsWorkspace|You need a workspace before you can make a key.|გასაღების შესაქმნელად ჯერ სამუშაო სივრცე გჭირდებათ.
+CreateKey|Create key|გასაღების შექმნა
+RevokeKey|Revoke {0}|გაუქმება: {0}
+KeyNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.
+KeyWorkspaceRequired|Choose at least one workspace.|აირჩიეთ მინიმუმ ერთი სამუშაო სივრცე.
+KeyDayInThePast|Choose today or a later day.|აირჩიეთ დღევანდელი ან მომდევნო დღე.
+KeyTooMany|You have {0} keys. Revoke one first.|თქვენ {0} გასაღები გაქვთ. ჯერ ერთი გააუქმეთ.
+SignInWith|Sign in with {0}|შესვლა: {0}
+ProviderSignInFirst|There is already an account with your address. Sign in once with its password to connect {0}.|თქვენი მისამართით ანგარიში უკვე არსებობს. {0} რომ დაუკავშირდეს, ერთხელ პაროლით შედით.
+ProviderEmailNotVerified|Your provider has not verified your email address.|თქვენს პროვაიდერს ელფოსტის მისამართი არ დაუდასტურებია.
+ProviderDomainNotAllowed|Addresses of this domain cannot sign in here.|ამ დომენის მისამართებით აქ შესვლა შეუძლებელია.
+ProviderNoAccount|You have no account here. Ask an administrator to add you.|აქ ანგარიში არ გაქვთ. სთხოვეთ ადმინისტრატორს დაგამატოთ.
+ProviderDisabled|Your account here is disabled.|თქვენი ანგარიში აქ გათიშულია.
+ProviderFailed|Single sign-on did not work. Try again.|ერთიანი შესვლა ვერ მოხერხდა. სცადეთ ხელახლა.
+ProviderBeforeFormOff|People who have a password connect {0} by signing in with both once. Let them do that before you turn this off.|ვისაც პაროლი აქვს, {0} ერთხელ ორივეთი შესვლისას უკავშირდება. მიეცით ამის საშუალება, სანამ გამორთავთ.
+AuditSecondFactorTurnedOn|Turned on two-factor sign-in|ჩართო ორფაქტორიანი შესვლა
+AuditSecondFactorTurnedOff|Turned off two-factor sign-in|გამორთო ორფაქტორიანი შესვლა
+AuditSecondFactorFailed|Wrong second factor|არასწორი მეორე ფაქტორი
+AuditSecondFactorLocked|Second factor locked|მეორე ფაქტორი დაიბლოკა
+AuditBackupCodeUsed|Used a backup code|გამოიყენა სარეზერვო კოდი
+AuditBackupCodesRenewed|Made new backup codes|შექმნა ახალი სარეზერვო კოდები
+AuditKeyCreated|Created an API key|შექმნა API გასაღები
+AuditKeyRevoked|Revoked an API key|გააუქმა API გასაღები
+AuditProviderConnected|Connected single sign-on|დააკავშირა ერთიანი შესვლა
+AuditSecondFactorReset|Reset a second factor|გაანულა მეორე ფაქტორი
+AuditSecondFactorRequired|Required two-factor sign-in|მოითხოვა ორფაქტორიანი შესვლა
+AuditSecondFactorNoLongerRequired|Stopped requiring two-factor sign-in|მოხსნა ორფაქტორიანი შესვლის მოთხოვნა
+ManageSecondFactor|Manage|მართვა

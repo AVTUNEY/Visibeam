@@ -1,0 +1,23 @@
+@inherits PersonPage
+@inject SecondFactorService Service
+
+<Question Id="two-factor" Title="@Text["SecondFactor"]">
+    <div class="stack">
+        <p>@Text[_state.IsOn ? "SecondFactorIsOn" : "SecondFactorIsOff"]</p>
+        @if (_state.IsOn)
+        {
+            <p class="quiet small">@Text["BackupCodesLeft", _state.CodesLeft]</p>
+        }
+        else if (_state.IsRequired)
+        {
+            <p class="quiet small">@Text["SecondFactorIsRequired"]</p>
+        }
+        <div><VbButton Href="@Paths.SecondFactor">@Text[_state.IsOn ? "ManageSecondFactor" : "SetUp"]</VbButton></div>
+    </div>
+</Question>
+
+@code {
+    private SecondFactorState _state = new(false, false, 0, null);
+
+    protected override async Task OnInitializedAsync() => _state = await Service.StateAsync(PersonId, Aborted);
+}

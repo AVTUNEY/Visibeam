@@ -45,7 +45,7 @@ public sealed class AdministrationTests(AdministrationTests.OwnDatabase own) : I
         Assert.Empty(await Workspaces.SitesAsync(actor, Token));
         Assert.Null(await Workspaces.AuditAsync(actor, AuditFilter.None, 10, Token));
         Assert.Equal(AdministrationProblem.NotAllowed, await Workspaces.DeleteAsync(actor, tenant.Access.WorkspaceId, "Acme", Token));
-        Assert.Equal(AdministrationProblem.NotAllowed, await Installation.SaveAsync(actor, new(false, WorkspaceCreation.Administrators), Token));
+        Assert.Equal(AdministrationProblem.NotAllowed, await Installation.SaveAsync(actor, new(false, WorkspaceCreation.Administrators, false), Token));
         Assert.Equal(settings, await Installation.ReadAsync(Token));
         Assert.NotNull(await Database.Workspaces.FindAsync(tenant.PersonId, tenant.Access.Slug, Token));
     }
@@ -122,14 +122,14 @@ public sealed class AdministrationTests(AdministrationTests.OwnDatabase own) : I
         var signIn = new SignInService(Database.Web, TimeProvider.System);
 
         Assert.True(await workspaces.MayCreateAsync(person, Token));
-        Assert.Equal(AdministrationProblem.None, await Installation.SaveAsync(administrator, new(false, WorkspaceCreation.Administrators), Token));
+        Assert.Equal(AdministrationProblem.None, await Installation.SaveAsync(administrator, new(false, WorkspaceCreation.Administrators, false), Token));
         Assert.False(await workspaces.MayCreateAsync(person, Token));
         Assert.Equal(WorkspaceProblem.NotAllowed, (await workspaces.CreateAsync(person, "New", Token)).Problem);
         Assert.Equal(WorkspaceProblem.None, (await workspaces.CreateAsync(administrator, "New", Token)).Problem);
         Assert.Null(await signIn.SignInAsync($"{person:N}@example.test", Password, Token));
         Assert.NotNull(await signIn.SignInAsync($"{administrator:N}@example.test", Password, Token));
 
-        await Installation.SaveAsync(administrator, new(true, WorkspaceCreation.Everyone), Token);
+        await Installation.SaveAsync(administrator, new(true, WorkspaceCreation.Everyone, false), Token);
         Assert.NotNull(await signIn.SignInAsync($"{person:N}@example.test", Password, Token));
     }
 

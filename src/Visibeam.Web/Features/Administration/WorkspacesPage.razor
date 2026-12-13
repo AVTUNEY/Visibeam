@@ -26,7 +26,12 @@
                         @foreach (var workspace in Found)
                         {
                             <tr>
-                                <th scope="row">@workspace.Name</th>
+                                <th scope="row">
+                                    @workspace.Name
+                                    <PostForm Name="@($"require-{workspace.Id}")" OnSubmit="() => RequireAsync(workspace)">
+                                        <button type="submit" class="text-button" aria-label="@Text[workspace.RequiresSecondFactor ? "SecondFactorFreeFor" : "SecondFactorRequireFor", workspace.Name]">@Text[workspace.RequiresSecondFactor ? "SecondFactorFree" : "SecondFactorRequire"]</button>
+                                    </PostForm>
+                                </th>
                                 <td class="later">@string.Join(", ", workspace.Owners)</td>
                                 <td class="number">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
                                 <td class="number">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
@@ -59,6 +64,15 @@
         _workspaces.Where(item => FindForm.Matches(Search, [item.Name, .. item.Owners])).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase);
 
     protected override async Task LoadAsync() => _workspaces = await Service.ListAsync(PersonId, Aborted);
+
+    private async Task RequireAsync(WorkspaceRow workspace)
+    {
+        _problem = await Service.RequireSecondFactorAsync(PersonId, workspace.Id, !workspace.RequiresSecondFactor, Aborted);
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
 
     private async Task DeleteAsync(Guid workspaceId)
     {

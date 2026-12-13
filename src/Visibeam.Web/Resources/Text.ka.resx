@@ -97,6 +97,8 @@
   <data name="And" xml:space="preserve"><value>და</value></data>
   <data name="AnonymousFunction" xml:space="preserve"><value>(უსახელო)</value></data>
   <data name="AnotherList" xml:space="preserve"><value>სხვა სია</value></data>
+  <data name="ApiKeys" xml:space="preserve"><value>API გასაღებები</value></data>
+  <data name="ApiKeysHelp" xml:space="preserve"><value>გასაღებით პროგრამა თქვენ ნაცვლად კითხულობს ან ცვლის მონაცემებს. ის ვერასოდეს მიწვდება თქვენს პაროლს, ადამიანებს ან ადმინისტრირებას და თქვენზე მეტს ვერ შეძლებს.</value></data>
   <data name="Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>გამოყენება</value></data>
   <data name="Attribution" xml:space="preserve"><value>ატრიბუცია</value></data>
@@ -119,12 +121,16 @@
   <data name="AudienceNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
   <data name="Audiences" xml:space="preserve"><value>სეგმენტები და კოჰორტები</value></data>
   <data name="AuditAction" xml:space="preserve"><value>მოქმედება</value></data>
+  <data name="AuditBackupCodeUsed" xml:space="preserve"><value>გამოიყენა სარეზერვო კოდი</value></data>
+  <data name="AuditBackupCodesRenewed" xml:space="preserve"><value>შექმნა ახალი სარეზერვო კოდები</value></data>
   <data name="AuditDataExported" xml:space="preserve"><value>გაიტანა მონაცემები</value></data>
   <data name="AuditDetails" xml:space="preserve"><value>დეტალები</value></data>
   <data name="AuditInstallationRoleChanged" xml:space="preserve"><value>შეცვალა როლი ინსტალაციაში</value></data>
   <data name="AuditInstallationSettingsChanged" xml:space="preserve"><value>შეცვალა ინსტალაციის პარამეტრები</value></data>
   <data name="AuditInvitationCreated" xml:space="preserve"><value>შექმნა მოწვევა</value></data>
   <data name="AuditInvitationRevoked" xml:space="preserve"><value>გააუქმა მოწვევა</value></data>
+  <data name="AuditKeyCreated" xml:space="preserve"><value>შექმნა API გასაღები</value></data>
+  <data name="AuditKeyRevoked" xml:space="preserve"><value>გააუქმა API გასაღები</value></data>
   <data name="AuditLog" xml:space="preserve"><value>ჟურნალი</value></data>
   <data name="AuditMemberJoined" xml:space="preserve"><value>შემოუერთდა</value></data>
   <data name="AuditMemberLeft" xml:space="preserve"><value>დატოვა</value></data>
@@ -138,6 +144,14 @@
   <data name="AuditPersonDeleted" xml:space="preserve"><value>წაშალა ადამიანი</value></data>
   <data name="AuditPersonDisabled" xml:space="preserve"><value>გათიშა ადამიანი</value></data>
   <data name="AuditPersonEnabled" xml:space="preserve"><value>ჩართო ადამიანი</value></data>
+  <data name="AuditProviderConnected" xml:space="preserve"><value>დააკავშირა ერთიანი შესვლა</value></data>
+  <data name="AuditSecondFactorFailed" xml:space="preserve"><value>არასწორი მეორე ფაქტორი</value></data>
+  <data name="AuditSecondFactorLocked" xml:space="preserve"><value>მეორე ფაქტორი დაიბლოკა</value></data>
+  <data name="AuditSecondFactorNoLongerRequired" xml:space="preserve"><value>მოხსნა ორფაქტორიანი შესვლის მოთხოვნა</value></data>
+  <data name="AuditSecondFactorRequired" xml:space="preserve"><value>მოითხოვა ორფაქტორიანი შესვლა</value></data>
+  <data name="AuditSecondFactorReset" xml:space="preserve"><value>გაანულა მეორე ფაქტორი</value></data>
+  <data name="AuditSecondFactorTurnedOff" xml:space="preserve"><value>გამორთო ორფაქტორიანი შესვლა</value></data>
+  <data name="AuditSecondFactorTurnedOn" xml:space="preserve"><value>ჩართო ორფაქტორიანი შესვლა</value></data>
   <data name="AuditSessionsEnded" xml:space="preserve"><value>სხვა მოწყობილობებიდან გამოვიდა</value></data>
   <data name="AuditSignInFailed" xml:space="preserve"><value>წარუმატებელი შესვლა</value></data>
   <data name="AuditSignedIn" xml:space="preserve"><value>შევიდა</value></data>
@@ -153,6 +167,12 @@
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>გადაარქვა სამუშაო სივრცეს</value></data>
   <data name="BackHome" xml:space="preserve"><value>საიტებზე დაბრუნება</value></data>
   <data name="BackToOverview" xml:space="preserve"><value>მიმოხილვაზე დაბრუნება</value></data>
+  <data name="BackupCodes" xml:space="preserve"><value>სარეზერვო კოდები</value></data>
+  <data name="BackupCodesHelp" xml:space="preserve"><value>თითოეული აპს ერთხელ ცვლის. ისინი მხოლოდ ახლა ჩანს. შეინახეთ უსაფრთხო ადგილას.</value></data>
+  <data name="BackupCodesLeft" xml:space="preserve"><value>დარჩენილი სარეზერვო კოდები: {0}</value></data>
+  <data name="BackupCodesReady" xml:space="preserve"><value>ეს თქვენი სარეზერვო კოდებია.</value></data>
+  <data name="BackupCodesRenew" xml:space="preserve"><value>ახალი კოდების შექმნა</value></data>
+  <data name="BackupCodesRenewHelp" xml:space="preserve"><value>ახალი კოდები ყველა ძველს ცვლის.</value></data>
   <data name="BooleanHint" xml:space="preserve"><value>შეიყვანეთ true ან false.</value></data>
   <data name="BounceRate" xml:space="preserve"><value>უარის მაჩვენებელი</value></data>
   <data name="Bounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტები</value></data>
@@ -248,9 +268,12 @@
   <data name="Copy" xml:space="preserve"><value>კოპირება</value></data>
   <data name="CopyAddressOf" xml:space="preserve"><value>მისამართის კოპირება: {0}</value></data>
   <data name="CopyCode" xml:space="preserve"><value>კოდის კოპირება</value></data>
+  <data name="CopyCodes" xml:space="preserve"><value>კოდების კოპირება</value></data>
+  <data name="CopyKey" xml:space="preserve"><value>გასაღების კოპირება</value></data>
   <data name="CopyLink" xml:space="preserve"><value>ბმულის კოპირება</value></data>
   <data name="Countries" xml:space="preserve"><value>ქვეყნები</value></data>
   <data name="CreateInvitation" xml:space="preserve"><value>მოწვევის შექმნა</value></data>
+  <data name="CreateKey" xml:space="preserve"><value>გასაღების შექმნა</value></data>
   <data name="CreateLink" xml:space="preserve"><value>ბმულის შექმნა</value></data>
   <data name="CreateNotAllowed" xml:space="preserve"><value>ამ ინსტალაციაში სამუშაო სივრცეებს მხოლოდ ადმინისტრატორები ქმნიან.</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>პიქსელის შექმნა</value></data>
@@ -459,6 +482,20 @@
   <data name="JourneyViewTable" xml:space="preserve"><value>ცხრილი</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} ვიზიტი</value></data>
   <data name="Journeys" xml:space="preserve"><value>გზები</value></data>
+  <data name="KeyDayInThePast" xml:space="preserve"><value>აირჩიეთ დღევანდელი ან მომდევნო დღე.</value></data>
+  <data name="KeyLastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
+  <data name="KeyLastUsed" xml:space="preserve"><value>ბოლოს გამოყენებულია</value></data>
+  <data name="KeyMayChange" xml:space="preserve"><value>წაკითხვა და შეცვლა</value></data>
+  <data name="KeyMayRead" xml:space="preserve"><value>მხოლოდ წაკითხვა</value></data>
+  <data name="KeyName" xml:space="preserve"><value>გასაღების სახელი</value></data>
+  <data name="KeyNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.</value></data>
+  <data name="KeyNeedsWorkspace" xml:space="preserve"><value>გასაღების შესაქმნელად ჯერ სამუშაო სივრცე გჭირდებათ.</value></data>
+  <data name="KeyNoLastDay" xml:space="preserve"><value>უვადო</value></data>
+  <data name="KeyReachesNothing" xml:space="preserve"><value>აღარცერთ სივრცეს აღარ წვდება</value></data>
+  <data name="KeyReady" xml:space="preserve"><value>გასაღები მზადაა.</value></data>
+  <data name="KeyRights" xml:space="preserve"><value>უფლებები</value></data>
+  <data name="KeyTooMany" xml:space="preserve"><value>თქვენ {0} გასაღები გაქვთ. ჯერ ერთი გააუქმეთ.</value></data>
+  <data name="KeyWorkspaceRequired" xml:space="preserve"><value>აირჩიეთ მინიმუმ ერთი სამუშაო სივრცე.</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>დიახ ან არა</value></data>
   <data name="KindDate" xml:space="preserve"><value>თარიღი</value></data>
   <data name="KindList" xml:space="preserve"><value>სია</value></data>
@@ -497,6 +534,7 @@
   <data name="MailIsOff" xml:space="preserve"><value>ამ ინსტალაციაზე ელფოსტა გამართული არ არის, ამიტომ არაფერი იგზავნება.</value></data>
   <data name="MailIsOn" xml:space="preserve"><value>ინსტალაციას შეუძლია დავიწყებული პაროლის ბმულის გაგზავნა.</value></data>
   <data name="ManageAudiences" xml:space="preserve"><value>სეგმენტებისა და კოჰორტების მართვა</value></data>
+  <data name="ManageSecondFactor" xml:space="preserve"><value>მართვა</value></data>
   <data name="MapOf" xml:space="preserve"><value>{0} მსოფლიო რუკაზე, {1}</value></data>
   <data name="MatchAll" xml:space="preserve"><value>ყველა პირობა</value></data>
   <data name="MatchAny" xml:space="preserve"><value>ერთი მაინც</value></data>
@@ -655,6 +693,13 @@
   <data name="PropertyKind" xml:space="preserve"><value>ტიპი</value></data>
   <data name="PropertyMatches" xml:space="preserve"><value>ემთხვევა შაბლონს</value></data>
   <data name="PropertyName" xml:space="preserve"><value>თვისების სახელი</value></data>
+  <data name="ProviderBeforeFormOff" xml:space="preserve"><value>ვისაც პაროლი აქვს, {0} ერთხელ ორივეთი შესვლისას უკავშირდება. მიეცით ამის საშუალება, სანამ გამორთავთ.</value></data>
+  <data name="ProviderDisabled" xml:space="preserve"><value>თქვენი ანგარიში აქ გათიშულია.</value></data>
+  <data name="ProviderDomainNotAllowed" xml:space="preserve"><value>ამ დომენის მისამართებით აქ შესვლა შეუძლებელია.</value></data>
+  <data name="ProviderEmailNotVerified" xml:space="preserve"><value>თქვენს პროვაიდერს ელფოსტის მისამართი არ დაუდასტურებია.</value></data>
+  <data name="ProviderFailed" xml:space="preserve"><value>ერთიანი შესვლა ვერ მოხერხდა. სცადეთ ხელახლა.</value></data>
+  <data name="ProviderNoAccount" xml:space="preserve"><value>აქ ანგარიში არ გაქვთ. სთხოვეთ ადმინისტრატორს დაგამატოთ.</value></data>
+  <data name="ProviderSignInFirst" xml:space="preserve"><value>თქვენი მისამართით ანგარიში უკვე არსებობს. {0} რომ დაუკავშირდეს, ერთხელ პაროლით შედით.</value></data>
   <data name="Queries" xml:space="preserve"><value>მისამართის პარამეტრები</value></data>
   <data name="QuestionAttribution" xml:space="preserve"><value>რამ მოიყვანა?</value></data>
   <data name="QuestionBreakdown" xml:space="preserve"><value>რომელ კომბინაციებს მოჰყავს ვიზიტორები?</value></data>
@@ -768,6 +813,7 @@
   <data name="RevenuePerVisitor" xml:space="preserve"><value>შემოსავალი ერთ ვიზიტორზე</value></data>
   <data name="RevenueSoFar" xml:space="preserve"><value>{0}, ჯამურად</value></data>
   <data name="Revoke" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="RevokeKey" xml:space="preserve"><value>გაუქმება: {0}</value></data>
   <data name="RevokeOf" xml:space="preserve"><value>მოწვევის გაუქმება: {0}</value></data>
   <data name="Right" xml:space="preserve"><value>უფლება</value></data>
   <data name="RightDeleteWorkspace" xml:space="preserve"><value>სამუშაო სივრცის წაშლა</value></data>
@@ -775,6 +821,7 @@
   <data name="RightManageOwners" xml:space="preserve"><value>მფლობელების დანიშვნა და შეცვლა</value></data>
   <data name="RightManageSites" xml:space="preserve"><value>საიტების, ბმულების, შენიშვნებისა და სეგმენტების დამატება, შეცვლა, განულება და წაშლა</value></data>
   <data name="RightMoveSites" xml:space="preserve"><value>საიტების სხვა სივრცეში გადატანა</value></data>
+  <data name="RightRequireSecondFactor" xml:space="preserve"><value>წევრებისგან ორფაქტორიანი შესვლის მოთხოვნა</value></data>
   <data name="RightViewAuditLog" xml:space="preserve"><value>ჟურნალის ნახვა</value></data>
   <data name="RightViewReports" xml:space="preserve"><value>ყველა ანგარიშის ნახვა და ექსპორტი</value></data>
   <data name="Role" xml:space="preserve"><value>როლი</value></data>
@@ -813,6 +860,37 @@
   <data name="SearchIssues" xml:space="preserve"><value>შეცდომების ძიება</value></data>
   <data name="SearchLog" xml:space="preserve"><value>ღონისძიება ან გვერდი</value></data>
   <data name="SearchRows" xml:space="preserve"><value>ძებნა ამ ცხრილში</value></data>
+  <data name="SecondFactor" xml:space="preserve"><value>ორფაქტორიანი შესვლა</value></data>
+  <data name="SecondFactorAlreadyOn" xml:space="preserve"><value>უკვე ჩართულია. განაახლეთ გვერდი.</value></data>
+  <data name="SecondFactorAsk" xml:space="preserve"><value>შეიყვანეთ კოდი ავთენტიფიკატორის აპიდან.</value></data>
+  <data name="SecondFactorCode" xml:space="preserve"><value>კოდი აპიდან ან სარეზერვო კოდი</value></data>
+  <data name="SecondFactorDemanded" xml:space="preserve"><value>ამას ადმინისტრატორი ან სამუშაო სივრცე მოითხოვს. გასაგრძელებლად გამართეთ.</value></data>
+  <data name="SecondFactorEndsSessions" xml:space="preserve"><value>ყველა სხვა მოწყობილობა სისტემიდან გამოვა.</value></data>
+  <data name="SecondFactorExpired" xml:space="preserve"><value>დრო ამოიწურა. დაიწყეთ თავიდან.</value></data>
+  <data name="SecondFactorFirstCode" xml:space="preserve"><value>6 ციფრი, რომელსაც აპი ახლა აჩვენებს</value></data>
+  <data name="SecondFactorForAll" xml:space="preserve"><value>ორფაქტორიანი შესვლა ყველასთვის სავალდებულოა</value></data>
+  <data name="SecondFactorForMembers" xml:space="preserve"><value>ორფაქტორიანი შესვლა წევრებისთვის სავალდებულოა</value></data>
+  <data name="SecondFactorFree" xml:space="preserve"><value>ორი ფაქტორის მოთხოვნის მოხსნა</value></data>
+  <data name="SecondFactorFreeFor" xml:space="preserve"><value>ორფაქტორიანი შესვლის მოთხოვნის მოხსნა: {0}</value></data>
+  <data name="SecondFactorIsOff" xml:space="preserve"><value>გამორთულია. თუ ჩართავთ, მოპარული პაროლი შესასვლელად საკმარისი არ იქნება.</value></data>
+  <data name="SecondFactorIsOn" xml:space="preserve"><value>ჩართულია. პაროლის შემდეგ შეგყავთ კოდი აპიდან.</value></data>
+  <data name="SecondFactorIsRequired" xml:space="preserve"><value>თქვენთვის სავალდებულოა. გამართავთ ახლა ან შემდეგი შესვლისას.</value></data>
+  <data name="SecondFactorLocked" xml:space="preserve"><value>ძალიან ბევრი არასწორი კოდი. სცადეთ 15 წუთში.</value></data>
+  <data name="SecondFactorLost" xml:space="preserve"><value>არც ტელეფონი გაქვთ და არც სარეზერვო კოდები? ადმინისტრატორს შეუძლია განულება.</value></data>
+  <data name="SecondFactorNextSignIn" xml:space="preserve"><value>ვისაც არ აქვს, შემდეგი შესვლისას გამართავს. გახსნილი სესიები რჩება.</value></data>
+  <data name="SecondFactorNotOn" xml:space="preserve"><value>უკვე გამორთულია. განაახლეთ გვერდი.</value></data>
+  <data name="SecondFactorOnShort" xml:space="preserve"><value>ორფაქტორიანი შესვლა ჩართულია</value></data>
+  <data name="SecondFactorPicture" xml:space="preserve"><value>QR კოდი გასაღებით</value></data>
+  <data name="SecondFactorRequire" xml:space="preserve"><value>ორი ფაქტორის მოთხოვნა</value></data>
+  <data name="SecondFactorRequireFor" xml:space="preserve"><value>ორფაქტორიანი შესვლის მოთხოვნა: {0}</value></data>
+  <data name="SecondFactorRequiredShort" xml:space="preserve"><value>უნდა გამართოს ორფაქტორიანი შესვლა</value></data>
+  <data name="SecondFactorReset" xml:space="preserve"><value>ორი ფაქტორის განულება</value></data>
+  <data name="SecondFactorResetFor" xml:space="preserve"><value>ორფაქტორიანი შესვლის განულება: {0}</value></data>
+  <data name="SecondFactorResetHelp" xml:space="preserve"><value>აპი და სარეზერვო კოდები აღარ იმუშავებს და ადამიანი ყველგან გამოვა. დარწმუნდით, რომ მთხოვნელი ნამდვილად ის არის.</value></data>
+  <data name="SecondFactorScan" xml:space="preserve"><value>დაასკანერეთ ეს სურათი ავთენტიფიკატორის აპით.</value></data>
+  <data name="SecondFactorType" xml:space="preserve"><value>ან შეიყვანეთ ეს გასაღები აპში.</value></data>
+  <data name="SecondFactorWrongCode" xml:space="preserve"><value>კოდი არასწორია ან უკვე გამოყენებულია. დაელოდეთ შემდეგს.</value></data>
+  <data name="SecondFactorWrongPassword" xml:space="preserve"><value>ეს არ არის თქვენი მიმდინარე პაროლი.</value></data>
   <data name="SecondsValue" xml:space="preserve"><value>{0} წმ</value></data>
   <data name="Segment" xml:space="preserve"><value>სეგმენტი</value></data>
   <data name="SegmentFilters" xml:space="preserve"><value>ფილტრები</value></data>
@@ -869,6 +947,8 @@
   <data name="SessionVisitor" xml:space="preserve"><value>ვიზიტორი</value></data>
   <data name="Sessions" xml:space="preserve"><value>სესიები</value></data>
   <data name="SessionsAll" xml:space="preserve"><value>ყველა სესია</value></data>
+  <data name="SetUp" xml:space="preserve"><value>გამართვა</value></data>
+  <data name="SetUpApp" xml:space="preserve"><value>აპის გამართვა</value></data>
   <data name="Settings" xml:space="preserve"><value>პარამეტრები</value></data>
   <data name="SettingsOf" xml:space="preserve"><value>პარამეტრები: {0}</value></data>
   <data name="SetupCode" xml:space="preserve"><value>ერთჯერადი კოდი</value></data>
@@ -896,6 +976,7 @@
   <data name="SignInFailed" xml:space="preserve"><value>ელფოსტა ან პაროლი არასწორია.</value></data>
   <data name="SignInLimited" xml:space="preserve"><value>მეტისმეტად ბევრი მცდელობა</value></data>
   <data name="SignInLimitedHelp" xml:space="preserve"><value>დაელოდეთ რამდენიმე წუთი და სცადეთ თავიდან.</value></data>
+  <data name="SignInWith" xml:space="preserve"><value>შესვლა: {0}</value></data>
   <data name="SignOut" xml:space="preserve"><value>გასვლა</value></data>
   <data name="SignalEventRequired" xml:space="preserve"><value>შეიყვანეთ ღონისძიების სახელი.</value></data>
   <data name="SignalNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში ამის შეცვლას არ ითვალისწინებს.</value></data>
@@ -992,6 +1073,11 @@
   <data name="TrendsFailed" xml:space="preserve"><value>რიცხვები ვერ ჩაიტვირთა. საიტები მაინც იხსნება.</value></data>
   <data name="TryAgain" xml:space="preserve"><value>თავიდან ცდა</value></data>
   <data name="TryAgainHelp" xml:space="preserve"><value>გვერდის დანარჩენი ნაწილი განახლებულია. ცადეთ ცოტა ხანში.</value></data>
+  <data name="TurnOff" xml:space="preserve"><value>გამორთვა</value></data>
+  <data name="TurnOffHelp" xml:space="preserve"><value>გასაღები და სარეზერვო კოდები აღარ იმუშავებს. შეგიძლიათ ხელახლა გამართოთ სხვა ტელეფონზე.</value></data>
+  <data name="TurnOffRequiredHelp" xml:space="preserve"><value>თქვენთვის სავალდებულოა. ყველგან გამოხვალთ და შესვლისას ხელახლა გამართავთ.</value></data>
+  <data name="TurnOffTitle" xml:space="preserve"><value>გამორთვა ან ტელეფონის შეცვლა</value></data>
+  <data name="TurnOn" xml:space="preserve"><value>ჩართვა</value></data>
   <data name="TypeNameToConfirm" xml:space="preserve"><value>დასადასტურებლად აკრიფეთ {0}</value></data>
   <data name="UnitBillion" xml:space="preserve"><value>მლრდ</value></data>
   <data name="UnitHour" xml:space="preserve"><value>სთ</value></data>
