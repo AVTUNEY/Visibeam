@@ -4,33 +4,33 @@ How traffic gets in: tracker, payloads, enrichment and visitor identity.
 
 | # | Capability | Reference | Milestone | Status |
 |---|---|---|---|---|
-| C1 | Page view on load, with URL, referrer, title, language, screen and hostname | `tracker/index.ts` | M1 | partial |
-| C2 | Single-page navigation: pushState, replaceState, popstate; hash-only popstate is not a view; the same URL twice is not a view | `tracker/index.ts`, `popstate*.test.ts` | M1 | partial |
-| C3 | Option: switch automatic tracking off | `data-auto-track` | M1 | partial |
-| C4 | Option: switch automatic page views off but keep click events | `data-auto-pageview` | M1 | partial |
-| C5 | Option: respect Do Not Track | `data-do-not-track` | M1 | partial |
-| C6 | Option: hostname allowlist | `data-domains` | M1 | partial |
-| C7 | Options: drop the query string, drop the hash | `data-exclude-search`, `data-exclude-hash` | M1 | partial |
-| C8 | Option: tag every event | `data-tag` | M1 | partial |
-| C9 | Option: before-send hook that edits or cancels a payload, sync or async; same-tab link clicks wait for an async hook | `data-before-send` | M1 | partial |
-| C10 | Option: distinct ID set on the script | `data-distinct-id` | M1 | partial |
-| C11 | Option: client salt and salt rotation, mixed into the server salt, honoured only when the server allows it | `data-salt`, `data-salt-rotation`, `lib/collection-session.ts` | M1 | partial |
-| C12 | Options: collector host and fetch credentials; configuration through a global object instead of attributes | `data-host-url`, `data-fetch-credentials`, `<brand>Config` | M1 | partial |
-| C13 | Visitor opt-out through local storage; collector can tell a page to stop sending | `tracker/index.ts` (`<brand>.disabled`, `disabled`) | M1 | partial |
-| C14 | Custom events by function call and by HTML attributes, with properties | `track()`, `data-<brand>-event-*` | M1 | partial |
-| C15 | Typed properties: text, number, boolean, date, list; nested objects flattened with dots; depth, size and range limits | `lib/data.ts`, `api/send/request-schema.ts` | M1 | partial |
-| C16 | Identify a visitor with a distinct ID and session properties; the last value of a property wins | `identify()`, `sessions/saveSessionData.ts` | M1 | partial |
-| C17 | Keep the anonymous session when a visitor identifies, unless another identity already owns it | `sessions/tryClaimAnonymousSession.ts` | M1 | partial |
-| C18 | Single-event endpoint with validation messages | `api/send/route.ts` | M1 | partial |
-| C19 | Batch endpoint: up to 500 events, errors reported per item | `api/batch/route.ts` | M1 | partial |
-| C20 | Explicit time, IP, user agent, browser, OS and device for server-side and historical events | `api/send/request-schema.ts` | M1 | partial |
-| C21 | Browser, OS and device detection; laptop and desktop split by screen width | `lib/detect.ts` | M1 | partial |
-| C22 | Country, region and city from CDN headers or a local GeoLite2 database | `lib/detect.ts` | M1 | partial |
-| C23 | Client IP behind proxies: known headers, `Forwarded`, trusted proxy ranges, custom header | `lib/ip.ts` | M1 | partial |
-| C24 | Bot filtering by user agent, can be switched off | `api/send/route.ts` | M1 | partial |
+| C1 | Page view on load, with URL, referrer, title, language, screen and hostname | `tracker/index.ts` | M1 | done |
+| C2 | Single-page navigation: pushState, replaceState, popstate; hash-only popstate is not a view; the same URL twice is not a view | `tracker/index.ts`, `popstate*.test.ts` | M1 | done |
+| C3 | Option: switch automatic tracking off | `data-auto-track` | M1 | done |
+| C4 | Option: switch automatic page views off but keep click events | `data-auto-pageview` | M1 | done |
+| C5 | Option: respect Do Not Track | `data-do-not-track` | M1 | done |
+| C6 | Option: hostname allowlist | `data-domains` | M1 | done |
+| C7 | Options: drop the query string, drop the hash | `data-exclude-search`, `data-exclude-hash` | M1 | done |
+| C8 | Option: tag every event | `data-tag` | M1 | done |
+| C9 | Option: before-send hook that edits or cancels a payload, sync or async; same-tab link clicks wait for an async hook | `data-before-send` | M1 | done |
+| C10 | Option: distinct ID set on the script | `data-distinct-id` | M1 | done |
+| C11 | Option: client salt and salt rotation, mixed into the server salt, honoured only when the server allows it | `data-salt`, `data-salt-rotation`, `lib/collection-session.ts` | M1 | done |
+| C12 | Options: collector host and fetch credentials; configuration through a global object instead of attributes | `data-host-url`, `data-fetch-credentials`, `<brand>Config` | M1 | done |
+| C13 | Visitor opt-out through local storage; collector can tell a page to stop sending | `tracker/index.ts` (`<brand>.disabled`, `disabled`) | M1 | done |
+| C14 | Custom events by function call and by HTML attributes, with properties | `track()`, `data-<brand>-event-*` | M1 | done |
+| C15 | Typed properties: text, number, boolean, date, list; nested objects flattened with dots; depth, size and range limits | `lib/data.ts`, `api/send/request-schema.ts` | M1 | done |
+| C16 | Identify a visitor with a distinct ID and session properties; the last value of a property wins | `identify()`, `sessions/saveSessionData.ts` | M1 | done |
+| C17 | Keep the anonymous session when a visitor identifies, unless another identity already owns it | `sessions/tryClaimAnonymousSession.ts` | M1 | done |
+| C18 | Single-event endpoint with validation messages | `api/send/route.ts` | M1 | done |
+| C19 | Batch endpoint: up to 500 events, errors reported per item | `api/batch/route.ts` | M1 | done |
+| C20 | Explicit time, IP, user agent, browser, OS and device for server-side and historical events | `api/send/request-schema.ts` | M1 | done |
+| C21 | Browser, OS and device detection; laptop and desktop split by screen width | `lib/detect.ts` | M1 | done |
+| C22 | Country, region and city from CDN headers or a local GeoLite2 database | `lib/detect.ts` | M1 | done |
+| C23 | Client IP behind proxies: known headers, `Forwarded`, trusted proxy ranges, custom header | `lib/ip.ts` | M1 | done |
+| C24 | Bot filtering by user agent, can be switched off | `api/send/route.ts` | M1 | done |
 | C25 | Block IP addresses, ranges and network operators (ASN) | `lib/detect.ts` | M1 (IP), M6 (ASN, per site) | partial |
-| C26 | UTM parameters and click IDs (Google, Meta, Microsoft, TikTok, LinkedIn, X) | `api/send/route.ts` | M1 | partial |
-| C27 | Self-referrals are never stored as a referrer; `www.` is ignored | `api/send/route.ts` | M1 | partial |
-| C28 | Cookieless session from site, IP, user agent and a salt that rotates monthly, weekly, daily or never | `lib/crypto.ts`, `lib/collection-session.ts` | M1 | partial |
-| C29 | Visits end after 30 minutes | `lib/collection-session.ts` | M1 | partial |
-| C30 | Optional removal of trailing slashes from paths | `REMOVE_TRAILING_SLASH` | M1 | partial |
+| C26 | UTM parameters and click IDs (Google, Meta, Microsoft, TikTok, LinkedIn, X) | `api/send/route.ts` | M1 | done |
+| C27 | Self-referrals are never stored as a referrer; `www.` is ignored | `api/send/route.ts` | M1 | done |
+| C28 | Cookieless session from site, IP, user agent and a salt that rotates monthly, weekly, daily or never | `lib/crypto.ts`, `lib/collection-session.ts` | M1 | done |
+| C29 | Visits end after 30 minutes | `lib/collection-session.ts` | M1 | done |
+| C30 | Optional removal of trailing slashes from paths | `REMOVE_TRAILING_SLASH` | M1 | done |
