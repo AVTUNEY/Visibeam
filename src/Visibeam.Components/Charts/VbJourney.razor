@@ -24,9 +24,9 @@
                     @if (index < Columns.Count - 1)
                     {
                         <svg class="threads" width="@Gap" height="@Height" viewBox="0 0 @Gap @Height" aria-hidden="true" focusable="false">
-                            @foreach (var thread in Threads.Where(thread => thread.Column == index && thread.Fraction >= _strongest * Faintest))
+                            @foreach (var (thread, strength) in Drawn(index))
                             {
-                                <path d="@Curve(thread)" stroke-width="@Width(thread)" />
+                                <path d="@Curve(thread)" stroke-width="@Width(strength)" />
                             }
                         </svg>
                     }
@@ -43,8 +43,6 @@
     private const double Thickest = 18;
     private const double Faintest = 0.08;
 
-    private double _strongest;
-
     [Parameter, EditorRequired]
     public required IReadOnlyList<JourneyColumn> Columns { get; set; }
 
@@ -56,7 +54,12 @@
 
     private int Height => Columns.Max(static column => column.Blocks.Count) * RowHeight;
 
-    protected override void OnParametersSet() => _strongest = Threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
+    private IEnumerable<(JourneyThread Thread, double Strength)> Drawn(int column)
+    {
+        JourneyThread[] threads = [.. Threads.Where(thread => thread.Column == column)];
+        var strongest = threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
+        return threads.Select(thread => (thread, thread.Fraction / strongest)).Where(static item => item.Item2 >= Faintest);
+    }
 
     private static RenderFragment Content(JourneyBlock block) =>
         @<text>
@@ -72,5 +75,5 @@
 
     private static string Curve(JourneyThread thread) => $"M0,{Middle(thread.From)}C{Gap / 2},{Middle(thread.From)},{Gap / 2},{Middle(thread.To)},{Gap},{Middle(thread.To)}";
 
-    private string Width(JourneyThread thread) => Math.Max(1, thread.Fraction / _strongest * Thickest).ToString("0.#", CultureInfo.InvariantCulture);
+    private static string Width(double strength) => Math.Max(1, strength * Thickest).ToString("0.#", CultureInfo.InvariantCulture);
 }

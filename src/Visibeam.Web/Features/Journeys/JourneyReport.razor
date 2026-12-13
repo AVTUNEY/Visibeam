@@ -46,7 +46,7 @@
                                 </ol>
                             </th>
                             <td class="number">@Context.Format.Number(path.Visits)</td>
-                            <td class="number">@Context.Format.Percent(_presenter!.Share(path.Visits))</td>
+                            <td class="number">@Context.Format.Percent(_presenter!.Share(path.Visits), 1)</td>
                         </tr>
                     }
                 </Body>

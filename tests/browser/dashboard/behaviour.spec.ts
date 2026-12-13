@@ -127,7 +127,7 @@ test('a step of a journey is followed', async ({ page }) => {
   await expect(page).toHaveURL(/end=order/);
   await page.getByRole('link', { name: 'Table', exact: true }).click();
   await expect(page.getByRole('table').getByRole('row')).toHaveCount(2);
-  await expect(page.getByRole('table').getByRole('row').last()).toContainText('100%');
+  await expect(page.getByRole('table').getByRole('row').last()).toContainText('100.0%');
   await page.reload();
   await expect(page.getByLabel('Ends with')).toHaveValue('order');
   await expect(page.locator('img[src="x"]')).toHaveCount(0);
