@@ -6,7 +6,7 @@ thead th { padding: 0 0 var(--s2); color: var(--ink-3); font-size: var(--size-1)
 
 .title { display: flex; align-items: center; min-height: 46px; padding-bottom: var(--s2); color: var(--ink); font-size: var(--size-3); font-weight: 600; }
 
-.number { width: 6em; text-align: right; }
+.number { width: 6.6em; padding-left: var(--s2); text-align: right; overflow-wrap: break-word; }
 
 .share { width: 5.6em; color: var(--ink-2); }
 

@@ -20,7 +20,7 @@ else if (Notes.Count > 0 || Context.Access.CanManageSites)
                         {
                             <span class="tools">
                                 <button type="button" data-opens="note-dialog" aria-label="@Text["ChangeNote", note.Note]" @onclick="() => Open(NoteForm.From(note, Context.Zone))">@Text["Edit"]</button>
-                                <button type="button" aria-label="@Text["DeleteNote", note.Note]" @onclick="() => DeleteAsync(note.Id)">@Text["Delete"]</button>
+                                <button type="button" aria-label="@Text["DeleteNote", note.Note]" data-opens="delete-note" @onclick="() => _doomed = note">@Text["Delete"]</button>
                             </span>
                         }
                     </li>
@@ -34,6 +34,16 @@ else if (Notes.Count > 0 || Context.Access.CanManageSites)
         @if (Context.Access.CanManageSites)
         {
             <button type="button" class="add" data-opens="note-dialog" @onclick="() => Open(NoteForm.On(LastDay))"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddNote"]</button>
+            <dialog id="delete-note" aria-labelledby="delete-note-title">
+                <div class="editor">
+                    <h2 id="delete-note-title">@Text["DeleteNoteTitle"]</h2>
+                    <p class="text">@_doomed?.Note</p>
+                    <div class="actions">
+                        <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+                        <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                    </div>
+                </div>
+            </dialog>
             <dialog id="note-dialog" aria-labelledby="note-title">
                 <form @onsubmit="SaveAsync" class="editor">
                     <h2 id="note-title">@Text[_form.Id is null ? "AddNote" : "EditNote"]</h2>
@@ -57,6 +67,7 @@ else if (Notes.Count > 0 || Context.Access.CanManageSites)
 @code {
     private NoteForm _form = new();
     private bool _hasFailed;
+    private Storage.Configuration.Annotation? _doomed;
 
     [CascadingParameter]
     private Task<AuthenticationState>? Authentication { get; set; }
@@ -90,8 +101,13 @@ else if (Notes.Count > 0 || Context.Access.CanManageSites)
         await FinishAsync(problem);
     }
 
-    private async Task DeleteAsync(Guid note) =>
-        await FinishAsync(await Service.DeleteAsync(Context.Access, Context.Site.Id, note, CancellationToken.None));
+    private async Task DeleteAsync()
+    {
+        if (_doomed is { } note)
+        {
+            await FinishAsync(await Service.DeleteAsync(Context.Access, Context.Site.Id, note.Id, CancellationToken.None));
+        }
+    }
 
     private Task FinishAsync(AnnotationProblem problem)
     {

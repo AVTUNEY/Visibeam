@@ -1,15 +1,46 @@
 @inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+@inject TimeProvider Clock
 
 <div class="period">
-    <VbMenu Id="period-menu" Label="@Text["Period"]" AlignEnd="true" Items="@Ranges"><Opener><VbIcon Name="IconName.Calendar" /> <span>@RangeName</span></Opener></VbMenu>
+    <div class="range">
+        @if (Earlier is { } earlier)
+        {
+            <a class="step" href="@((Address with { Range = earlier }).Url)" aria-label="@Text["StepEarlier"]"><VbIcon Name="IconName.Left" Size="14" /></a>
+        }
+        <VbMenu Id="period-menu" Label="@Text["Period"]" AlignEnd="true" Items="@Ranges">
+            <Opener><VbIcon Name="IconName.Calendar" /> <span>@RangeName</span></Opener>
+            <Footer><button type="button" role="menuitem" tabindex="-1" class="menu-action" data-opens="period-dialog" data-closes @onclick="Open">@Text["ChooseDates"]</button></Footer>
+        </VbMenu>
+        @if (Later is { } later)
+        {
+            <a class="step" href="@((Address with { Range = later }).Url)" aria-label="@Text["StepLater"]"><VbIcon Name="IconName.Right" Size="14" /></a>
+        }
+    </div>
     @if (HasComparison)
     {
         <VbMenu Id="compare-menu" Label="@Text["CompareWith"]" AlignEnd="true" Plain="true" Items="@Comparisons"><Opener><span>@Text[$"Compare{ComparisonName}"]</span></Opener></VbMenu>
     }
 </div>
+<dialog id="period-dialog" aria-labelledby="period-title">
+    <form @onsubmit="Show" class="editor">
+        <h2 id="period-title">@Text["ChooseDates"]</h2>
+        <div class="days">
+            <VbField Id="period-first" Name="first" Type="date" Label="@Text["FirstDate"]" Value="@_first" @onchange="change => _first = change.Value?.ToString() ?? string.Empty" required />
+            <VbField Id="period-last" Name="last" Type="date" Label="@Text["LastDate"]" Value="@_last" @onchange="change => _last = change.Value?.ToString() ?? string.Empty" required />
+        </div>
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes>@Text["ShowDates"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+        </div>
+    </form>
+</dialog>
 
 @code {
     private static readonly ComparisonKind[] _comparisons = [ComparisonKind.PreviousPeriod, ComparisonKind.YearBefore, ComparisonKind.None];
+
+    private string _first = "";
+    private string _last = "";
 
     [Parameter, EditorRequired]
     public required ReportAddress Address { get; set; }
@@ -17,8 +48,20 @@
     [Parameter, EditorRequired]
     public required string CustomName { get; set; }
 
+    [Parameter, EditorRequired]
+    public DateRange Range { get; set; }
+
+    [Parameter, EditorRequired]
+    public required TimeZoneInfo Zone { get; set; }
+
     [Parameter]
     public bool HasComparison { get; set; } = true;
+
+    private bool CanStep => Address.Range.Preset != RangePreset.AllTime;
+
+    private RangeSelection? Earlier => CanStep ? RangeSelection.Step(Range, Zone, -1) : null;
+
+    private RangeSelection? Later => CanStep && Range.Until <= Clock.GetUtcNow() ? RangeSelection.Step(Range, Zone, 1) : null;
 
     private string RangeName => Address.Range.Preset is { } preset ? Text[$"Range{preset}"] : CustomName;
 
@@ -32,4 +75,20 @@
 
     private IReadOnlyList<MenuItem> Comparisons =>
         [.. _comparisons.Select(kind => new MenuItem(Text[$"Compare{kind}"], (Address with { Comparison = kind }).Url, Address.Comparison == kind))];
+
+    private void Open()
+    {
+        _first = Day(Range.From);
+        _last = Day(Range.Until.AddTicks(-1));
+    }
+
+    private void Show()
+    {
+        if (RangeSelection.Parse($"{_first}..{_last}") is { } range)
+        {
+            Navigation.NavigateTo((Address with { Range = range }).Url);
+        }
+    }
+
+    private string Day(DateTimeOffset moment) => TimeZoneInfo.ConvertTime(moment, Zone).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 }

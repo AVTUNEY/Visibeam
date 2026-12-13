@@ -3,6 +3,7 @@ using Npgsql;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Events;
 using Visibeam.Storage.Sites;
+using Visibeam.Storage.Tenancy;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Tenancy;
@@ -105,6 +106,20 @@ public sealed class IsolationTests(TestDatabase database)
         Assert.Equal(0, await CountAsync(session.Command("select count(*) from sign_in_sessions")));
         await using var change = session.Command("update people set display_name = 'x'");
         Assert.Equal(0, await change.ExecuteNonQueryAsync(Token));
+    }
+
+    [Fact]
+    public async Task Access_EndsWithTheMembershipAndFollowsTheRole()
+    {
+        var tenant = await database.CreateTenantAsync();
+        await database.ExecuteAsync($"update memberships set role = {(int)WorkspaceRole.Viewer} where person_id = '{tenant.PersonId}'");
+
+        await Assert.ThrowsAsync<AccessChangedException>(() => database.Sites.ChangeAsync(tenant.Access, tenant.SiteId, "Mine", "mine.example", Token));
+        Assert.NotNull(await database.Sites.FindAsync((await database.Workspaces.FindAsync(tenant.PersonId, tenant.Access.Slug, Token))!, tenant.SiteId, Token));
+
+        await database.ExecuteAsync($"delete from memberships where person_id = '{tenant.PersonId}'");
+        await Assert.ThrowsAsync<AccessChangedException>(() => database.Sites.ListAsync(tenant.Access, Token));
+        Assert.Equal("Shop", await database.ScalarAsync<string>($"select name from sites where id = '{tenant.SiteId}'"));
     }
 
     [Fact]

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.Extensions.Localization;
-using Npgsql;
+using Visibeam.Storage;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Resources;
 
@@ -99,7 +99,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         IsLoading = true;
         StateHasChanged();
         var request = await Runner.PrepareAsync(context, address, Closing);
-        var data = request.IsWaiting ? null : await LoadAsync(request, Closing);
+        var data = request.IsWaiting || context.Misses(address) ? null : await LoadAsync(request, Closing);
         if (Address?.Url == address.Url)
         {
             State = new(address.Url, request.Now, request.Scope.Range, request.Before?.Range, request.Unit, request.Activity, data);
@@ -110,9 +110,16 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs change) => _ = InvokeAsync(async () =>
     {
-        if (new Uri(change.Location).AbsolutePath == Address?.Path)
+        try
         {
-            await ShowAddressAsync();
+            if (new Uri(change.Location).AbsolutePath == Address?.Path)
+            {
+                await ShowAddressAsync();
+            }
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            await DispatchExceptionAsync(exception);
         }
     });
 
@@ -141,7 +148,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         {
             await ReloadContextAsync();
         }
-        catch (NpgsqlException)
+        catch (Exception exception) when (StorageFaults.IsFault(exception))
         {
             return true;
         }
@@ -171,6 +178,10 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         catch (OperationCanceledException)
         {
             IsLoading = false;
+        }
+        catch (Exception exception)
+        {
+            await DispatchExceptionAsync(exception);
         }
     }
 }

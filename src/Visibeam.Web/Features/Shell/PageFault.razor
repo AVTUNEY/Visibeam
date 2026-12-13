@@ -1,0 +1,11 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<main id="content" class="fault">
+    <div role="alert">
+        <VbNotice IsProblem="true" Title="@Text["PageFault"]">
+            <p>@Text["PageFaultHelp"]</p>
+            <p><VbButton Href="@Navigation.Uri" target="_top" Tone="ButtonTone.Strong">@Text["LoadAgain"]</VbButton></p>
+        </VbNotice>
+    </div>
+</main>

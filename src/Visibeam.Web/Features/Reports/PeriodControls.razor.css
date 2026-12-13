@@ -1,1 +1,19 @@
 .period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+
+.range { display: inline-flex; align-items: center; gap: var(--s1); }
+
+.step { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--ink-2); }
+
+.step:hover { background: var(--sunk); color: var(--ink); }
+
+.step:focus-visible { border-radius: 50%; }
+
+.editor { display: grid; gap: var(--s4); padding: var(--s6); }
+
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+@media (pointer: coarse) {
+  .step { width: 44px; height: 44px; }
+}

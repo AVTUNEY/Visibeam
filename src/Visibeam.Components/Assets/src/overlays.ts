@@ -112,6 +112,32 @@ const applyFilter = (input: HTMLInputElement) => {
   }
 };
 
+const isFilled = (form: HTMLFormElement | null) => {
+  form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]').forEach(field => {
+    field.value = field.value.trim() ? field.value : '';
+  });
+  return form?.checkValidity() === true;
+};
+
+let around: HTMLElement[] = [];
+
+const rememberFocus = (event: FocusEvent) => {
+  around = [];
+  for (let element = event.target as HTMLElement | null; element; element = element.parentElement) {
+    around.push(element);
+  }
+};
+
+const keepFocus = () => {
+  if (around.length === 0 || around[0].isConnected || document.activeElement !== document.body) {
+    return;
+  }
+
+  const section = around.find(element => element.isConnected)?.closest('section');
+  const next = section?.querySelector<HTMLElement>('a[href], button') ?? document.querySelector<HTMLElement>('[data-page-title]');
+  next?.focus({ preventScroll: true });
+};
+
 const onClick = (event: MouseEvent) => {
   const target = event.target as HTMLElement;
   const opener = target.closest<HTMLElement>('[data-opens]');
@@ -137,7 +163,7 @@ const onClick = (event: MouseEvent) => {
   }
 
   const closer = target.closest<HTMLElement>('a, [data-closes]');
-  if (closer instanceof HTMLButtonElement && closer.type === 'submit' && !closer.form?.checkValidity()) {
+  if (closer instanceof HTMLButtonElement && closer.type === 'submit' && !isFilled(closer.form)) {
     return;
   }
 
@@ -147,6 +173,8 @@ const onClick = (event: MouseEvent) => {
   }
 };
 
+new MutationObserver(keepFocus).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('focusin', rememberFocus);
 document.addEventListener('toggle', onToggle, true);
 document.addEventListener('keydown', onKeyDown);
 document.addEventListener('click', onClick);

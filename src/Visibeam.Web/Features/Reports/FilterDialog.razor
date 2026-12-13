@@ -14,7 +14,7 @@
         </fieldset>
         @if (_draft.Source == FilterSource.Field)
         {
-            <VbSelect Id="filter-field" Label="@Text["FilterField"]" Value="@_draft.Field.ToString()" Options="@FieldOptions" ValueChanged="@(value => Change(() => _draft.Field = Enum.Parse<FilterField>(value)))" />
+            <VbSelect Id="filter-field" Label="@Text["FilterField"]" Value="@_draft.Field.ToString()" Options="@FieldOptions" ValueChanged="@(value => Change(() => ChangeField(value)))" />
             <VbSelect Id="filter-operator" Label="@Text["FilterCondition"]" Value="@_draft.Operator.ToString()" Options="@OperatorOptions" ValueChanged="@(value => _draft.Operator = Enum.Parse<FilterOperator>(value))" />
         }
         else
@@ -27,7 +27,7 @@
         <datalist id="filter-values">
             @foreach (var suggestion in _suggestions)
             {
-                <option value="@suggestion.Value">@suggestion.Name</option>
+                <option value="@suggestion.Name"></option>
             }
         </datalist>
         <div class="actions">
@@ -59,7 +59,7 @@
 
     private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 
-    private IReadOnlyList<SelectOption> OperatorOptions => [.. Enum.GetValues<FilterOperator>().Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
+    private IReadOnlyList<SelectOption> OperatorOptions => [.. FilterDraft.OperatorsFor(_draft.Field).Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
 
     private IReadOnlyList<SelectOption> KindOptions => [.. _kinds.Select(kind => new SelectOption(kind.ToString(), Text[$"Kind{kind}"]))];
 
@@ -78,6 +78,12 @@
         change();
         _draft.Value = "";
         _suggestions = [];
+    }
+
+    private void ChangeField(string value)
+    {
+        _draft.Field = Enum.Parse<FilterField>(value);
+        _draft.KeepTextOperatorValid();
     }
 
     private void ChangeKind(string value)
@@ -101,7 +107,7 @@
     {
         if (_draft.IsComplete)
         {
-            var address = _draft.AddTo(Address);
+            var address = _draft.AddTo(Address, new(Text));
             _draft = new();
             Navigation.NavigateTo(address.Url);
         }

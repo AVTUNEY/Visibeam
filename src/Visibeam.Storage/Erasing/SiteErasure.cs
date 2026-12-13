@@ -1,10 +1,11 @@
+using Microsoft.Extensions.Logging;
 using Npgsql;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Erasing;
 
-public sealed class SiteErasure(WebDataSource database, TenantSessions sessions, TimeProvider clock)
+public sealed partial class SiteErasure(WebDataSource database, TenantSessions sessions, TimeProvider clock, ILogger<SiteErasure> logger)
 {
     private const string Pending = "select workspace_id, site_id from sites_to_erase()";
     private const string FinishReset = "update sites set data_from = reset_requested_at, reset_requested_at = null where id = $1 and reset_requested_at = $2";
@@ -19,9 +20,16 @@ public sealed class SiteErasure(WebDataSource database, TenantSessions sessions,
     {
         foreach (var (access, siteId) in await PendingAsync(cancellationToken))
         {
-            if (await FindAsync(access, siteId, cancellationToken) is { } target)
+            try
             {
-                await EraseAsync(target, limits, cancellationToken);
+                if (await FindAsync(access, siteId, cancellationToken) is { } target)
+                {
+                    await EraseAsync(target, limits, cancellationToken);
+                }
+            }
+            catch (Exception exception) when (StorageFaults.IsFault(exception))
+            {
+                SiteSkipped(siteId, exception);
             }
         }
     }
@@ -111,6 +119,9 @@ public sealed class SiteErasure(WebDataSource database, TenantSessions sessions,
             ? new(access, siteId, reset, deleted)
             : null;
     }
+
+    [LoggerMessage(2202, LogLevel.Warning, "The data of site {SiteId} could not be removed now. The next run continues.")]
+    private partial void SiteSkipped(Guid siteId, Exception exception);
 
     private static DateTime? Moment(NpgsqlDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.GetDateTime(column);
 }

@@ -44,6 +44,8 @@
   <data name="AttributionVisitors" xml:space="preserve"><value>Visitors who did it</value></data>
   <data name="AudienceActionRequired" xml:space="preserve"><value>Enter the page or the event.</value></data>
   <data name="AudienceFiltersRequired" xml:space="preserve"><value>Add at least one filter.</value></data>
+  <data name="AudienceGone" xml:space="preserve"><value>This segment or cohort no longer exists</value></data>
+  <data name="AudienceGoneHelp" xml:space="preserve"><value>Somebody deleted it, or the address is wrong. No numbers are shown, because they would be for all visitors.</value></data>
   <data name="AudienceName" xml:space="preserve"><value>Name</value></data>
   <data name="AudienceNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
   <data name="AudienceNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change segments and cohorts.</value></data>
@@ -96,6 +98,7 @@
   <data name="ChartFailed" xml:space="preserve"><value>The chart did not load</value></data>
   <data name="ChartOver" xml:space="preserve"><value>{0} over time, {1}</value></data>
   <data name="ChooseComparison" xml:space="preserve"><value>Choose which earlier period to compare with.</value></data>
+  <data name="ChooseDates" xml:space="preserve"><value>Choose dates</value></data>
   <data name="ChooseEvent" xml:space="preserve"><value>Choose an event to see its properties.</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>There is no earlier period of the same length. Choose a shorter one.</value></data>
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
@@ -147,6 +150,7 @@
   <data name="DeleteLinkHelp" xml:space="preserve"><value>The address stops working within seconds, also where it is already shared, and its data is removed in the background.</value></data>
   <data name="DeleteNamed" xml:space="preserve"><value>Delete {0}</value></data>
   <data name="DeleteNote" xml:space="preserve"><value>Delete note: {0}</value></data>
+  <data name="DeleteNoteTitle" xml:space="preserve"><value>Delete this note?</value></data>
   <data name="DeletePixel" xml:space="preserve"><value>Delete pixel</value></data>
   <data name="DeletePixelHelp" xml:space="preserve"><value>The image stops loading within seconds, and its data is removed in the background.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>Delete site</value></data>
@@ -163,7 +167,6 @@
   <data name="DoesNotMatch" xml:space="preserve"><value>does not match pattern</value></data>
   <data name="DownloadCsv" xml:space="preserve"><value>Download CSV</value></data>
   <data name="DraftVisitors" xml:space="preserve"><value>Visitors in the last 30 days with these filters: {0}</value></data>
-  <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="EditCohort" xml:space="preserve"><value>Edit cohort</value></data>
   <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
@@ -215,6 +218,7 @@
   <data name="FindPixel" xml:space="preserve"><value>Find a pixel</value></data>
   <data name="FindSite" xml:space="preserve"><value>Find a site</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
+  <data name="FirstDate" xml:space="preserve"><value>First day</value></data>
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
   <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
@@ -236,13 +240,14 @@
   <data name="LanguageName" xml:space="preserve"><value>English</value></data>
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
   <data name="LargestRows" xml:space="preserve"><value>The {0} largest.</value></data>
+  <data name="LastDate" xml:space="preserve"><value>Last day</value></data>
   <data name="LastDay" xml:space="preserve"><value>Last day</value></data>
-  <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
   <data name="Link" xml:space="preserve"><value>Link</value></data>
   <data name="LinkAddress" xml:space="preserve"><value>Address to share</value></data>
   <data name="Links" xml:space="preserve"><value>Links</value></data>
   <data name="List" xml:space="preserve"><value>List</value></data>
   <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
+  <data name="LoadAgain" xml:space="preserve"><value>Load again</value></data>
   <data name="LogKind" xml:space="preserve"><value>Show</value></data>
   <data name="LogKindEvents" xml:space="preserve"><value>Events</value></data>
   <data name="LogKindEverything" xml:space="preserve"><value>Everything</value></data>
@@ -302,6 +307,8 @@
   <data name="OptionTag" xml:space="preserve"><value>Marks every event with a tag you can filter by.</value></data>
   <data name="Or" xml:space="preserve"><value>or</value></data>
   <data name="Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="PageFault" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="PageFaultHelp" xml:space="preserve"><value>What you did last may not be saved. Load the page again to see the current state.</value></data>
   <data name="PagePosition" xml:space="preserve"><value>{0} to {1} of {2}</value></data>
   <data name="PagePositionMore" xml:space="preserve"><value>{0} to {1} of more than {2}</value></data>
   <data name="Pages" xml:space="preserve"><value>Pages</value></data>
@@ -472,6 +479,8 @@
   <data name="ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
   <data name="ShowAllOf" xml:space="preserve"><value>Show all: {0}</value></data>
   <data name="ShowCode" xml:space="preserve"><value>Show tracking code</value></data>
+  <data name="ShowDates" xml:space="preserve"><value>Show</value></data>
+  <data name="ShowEverybody" xml:space="preserve"><value>Show all visitors</value></data>
   <data name="ShowFewer" xml:space="preserve"><value>Show fewer</value></data>
   <data name="ShowTable" xml:space="preserve"><value>Show as a table</value></data>
   <data name="ShowWholeList" xml:space="preserve"><value>Show all</value></data>
@@ -503,6 +512,8 @@
   <data name="StatisticOf" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="StatisticPercentile95" xml:space="preserve"><value>95th percentile</value></data>
   <data name="StatisticSum" xml:space="preserve"><value>Sum</value></data>
+  <data name="StepEarlier" xml:space="preserve"><value>Earlier period</value></data>
+  <data name="StepLater" xml:space="preserve"><value>Later period</value></data>
   <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
   <data name="TableFailed" xml:space="preserve"><value>The table did not load</value></data>
   <data name="TableFailedHelp" xml:space="preserve"><value>A shorter period or fewer fields may help.</value></data>

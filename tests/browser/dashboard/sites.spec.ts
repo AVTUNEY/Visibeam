@@ -64,6 +64,7 @@ test('notes are text on the chart and in the list', async ({ page }) => {
   await expect(page.locator('.notes li')).toContainText('Autumn sale');
   expect(await violations(page)).toEqual([]);
   await page.getByRole('button', { name: /^Delete note:/ }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await expect(page.locator('.notes li')).toHaveCount(0);
 });
 

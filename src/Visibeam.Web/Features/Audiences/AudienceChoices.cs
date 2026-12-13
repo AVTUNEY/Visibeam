@@ -23,7 +23,7 @@ public sealed class AudienceChoices(ReportAddress address, SiteContext context)
     public string ListUrl => Plain().On(SiteSection.Audiences.Path(context)).Url;
 
     public string NewUrl(AudienceKind kind) =>
-        (address.On(SiteSection.Audiences.Path(context)) with { Segment = null, Cohort = null }).Choose(NewKey, kind.ToString().ToLowerInvariant()).Url;
+        (address.On(SiteSection.Audiences.Path(context)) with { Segment = null, Cohort = null, Filters = address.Filters with { ExcludeBounces = false } }).Choose(NewKey, kind.ToString().ToLowerInvariant()).Url;
 
     public string EditUrl(Audience audience) =>
         (Plain().On(SiteSection.Audiences.Path(context)) with { Filters = audience.Definition.ToFilters() }).Choose(EditKey, audience.Id.ToString()).Url;

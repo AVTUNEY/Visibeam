@@ -3,11 +3,18 @@
 
 <Router AppAssembly="typeof(Routes).Assembly" NotFoundPage="typeof(NotFoundPage)">
     <Found Context="route">
-        <AuthorizeRouteView RouteData="route" DefaultLayout="typeof(BareLayout)">
-            <NotAuthorized>
-                <SignInRedirect />
-            </NotAuthorized>
-        </AuthorizeRouteView>
+        <ErrorBoundary @key="route.PageType">
+            <ChildContent>
+                <AuthorizeRouteView RouteData="route" DefaultLayout="typeof(BareLayout)">
+                    <NotAuthorized>
+                        <SignInRedirect />
+                    </NotAuthorized>
+                </AuthorizeRouteView>
+            </ChildContent>
+            <ErrorContent>
+                <PageFault />
+            </ErrorContent>
+        </ErrorBoundary>
         <FocusOnNavigate RouteData="route" Selector="[data-page-title]" />
     </Found>
 </Router>
