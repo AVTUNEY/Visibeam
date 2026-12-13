@@ -15,7 +15,7 @@ API, clients, languages, configuration and deployment.
 | P9 | Configuration by environment variables | `process.env.*`, mapped one by one in [configuration.md](configuration.md) | M1 to M8 | partial |
 | P10 | Renamed tracker script and collection path, against ad blockers | `TRACKER_SCRIPT_NAME`, `COLLECT_API_ENDPOINT` | M1 | done |
 | P11 | Running under a sub-path | `BASE_PATH` | M8 | planned |
-| P12 | Container image and compose file | `Dockerfile`, `docker-compose.yml` | M1 (local), M8 (production) | partial |
+| P12 | Container image and compose file | `Dockerfile`, `docker-compose.yml` | M1 (local), M8 (production) | done |
 | P13 | Health endpoint | `api/heartbeat` | M1 | done |
 | P14 | Database migrations on start, can be switched off | `scripts/check-db.js`, `SKIP_DB_MIGRATION` | M1 | done |
 | P15 | ClickHouse event storage. Deferred: `IEventStore` and the report queries are the seam | `lib/clickhouse.ts` | after v1 | deferred |

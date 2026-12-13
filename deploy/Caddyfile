@@ -1,0 +1,11 @@
+{$DASHBOARD_DOMAIN} {
+	tls {$CERTIFICATES}
+	encode zstd gzip
+	reverse_proxy web:8080
+}
+
+{$COLLECTOR_DOMAIN} {
+	tls {$CERTIFICATES}
+	encode zstd gzip
+	reverse_proxy collector:8080
+}

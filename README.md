@@ -1,7 +1,7 @@
 # Visibeam
 
 Privacy-first web and product analytics. No cookies on visitors, no stored IP addresses, numbers with written definitions.
-Under construction: `docs/PLAN.md` says what works today.
+Visits, events, goals, funnels, revenue, replays, errors and more, for sites, links and pixels.
 
 ## Run it
 
@@ -28,9 +28,7 @@ listens on http://localhost:5181. To use your own PostgreSQL 17, set `Database__
 Once after cloning, switch on the push guard: `git config core.hooksPath .githooks`, and list words that must never be published in
 `.local/blocked-words`.
 
-To run it for others, set `Protection__Secret` to 32 or more random characters, the same on every web host, and keep it: it encrypts the keys of second
-factors. Single sign-on is set with `SingleSignOn__Issuer`, `__ClientId`, `__ClientSecret`, `__Name`, `__Domains__0` and `__CreatesPeople`
-(`docs/adr/0016-ways-to-sign-in.md`).
+To run it for others, with HTTPS and backups, follow `docs/operating.md`.
 
 ## Check it
 
@@ -38,7 +36,8 @@ factors. Single sign-on is set with `SingleSignOn__Issuer`, `__ClientId`, `__Cli
 scripts/check.sh            # build, formatting, rules, all .NET tests and the comparison with the reference (Docker needed)
 scripts/check.sh --quick    # the same without Docker
 scripts/test-tracker.sh     # the tracker in Chromium, WebKit and Firefox
-scripts/test-dashboard.sh   # first run to finished overview in a browser, with accessibility checks
+scripts/test-dashboard.sh   # every page in a browser, with accessibility checks
+scripts/test-deploy.sh      # the production set-up: HTTPS, an outage of the database, backup and restore
 ```
 
 Scripts for browsers need Node 22 or newer.
@@ -49,6 +48,7 @@ Scripts for browsers need Node 22 or newer.
 |---|---|
 | `CLAUDE.md`, `docs/CODING.md` | Engineering rules |
 | `docs/PLAN.md` | Milestones and what comes next |
+| `docs/operating.md` | Install, update, back up and watch a server |
 | `docs/configuration.md` | Every setting of both hosts |
 | `docs/metrics.md` | What every number means |
 | `docs/adr/` | Why it is built this way |
