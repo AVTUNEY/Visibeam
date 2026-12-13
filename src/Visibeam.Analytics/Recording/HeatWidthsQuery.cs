@@ -10,13 +10,14 @@ public static class HeatWidthsQuery
     public static async Task<IReadOnlyList<WidthCount>> RunAsync(
         TenantSession session, ReportScope scope, InteractionKind kind, string path, CancellationToken cancellationToken)
     {
-        var sql = ReportSql.For(scope);
+        var heat = HeatSql.For(scope);
+        var sql = heat.Sql;
         await using var command = sql.Command(
             session,
             $"""
             select page_interactions.width_class, count(distinct page_interactions.visit_id)
             from page_interactions
-            where {HeatSql.Matching(sql, kind)} and page_interactions.path = {sql.Add(path)}
+            where {heat.Matching(kind)} and page_interactions.path = {sql.Add(path)}
             group by page_interactions.width_class
             order by 2 desc, 1
             """);

@@ -19,7 +19,9 @@ public sealed class HeatQueryTests(TestDatabase database)
         Assert.Equal([new HeatPage("/cups", 3, 3)], (await PagesAsync(site, InteractionKind.Scroll)).Rows);
         Assert.Equal([new HeatPage("/pay", 1, 1)], (await PagesAsync(site, InteractionKind.Click, "PAY")).Rows);
         var paying = site.Scope(filters: new ReportFilter(FilterField.Path, FilterOperator.Is, ["/pay"]));
-        Assert.Equal([new("/cups", 1, 1), new("/pay", 1, 1)], (await PagesAsync(site, InteractionKind.Click, scope: paying)).Rows);
+        Assert.Equal([new HeatPage("/pay", 1, 1)], (await PagesAsync(site, InteractionKind.Click, scope: paying)).Rows);
+        var entered = site.Scope(filters: new ReportFilter(FilterField.ExitPage, FilterOperator.Is, ["/pay"]));
+        Assert.Equal([new("/cups", 1, 1), new("/pay", 1, 1)], (await PagesAsync(site, InteractionKind.Click, scope: entered)).Rows);
     }
 
     [Fact]

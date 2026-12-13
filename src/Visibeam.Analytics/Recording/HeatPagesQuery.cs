@@ -10,7 +10,8 @@ public static class HeatPagesQuery
     public static async Task<HeatPageList> RunAsync(
         TenantSession session, ReportScope scope, InteractionKind kind, string? search, PageRequest page, CancellationToken cancellationToken)
     {
-        var sql = ReportSql.For(scope);
+        var heat = HeatSql.For(scope);
+        var sql = heat.Sql;
         var typed = string.IsNullOrEmpty(search) ? "" : $" and page_interactions.path ilike any({sql.Add(TextSql.Patterns([search]))})";
         await using var command = sql.Command(
             session,
@@ -18,7 +19,7 @@ public static class HeatPagesQuery
             with found as (
                 select page_interactions.path, count(*) as interactions, count(distinct page_interactions.visit_id) as visits
                 from page_interactions
-                where {HeatSql.Matching(sql, kind)}{typed}
+                where {heat.Matching(kind)}{typed}
                 group by page_interactions.path)
             select (select count(*) from found), path, interactions, visits from found
             order by visits desc, interactions desc, path

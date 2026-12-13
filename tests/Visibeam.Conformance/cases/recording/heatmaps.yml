@@ -16,3 +16,24 @@ reports:
   - { name: chrome, days: 2026-03-10..2026-03-11, filters: [{ field: Browser, operator: Is, values: [Chrome] }], show: [recording] }
   - { name: thanks, days: 2026-03-10..2026-03-10, filters: [{ field: Path, operator: Is, values: [/thanks] }], show: [recording] }
   - { name: found, days: 2026-03-10..2026-03-10, find: firefox, show: [recording] }
+expected:
+  day/heat.clicks[/cups]: "4"
+  day/heat.clickingVisits[/cups]: "2"
+  day/heat.clicks[/thanks]: "1"
+  day/heat.spot[/cups, 120, 300]: "2"
+  day/heat.spot[/cups, 600, 900]: "2"
+  day/heat.scrollingVisits[/cups]: "3"
+  day/heat.depth[/cups, 0]: "1"
+  day/heat.depth[/cups, 40]: "1"
+  day/heat.depth[/cups, 70]: "1"
+  day/heat.depth[/thanks, 100]: "1"
+  day/replays.atLeast[0s]: "5, 40, 130"
+  day/replays.atLeast[30s]: "40, 130"
+  both/heat.clicks[/cups]: "5"
+  both/heat.clickingVisits[/cups]: "3"
+  chrome/heat.clicks[/cups]: "4"
+  chrome/heat.clickingVisits[/cups]: "2"
+  thanks/heat.clicks[/cups]: "<missing>"
+  thanks/heat.clicks[/thanks]: "1"
+  thanks/replays.atLeast[0s]: "130"
+  found/replays.atLeast[0s]: "5"

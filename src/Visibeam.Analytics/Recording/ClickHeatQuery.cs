@@ -39,8 +39,8 @@ public static class ClickHeatQuery
 
         NpgsqlCommand Command(Func<string, string> text)
         {
-            var sql = ReportSql.For(scope);
-            return sql.Command(session, text(HeatSql.OnPage(sql, InteractionKind.Click, path, width)));
+            var heat = HeatSql.For(scope);
+            return heat.Sql.Command(session, text(heat.OnPage(InteractionKind.Click, path, width)));
         }
     }
 

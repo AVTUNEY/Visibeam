@@ -13,14 +13,15 @@ public static class ScrollHeatQuery
     public static async Task<ScrollHeat> RunAsync(
         TenantSession session, ReportScope scope, string path, WidthClass width, CancellationToken cancellationToken)
     {
-        var sql = ReportSql.For(scope);
+        var heat = HeatSql.For(scope);
+        var sql = heat.Sql;
         await using var command = sql.Command(
             session,
             $"""
             with seen as (
                 select page_interactions.visit_id, max(page_interactions.depth) as depth
                 from page_interactions
-                where {HeatSql.OnPage(sql, InteractionKind.Scroll, path, width)}
+                where {heat.OnPage(InteractionKind.Scroll, path, width)}
                 group by page_interactions.visit_id)
             select steps.depth, (select count(*) from seen where seen.depth >= steps.depth),
                 (select count(*) from seen), (select percentile_cont(0.5) within group (order by seen.depth) from seen)
