@@ -6,7 +6,7 @@
         <p class="quiet small">
             @if (Context.Site.Kind == SiteKind.Website)
             {
-                <a href="https://@Context.Site.Domain" rel="noreferrer">@Context.Site.Domain</a>
+                <a href="https://@Context.Site.Domain" rel="noreferrer" target="@(Context.Share is null ? null : "_blank")">@Context.Site.Domain</a>
             }
             else
             {
