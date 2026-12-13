@@ -29,7 +29,9 @@
 
   .places a { flex: none; min-height: 36px; }
 
-  .find span, .find kbd { display: none; }
+  .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .find kbd { display: none; }
 
   .find { min-width: 44px; min-height: 44px; justify-content: center; background: none; }
 }

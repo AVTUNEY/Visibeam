@@ -148,6 +148,7 @@ test('parts move by dragging, change size and come back with undo', async ({ pag
   await expect(page.getByRole('alert')).toContainText('Your changes are not saved.');
   expect(await violations(page)).toEqual([]);
   await page.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
   await page.getByRole('button', { name: 'Leave without saving' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Monday');
   expect(await names(page)).toEqual(['Key figures', 'Pages', 'size of order', 'Note']);
