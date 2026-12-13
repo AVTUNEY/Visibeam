@@ -4,11 +4,12 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Visibeam.Web.Mail;
 
-public sealed class MailRenderer(IServiceProvider services, ILoggerFactory loggers)
+public sealed class MailRenderer(IServiceScopeFactory scopes, ILoggerFactory loggers)
 {
     public async Task<string> HtmlAsync(MailDocument document)
     {
-        await using var renderer = new HtmlRenderer(services, loggers);
+        await using var scope = scopes.CreateAsyncScope();
+        await using var renderer = new HtmlRenderer(scope.ServiceProvider, loggers);
         var parameters = ParameterView.FromDictionary(new Dictionary<string, object?> { [nameof(MailBody.Document)] = document });
         return await renderer.Dispatcher.InvokeAsync(async () => (await renderer.RenderComponentAsync<MailBody>(parameters)).ToHtmlString());
     }

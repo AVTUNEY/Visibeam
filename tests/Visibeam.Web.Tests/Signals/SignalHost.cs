@@ -19,12 +19,13 @@ internal sealed class SignalHost : IAsyncDisposable
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddLocalization();
+        services.AddSingleton<IConfiguration>(settings);
         services.AddSingleton<TimeProvider>(clock);
         services.AddSingleton(new BrandingOptions());
         services.AddWebStorage(database.Options);
         services.AddSignals(settings);
         services.AddSingleton<IMailSender>(mail);
-        _services = services.BuildServiceProvider();
+        _services = services.BuildServiceProvider(validateScopes: true);
     }
 
     public T Get<T>()

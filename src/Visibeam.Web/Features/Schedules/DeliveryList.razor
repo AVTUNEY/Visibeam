@@ -1,13 +1,36 @@
 @inject IStringLocalizer<Text> Text
 
 <Question Id="deliveries" Title="@Text["Deliveries"]" IsWide="true">
-    @if (Deliveries is null)
+    @if (Deliveries is not { } deliveries)
     {
         <PartFailed />
     }
+    else if (deliveries.Count == 0)
+    {
+        <p class="none">@Text["NoDeliveries"]</p>
+    }
     else
     {
-        <VbDataTable Columns="Columns" Rows="Rows(Deliveries)" Caption="@Text["Deliveries"]" EmptyText="@Text["NoDeliveries"]" />
+        <VbTable Caption="@Text["Deliveries"]">
+            <Head>
+                <th scope="col">@Text["DeliveryPeriod"]</th>
+                <th scope="col">@Text["DeliverySent"]</th>
+                <th scope="col" class="later">@Text["DeliveryReason"]</th>
+                <th scope="col" class="number">@Text["Recipients"]</th>
+            </Head>
+            <Body>
+                @foreach (var delivery in deliveries)
+                {
+                    var format = Format(delivery);
+                    <tr @key="delivery.Id">
+                        <td>@format.Span(new(delivery.PeriodFrom, delivery.PeriodUntil))</td>
+                        <td>@format.Timestamp(delivery.SentAt)</td>
+                        <td class="later">@Text[delivery.IsScheduled ? "DeliveryScheduled" : "DeliveryByHand"]</td>
+                        <td class="number">@format.Number(delivery.Recipients)</td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
     }
 </Question>
 
@@ -21,22 +44,8 @@
     [Parameter, EditorRequired]
     public required SiteContext Context { get; set; }
 
-    private IReadOnlyList<TableColumn> Columns =>
-        [new(Text["DeliveryPeriod"]), new(Text["DeliverySent"]), new(Text["DeliveryReason"]), new(Text["Recipients"], IsNumber: true)];
-
-    private TableRow[] Rows(IReadOnlyList<Storage.Configuration.ReportDelivery> deliveries) =>
-    [
-        .. deliveries.Select(delivery =>
-        {
-            var zone = Schedules?.FirstOrDefault(schedule => schedule.Id == delivery.ScheduleId)?.TimeZone;
-            var format = zone is null ? Context.Format : ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(zone), Text);
-            return new TableRow(
-            [
-                new(format.Span(new(delivery.PeriodFrom, delivery.PeriodUntil))),
-                new(format.Timestamp(delivery.SentAt)),
-                new(Text[delivery.IsScheduled ? "DeliveryScheduled" : "DeliveryByHand"]),
-                new(format.Number(delivery.Recipients)),
-            ]);
-        }),
-    ];
+    private ReportFormat Format(Storage.Configuration.ReportDelivery delivery) =>
+        Schedules?.FirstOrDefault(schedule => schedule.Id == delivery.ScheduleId) is { } schedule
+            ? ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(schedule.TimeZone), Text)
+            : Context.Format;
 }

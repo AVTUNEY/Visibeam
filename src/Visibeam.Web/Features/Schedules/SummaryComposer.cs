@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.Extensions.Localization;
+using Visibeam.Analytics.Explaining;
 using Visibeam.Components.Formatting;
 using Visibeam.Domain.Reporting;
 using Visibeam.Domain.Signals;
@@ -17,6 +18,7 @@ public sealed class SummaryComposer(MailPost post, IStringLocalizer<Text> text)
     {
         var format = ReportFormats.In(data.Zone, text);
         var names = new ValueNames(text);
+        var words = new ExplanationWords(text, format);
         var report = new ReportAddress { Path = Paths.Overview(access.Slug, site.Id), Range = RangeSelection.Between(data.First, data.Last) };
         return new(
             CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
@@ -28,9 +30,10 @@ public sealed class SummaryComposer(MailPost post, IStringLocalizer<Text> text)
         {
             Figures = Figures(site, data, format),
             StoryTitle = text["QuestionWhy"],
-            Story = new ExplanationWords(text, format).Sentences(data.Explanation, site.Kind),
+            Story = words.Sentences(data.Explanation, site.Kind),
             Lists =
             [
+                .. data.Explanation.Causes.Count == 0 ? Array.Empty<MailList>() : [Movements(data.Explanation, words, names, format)],
                 .. data.Lists.Select(list => new MailList(
                     text[list.Kind.ToString()],
                     text["Visitors"],
@@ -47,6 +50,16 @@ public sealed class SummaryComposer(MailPost post, IStringLocalizer<Text> text)
     }
 
     public string Title(Site site, ReportRhythm rhythm) => text[$"SummaryTitle{rhythm}", site.Name];
+
+    private MailList Movements(Explanation explanation, ExplanationWords words, ValueNames names, ReportFormat format) => new(
+        text["WhyList"],
+        text["Difference"],
+        text["WhyShare"],
+        "",
+        [
+            .. explanation.Causes.Select(cause => new MailRow(
+                $"{text[$"Field{cause.Field}"]}: {names.Of(cause.Field, cause.Value)}", format.Difference(cause.Difference), words.Share(cause))),
+        ]);
 
     private MailFigure[] Figures(Site site, SummaryData data, ReportFormat format)
     {

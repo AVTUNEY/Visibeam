@@ -1,12 +1,12 @@
 @inject IStringLocalizer<Text> Text
 
-@if (Alerts is { Count: > 0 } alerts)
+@if (Alerts?.DistinctBy(static alert => alert.RuleId).Take(MostRules).ToArray() is { Length: > 0 } latest)
 {
     <section class="notice" aria-label="@Text["RecentAlerts"]">
         <VbIcon Name="IconName.Warning" Size="20" />
         <div>
             <ul>
-                @foreach (var alert in alerts)
+                @foreach (var alert in latest)
                 {
                     var words = new AlertWords(Text, ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(alert.TimeZone), Text), Context.Site.Kind);
                     <li @key="alert.Id"><strong>@words.Rule(alert.Condition)</strong> <span>@words.Window(alert.Window(), alert.Unit): @words.Value(alert.Metric, alert.Value), @words.Expected(alert.Condition, alert.Normal())</span></li>
@@ -18,6 +18,8 @@
 }
 
 @code {
+    private const int MostRules = 3;
+
     [Parameter, EditorRequired]
     public IReadOnlyList<Storage.Configuration.Alert>? Alerts { get; set; }
 

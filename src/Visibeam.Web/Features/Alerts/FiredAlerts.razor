@@ -1,13 +1,34 @@
 @inject IStringLocalizer<Text> Text
 
 <Question Id="fired" Title="@Text["FiredAlerts"]" IsWide="true">
-    @if (Alerts is null)
+    @if (Alerts is not { } alerts)
     {
         <PartFailed />
     }
+    else if (alerts.Count == 0)
+    {
+        <p class="none">@Text["NoFiredAlerts"]</p>
+    }
     else
     {
-        <VbDataTable Columns="Columns" Rows="Rows(Alerts)" Caption="@Text["FiredAlerts"]" EmptyText="@Text["NoFiredAlerts"]" />
+        <VbTable Caption="@Text["FiredAlerts"]">
+            <Head>
+                <th scope="col">@Text["AlertHeader"]</th>
+                <th scope="col" class="number">@Text["AlertValue"]</th>
+                <th scope="col" class="number">@Text["AlertExpected"]</th>
+            </Head>
+            <Body>
+                @foreach (var alert in alerts)
+                {
+                    var words = new AlertWords(Text, ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(alert.TimeZone), Text), Context.Site.Kind);
+                    <tr @key="alert.Id">
+                        <td>@words.Window(alert.Window(), alert.Unit)<div class="rule">@words.Rule(alert.Condition)</div></td>
+                        <td class="number">@words.Value(alert.Metric, alert.Value)</td>
+                        <td class="number">@words.Expected(alert.Condition, alert.Normal())</td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
     }
 </Question>
 
@@ -17,22 +38,4 @@
 
     [Parameter, EditorRequired]
     public required SiteContext Context { get; set; }
-
-    private IReadOnlyList<TableColumn> Columns =>
-        [new(Text["AlertHeader"]), new(Text["AlertWindow"]), new(Text["AlertValue"], IsNumber: true), new(Text["AlertExpected"], IsNumber: true)];
-
-    private TableRow[] Rows(IReadOnlyList<Storage.Configuration.Alert> alerts) =>
-    [
-        .. alerts.Select(alert =>
-        {
-            var words = new AlertWords(Text, ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(alert.TimeZone), Text), Context.Site.Kind);
-            return new TableRow(
-            [
-                new(words.Rule(alert.Condition)),
-                new(words.Window(alert.Window(), alert.Unit)),
-                new(words.Value(alert.Metric, alert.Value)),
-                new(words.Expected(alert.Condition, alert.Normal()), IsQuiet: true),
-            ]);
-        }),
-    ];
 }

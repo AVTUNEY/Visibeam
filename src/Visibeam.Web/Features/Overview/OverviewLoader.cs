@@ -12,7 +12,7 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
     public const int RowsPerList = 8;
 
     private const int AllCountries = 300;
-    private const int RecentAlerts = 3;
+    private const int RecentAlerts = 50;
 
     private static readonly TimeSpan _recently = TimeSpan.FromDays(1);
 

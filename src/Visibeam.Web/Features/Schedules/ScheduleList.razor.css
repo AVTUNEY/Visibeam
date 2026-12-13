@@ -3,3 +3,7 @@
 .lead p { max-width: 62ch; }
 
 .none { color: var(--ink-3); font-size: var(--size-2); }
+
+.result { color: var(--ink-2); font-size: var(--size-2); }
+
+.result:empty { margin-top: calc(-1 * var(--s4)); }

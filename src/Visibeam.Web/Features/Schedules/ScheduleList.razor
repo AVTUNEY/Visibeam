@@ -48,7 +48,7 @@
             }
         </ul>
     }
-    <p role="status" class="none">@(_result is { } result ? Text[$"Send{result}"].Value : null)</p>
+    <p role="status" class="result">@(_result is { } result ? Text[$"Send{result}"].Value : null)</p>
 </Question>
 
 @code {
