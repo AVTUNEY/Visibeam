@@ -36,14 +36,14 @@
                                 <td class="number">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
                                 <td class="number">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
                                 <td class="late">@Moments.Show(workspace.CreatedAt)</td>
-                                <td class="number">
+                                <td class="number acts"><div class="acts">
                                     <ConfirmDialog Id="@($"owner-{workspace.Id}")" Title="@Text["AppointOwner"]" Action="@Text["AppointOwner"]" Label="@Text["AppointOwnerOf", workspace.Name]" Help="@Text["AppointOwnerHelp"]" OnConfirm="() => AppointAsync(workspace.Id)">
                                         <VbField Id="@($"email-{workspace.Id}")" Name="Form.Email" Type="email" Label="@Text["MemberEmail"]" autocomplete="off" spellcheck="false" required />
                                     </ConfirmDialog>
                                     <ConfirmDialog Id="@($"delete-{workspace.Id}")" Title="@Text["DeleteNamed", workspace.Name]" Action="@Text["Delete"]" Label="@Text["DeleteNamed", workspace.Name]" Help="@Text["DeleteWorkspaceHelp"]" OnConfirm="() => DeleteAsync(workspace.Id)">
                                         <VbField Id="@($"name-{workspace.Id}")" Name="Form.Name" Label="@Text["TypeNameToConfirm", workspace.Name]" autocomplete="off" spellcheck="false" required />
                                     </ConfirmDialog>
-                                </td>
+                                </div></td>
                             </tr>
                         }
                     </Body>
