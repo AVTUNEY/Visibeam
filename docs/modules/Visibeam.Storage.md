@@ -11,6 +11,7 @@
 | `Accounts` | First-run set-up, sign-in, workspaces of a person |
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue in one transaction (ADR-0002, 0003) |
 | `Sites`, `Audiences`, `Annotations` | Services for sites, links and pixels (`TrackedAddressService`, ADR-0009), segments and cohorts, and chart notes. They check the role, not only the page |
+| `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
 | `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
