@@ -18,6 +18,8 @@ public sealed record RecordingRow
 
     public long Pages { get; init; }
 
+    public DateTimeOffset? FirstViewAt { get; init; }
+
     public string? FirstPath { get; init; }
 
     public string? Name { get; init; }

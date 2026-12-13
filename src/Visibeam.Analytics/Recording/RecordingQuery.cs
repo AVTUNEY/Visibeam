@@ -5,11 +5,11 @@ namespace Visibeam.Analytics.Recording;
 public static class RecordingQuery
 {
     private static readonly string _one =
-        $"select {RecordingSql.Columns} from recordings {RecordingSql.Sessions} where recordings.site_id = $1 and recordings.visit_id = $2";
+        $"select {RecordingSql.Columns} from recordings {RecordingSql.Joins} where recordings.site_id = $1 and recordings.visit_id = $2";
 
     private static readonly string _ofSession =
         $"""
-        select {RecordingSql.Columns} from recordings {RecordingSql.Sessions}
+        select {RecordingSql.Columns} from recordings {RecordingSql.Joins}
         where recordings.site_id = $1 and recordings.session_id = $2
         order by recordings.started_at desc, recordings.visit_id
         limit $3

@@ -29,7 +29,7 @@ public static class RecordingListQuery
                 order by recordings.started_at desc, recordings.visit_id
                 offset {sql.Add(within.Skip)} limit {sql.Add(within.Size)}
             ) as recordings
-            {RecordingSql.Sessions}
+            {RecordingSql.Joins}
             order by recordings.started_at desc, recordings.visit_id
             """);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);

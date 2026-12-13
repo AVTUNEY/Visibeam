@@ -20,6 +20,7 @@ export default defineConfig({
     { name: 'monitoring', testMatch: 'monitoring.spec.ts', dependencies: ['first-run'] },
     { name: 'sessions', testMatch: 'sessions.spec.ts', dependencies: ['first-run'] },
     { name: 'behaviour', testMatch: 'behaviour.spec.ts', dependencies: ['first-run'] },
+    { name: 'replay', testMatch: 'replay.spec.ts', dependencies: ['first-run'] },
     { name: 'links', testMatch: 'links.spec.ts', dependencies: ['first-run'] },
     { name: 'people', testMatch: 'people.spec.ts', dependencies: ['first-run'] },
     { name: 'signals', testMatch: 'signals.spec.ts', dependencies: ['first-run'] },

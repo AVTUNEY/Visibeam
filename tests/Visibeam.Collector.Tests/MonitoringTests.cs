@@ -55,6 +55,7 @@ public sealed class MonitoringTests(TestDatabase database) : IDisposable
     [InlineData("/beam.js", "pushState")]
     [InlineData("/beam.vitals.js", "largest-contentful-paint")]
     [InlineData("/beam.errors.js", "[hidden]")]
+    [InlineData("/beam.recorder.js", "data-no-record")]
     public async Task Scripts_AreServedWithTheirNames(string path, string content)
     {
         await using var host = new CollectorHost(database.Options.CollectorConnection, _spool);

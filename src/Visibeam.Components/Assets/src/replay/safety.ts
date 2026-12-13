@@ -14,7 +14,8 @@ const largestSide = 10_000;
 const usualSide = 800;
 
 const forbiddenTags = new Set('script noscript object embed applet meta base iframe frame frameset portal link template'.split(' '));
-const addressAttributes = /^(on|src|href|action|formaction|ping|background|poster|data$|cite|longdesc|codebase|classid|archive|manifest|usemap|http-equiv|content$|srcdoc|sandbox|allow|nonce|integrity|is$|rr_src|rr_dataurl|rr_captured|autofocus|autoplay|target|download|rel$|name$)/i;
+const addressAttributes = /^(on|src|href|action|formaction|ping|background|poster|data$|cite|longdesc|codebase|classid|archive|manifest|usemap|http-equiv|content$|srcdoc|sandbox|allow|nonce|integrity|is$|rr_src|rr_dataurl|rr_captured|rr_media.*|autofocus|autoplay|target|download|rel$|name$)/i;
+const isAddress = (name: string) => addressAttributes.test(name.split(':').pop() ?? '');
 const safeName = /^[a-z_][\w:.-]*$/i;
 const viewportUnits = /(-?\d*\.?\d+)(?:[sdl]?vh|vmin|vmax)\b/gi;
 
@@ -43,7 +44,7 @@ const attributes = (all: unknown, tag: string, viewport: number | undefined) => 
       );
     } else if (value === null || ['string', 'number', 'boolean'].includes(typeof value)) {
       const isStyle = name === 'style' || name === '_cssText';
-      if (isStyle || isSafeImage(tag, name, value) || isOwnReference(tag, name, value) || !addressAttributes.test(name)) {
+      if (isStyle || isSafeImage(tag, name, value) || isOwnReference(tag, name, value) || !isAddress(name)) {
         kept[name] = isStyle && typeof value === 'string' ? styleText(value, viewport) : value;
       }
     }
