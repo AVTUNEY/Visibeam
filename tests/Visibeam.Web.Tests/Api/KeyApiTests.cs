@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,7 +11,7 @@ using Visibeam.Web.Api;
 namespace Visibeam.Web.Tests.Api;
 
 [Trait("Category", "Docker")]
-public sealed class KeyApiTests(TestDatabase database)
+public sealed partial class KeyApiTests(TestDatabase database)
 {
     private const string Me = "/api/me";
 
@@ -159,12 +160,13 @@ public sealed class KeyApiTests(TestDatabase database)
         Assert.Equal(HttpStatusCode.Unauthorized, (await AskAsync(host, Me, $"Bearer {key}")).StatusCode);
     }
 
-    private static string Fill(string pattern, TestTenant tenant) => "/" + string.Join(
-        '/',
-        pattern.Trim('/').Split('/').Select(part => !part.Contains('{', StringComparison.Ordinal) ? part
-            : part.Contains("slug", StringComparison.OrdinalIgnoreCase) ? tenant.Access.Slug
-            : part.Contains("guid", StringComparison.OrdinalIgnoreCase) ? $"{tenant.SiteId}"
-            : "pages"));
+    private static string Fill(string pattern, TestTenant tenant) => "/" + Parameter().Replace(pattern.Trim('/'), part =>
+        part.Value.Contains("slug", StringComparison.OrdinalIgnoreCase) ? tenant.Access.Slug
+        : part.Value.Contains("guid", StringComparison.OrdinalIgnoreCase) ? $"{tenant.SiteId}"
+        : "pages");
+
+    [GeneratedRegex(@"\{[^}]+\}")]
+    private static partial Regex Parameter();
 
     private static async Task<HttpResponseMessage> AskAsync(WebHost host, string path, string? authorization)
     {

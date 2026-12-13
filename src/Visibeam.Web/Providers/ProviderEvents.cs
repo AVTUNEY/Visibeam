@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.IdentityModel.Tokens;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Providers;
 using Visibeam.Web.Accounts;
@@ -15,6 +16,16 @@ internal sealed partial class ProviderEvents(ProviderSignIn signIn, ProviderOpti
     private const string Email = "email";
     private const string EmailVerified = "email_verified";
     private const string FullName = "name";
+
+    public override Task TokenValidated(TokenValidatedContext context)
+    {
+        if (context.SecurityToken.SignatureAlgorithm is null or "" or SecurityAlgorithms.None)
+        {
+            context.Fail("The provider did not sign its answer.");
+        }
+
+        return Task.CompletedTask;
+    }
 
     public override Task UserInformationReceived(UserInformationReceivedContext context)
     {

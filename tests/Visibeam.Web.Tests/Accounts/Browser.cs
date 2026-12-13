@@ -33,7 +33,7 @@ internal sealed partial class Browser(WebHost host)
     public async Task<HttpResponseMessage> SendOnceAsync(HttpMethod method, Uri address, KeyValuePair<string, string>[]? fields)
     {
         using var request = new HttpRequestMessage(method, address) { Content = fields is null ? null : new FormUrlEncodedContent(fields) };
-        request.Headers.Add("Cookie", string.Join("; ", _cookies.Select(static cookie => $"{cookie.Key}={cookie.Value}")));
+        request.Headers.TryAddWithoutValidation("Cookie", string.Join("; ", _cookies.Select(static cookie => $"{cookie.Key}={cookie.Value}")));
         var response = await host.CreateVisitor().SendAsync(request, CancellationToken.None);
         foreach (var header in response.Headers.TryGetValues("Set-Cookie", out var values) ? values : [])
         {

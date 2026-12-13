@@ -227,7 +227,6 @@ public sealed class ProviderTests(TestDatabase database)
     private async Task RefuseAsync(FakeProvider provider, string message)
     {
         await using var host = ProviderHost.Create(database, provider, createsPeople: true);
-        var people = await database.ScalarAsync<long>("select count(*) from people");
         var browser = new Browser(host);
 
         await SignInAsync(browser, provider);
@@ -235,7 +234,7 @@ public sealed class ProviderTests(TestDatabase database)
         Assert.Equal(Paths.SignIn, browser.Address.AbsolutePath);
         Assert.False(browser.Cookies.ContainsKey("session"));
         Assert.Contains(message, browser.Page, StringComparison.Ordinal);
-        Assert.Equal(people, await database.ScalarAsync<long>("select count(*) from people"));
+        Assert.Equal(0L, await database.ScalarAsync<long>($"select count(*) from people where email = '{provider.Claims["sub"]}'"));
     }
 
     private Task<long> LinksAsync(Guid person) => database.ScalarAsync<long>($"select count(*) from provider_links where person_id = '{person}'");

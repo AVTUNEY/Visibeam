@@ -95,7 +95,7 @@ public sealed class SecondFactorPagesTests(TestDatabase database)
             await AccountCase.SignInAsync(browser, address, "wrong");
             Assert.Equal(HttpStatusCode.Unauthorized, browser.Status);
             Assert.False(browser.Cookies.ContainsKey("sign-in"));
-            pages.Add(browser.Page[browser.Page.IndexOf("<h1>", StringComparison.Ordinal)..browser.Page.IndexOf("id=\"email\"", StringComparison.Ordinal)]);
+            pages.Add(browser.Page[browser.Page.IndexOf("<h1", StringComparison.Ordinal)..browser.Page.IndexOf("id=\"email\"", StringComparison.Ordinal)]);
         }
 
         Assert.Equal(pages[0], pages[1]);
@@ -121,10 +121,11 @@ public sealed class SecondFactorPagesTests(TestDatabase database)
         var secret = new Dictionary<string, string> { ["Protection:Secret"] = "a secret for the key ring, long enough" };
         var (person, other) = (Guid.NewGuid(), Guid.NewGuid());
         var key = "12345678901234567890"u8.ToArray();
-        await database.ExecuteAsync("delete from protection_keys");
-        await using var first = new WebHost(database, secret);
-        await using var second = new WebHost(database, secret);
-        await using var stranger = new WebHost(database, new() { ["Protection:Secret"] = "another secret for the key ring, long enough" });
+        await using var own = new TestDatabase();
+        await own.InitializeAsync();
+        await using var first = new WebHost(own, secret);
+        await using var second = new WebHost(own, secret);
+        await using var stranger = new WebHost(own, new() { ["Protection:Secret"] = "another secret for the key ring, long enough" });
 
         var hidden = first.Services.GetRequiredService<ISecretProtector>().Protect(person, key);
 
@@ -132,8 +133,8 @@ public sealed class SecondFactorPagesTests(TestDatabase database)
         Assert.Equal(key, second.Services.GetRequiredService<ISecretProtector>().Unprotect(person, hidden));
         Assert.Null(second.Services.GetRequiredService<ISecretProtector>().Unprotect(other, hidden));
         Assert.Null(stranger.Services.GetRequiredService<ISecretProtector>().Unprotect(person, hidden));
-        Assert.Equal(0L, await database.ScalarAsync<long>("select count(*) from protection_keys where content like '%masterKey%'"));
-        await database.ExecuteAsync("delete from protection_keys");
+        Assert.Equal(0L, await own.ScalarAsync<long>("select count(*) from protection_keys where content like '%masterKey%'"));
+        Assert.NotEqual(0L, await own.ScalarAsync<long>("select count(*) from protection_keys"));
     }
 
     [Fact]
