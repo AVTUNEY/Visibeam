@@ -22,6 +22,7 @@ const secrets = {
   late: 'Late-marked-words',
   nested: 'Nested-in-marked',
   framed: 'Framed-paragraph',
+  encapsulated: 'Inside-a-marked-host',
 };
 const words = { heading: 'Welcome back Ada', hint: 'Placeholder-words', tip: 'Tooltip-words', added: 'Added-later-words', shadow: 'Encapsulated-phrase', label: 'Button-label-words' };
 
@@ -47,6 +48,8 @@ const body = `
   <img src="/${secrets.image}.png" width="40" height="30" alt="">
   <p id="late">early</p>
   <div id="host"></div>
+  <div data-no-record><div id="marked-host"></div></div>
+  <div class="site-marked" id="chosen-host"></div>
   <iframe srcdoc='<p>${secrets.framed}</p><input type=password value=${secrets.password}>'></iframe>
   <div style="height:3000px"></div>`;
 
@@ -76,7 +79,7 @@ const useEverything = async (page: Page) => {
   await page.locator('#choice').selectOption(secrets.option);
   await page.locator('#agree').check();
   await page.evaluate(
-    ({ late, added, shadow, nested, marked }) => {
+    ({ late, added, shadow, nested, marked, encapsulated }) => {
       const paragraph = document.querySelector('#late')!;
       paragraph.setAttribute('data-no-record', '');
       paragraph.firstChild!.textContent = late;
@@ -84,6 +87,19 @@ const useEverything = async (page: Page) => {
       document.querySelector('#deeper')!.firstChild!.textContent = `${nested} again`;
       document.querySelector('#deep')!.append(Object.assign(document.createElement('i'), { textContent: marked }));
       document.body.append(Object.assign(document.createElement('p'), { textContent: added }));
+      for (const name of ['#marked-host', '#chosen-host']) {
+        const outer = document.querySelector(name)!.attachShadow({ mode: 'open' });
+        outer.innerHTML = '<p>1</p><div></div>';
+        const inner = outer.querySelector('div')!.attachShadow({ mode: 'open' });
+        inner.innerHTML = '<p>2</p>';
+        setTimeout(() => {
+          for (const root of [outer, inner]) {
+            root.append(encapsulated, Object.assign(document.createElement('b'), { textContent: encapsulated }));
+            root.querySelector('p')!.firstChild!.textContent = encapsulated;
+            root.querySelector('p')!.setAttribute('title', encapsulated);
+          }
+        }, 50);
+      }
       document.querySelector('#host')!.attachShadow({ mode: 'open' }).innerHTML = `<p>${shadow}</p>`;
       document.querySelector('#password')!.setAttribute('value', 'Pa55-hunter-zwei');
       document.querySelector('#essay')!.textContent = 'My private essay';
@@ -132,6 +148,20 @@ test('moderate recordings keep the words of the page and still no input', async 
   for (const text of [words.heading, words.hint, words.tip, words.added, words.shadow, words.label]) {
     expect(bytes).toContain(text);
   }
+});
+
+test('a strict recording holds no picture that is written into a style', async ({ page, site }) => {
+  const pictured = (words: string) => `<p id="pictured" style='color:red;background:url("data:image/png;base64,${words}")'>x</p>`;
+  site.collector.recorder = recorder;
+  await site.open('/', '', pictured('Zmlyc3Q'));
+  await waitForReplay(site);
+  await page.evaluate(() => document.querySelector('#pictured')!.setAttribute('style', 'color:blue;background:url("data:image/png;base64,c2Vjb25k")'));
+  await page.waitForTimeout(300);
+  await leave(page);
+  await expect.poll(() => everySecret(site).bytes).toContain('blue');
+  const { bytes } = everySecret(site);
+  expect(bytes).not.toContain('Zmlyc3Q');
+  expect(bytes).not.toContain('c2Vjb25k');
 });
 
 test('the size of what was left out is not recorded', async ({ page, site }) => {

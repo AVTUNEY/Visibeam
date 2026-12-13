@@ -22,6 +22,7 @@ const words = new Set('placeholder title alt label aria-label'.split(' '));
 const states = /^(|true|false|open|closed|on|off|dark|light|active|inactive|visible|hidden|horizontal|vertical|top|bottom|left|right|small|medium|large)$/;
 const choices = /check|select|value|press/;
 const address = /url\((?!['"]?(data:image|#))[^)]*\)/gi;
+const picture = /url\((?!['"]?#)[^)]*\)/gi;
 const boxes = 'img video audio canvas picture'.split(' ');
 const buttons = /^(submit|button|reset)$/;
 
@@ -42,12 +43,12 @@ const isKept = (name: string, value: unknown, tag: string, all: Attributes, isSt
   return !isStrict && (words.has(lower) || (lower === 'value' && tag === 'input' && buttons.test(String(all.type))));
 };
 
-const withoutAddresses = (style: unknown): unknown => {
+const withoutAddresses = (style: unknown, left: RegExp): unknown => {
   if (typeof style === 'string') {
-    return style.replace(address, 'none');
+    return style.replace(left, 'none');
   }
   return style && typeof style === 'object' && !Array.isArray(style)
-    ? Object.fromEntries(Object.entries(style).map(([name, value]) => [name, Array.isArray(value) ? value.map(withoutAddresses) : withoutAddresses(value)]))
+    ? Object.fromEntries(Object.entries(style).map(([name, value]) => [name, Array.isArray(value) ? value.map(item => withoutAddresses(item, left)) : withoutAddresses(value, left)]))
     : style;
 };
 
@@ -65,7 +66,7 @@ export const createCleaner = (isStrict: boolean, leftOut: string, elementOf: (id
     const kept: Attributes = {};
     for (const [name, value] of Object.entries(all)) {
       if (value === null || isKept(name, value, tag, all, isStrict)) {
-        kept[name] = name === 'style' ? withoutAddresses(value) : value;
+        kept[name] = name === 'style' ? withoutAddresses(value, isStrict ? picture : address) : value;
       }
     }
     if ((tag === 'input' || tag === 'textarea' || tag === 'select') && all.value && !kept.value) {
@@ -96,9 +97,15 @@ export const createCleaner = (isStrict: boolean, leftOut: string, elementOf: (id
   const tagOf = (id: number) => (elementOf(id) as Element | null)?.tagName?.toLowerCase() ?? '';
 
   const isLeftOut = (id: number) => {
-    const node = elementOf(id);
-    const element = node?.nodeType === Node.ELEMENT_NODE ? (node as Element) : node?.parentElement;
-    return !!element?.closest(leftOut);
+    let node = elementOf(id);
+    while (node) {
+      const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+      if (element?.closest(leftOut)) {
+        return true;
+      }
+      node = (node.getRootNode() as ShadowRoot).host ?? null;
+    }
+    return false;
   };
 
   const cleanMutation = (data: any) => {
