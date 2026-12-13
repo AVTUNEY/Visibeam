@@ -15,7 +15,7 @@ internal sealed class SessionStateProvider(ILoggerFactory logger, SignInService 
         {
             return authenticationState.User.SessionId() is { } sessionId && await signIn.IsActiveAsync(sessionId, cancellationToken);
         }
-        catch (Exception exception) when (StorageFaults.IsFault(exception))
+        catch (Exception exception) when (StorageFaults.IsFault(exception) || cancellationToken.IsCancellationRequested)
         {
             return true;
         }
