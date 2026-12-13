@@ -19,7 +19,7 @@
                 <Head>
                     <th scope="col">@Text["AlertWindow"]</th>
                     <th scope="col" class="number">@Text["AlertValue"]</th>
-                    <th scope="col" class="number">@Text["AlertExpected"]</th>
+                    <th scope="col" class="expected">@Text["AlertExpected"]</th>
                 </Head>
                 <Body>
                     @foreach (var reading in preview.Fired.Take(MostRows))
@@ -27,7 +27,7 @@
                         <tr>
                             <td>@Words.Window(reading.Window, condition.Unit)</td>
                             <td class="number">@Words.Value(condition.Metric, reading.Value)</td>
-                            <td class="number">@Words.Expected(condition, reading.Normal)</td>
+                            <td class="expected">@Words.Expected(condition, reading.Normal)</td>
                         </tr>
                     }
                 </Body>

@@ -38,7 +38,7 @@
   <data name="AlertMailReason" xml:space="preserve"><value>ამას იღებთ, რადგან არჩეული ხართ ამ გაფრთხილების მიმღებად: {0}.</value></data>
   <data name="AlertMetric" xml:space="preserve"><value>რას ვაკვირდებით</value></data>
   <data name="AlertMetricEvent" xml:space="preserve"><value>ღონისძიება</value></data>
-  <data name="AlertNormal" xml:space="preserve"><value>ჩვეულებრივ {0}-დან {1}-მდე</value></data>
+  <data name="AlertNormal" xml:space="preserve"><value>ჩვეულებრივ {0}–{1}</value></data>
   <data name="AlertNumber" xml:space="preserve"><value>რიცხვი</value></data>
   <data name="AlertOnlyLatest" xml:space="preserve"><value>ნაჩვენებია ბოლო {0}.</value></data>
   <data name="AlertPercent" xml:space="preserve"><value>პროცენტი</value></data>
@@ -303,7 +303,7 @@
   <data name="GoalsHelp" xml:space="preserve"><value>მიზანი არის გვერდი ან ღონისძიება, სადაც გსურთ რომ ვიზიტორი მივიდეს.</value></data>
   <data name="GroupBehaviour" xml:space="preserve"><value>ქცევა</value></data>
   <data name="GroupGrowth" xml:space="preserve"><value>ზრდა</value></data>
-  <data name="GroupSignals" xml:space="preserve"><value>შეტყობინებები</value></data>
+  <data name="GroupSignals" xml:space="preserve"><value>სიგნალები</value></data>
   <data name="GroupTraffic" xml:space="preserve"><value>ტრაფიკი</value></data>
   <data name="HideBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Hostnames" xml:space="preserve"><value>ჰოსტები</value></data>

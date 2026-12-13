@@ -1,4 +1,4 @@
-GroupSignals|Notifications|შეტყობინებები
+GroupSignals|Notifications|სიგნალები
 QuestionWhy|What changed?|რა შეიცვალა?
 WhyList|Largest movements|ყველაზე დიდი ცვლილებები
 WhyShare|Share|წილი
@@ -30,7 +30,7 @@ AlertHeader|Alert|გაფრთხილება
 AlertWindow|When|როდის
 AlertValue|Value|მნიშვნელობა
 AlertExpected|Compared with|შედარებულია
-AlertNormal|normal {0} to {1}|ჩვეულებრივ {0}-დან {1}-მდე
+AlertNormal|normal {0} to {1}|ჩვეულებრივ {0}–{1}
 AlertLimit|limit {0}|ზღვარი {0}
 AlertEventNamed|Event “{0}”|ღონისძიება „{0}“
 AlertMetricEvent|A custom event|ღონისძიება

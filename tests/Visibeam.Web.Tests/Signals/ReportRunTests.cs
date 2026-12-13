@@ -104,7 +104,7 @@ public sealed class ReportRunTests(TestDatabase database)
         signals.Mail.IsConfigured = false;
         Assert.Equal(SendResult.MailIsOff, await sender.SendNowAsync(tenant.Access, tenant.SiteId, schedule.Id, CancellationToken.None));
         signals.Mail.IsConfigured = true;
-        await database.ExecuteAsync($"delete from memberships where person_id = '{tenant.PersonId}'");
+        await database.ExecuteAsync($"update report_schedules set recipients = array['{stranger.PersonId}'::uuid] where id = '{schedule.Id}'");
         Assert.Equal(SendResult.NobodyToSendTo, await sender.SendNowAsync(tenant.Access, tenant.SiteId, schedule.Id, CancellationToken.None));
         Assert.Empty(signals.Mail.To(signals.Address));
     }
