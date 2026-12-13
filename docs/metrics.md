@@ -59,6 +59,40 @@ runs between the first and last event on it. Rows do not add up to the total, be
 - Full lists leave out empty values. The breakdown keeps them as "not set", which cannot be clicked.
 - "Visit with event" as a field repeats a visit for each of its event names.
 
+## Campaigns
+
+The numbers per value above, for the UTM source, medium, campaign, content and term of the events, or for two of them together. Events without any of
+the chosen parameters are left out; with two, the missing one is "not set". Values keep the case they were sent in.
+
+## Revenue
+
+An order is a custom event with an amount above zero and a currency. Amounts are exact decimals with four places. Every number belongs to one currency;
+amounts in two currencies are never added. Without a choice it is the currency with the most orders in the range.
+
+| Number | Definition |
+|---|---|
+| Revenue, orders | Sum and count of the orders in the range made by matching visitors |
+| Matching visitors | Distinct sessions with any event, custom ones included, that matches the filters. So a filter by referrer keeps everything its visitors bought |
+| Average order | Revenue divided by orders; no value without orders |
+| Buyers | Distinct sessions with an order |
+| Revenue per visitor | Revenue divided by matching visitors |
+| Over time | At the time of the order, for all events or one; the running total adds the buckets up |
+| By source, place or device | All orders of a buyer count for the buyer's first event in the range. If the filters name a source, the first event that matches it comes before others. The channel and entry page are those of that event's visit. Orders without a value are shown as such, so the rows add up to the revenue |
+
+## Attribution
+
+The goal is a custom event by name or a view of a path, in the range and matching the filters. Each visitor counts once.
+
+| Number | Definition |
+|---|---|
+| Visitors, visits, times | Distinct sessions and visits that reached the goal, and how often |
+| Click | An event in the range that names a source: a referring domain, a UTM value or a click ID |
+| First click, last click | The earliest or latest click of the visitor up to the last time they reached the goal, that moment included |
+| Referrer, ad platform, campaign values | Taken from the credited click, so one visitor can be in several lists |
+| From a known source | Visitors with a click, divided by the visitors who reached the goal |
+
+Ad platforms are recognised by click ID. Meta's also appears on unpaid links, so its row is not called ads.
+
 ## Comparison by value
 
 Both periods are computed as above and joined by value. A value that exists in only one period has zero in the other, and shows "only now" or
