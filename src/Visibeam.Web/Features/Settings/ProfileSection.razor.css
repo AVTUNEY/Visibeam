@@ -1,0 +1,5 @@
+.wide { grid-column: 1 / -1; }
+
+.wide ::deep .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: end; gap: var(--s4) var(--s5); }
+
+.actions { grid-column: 1 / -1; padding-top: var(--s2); }

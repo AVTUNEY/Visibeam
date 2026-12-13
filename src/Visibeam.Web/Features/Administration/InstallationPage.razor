@@ -1,0 +1,44 @@
+@page "/admin/settings"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject InstallationService Service
+@inject PasswordRecovery Recovery
+
+@if (IsAllowed && _settings is { } settings)
+{
+    <AdministrationFrame>
+        <Outcome Problem="@AdministrationWords.Of(_problem, Text)" Done="@DoneText" />
+        <Question Id="settings" Title="@Text["InstallationSettings"]">
+            <PostForm Name="installation" OnSubmit="SaveAsync">
+                <VbSelect Id="creation" Name="Form.Creation" Label="@Text["WhoCreatesWorkspaces"]" Value="@($"{settings.WorkspaceCreation}")" Options="CreationOptions" />
+                <VbCheck Id="password-sign-in" Name="Form.PasswordSignIn" Label="@Text["PasswordFormOn"]" Value="settings.PasswordSignIn" />
+                <p class="quiet small">@Text["PasswordFormHelp"]</p>
+                <p class="quiet small">@Text[Recovery.IsAvailable ? "MailIsOn" : "MailIsMissing"]</p>
+                <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton></div>
+            </PostForm>
+        </Question>
+    </AdministrationFrame>
+}
+
+@code {
+    private InstallationSettings? _settings;
+    private AdministrationProblem _problem;
+
+    [SupplyParameterFromForm]
+    private AdministrationForm? Form { get; set; }
+
+    private IReadOnlyList<SelectOption> CreationOptions =>
+        [.. Enum.GetValues<WorkspaceCreation>().Select(value => new SelectOption($"{value}", Text[$"Creation{value}"]))];
+
+    protected override async Task LoadAsync() => _settings = await Service.ReadAsync(Aborted);
+
+    private async Task SaveAsync()
+    {
+        _problem = await Service.SaveAsync(PersonId, new(Form?.PasswordSignIn == true, Form?.ChosenCreation ?? default), Aborted);
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.InstallationSettings);
+        }
+    }
+}

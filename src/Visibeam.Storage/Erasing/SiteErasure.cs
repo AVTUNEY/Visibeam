@@ -11,6 +11,9 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
     private const string FinishReset = "update sites set data_from = reset_requested_at, reset_requested_at = null where id = $1 and reset_requested_at = $2";
     private const string FinishDeletion = "delete from sites where id = $1 and deleted_at < $2";
 
+    private const string DeletedWorkspaces = "select workspaces_to_remove()";
+    private const string FinishWorkspace = "delete from workspaces where id = $1 and deleted_at < $2 and not exists (select from sites)";
+
     private static readonly TimeSpan _graceForCollectors = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan _longestPause = TimeSpan.FromSeconds(1);
 
@@ -32,6 +35,44 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
                 SiteSkipped(siteId, exception);
             }
         }
+
+        foreach (var access in await DeletedWorkspacesAsync(cancellationToken))
+        {
+            try
+            {
+                await FinishWorkspaceAsync(access, cancellationToken);
+            }
+            catch (Exception exception) when (StorageFaults.IsFault(exception))
+            {
+                WorkspaceSkipped(access.WorkspaceId, exception);
+            }
+        }
+    }
+
+    private async Task FinishWorkspaceAsync(WorkspaceAccess access, CancellationToken cancellationToken)
+    {
+        await using var session = await sessions.OpenAsync(access, cancellationToken);
+        await using var mark = session.Command("update sites set deleted_at = $1 where deleted_at is null");
+        mark.Parameters.Add(new() { Value = clock.GetUtcNow().UtcDateTime });
+        await mark.ExecuteNonQueryAsync(cancellationToken);
+        await using var finish = session.Command(FinishWorkspace);
+        finish.Parameters.Add(new() { Value = access.WorkspaceId });
+        finish.Parameters.Add(new() { Value = (clock.GetUtcNow() - _graceForCollectors).UtcDateTime });
+        await finish.ExecuteNonQueryAsync(cancellationToken);
+        await session.CommitAsync(cancellationToken);
+    }
+
+    private async Task<IReadOnlyList<WorkspaceAccess>> DeletedWorkspacesAsync(CancellationToken cancellationToken)
+    {
+        await using var command = database.Source.CreateCommand(DeletedWorkspaces);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var deleted = new List<WorkspaceAccess>();
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            deleted.Add(new(reader.GetGuid(0), "", "", WorkspaceRole.Owner));
+        }
+
+        return deleted;
     }
 
     private async Task EraseAsync(ErasureTarget target, ErasureLimits limits, CancellationToken cancellationToken)
@@ -129,6 +170,9 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
     [LoggerMessage(2202, LogLevel.Warning, "The data of site {SiteId} could not be removed now. The next run continues.")]
     private partial void SiteSkipped(Guid siteId, Exception exception);
+
+    [LoggerMessage(2203, LogLevel.Warning, "The deleted workspace {WorkspaceId} could not be removed now. The next run continues.")]
+    private partial void WorkspaceSkipped(Guid workspaceId, Exception exception);
 
     private static DateTime? Moment(NpgsqlDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.GetDateTime(column);
 }

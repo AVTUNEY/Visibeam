@@ -12,6 +12,7 @@ using Visibeam.Storage;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Attribution;
 using Visibeam.Web.Features.Audiences;
+using Visibeam.Web.Features.Auditing;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Errors;
@@ -24,8 +25,10 @@ using Visibeam.Web.Features.Realtime;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Revenue;
 using Visibeam.Web.Features.SavedReports;
+using Visibeam.Web.Features.Schedules;
 using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
+using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Features.Sites;
 using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
@@ -38,7 +41,9 @@ services.AddSingleton(builder.Configuration.GetSection(BrandingOptions.Section).
 services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section).Get<CollectorAddress>() ?? new());
 services.AddSingleton(builder.Configuration.GetSection(IconOptions.Section).Get<IconOptions>() ?? new());
 services.AddSingleton<IconStore>();
+services.AddSignals(builder.Configuration);
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
+services.AddAccountPages();
 services.AddRazorComponents().AddInteractiveServerComponents(static options =>
         options.JSInteropDefaultCallTimeout = options.DisconnectedCircuitRetentionPeriod + TimeSpan.FromMinutes(1))
     .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
@@ -52,6 +57,7 @@ services.AddAuthorization();
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
+services.AddScoped<ViewerMoments>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
@@ -99,6 +105,7 @@ if (!app.Environment.IsDevelopment())
 app.UseSecurityHeaders();
 app.UseRequestLocalization();
 app.UseAuthentication();
+app.UsePersonCulture();
 app.UseAuthorization();
 app.UseAntiforgery();
 app.MapStaticAssets();
@@ -106,6 +113,8 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static 
 app.MapHealthChecks("/health/ready");
 app.MapAccountActions();
 app.MapExports();
+app.MapAuditExports();
 app.MapIcons();
+app.MapSchedules();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 await app.RunAsync();

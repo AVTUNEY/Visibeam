@@ -1,0 +1,35 @@
+@page "/admin/log"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject WorkspaceAdministration Service
+@inject ViewerMoments Moments
+
+@if (IsAllowed)
+{
+    <AdministrationFrame>
+        <AuditTable Address="_address" ExportPath="@Paths.InstallationLogExport" Rows="_rows" Next="_next" Workspaces="_workspaces" />
+    </AdministrationFrame>
+}
+
+@code {
+    private const int PageSize = 50;
+
+    private AuditAddress _address = null!;
+    private IReadOnlyList<AuditRow> _rows = [];
+    private IReadOnlyList<SelectOption> _workspaces = [];
+    private AuditRow? _next;
+
+    protected override async Task LoadAsync()
+    {
+        _address = AuditAddress.Parse(Paths.InstallationLog, Http.Request.Query);
+        var found = await Service.AuditAsync(PersonId, _address.Filter(Moments.Zone), PageSize + 1, Aborted) ?? [];
+        _rows = [.. found.Take(PageSize)];
+        _next = found.Count > PageSize ? _rows[^1] : null;
+        _workspaces =
+        [
+            .. (await Service.ListAsync(PersonId, Aborted)).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase)
+                .Select(static item => new SelectOption(item.Id.ToString(), item.Name)),
+        ];
+    }
+}

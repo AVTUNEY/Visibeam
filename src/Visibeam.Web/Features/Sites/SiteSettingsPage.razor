@@ -28,6 +28,12 @@
                 <div class="stack wide"><TrackedPlacing Site="context.Site" /></div>
             </Question>
         }
+        @if (context.Access.Allows(WorkspaceRight.MoveSites) || context.Site.MovedFrom is not null)
+        {
+            <Question Id="move" Title="@Text["MoveTitle"]">
+                <SiteMoving Context="context" />
+            </Question>
+        }
         <Question Id="reset" Title="@Text["ResetData"]">
             <SiteErasing Context="context" IsDeletion="false" OnDone="ReloadAsync" />
         </Question>
@@ -72,12 +78,14 @@
 
     protected override void OnAfterRender(bool firstRender)
     {
-        if (_context?.Site.ResetRequestedAt is not null && !_isWatching)
+        if (_context?.Site is { } site && IsBusy(site) && !_isWatching)
         {
             _isWatching = true;
             _ = InvokeAsync(WatchAsync);
         }
     }
+
+    private static bool IsBusy(Storage.Configuration.Site site) => site.ResetRequestedAt is not null || site.MovedFrom is not null;
 
     private async Task ReloadAsync()
     {
@@ -89,7 +97,7 @@
     {
         try
         {
-            while (_context?.Site.ResetRequestedAt is not null)
+            while (_context?.Site is { } site && IsBusy(site))
             {
                 await Task.Delay(_checkInterval, _closing.Token);
                 await ReloadAsync();

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Domain.Recording;
 using Visibeam.Domain.Sites;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
@@ -24,16 +25,23 @@ public sealed class RecorderService(TenantSessions sessions, TimeProvider clock)
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
-        if (!await session.Configuration.Sites.AnyAsync(site => site.Id == siteId && site.Kind == SiteKind.Website, cancellationToken))
+        if (await session.Configuration.Sites.SingleOrDefaultAsync(item => item.Id == siteId && item.Kind == SiteKind.Website, cancellationToken) is not { } site)
         {
             return RecorderProblem.NotFound;
         }
 
         var recorders = session.Configuration.SiteRecorders;
-        var recorder = await recorders.SingleOrDefaultAsync(item => item.SiteId == siteId, cancellationToken)
-            ?? recorders.Add(new() { SiteId = siteId, WorkspaceId = access.WorkspaceId }).Entity;
+        var known = await recorders.SingleOrDefaultAsync(item => item.SiteId == siteId, cancellationToken);
+        var earlier = (known?.ToSettings() ?? RecorderSettings.Off).Code;
+        var recorder = known ?? recorders.Add(new() { SiteId = siteId, WorkspaceId = access.WorkspaceId }).Entity;
         Copy(settings, recorder);
         recorder.ChangedAt = clock.GetUtcNow();
+        var later = recorder.ToSettings().Code;
+        if (later != earlier)
+        {
+            session.Record(recorder.ChangedAt, new(AuditAction.RecorderChanged, site.Name, earlier, later));
+        }
+
         await session.CommitAsync(cancellationToken);
         return RecorderProblem.None;
     }

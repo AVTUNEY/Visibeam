@@ -12,7 +12,7 @@ internal static class RecordingSql
 
     public const string View =
         """
-        select events.workspace_id, events.session_id, events.visit_id, events.path from events
+        select sites.workspace_id, events.session_id, events.visit_id, events.path from events
         join sites on sites.id = events.site_id and sites.deleted_at is null
         where events.site_id = $1 and events.occurred_at = $2 and events.id = $3
         """;

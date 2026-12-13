@@ -24,8 +24,9 @@ export Database__OwnerConnection="Host=localhost;Port=$database_port;Database=vi
 export Database__WebConnection="Host=localhost;Port=$database_port;Database=visibeam;Username=visibeam_web;Password=test-web"
 export Database__CollectorConnection="Host=localhost;Port=$database_port;Database=visibeam;Username=visibeam_collector;Password=test-collector"
 export Collection__Secret="secret-for-browser-tests-only-0123456789"
-export Collection__SpoolDirectory="$log/spool"
+export Collection__SpoolDirectory="$log/spool" Collection__AcceptServerSideFields=true
 export Collector__PublicUrl="http://localhost:$collector_port"
+export Mail__Folder="$log/mail" Mail__PublicUrl="http://localhost:$web_port"
 
 dotnet build Visibeam.slnx -c Release -nologo -v quiet
 dotnet run --project src/Visibeam.Web -c Release --no-build --no-launch-profile --urls "http://localhost:$web_port" > "$log/web.log" 2>&1 &

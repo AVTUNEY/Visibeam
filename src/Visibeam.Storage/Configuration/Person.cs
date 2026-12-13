@@ -1,3 +1,5 @@
+using Visibeam.Domain.Accounts;
+
 namespace Visibeam.Storage.Configuration;
 
 public sealed class Person
@@ -15,6 +17,14 @@ public sealed class Person
     public string? Culture { get; set; }
 
     public string? TimeZone { get; set; }
+
+    public short? FirstDayOfWeek { get; set; }
+
+    public string? StandardRange { get; set; }
+
+    public InstallationRole Role { get; set; } = InstallationRole.Standard;
+
+    public DateTimeOffset? DisabledAt { get; set; }
 
     public DateTimeOffset CreatedAt { get; init; }
 }

@@ -1,5 +1,5 @@
 <div class="field">
-    <label for="@Id">@Label</label>
+    <label for="@Id" class="@(HidesLabel ? "hidden-text" : null)">@Label</label>
     <select id="@Id" name="@Name" value="@Value" @onchange="change => ValueChanged.InvokeAsync(change.Value?.ToString())">
         @foreach (var option in Options)
         {
@@ -17,6 +17,9 @@
 
     [Parameter]
     public string? Name { get; set; }
+
+    [Parameter]
+    public bool HidesLabel { get; set; }
 
     [Parameter]
     public string? Value { get; set; }

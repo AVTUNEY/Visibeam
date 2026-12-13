@@ -8,6 +8,6 @@
     protected override async Task OnInitializedAsync()
     {
         var available = await Workspaces.ListAsync(CancellationToken.None);
-        Navigation.NavigateTo(available.Count > 0 ? Paths.Workspace(available[0].Slug) : "/not-found");
+        Navigation.NavigateTo(available.Count > 0 ? Paths.Workspace(available[0].Slug) : Paths.Join);
     }
 }

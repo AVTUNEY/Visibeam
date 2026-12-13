@@ -1,0 +1,40 @@
+@page "/unsubscribe/{Token}"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inject SubscriptionService Subscriptions
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["Unsubscribe"]</PageTitle>
+@if (_state is { IsActive: true } active)
+{
+    <form method="post" action="@Paths.Unsubscribe(Token)" class="stack">
+        <h1 data-page-title tabindex="-1">@Text["Unsubscribe"]</h1>
+        <p>@Text[$"Unsubscribe{active.Kind}Help", active.SiteName]</p>
+        <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Unsubscribe"]</VbButton></div>
+    </form>
+}
+else if (_state is { } ended)
+{
+    <div class="stack">
+        <h1 data-page-title tabindex="-1">@Text["Unsubscribed"]</h1>
+        <p>@Text[$"Unsubscribed{ended.Kind}Help", ended.SiteName]</p>
+        <p><VbButton Href="@Paths.Home">@Text["BackHome"]</VbButton></p>
+    </div>
+}
+
+@code {
+    private SubscriptionState? _state;
+
+    [Parameter]
+    public required string Token { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _state = await Subscriptions.FindAsync(Token, CancellationToken.None);
+        if (_state is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+}

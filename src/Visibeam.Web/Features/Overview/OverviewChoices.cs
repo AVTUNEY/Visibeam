@@ -25,14 +25,9 @@ public sealed class OverviewChoices(ReportAddress address, SiteKind site)
     public IReadOnlyList<ListKind> DeviceLists { get; } =
         site == SiteKind.Website ? [ListKind.Browsers, ListKind.OperatingSystems, ListKind.Screens] : [ListKind.Browsers, ListKind.OperatingSystems];
 
-    public string ViewsKey => site switch
-    {
-        SiteKind.Link => "Clicks",
-        SiteKind.Pixel => "Openings",
-        _ => nameof(HeadlineMetric.Views),
-    };
+    public string ViewsKey => MetricNames.Views(site);
 
-    public string MetricKey => Metric == HeadlineMetric.Views ? ViewsKey : Metric.ToString();
+    public string MetricKey => MetricNames.Of(Metric, site);
 
     public HeadlineMetric Metric => address.Choice(HeadlineReadouts.MetricKey, HeadlineReadouts.Metrics);
 

@@ -1,0 +1,12 @@
+<div class="head">
+    <h1 data-page-title tabindex="-1">@Title</h1>
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,19 @@
+.notice { display: flex; gap: var(--s3); margin-bottom: 20px; padding: var(--s4) var(--inside); border-radius: var(--corner-card); background: var(--raised); font-size: var(--size-2); }
+
+.notice ::deep svg { flex: none; color: light-dark(#c93400, #ff9f0a); }
+
+.notice > div { display: grid; gap: var(--s1); min-width: 0; }
+
+ul { display: grid; gap: var(--s1); }
+
+strong { font-weight: 600; overflow-wrap: anywhere; }
+
+span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+a { display: inline-flex; align-items: center; justify-self: start; min-height: 24px; color: var(--link); text-decoration: none; }
+
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (pointer: coarse) {
+  a { min-height: 44px; }
+}

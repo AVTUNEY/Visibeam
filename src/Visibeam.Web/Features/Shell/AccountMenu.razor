@@ -5,6 +5,14 @@
 <div popover id="account" data-align="end" class="panel" role="group" aria-label="@Text["Account"]">
     <AuthorizeView>
         <p class="person"><strong>@context.User.Identity?.Name</strong><span>@context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</span></p>
+        <nav class="links" aria-label="@Text["Account"]">
+            <a href="@Paths.Account">@Text["AccountSettings"]</a>
+            <a href="@Paths.Join">@Text["JoinOrCreate"]</a>
+            @if (context.User.IsAdministrator())
+            {
+                <a href="@Paths.Administration">@Text["Administration"]</a>
+            }
+        </nav>
     </AuthorizeView>
     <form method="post" action="@Paths.Appearance">
         <AntiforgeryToken />

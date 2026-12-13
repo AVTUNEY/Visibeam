@@ -1,0 +1,95 @@
+@inject IStringLocalizer<Text> Text
+@inject ReportScheduleService Service
+@inject ReportSender Sender
+@inject IMailSender Mail
+
+<Question Id="schedules" Title="@Text["Schedules"]" IsWide="true">
+    <div class="lead">
+        <p>@Text["SchedulesHelp"]</p>
+        @if (Context.Access.CanManageSites)
+        {
+            <VbButton Tone="ButtonTone.Strong" Href="@Choices.NewUrl"><VbIcon Name="IconName.Plus" /> @Text["NewSchedule"]</VbButton>
+        }
+    </div>
+    @if (Context.Access.CanManageSites)
+    {
+        <MailState />
+    }
+    @if (_problem != SignalProblem.None)
+    {
+        <VbNotice IsProblem="true" Title="@Text[$"Signal{_problem}"]" />
+    }
+    @if (Schedules is null)
+    {
+        <PartFailed />
+    }
+    else if (Schedules.Count == 0)
+    {
+        <p class="none">@Text["NoSchedules"]</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var schedule in Schedules)
+            {
+                var title = _words.Title(schedule);
+                <SignalItem @key="schedule.Id" Title="@title" IsPaused="schedule.IsPaused" Detail="@_words.Detail(schedule)">
+                    @if (Context.Access.CanManageSites)
+                    {
+                        <a href="@Paths.SchedulePreview(Context.Access.Slug, Context.Site.Id, schedule.Id)" target="_blank" aria-label="@Text["PreviewNamed", title]">@Text["Preview"]</a>
+                        @if (Mail.IsConfigured)
+                        {
+                            <button type="button" disabled="@(_sending == schedule.Id)" aria-label="@Text["SendNowNamed", title]" @onclick="() => SendAsync(schedule)">@Text["SendNow"]</button>
+                        }
+                        <a href="@Choices.EditUrl(schedule.Id)" aria-label="@Text["EditNamed", title]">@Text["Edit"]</a>
+                        <button type="button" aria-label="@Text[schedule.IsPaused ? "ResumeNamed" : "PauseNamed", title]" @onclick="() => PauseAsync(schedule)">@Text[schedule.IsPaused ? "Resume" : "Pause"]</button>
+                    }
+                </SignalItem>
+            }
+        </ul>
+    }
+    <p role="status" class="result">@(_result is { } result ? Text[$"Send{result}"].Value : null)</p>
+</Question>
+
+@code {
+    private ScheduleWords _words = null!;
+    private SignalProblem _problem;
+    private SendResult? _result;
+    private Guid? _sending;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.ReportSchedule>? Schedules { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SignalChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnInitialized() => _words = new(Text);
+
+    private async Task PauseAsync(Storage.Configuration.ReportSchedule schedule)
+    {
+        _problem = await Service.PauseAsync(Context.Access, Context.Site.Id, schedule.Id, !schedule.IsPaused, CancellationToken.None);
+        await OnChanged.InvokeAsync();
+    }
+
+    private async Task SendAsync(Storage.Configuration.ReportSchedule schedule)
+    {
+        (_sending, _result) = (schedule.Id, null);
+        try
+        {
+            _result = await Sender.SendNowAsync(Context.Access, Context.Site.Id, schedule.Id, CancellationToken.None);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException || Storage.StorageFaults.IsFault(exception))
+        {
+            _result = SendResult.Failed;
+        }
+
+        _sending = null;
+        await OnChanged.InvokeAsync();
+    }
+}

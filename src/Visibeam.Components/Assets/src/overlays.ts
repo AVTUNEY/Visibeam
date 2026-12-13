@@ -173,6 +173,22 @@ const onClick = (event: MouseEvent) => {
   }
 };
 
+const reveal = () => {
+  document.querySelectorAll<HTMLElement>('[data-reveals]').forEach(row => {
+    const current = row.querySelector<HTMLElement>('[aria-current]');
+    if (!current || current === revealed.get(row)) {
+      return;
+    }
+
+    revealed.set(row, current);
+    row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+  });
+};
+
+const revealed = new WeakMap<HTMLElement, HTMLElement>();
+
+reveal();
+new MutationObserver(reveal).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current'] });
 new MutationObserver(keepFocus).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('focusin', rememberFocus);
 document.addEventListener('toggle', onToggle, true);

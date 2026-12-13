@@ -1,0 +1,13 @@
+.wide { grid-column: 1 / -1; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s4); padding-bottom: var(--s5); }
+
+.filters ::deep .field { flex: 1 1 170px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); min-height: 44px; }
+
+.subject { display: block; color: var(--ink-3); overflow-wrap: anywhere; }
+
+.none { color: var(--ink-3); }
+
+.pages { display: flex; justify-content: end; gap: var(--s5); padding-top: var(--s4); }

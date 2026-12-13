@@ -2,15 +2,19 @@ using Visibeam.Analytics.Headline;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Series;
 using Visibeam.Storage.Annotations;
+using Visibeam.Storage.Signals;
 using Visibeam.Web.Features.Reports;
 
 namespace Visibeam.Web.Features.Overview;
 
-public sealed class OverviewLoader(ReportRunner runner, AnnotationService annotations)
+public sealed class OverviewLoader(ReportRunner runner, AnnotationService annotations, AlertService alerts)
 {
     public const int RowsPerList = 8;
 
     private const int AllCountries = 300;
+    private const int RecentAlerts = 50;
+
+    private static readonly TimeSpan _recently = TimeSpan.FromDays(1);
 
     public async Task<OverviewData> LoadAsync(ReportRequest request, CancellationToken cancellationToken)
     {
@@ -20,6 +24,7 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
         var headlineBefore = before is null ? null : runner.TryAsync(context, session => HeadlineQuery.RunAsync(session, before, cancellationToken), cancellationToken);
         var seriesBefore = before is null ? null : runner.TryAsync(context, session => SeriesQuery.RunAsync(session, before, unit, cancellationToken), cancellationToken);
         var notes = runner.TryAsync(() => annotations.ListAsync(context.Access, context.Site.Id, scope.Range, context.Zone, cancellationToken));
+        var fired = runner.TryAsync(() => alerts.AlertsAsync(context.Access, context.Site.Id, request.Now - _recently, RecentAlerts, cancellationToken));
         var lists = LoadListsAsync(request, cancellationToken);
         return new()
         {
@@ -28,6 +33,7 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
             HeadlineBefore = headlineBefore is null ? null : await headlineBefore,
             SeriesBefore = seriesBefore is null ? null : await seriesBefore,
             Notes = await notes,
+            Alerts = await fired,
             Lists = await lists,
         };
     }

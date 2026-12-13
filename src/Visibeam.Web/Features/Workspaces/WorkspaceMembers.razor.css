@@ -1,0 +1,11 @@
+.wide { grid-column: 1 / -1; }
+
+.problem { padding-bottom: var(--s4); }
+
+.name { display: block; font-weight: 500; }
+
+.note { display: block; color: var(--ink-3); overflow-wrap: anywhere; }
+
+.wide ::deep .change { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
+
+.wide ::deep .change .field { flex: 0 1 180px; min-width: 130px; }

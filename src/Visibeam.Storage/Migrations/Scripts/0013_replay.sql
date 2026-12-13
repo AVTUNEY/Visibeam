@@ -105,6 +105,11 @@ begin
              with check (workspace_id = (select current_workspace()))',
             tenant_table);
         execute format('create policy collector_writes on %I to visibeam_collector using (true) with check (true)', tenant_table);
+        execute format(
+            'create policy site_moves on %I to current_user
+             using (site_id in (select id from sites where moved_from is not null))
+             with check (true)',
+            tenant_table);
     end loop;
 end
 $$;

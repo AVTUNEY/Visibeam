@@ -67,8 +67,28 @@ bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` sto
 form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name
 other domains that lead to the collector; without them the address starts with `Collector:PublicUrl`.
 
+**People and administration.** `Features/Settings`, `Features/Workspaces`, `Features/Administration` and `Features/Auditing` are static pages with
+plain forms, so every request checks the role anew. They inherit `PersonPage` or `AdministrationPage`; `PostForm` is a form with its anti-forgery
+token, `ConfirmDialog` asks before something is lost. Pages never decide about rights, services do (ADR-0012). `UsePersonCulture` applies the
+language and first day of the week of the person, `ReportAddress.StandardRange` the period.
+
+**Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
+
 **Segments and cohorts.** The editor keeps its filters in the address and uses the same filter bar as the reports.
+
+**Alerts and email reports.** `SignalWatcher` runs `SignalRun` every 30 seconds (`Signals:IntervalSeconds`; `Signals:Enabled=false` stops it). What is due
+is in the database, so a restart loses nothing. Each rule, unsent alert and schedule is taken with `for update skip locked` in the transaction that
+records the result, so several web hosts share the work, and a unique index allows one alert per rule and window, and one scheduled report per period.
+Mail of a failed run is written again under the same id. Fired alerts of a rule go into one letter; after a day they are no longer sent.
+
+**Mail.** `IMailSender` has one implementation, `FolderMailSender`, which writes `.eml` files into `Mail:Folder` and nothing else. Without a folder nothing
+is sent, the pages say so, and schedules move on. `Mail:PublicUrl` starts the links, `Mail:From` is the sender. `MailDocument` holds finished texts;
+`MailBody` renders the HTML part, where Razor escapes everything, and `MailRenderer.Text` the text part, one line per text. `MailFile` encodes every header
+and removes line breaks. A letter is in the language of its reader, which is the one last chosen in the menu. Unsubscribe links carry an HMAC made with
+the key in `installation.signing_key`; opening one asks first, and only a POST changes anything (RFC 8058).
+
+**What changed.** `WhatChanged` loads after the overview is shown, over one connection, and again when the address changes or after ten minutes.
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
-**Log events.** 3001 to 3099 pages.
+**Log events.** 3001 to 3099 pages, 3101 to 3199 alerts and email reports.

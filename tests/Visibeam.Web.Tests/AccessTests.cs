@@ -31,6 +31,10 @@ public sealed class AccessTests(TestDatabase database)
             Paths.Audiences(mine.Access.Slug, theirs.Tenant.SiteId),
             Paths.Icon(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
             Paths.Icon(mine.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Alerts(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Alerts(mine.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Schedules(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId),
+            Paths.Schedules(mine.Access.Slug, theirs.Tenant.SiteId),
             $"{Paths.Overview(theirs.Tenant.Access.Slug, theirs.Tenant.SiteId)}/events?event=buy",
             $"{Paths.Overview(mine.Access.Slug, theirs.Tenant.SiteId)}/events?event=buy",
         })

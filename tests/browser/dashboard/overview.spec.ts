@@ -83,6 +83,9 @@ test('speaks Georgian', async ({ page }) => {
   await page.getByRole('button', { name: 'ქართული' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ka');
   await expect(page.getByRole('heading', { name: 'საიდან მოდიან ვიზიტორები?' })).toBeVisible();
+  await page.locator('.who').click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('refuses to open what is not yours and to redirect elsewhere', async ({ page, problems }) => {
@@ -126,6 +129,12 @@ test('focus is never lost when the report changes', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Which combinations bring visitors?' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+});
+
+test('the current group is in sight on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${new URL(page.url()).pathname}/alerts`);
+  await expect(page.getByRole('link', { name: 'Notifications' })).toBeInViewport({ ratio: 1 });
 });
 
 test('signing out ends the other open tabs', async ({ page }) => {

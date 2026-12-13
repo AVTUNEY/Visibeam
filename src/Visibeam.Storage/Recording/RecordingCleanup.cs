@@ -79,6 +79,6 @@ internal sealed partial class RecordingCleanup(CollectorDataSource database, Tim
         while (deleted == slice);
     }
 
-    [LoggerMessage(2301, LogLevel.Error, "Old recordings could not be deleted. It will be tried again.")]
+    [LoggerMessage(2401, LogLevel.Error, "Old recordings could not be deleted. It will be tried again.")]
     private partial void CleanupFailed(Exception exception);
 }
