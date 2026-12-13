@@ -24,6 +24,8 @@ public sealed record ReportAddress
     private static readonly (string Code, ComparisonKind Kind)[] _comparisons =
         [("previous", ComparisonKind.PreviousPeriod), ("year", ComparisonKind.YearBefore), ("none", ComparisonKind.None)];
 
+    public static IReadOnlyList<string> ComparisonCodes { get; } = [.. _comparisons.Select(static item => item.Code)];
+
     public required string Path { get; init; }
 
     public RangeSelection Range { get; init; } = RangeSelection.Default;

@@ -13,7 +13,7 @@ namespace Visibeam.Web.Tests.Api;
 [Trait("Category", "Docker")]
 public sealed partial class KeyApiTests(TestDatabase database)
 {
-    private const string Me = "/api/me";
+    private const string Me = "/api/v1/me";
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
@@ -30,7 +30,7 @@ public sealed partial class KeyApiTests(TestDatabase database)
         Assert.True(answer.Headers.CacheControl!.NoStore);
         var me = JsonDocument.Parse(await answer.Content.ReadAsStringAsync(Token)).RootElement;
         Assert.Equal("Test", me.GetProperty("person").GetString());
-        Assert.True(me.GetProperty("key").GetProperty("mayChange").GetBoolean());
+        Assert.True(me.GetProperty("mayChange").GetBoolean());
         Assert.Equal(tenant.Access.WorkspaceId, Assert.Single(me.GetProperty("workspaces").EnumerateArray()).GetProperty("id").GetGuid());
     }
 

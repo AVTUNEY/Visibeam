@@ -7,13 +7,18 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources/names.*.json" WithCulture="false" LogicalName="%(Filename)%(Extension)" />
     <Content Remove="Resources/names.*.json" />
+    <EmbeddedResource Include="Api/Document/api-texts.txt" LogicalName="api-texts.txt" />
+    <EmbeddedResource Include="Api/Document/api-examples.json" LogicalName="api-examples.json" />
+    <Content Remove="Api/Document/api-examples.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Visibeam.Web.Tests" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
     <PackageReference Include="Npgsql.OpenTelemetry" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />

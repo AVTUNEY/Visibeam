@@ -30,23 +30,27 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
     }
 
     public async Task<SignalProblem> SaveAsync(
+        WorkspaceAccess access, Guid siteId, Guid? scheduleId, ReportScheduleDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken) =>
+        (await ChangeAsync(access, siteId, scheduleId, draft, zone, cancellationToken)).Problem;
+
+    public async Task<ReportScheduleChange> ChangeAsync(
         WorkspaceAccess access, Guid siteId, Guid? scheduleId, ReportScheduleDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken)
     {
         if (!access.CanManageSites)
         {
-            return SignalProblem.NotAllowed;
+            return new(null, SignalProblem.NotAllowed);
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
-            return SignalProblem.NotFound;
+            return new(null, SignalProblem.NotFound);
         }
 
         var recipients = await SignalMembers.KeepMembersAsync(session, draft.Recipients, cancellationToken);
         if (recipients.Length == 0)
         {
-            return SignalProblem.RecipientRequired;
+            return new(null, SignalProblem.RecipientRequired);
         }
 
         var schedule = scheduleId is null
@@ -54,7 +58,7 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
             : await FindAsync(session, siteId, scheduleId.Value, cancellationToken);
         if (schedule is null)
         {
-            return scheduleId is null ? SignalProblem.TooMany : SignalProblem.NotFound;
+            return new(null, scheduleId is null ? SignalProblem.TooMany : SignalProblem.NotFound);
         }
 
         schedule.Rhythm = draft.Rhythm;
@@ -62,7 +66,7 @@ public sealed class ReportScheduleService(TenantSessions sessions, TimeProvider 
         schedule.Recipients = recipients;
         PlanAgain(schedule, isNew: scheduleId is null);
         await session.CommitAsync(cancellationToken);
-        return SignalProblem.None;
+        return new(schedule, SignalProblem.None);
     }
 
     public Task<SignalProblem> PauseAsync(WorkspaceAccess access, Guid siteId, Guid scheduleId, bool isPaused, CancellationToken cancellationToken) =>

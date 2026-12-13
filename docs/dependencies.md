@@ -12,6 +12,8 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Microsoft.Extensions.Identity.Core | 10.0.16 | MIT | Password hashing | yes |
 | Microsoft.AspNetCore.Authentication.OpenIdConnect | 10.0.16 | MIT | Single sign-on | yes |
 | Microsoft.Bcl.Cryptography | 10.0.16 | MIT | Comes with the package above; named because its older default has a known flaw | yes |
+| Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | Document of the API, made from the endpoints | yes |
+| ModelContextProtocol.AspNetCore | 2.4.1 | Apache-2.0 | Official SDK of the Model Context Protocol: the server at `/mcp`. It brings `ModelContextProtocol`, `ModelContextProtocol.Core` (both Apache-2.0) and `Microsoft.Extensions.AI.Abstractions` (MIT) | yes |
 | Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | Background services in libraries | yes |
 | MaxMind.Db | 5.3.0 | Apache-2.0 | Reading a local geolocation database | yes |
 | OpenTelemetry.Extensions.Hosting | 1.21.0 | Apache-2.0 | Metrics and traces | yes |

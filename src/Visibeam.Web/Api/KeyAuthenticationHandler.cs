@@ -36,6 +36,6 @@ internal sealed class KeyAuthenticationHandler(
     protected override Task HandleChallengeAsync(AuthenticationProperties properties)
     {
         Response.Headers[HeaderNames.WWWAuthenticate] = Bearer;
-        return Results.Problem("Send a valid key as \"Authorization: Bearer\".", statusCode: StatusCodes.Status401Unauthorized).ExecuteAsync(Context);
+        return ApiProblems.NoKey.ExecuteAsync(Context);
     }
 }

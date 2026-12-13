@@ -1,0 +1,56 @@
+using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Keys;
+using Visibeam.Storage.Tenancy;
+
+namespace Visibeam.Web.Api;
+
+internal static class ApiPlaces
+{
+    public const string WorkspaceId = "workspaceId";
+    public const string SiteId = "siteId";
+    private const string Sites = $"/sites/{{{SiteId}:guid}}";
+    private const string Workspaces = $"/workspaces/{{{WorkspaceId}:guid}}";
+
+    public static RouteGroupBuilder MapWorkspace(this RouteGroupBuilder api)
+    {
+        var group = api.MapGroup(Workspaces);
+        group.AddEndpointFilter(static (context, next) =>
+        {
+            var http = context.HttpContext;
+            if (KeyPlaces.Workspace(http.KeyAccess(), RouteId(http, WorkspaceId)) is not { } access)
+            {
+                return ValueTask.FromResult<object?>(ApiProblems.NotFound);
+            }
+
+            http.Features.Set(access);
+            return next(context);
+        });
+        return group;
+    }
+
+    public static RouteGroupBuilder MapSite(this RouteGroupBuilder api)
+    {
+        var group = api.MapGroup(Sites);
+        group.AddEndpointFilter(static async (context, next) =>
+        {
+            var http = context.HttpContext;
+            var places = http.RequestServices.GetRequiredService<KeyPlaces>();
+            if (await places.SiteAsync(http.KeyAccess(), RouteId(http, SiteId), http.RequestAborted) is not { } site)
+            {
+                return ApiProblems.NotFound;
+            }
+
+            http.Features.Set(site);
+            return await next(context);
+        });
+        return group;
+    }
+
+    public static WorkspaceAccess Workspace(this HttpContext http) =>
+        http.Features.Get<WorkspaceAccess>() ?? throw new InvalidOperationException("The endpoint is not mapped below a workspace.");
+
+    public static ApiSite Site(this HttpContext http) =>
+        http.Features.Get<ApiSite>() ?? throw new InvalidOperationException("The endpoint is not mapped below a site.");
+
+    private static Guid RouteId(HttpContext http, string name) => Guid.TryParse(http.GetRouteValue(name)?.ToString(), out var id) ? id : Guid.Empty;
+}

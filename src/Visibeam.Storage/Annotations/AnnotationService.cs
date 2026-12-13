@@ -29,17 +29,21 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
     }
 
     public async Task<AnnotationProblem> SaveAsync(
+        WorkspaceAccess access, Guid siteId, Guid? noteId, Guid? personId, AnnotationDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken) =>
+        (await ChangeAsync(access, siteId, noteId, personId, draft, zone, cancellationToken)).Problem;
+
+    public async Task<AnnotationChange> ChangeAsync(
         WorkspaceAccess access, Guid siteId, Guid? noteId, Guid? personId, AnnotationDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken)
     {
         if (Validate(access, draft) is var problem and not AnnotationProblem.None)
         {
-            return problem;
+            return new(null, problem);
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
-            return AnnotationProblem.NotFound;
+            return new(null, AnnotationProblem.NotFound);
         }
 
         var now = clock.GetUtcNow();
@@ -56,7 +60,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
             }).Entity;
         if (note is null)
         {
-            return AnnotationProblem.NotFound;
+            return new(null, AnnotationProblem.NotFound);
         }
 
         note.Note = draft.Note.Trim();
@@ -64,7 +68,7 @@ public sealed class AnnotationService(TenantSessions sessions, TimeProvider cloc
         note.OccurredAt = draft.Time is { } time ? LocalTime.ToMoment(draft.Day.ToDateTime(time), zone) : AnnotationMoment.OfDay(draft.Day);
         note.UpdatedAt = now;
         await session.CommitAsync(cancellationToken);
-        return AnnotationProblem.None;
+        return new(note, AnnotationProblem.None);
     }
 
     public async Task<AnnotationProblem> DeleteAsync(WorkspaceAccess access, Guid siteId, Guid noteId, CancellationToken cancellationToken)
