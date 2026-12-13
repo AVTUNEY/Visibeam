@@ -29,3 +29,4 @@ ConsoleStatus|Status|სტატუსი
 ConsoleAnswer|Answer|პასუხი
 ConsoleWaiting|Nothing sent yet.|ჯერ არაფერი გაგზავნილა.
 ConsoleSilent|No answer. Is the collector running?|პასუხი არ არის. ჩართულია მიმღები?
+ConsoleIgnored|“ignored” means that the collector took the sender for a bot or for a blocked network.|„ignored“ ნიშნავს, რომ მიმღებმა გამგზავნი ბოტად ან დაბლოკილ ქსელად მიიჩნია.

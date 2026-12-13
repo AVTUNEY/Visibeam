@@ -1,0 +1,21 @@
+description: Pages with their query string, where the same page with another query is another row, and one with an empty query is the page itself.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/search?q=cups&page=2" }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: "/search" }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: "/search?" }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: "/search?q=cups&page=2" }
+  - { at: 2026-03-10T11:01:00Z, visitor: bob, url: "/about?ref=a%20b" }
+  - { at: 2026-03-10T11:03:00Z, visitor: bob, url: "/about?x=1", name: buy }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [headline, fullPages] }
+  - { name: page, days: 2026-03-10..2026-03-10, show: [headline, fullPages], filters: [{ field: Path, values: [/about, /none] }] }
+expected:
+  day/fullPages[/search?q=cups&page=2]: "2"
+  day/fullPages[/search]: "1"
+  day/fullPages[/about?ref=a%20b]: "1"
+  day/fullPages[/about?x=1]: "<missing>"
+  page/headline.visitors: "1"
+  page/fullPages[/search]: "<missing>"

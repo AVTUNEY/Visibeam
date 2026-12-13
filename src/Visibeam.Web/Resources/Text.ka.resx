@@ -243,6 +243,7 @@
   <data name="ConsoleError" xml:space="preserve"><value>შეცდომა</value></data>
   <data name="ConsoleEvent" xml:space="preserve"><value>ღონისძიება თვისებებით</value></data>
   <data name="ConsoleIdentify" xml:space="preserve"><value>ვიზიტორის იდენტობა</value></data>
+  <data name="ConsoleIgnored" xml:space="preserve"><value>„ignored“ ნიშნავს, რომ მიმღებმა გამგზავნი ბოტად ან დაბლოკილ ქსელად მიიჩნია.</value></data>
   <data name="ConsoleIntro" xml:space="preserve"><value>ამ გვერდზე დაყენებულია თვალთვალის კოდი და ის ნამდვილ ღონისძიებებს უგზავნის არჩეულ საიტს, ტეგით „console“. ის მხოლოდ დეველოპმენტის რეჟიმში არსებობს.</value></data>
   <data name="ConsoleRevenue" xml:space="preserve"><value>შემოსავალი</value></data>
   <data name="ConsoleSend" xml:space="preserve"><value>გაგზავნა</value></data>

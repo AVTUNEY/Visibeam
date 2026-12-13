@@ -243,6 +243,7 @@
   <data name="ConsoleError" xml:space="preserve"><value>Error</value></data>
   <data name="ConsoleEvent" xml:space="preserve"><value>Event with properties</value></data>
   <data name="ConsoleIdentify" xml:space="preserve"><value>Identify a visitor</value></data>
+  <data name="ConsoleIgnored" xml:space="preserve"><value>“ignored” means that the collector took the sender for a bot or for a blocked network.</value></data>
   <data name="ConsoleIntro" xml:space="preserve"><value>This page has the tracker on it and sends real events to the site you choose, with the tag “console”. It exists only in development.</value></data>
   <data name="ConsoleRevenue" xml:space="preserve"><value>Revenue</value></data>
   <data name="ConsoleSend" xml:space="preserve"><value>Send</value></data>

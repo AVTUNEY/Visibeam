@@ -177,6 +177,7 @@ test('the console sends every kind of event and shows the answers', async ({ pag
     await page.getByRole('button', { name: button, exact: true }).click();
     const row = rows.filter({ hasText: kind }).first();
     await expect(row.locator('td').nth(2)).toHaveText('200');
+    await expect(row.locator('td').nth(3)).not.toContainText('ignored');
   }
   expect(await violations(page)).toEqual([]);
 });

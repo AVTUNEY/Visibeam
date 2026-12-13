@@ -25,4 +25,4 @@ API, clients, languages, configuration and deployment.
 | P19 | Usage telemetry and update checks to the vendor. Dropped: a privacy product does not call home | `api/scripts/telemetry`, `store/version.ts` | none | dropped |
 | P20 | Feature flags for the vendor's hosting. Dropped: specific to that host | `lib/flags.ts`, `.well-known/vercel/flags` | none | dropped |
 | P21 | Security headers and cross-origin rules | `lib/csp.ts`, `lib/cors.ts`, `next.config.ts` | M1 | done |
-| P22 | Test console that sends sample events, for developers | `(main)/console/[websiteId]` | M1 (`tools/` test page) | partial |
+| P22 | Test console that sends sample events, for developers | `(main)/console/[websiteId]` | M1 (`/dev/console`, development only) | done |
