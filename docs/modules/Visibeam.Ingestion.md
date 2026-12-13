@@ -12,7 +12,7 @@
 | `Queueing` | Bounded intake, batch writer, health and metrics (ADR-0002) |
 | `Spooling` | Events on disk while the database is away, and their replay |
 | `Monitoring` | Web vitals, errors, scrubbing of secrets, stack frames, identity of issues, limit per site (ADR-0010). `Collection:ErrorsPerMinute`, 120 by default, counts per collector |
-| `Sites` | In-memory list of sites, refreshed every 15 seconds |
+| `Sites` | In-memory list of sites by id, and of links and pixels by slug, refreshed every 15 seconds |
 
 **Invariants.** `EventIntake.EnqueueAsync` completes only when the event is stored, spooled or refused. The client address lives in
 `RequestOrigin` and never reaches `CollectedEvent`, a log or the spool.

@@ -1,0 +1,11 @@
+@inject IStringLocalizer<Text> Text
+
+<VbNotice Title="@Text[Site.Kind == SiteKind.Link ? "WaitingForClick" : "WaitingForOpening"]">
+    <p>@(Site.Kind == SiteKind.Link ? Text["WaitingForClickHelp", Site.Domain] : Text["WaitingForOpeningHelp"])</p>
+    <TrackedPlacing Site="Site" />
+</VbNotice>
+
+@code {
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+}

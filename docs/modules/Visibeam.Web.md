@@ -56,6 +56,10 @@ the host itself, refuses it if any address is private, loopback, link-local, met
 addresses, for every redirect again. Limits: ports 80 and 443, 3 redirects, 6 seconds, 100 KB, and only PNG, ICO, GIF, JPEG and WebP by their first
 bytes. Answers are kept for a day, misses for an hour. `Icons:Enabled=false` stops all of it. The page shows a globe until an icon is known.
 
+**Links and pixels.** They are sites of another kind (ADR-0009), so every report page works with their id. `Features/Tracked` holds the lists, the
+form and their parts of the settings page. `CollectorAddress.Of` gives the address to share. `Collector:LinksUrl` and `Collector:PixelsUrl` name
+other domains that lead to the collector; without them the address starts with `Collector:PublicUrl`.
+
 **Segments and cohorts.** The editor keeps its filters in the address and uses the same filter bar as the reports.
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.

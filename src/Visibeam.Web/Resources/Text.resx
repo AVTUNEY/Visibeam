@@ -16,7 +16,9 @@
   <data name="ActionPageWords" xml:space="preserve"><value>Opened {0}</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>{0} here now</value></data>
   <data name="AddFilter" xml:space="preserve"><value>Add filter</value></data>
+  <data name="AddLink" xml:space="preserve"><value>Add a link</value></data>
   <data name="AddNote" xml:space="preserve"><value>Add note</value></data>
+  <data name="AddPixel" xml:space="preserve"><value>Add a pixel</value></data>
   <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
   <data name="AffectedVisits" xml:space="preserve"><value>Affected visits</value></data>
   <data name="AllEnvironments" xml:space="preserve"><value>All environments</value></data>
@@ -80,6 +82,7 @@
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>There is no earlier period of the same length. Choose a shorter one.</value></data>
   <data name="Cities" xml:space="preserve"><value>Cities</value></data>
   <data name="ClearFilters" xml:space="preserve"><value>Clear all</value></data>
+  <data name="Clicks" xml:space="preserve"><value>Clicks</value></data>
   <data name="CodeHeader" xml:space="preserve"><value>{0}, code</value></data>
   <data name="CodeOptions" xml:space="preserve"><value>Options, added to the line as attributes</value></data>
   <data name="Cohort" xml:space="preserve"><value>Cohort</value></data>
@@ -101,7 +104,10 @@
   <data name="Contains" xml:space="preserve"><value>contains</value></data>
   <data name="Copied" xml:space="preserve"><value>Copied</value></data>
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CopyAddressOf" xml:space="preserve"><value>Copy the address of {0}</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
+  <data name="CreateLink" xml:space="preserve"><value>Create link</value></data>
+  <data name="CreatePixel" xml:space="preserve"><value>Create pixel</value></data>
   <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>Between two dates</value></data>
   <data name="DateHint" xml:space="preserve"><value>For example 2026-03-10.</value></data>
@@ -109,8 +115,12 @@
   <data name="DatesTooFarApart" xml:space="preserve"><value>The dates are too far apart for a chart.</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="DeleteAudienceHelp" xml:space="preserve"><value>Reports opened with it will show everyone.</value></data>
+  <data name="DeleteLink" xml:space="preserve"><value>Delete link</value></data>
+  <data name="DeleteLinkHelp" xml:space="preserve"><value>The address stops working within seconds, also where it is already shared, and its data is removed in the background.</value></data>
   <data name="DeleteNamed" xml:space="preserve"><value>Delete {0}</value></data>
   <data name="DeleteNote" xml:space="preserve"><value>Delete note: {0}</value></data>
+  <data name="DeletePixel" xml:space="preserve"><value>Delete pixel</value></data>
+  <data name="DeletePixelHelp" xml:space="preserve"><value>The image stops loading within seconds, and its data is removed in the background.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>Delete site</value></data>
   <data name="DeleteSiteHelp" xml:space="preserve"><value>The site disappears at once, and its data is removed in the background. Events from pages that still have the code are refused.</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>Console</value></data>
@@ -177,6 +187,8 @@
   <data name="FilterField" xml:space="preserve"><value>What</value></data>
   <data name="FilterValue" xml:space="preserve"><value>Value</value></data>
   <data name="Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="FindLink" xml:space="preserve"><value>Find a link</value></data>
+  <data name="FindPixel" xml:space="preserve"><value>Find a pixel</value></data>
   <data name="FindSite" xml:space="preserve"><value>Find a site</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
@@ -217,6 +229,9 @@
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
   <data name="LastDay" xml:space="preserve"><value>Last day</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
+  <data name="Link" xml:space="preserve"><value>Link</value></data>
+  <data name="LinkAddress" xml:space="preserve"><value>Address to share</value></data>
+  <data name="Links" xml:space="preserve"><value>Links</value></data>
   <data name="List" xml:space="preserve"><value>List</value></data>
   <data name="ListFailed" xml:space="preserve"><value>This list did not load.</value></data>
   <data name="LogKind" xml:space="preserve"><value>Show</value></data>
@@ -243,7 +258,13 @@
   <data name="NoErrors" xml:space="preserve"><value>No errors in this period</value></data>
   <data name="NoErrorsHelp" xml:space="preserve"><value>Errors are reported only when you switch this on. Add this attribute to the tracking code.</value></data>
   <data name="NoEventsHelp" xml:space="preserve"><value>No events in this period. Record one by adding an attribute to a button:</value></data>
+  <data name="NoLinkFound" xml:space="preserve"><value>No link matches {0}.</value></data>
+  <data name="NoLinks" xml:space="preserve"><value>No links yet</value></data>
+  <data name="NoLinksHelp" xml:space="preserve"><value>A link has a short address that leads to any page and counts every click. Use it in posts, emails and on paper.</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
+  <data name="NoPixelFound" xml:space="preserve"><value>No pixel matches {0}.</value></data>
+  <data name="NoPixels" xml:space="preserve"><value>No pixels yet</value></data>
+  <data name="NoPixelsHelp" xml:space="preserve"><value>A pixel is an invisible image that counts every time it is shown. Use it where no script can run, such as a newsletter.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>No segments yet.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>No site matches {0}.</value></data>
   <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
@@ -268,6 +289,7 @@
   <data name="OnlyBefore" xml:space="preserve"><value>only before</value></data>
   <data name="OnlyNow" xml:space="preserve"><value>only now</value></data>
   <data name="OpenIssue" xml:space="preserve"><value>Open again</value></data>
+  <data name="Openings" xml:space="preserve"><value>Views</value></data>
   <data name="OperatingSystems" xml:space="preserve"><value>Systems</value></data>
   <data name="OptionAuto" xml:space="preserve"><value>Counts nothing by itself. Your own code sends the events.</value></data>
   <data name="OptionDoNotTrack" xml:space="preserve"><value>Skips browsers that ask not to be tracked.</value></data>
@@ -293,6 +315,9 @@
   <data name="PercentileP75" xml:space="preserve"><value>75th percentile</value></data>
   <data name="PercentileP95" xml:space="preserve"><value>95th percentile</value></data>
   <data name="Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Pixel" xml:space="preserve"><value>Pixel</value></data>
+  <data name="PixelAddress" xml:space="preserve"><value>Image to place</value></data>
+  <data name="Pixels" xml:space="preserve"><value>Pixels</value></data>
   <data name="Place" xml:space="preserve"><value>Place</value></data>
   <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>before</value></data>
@@ -492,6 +517,23 @@
   <data name="ThemeSystem" xml:space="preserve"><value>Like this device</value></data>
   <data name="ThisPeriod" xml:space="preserve"><value>This period</value></data>
   <data name="Titles" xml:space="preserve"><value>Titles</value></data>
+  <data name="TrackedDestination" xml:space="preserve"><value>Destination</value></data>
+  <data name="TrackedDestinationHint" xml:space="preserve"><value>The full address of the page, for example https://shop.example/sale.</value></data>
+  <data name="TrackedDetails" xml:space="preserve"><value>Name and address</value></data>
+  <data name="TrackedInvalidDestination" xml:space="preserve"><value>Enter a full address that starts with http or https.</value></data>
+  <data name="TrackedInvalidSlug" xml:space="preserve"><value>Use 3 to 64 letters, digits, hyphens or underscores.</value></data>
+  <data name="TrackedName" xml:space="preserve"><value>Name</value></data>
+  <data name="TrackedNameDoesNotMatch" xml:space="preserve"><value>This is not the name.</value></data>
+  <data name="TrackedNameHint" xml:space="preserve"><value>How it appears in reports.</value></data>
+  <data name="TrackedNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
+  <data name="TrackedNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change links and pixels.</value></data>
+  <data name="TrackedNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
+  <data name="TrackedResetHelp" xml:space="preserve"><value>Removes everything counted so far. The address keeps working, and what happens from this moment on is kept.</value></data>
+  <data name="TrackedSlug" xml:space="preserve"><value>Short name in the address</value></data>
+  <data name="TrackedSlugHint" xml:space="preserve"><value>After a change the old address stops working.</value></data>
+  <data name="TrackedSlugNewHint" xml:space="preserve"><value>Letters, digits, hyphens and underscores. Leave it empty to get one that is hard to guess.</value></data>
+  <data name="TrackedSlugTaken" xml:space="preserve"><value>This address is taken. Choose another name.</value></data>
+  <data name="TrackedTrendsFailed" xml:space="preserve"><value>The numbers did not load. The list is up to date.</value></data>
   <data name="TrendsFailed" xml:space="preserve"><value>The numbers did not load. The sites still open.</value></data>
   <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
   <data name="TryAgainHelp" xml:space="preserve"><value>The rest of the page is up to date. Try again in a moment.</value></data>
@@ -535,11 +577,16 @@
   <data name="VitalsLead" xml:space="preserve"><value>The value that three out of four page views reach or beat, as measured in your visitors’ browsers.</value></data>
   <data name="VitalsLimit" xml:space="preserve"><value>The first {0} rows are shown. Filters narrow the list.</value></data>
   <data name="VitalsOrder" xml:space="preserve"><value>Order</value></data>
+  <data name="WaitingForClick" xml:space="preserve"><value>Waiting for the first click</value></data>
+  <data name="WaitingForClickHelp" xml:space="preserve"><value>Share this address. It leads to {0}. This page updates by itself.</value></data>
   <data name="WaitingForData" xml:space="preserve"><value>Waiting for the first visit</value></data>
+  <data name="WaitingForOpening" xml:space="preserve"><value>Waiting for the first view</value></data>
+  <data name="WaitingForOpeningHelp" xml:space="preserve"><value>Place this image in a page or an email. This page updates by itself.</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>Open {0} in another tab after placing the code. This page updates by itself.</value></data>
   <data name="WeeklyHour" xml:space="preserve"><value>Hour</value></data>
   <data name="WeeklyOf" xml:space="preserve"><value>Visitors by weekday and hour, {0}</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>Without bounces</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>Workspace name</value></data>
   <data name="Workspaces" xml:space="preserve"><value>Workspaces</value></data>

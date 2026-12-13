@@ -29,7 +29,7 @@ public sealed class ScenarioBuilder
     public Scenario Build(ConformanceCase source, DateTimeOffset now)
     {
         var clock = new CaseClock(now);
-        return new(source.CarryToken, Events(source, clock), [.. source.Reports.Select(report => Report(report, clock, now))]);
+        return new(source.Kind, source.CarryToken, Events(source, clock), [.. source.Reports.Select(report => Report(report, clock, now))]);
     }
 
     private IReadOnlyList<TrafficEvent> Events(ConformanceCase source, CaseClock clock)

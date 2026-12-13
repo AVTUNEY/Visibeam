@@ -1,4 +1,5 @@
 using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Sites;
 
 namespace Visibeam.Web;
 
@@ -15,6 +16,15 @@ public static class Paths
     public static string Workspace(string slug) => $"/w/{slug}";
 
     public static string NewSite(string slug) => $"/w/{slug}/new-site";
+
+    public static string Places(string slug, SiteKind kind) => kind switch
+    {
+        SiteKind.Link => $"/w/{slug}/links",
+        SiteKind.Pixel => $"/w/{slug}/pixels",
+        _ => Workspace(slug),
+    };
+
+    public static string NewTracked(string slug, SiteKind kind) => $"{Places(slug, kind)}/new";
 
     public static string Overview(string slug, Guid siteId) => $"/w/{slug}/{siteId}";
 

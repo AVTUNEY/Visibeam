@@ -22,4 +22,5 @@ public enum IconName
     Right,
     Download,
     Minus,
+    Pixel,
 }

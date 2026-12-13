@@ -1,0 +1,42 @@
+@inject TrackedAddressService Addresses
+@inject IStringLocalizer<Text> Text
+
+<form @onsubmit="SaveAsync" class="stack wide">
+    <TrackedFields Kind="Context.Site.Kind" Form="_form" Problem="_problem" OnTyped="() => _isSaved = false" />
+    <div class="actions">
+        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+        <span role="status">@(_isSaved ? Text["Saved"].Value : null)</span>
+    </div>
+</form>
+
+@code {
+    private TrackedForm _form = new();
+    private TrackedAddressProblem _problem;
+    private bool _isSaved;
+    private Guid? _shown;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != Context.Site.Id || _isSaved)
+        {
+            _shown = Context.Site.Id;
+            _form = TrackedForm.Of(Context.Site);
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = (await Addresses.ChangeAsync(Context.Access, Context.Site.Id, _form.Draft(Context.Site.Kind), CancellationToken.None)).Problem;
+        _isSaved = _problem == TrackedAddressProblem.None;
+        if (_isSaved)
+        {
+            await OnChanged.InvokeAsync();
+        }
+    }
+}

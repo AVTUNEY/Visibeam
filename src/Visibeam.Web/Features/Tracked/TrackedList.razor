@@ -1,0 +1,66 @@
+@inject CollectorAddress Collector
+@inject IStringLocalizer<Text> Text
+
+<table>
+    <caption class="hidden-text">@Text[$"{Kind}s"]</caption>
+    <thead>
+        <tr>
+            <th scope="col">@Text[$"{Kind}"]</th>
+            <th scope="col" colspan="2" class="number">@Text["VisitorsLast7Days"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Items)
+        {
+            <tr @key="item.Id">
+                <th scope="row">
+                    <div class="entry">
+                        @if (Kind == SiteKind.Link)
+                        {
+                            <SiteIcon Slug="@Access.Slug" Site="item" />
+                        }
+                        else
+                        {
+                            <VbIcon Name="IconName.Pixel" Size="20" />
+                        }
+                        <div class="names">
+                            <a href="@Paths.Overview(Access.Slug, item.Id)" class="name">@item.Name</a>
+                            @if (item.Destination is { } destination)
+                            {
+                                <span class="destination">@destination</span>
+                            }
+                            <div class="actions">
+                                <VbCopy Id="@($"address-{item.Id}")" Value="@Collector.Of(item)" IsPlain="true" Label="@Text["CopyAddressOf", item.Name]" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" />
+                                @if (Access.CanManageSites)
+                                {
+                                    <a href="@Paths.Settings(Access.Slug, item.Id)" class="text-button" aria-label="@Text["EditNamed", item.Name]">@Text["Edit"]</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </th>
+                <td class="trend">
+                    @if (Trends?.GetValueOrDefault(item.Id) is { } trend)
+                    {
+                        <VbSparkline Values="trend.HalfDays" />
+                    }
+                </td>
+                <td class="number">@(Trends?.GetValueOrDefault(item.Id)?.Visitors.ToString("N0", CultureInfo.CurrentCulture) ?? "–")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public SiteKind Kind { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Site> Items { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyDictionary<Guid, Analytics.Sites.SiteTrend>? Trends { get; set; }
+}

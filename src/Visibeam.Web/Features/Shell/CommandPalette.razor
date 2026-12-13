@@ -20,6 +20,14 @@
             {
                 <a role="option" aria-selected="false" tabindex="-1" href="@Paths.NewSite(Access.Slug)"><span>@Text["AddSite"]</span></a>
             }
+            @foreach (var kind in new[] { SiteKind.Link, SiteKind.Pixel })
+            {
+                <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Places(Access.Slug, kind)"><span>@Text[$"{kind}s"]</span></a>
+                @if (Access.CanManageSites)
+                {
+                    <a role="option" aria-selected="false" tabindex="-1" href="@Paths.NewTracked(Access.Slug, kind)"><span>@Text[$"Add{kind}"]</span></a>
+                }
+            }
         </div>
         <p data-no-match hidden class="none">@Text["NoMatch"]</p>
     </div>

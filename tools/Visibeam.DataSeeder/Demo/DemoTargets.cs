@@ -30,7 +30,7 @@ internal sealed class DemoTargets(TimeProvider clock)
         var targets = new List<DemoTarget>();
         foreach (var site in DemoSites.All)
         {
-            var siteId = await FindAsync(owner, "select id from sites where workspace_id = $1 and (name = $2 or domain = $3)", cancellationToken, workspaceId, site.Name, site.Domain)
+            var siteId = await FindAsync(owner, "select id from sites where workspace_id = $1 and kind = 0 and (name = $2 or domain = $3)", cancellationToken, workspaceId, site.Name, site.Domain)
                 ?? (create ? await CreateSiteAsync(owner, workspaceId, site, cancellationToken) : throw new SeederException($"The workspace has no site '{site.Name}'. Add --create true to create it."));
             targets.Add(new(site, siteId, workspaceId));
         }

@@ -1,0 +1,13 @@
+@inject CollectorAddress Collector
+@inject IStringLocalizer<Text> Text
+
+<VbCopy Id="tracked-address" Value="@Value" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" />
+
+@code {
+    [Parameter, EditorRequired]
+    public required Storage.Configuration.Site Site { get; set; }
+
+    private string Value => Site.Kind == SiteKind.Pixel
+        ? $"<img src=\"{Collector.Of(Site)}\" width=\"1\" height=\"1\" alt=\"\">"
+        : Collector.Of(Site);
+}
