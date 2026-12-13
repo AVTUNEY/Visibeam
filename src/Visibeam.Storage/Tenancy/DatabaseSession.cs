@@ -53,9 +53,15 @@ internal sealed class DatabaseSession : IAsyncDisposable
         {
             BatchCommands =
             {
-                new("select set_config($1, $2, true)")
+                new("select set_config($1, $2, true), set_config($3, $4, true)")
                 {
-                    Parameters = { new() { Value = DatabaseScopes.Workspace }, new() { Value = access.WorkspaceId.ToString() } },
+                    Parameters =
+                    {
+                        new() { Value = DatabaseScopes.Workspace },
+                        new() { Value = access.WorkspaceId.ToString() },
+                        new() { Value = DatabaseScopes.Viewer },
+                        new() { Value = personId.ToString() },
+                    },
                 },
                 new("select role from memberships where workspace_id = $1 and person_id = $2")
                 {

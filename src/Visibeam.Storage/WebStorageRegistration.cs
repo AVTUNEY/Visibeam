@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Annotations;
 using Visibeam.Storage.Audiences;
+using Visibeam.Storage.Boards;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Monitoring;
@@ -31,6 +32,7 @@ public static class WebStorageRegistration
         services.AddSingleton<AudienceService>();
         services.AddSingleton<SavedReportService>();
         services.AddSingleton<IssueService>();
+        services.AddSingleton<BoardService>();
         return services;
     }
 }
