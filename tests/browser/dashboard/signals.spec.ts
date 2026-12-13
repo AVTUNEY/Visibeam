@@ -99,7 +99,17 @@ test('a rule shows when it would have fired, is saved, paused, changed and delet
 
 test('a report is planned, previewed, sent and ended by its link', async ({ page, browser }) => {
   await open(page, '/reports');
+  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('button', { name: 'ქართული' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ka');
+  await open(page, '/reports?edit=new');
+  await expect(page.locator('fieldset .person')).toContainText('ქართული');
+  await page.locator('[popovertarget="account"]').click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await open(page, '/reports');
   await page.getByRole('link', { name: 'New email report' }).click();
+  await expect(page.locator('fieldset .person')).toContainText('English');
   await page.getByLabel('How often').selectOption('Monthly');
   await page.getByLabel('How often').selectOption('Weekly');
   await page.getByRole('checkbox', { name: 'Test Owner' }).uncheck();
