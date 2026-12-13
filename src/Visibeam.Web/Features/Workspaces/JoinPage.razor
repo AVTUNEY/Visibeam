@@ -1,0 +1,82 @@
+@page "/join"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject InvitationService Invitations
+@inject WorkspaceService Service
+
+<PageTitle>@Text["JoinWorkspace"]</PageTitle>
+<Frame Access="null">
+    <PageHead Title="@Text["JoinOrCreate"]" />
+    <Question Id="join" Title="@Text["JoinWorkspace"]">
+        @if (_offer is { } offer)
+        {
+            <PostForm Name="accept" OnSubmit="AcceptAsync">
+                <Outcome Problem="@WorkspaceWords.Of(_problem, Text)" />
+                <p>@Text["InvitationOffer", offer.Workspace, Text[$"Role{offer.Role}"]]</p>
+                <input type="hidden" name="Form.Code" value="@Code" />
+                <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["JoinWorkspace"]</VbButton></div>
+            </PostForm>
+        }
+        else
+        {
+            <form method="get" action="@Paths.Join" class="stack">
+                <VbField Id="code" Name="code" Label="@Text["InvitationCode"]" Hint="@Text["InvitationCodeHint"]" Value="@Code" Error="@(string.IsNullOrWhiteSpace(Code) ? null : Text["WorkspaceInvitationNotValid"].Value)" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+                <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Continue"]</VbButton></div>
+            </form>
+        }
+    </Question>
+    <Question Id="create" Title="@Text["CreateWorkspace"]">
+        @if (_mayCreate)
+        {
+            <PostForm Name="create" OnSubmit="CreateAsync">
+                <VbField Id="workspace-name" Name="Form.Name" Label="@Text["WorkspaceName"]" Hint="@Text["WorkspaceHint"]" Value="@Form?.Name" Error="@WorkspaceWords.Of(_creating, Text)" maxlength="100" autocomplete="organization" required />
+                <div><VbButton Type="submit">@Text["CreateWorkspace"]</VbButton></div>
+            </PostForm>
+        }
+        else
+        {
+            <p>@Text["CreateNotAllowed"]</p>
+        }
+    </Question>
+</Frame>
+
+@code {
+    private InvitationOffer? _offer;
+    private WorkspaceProblem _problem;
+    private WorkspaceProblem _creating;
+    private bool _mayCreate;
+
+    [SupplyParameterFromQuery(Name = "code")]
+    public string? Code { get; set; }
+
+    [SupplyParameterFromForm]
+    private WorkspaceForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _mayCreate = await Service.MayCreateAsync(PersonId, Aborted);
+        Code = Form?.Code ?? Code;
+        _offer = string.IsNullOrWhiteSpace(Code) ? null : await Invitations.FindAsync(Code, Aborted);
+    }
+
+    private async Task AcceptAsync()
+    {
+        var change = await Invitations.AcceptAsync(PersonId, Form?.Code ?? "", Aborted);
+        _problem = change.Problem;
+        if (change.Problem is WorkspaceProblem.None or WorkspaceProblem.AlreadyMember && change.Slug is { } slug)
+        {
+            Navigation.NavigateTo(Paths.Workspace(slug));
+        }
+    }
+
+    private async Task CreateAsync()
+    {
+        var change = await Service.CreateAsync(PersonId, Form?.Name ?? "", Aborted);
+        _creating = change.Problem;
+        if (change.Slug is { } slug)
+        {
+            Navigation.NavigateTo(Paths.Workspace(slug));
+        }
+    }
+}

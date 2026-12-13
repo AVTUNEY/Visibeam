@@ -17,5 +17,7 @@ public sealed record OverviewData
 
     public IReadOnlyList<Annotation>? Notes { get; init; }
 
+    public IReadOnlyList<Alert>? Alerts { get; init; }
+
     public Dictionary<ListKind, IReadOnlyList<ListRow>?> Lists { get; init; } = [];
 }

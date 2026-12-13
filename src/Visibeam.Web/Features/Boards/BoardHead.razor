@@ -1,4 +1,3 @@
-@inject SiteContexts Contexts
 @inject TimeProvider Clock
 @inject IStringLocalizer<Text> Text
 
@@ -47,6 +46,6 @@
     {
         _zone = TimeZoneInfo.FindSystemTimeZoneById(ZoneId);
         _range = Address.Range.Resolve(Clock.GetUtcNow(), _zone, CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek, null);
-        _span = Contexts.FormatIn(_zone).Span(_range);
+        _span = ReportFormats.In(_zone, Text).Span(_range);
     }
 }

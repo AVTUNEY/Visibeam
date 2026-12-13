@@ -1,0 +1,31 @@
+@page "/w/{Slug}/{SiteId:guid}/reports"
+@attribute [Authorize]
+@inherits ReportPage<SchedulesData>
+@inject SchedulesLoader Loader
+
+<PageTitle>@Text["Schedules"]</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Schedules" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">
+        @if (State?.Data is { } data)
+        {
+            var choices = new SignalChoices(address, context, SiteSection.Schedules);
+            var edited = context.Access.CanManageSites ? data.Schedules?.FirstOrDefault(schedule => schedule.Id == choices.EditedId) : null;
+            if ((choices.IsNew || edited is not null) && data is { Members: { } members, ZoneId: { } zone })
+            {
+                <ScheduleEditor @key="@(edited?.Id ?? Guid.Empty)" Schedule="edited" Context="context" Members="members" ZoneId="@zone" ListUrl="@choices.ListUrl" />
+            }
+            else
+            {
+                <ScheduleList Schedules="data.Schedules" Context="context" Choices="choices" OnChanged="RefreshAsync" />
+                <DeliveryList Deliveries="data.Deliveries" Schedules="data.Schedules" Context="context" />
+            }
+        }
+    </SiteFrame>
+}
+
+@code {
+    protected override bool IsOutOfDate(ReportState<SchedulesData> state) => new SignalChoices(Address!, Context!, SiteSection.Schedules) is { IsNew: false, EditedId: null };
+
+    protected override Task<SchedulesData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

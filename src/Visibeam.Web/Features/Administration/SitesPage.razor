@@ -1,0 +1,55 @@
+@page "/admin/sites"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject WorkspaceAdministration Service
+@inject ViewerMoments Moments
+
+@if (IsAllowed)
+{
+    <AdministrationFrame>
+        <Question Id="sites" Title="@Text["Sites"]">
+            <div class="wide">
+                <FindForm Label="@Text["FindSite"]" Value="@Search" />
+                @if (Found is { Length: > 0 } found)
+                {
+                    <VbTable Caption="@Text["Sites"]">
+                        <Head>
+                            <th scope="col">@Text["Site"]</th>
+                            <th scope="col">@Text["Workspace"]</th>
+                            <th scope="col" class="later">@Text["PropertyKind"]</th>
+                            <th scope="col" class="late">@Text["CreatedAt"]</th>
+                        </Head>
+                        <Body>
+                            @foreach (var site in found)
+                            {
+                                <tr>
+                                    <th scope="row"><span class="name">@site.Name</span><span class="note">@site.Domain</span></th>
+                                    <td>@site.Workspace</td>
+                                    <td class="later">@Text[site.Kind == SiteKind.Website ? "Site" : $"{site.Kind}"]</td>
+                                    <td class="late">@Moments.Show(site.CreatedAt)</td>
+                                </tr>
+                            }
+                        </Body>
+                    </VbTable>
+                }
+                else
+                {
+                    <p class="note">@Text["NothingFound"]</p>
+                }
+            </div>
+        </Question>
+    </AdministrationFrame>
+}
+
+@code {
+    private IReadOnlyList<SiteRow> _sites = [];
+
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Search { get; set; }
+
+    private SiteRow[] Found =>
+        [.. _sites.Where(item => FindForm.Matches(Search, item.Name, item.Domain, item.Workspace)).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase)];
+
+    protected override async Task LoadAsync() => _sites = await Service.SitesAsync(PersonId, Aborted);
+}

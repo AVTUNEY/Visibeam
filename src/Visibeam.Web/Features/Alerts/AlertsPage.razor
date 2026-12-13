@@ -1,0 +1,31 @@
+@page "/w/{Slug}/{SiteId:guid}/alerts"
+@attribute [Authorize]
+@inherits ReportPage<AlertsData>
+@inject AlertsLoader Loader
+
+<PageTitle>@Text["Alerts"]</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Alerts" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">
+        @if (State?.Data is { } data)
+        {
+            var choices = new SignalChoices(address, context, SiteSection.Alerts);
+            var edited = context.Access.CanManageSites ? data.Rules?.FirstOrDefault(rule => rule.Id == choices.EditedId) : null;
+            if ((choices.IsNew || edited is not null) && data is { Members: { } members, ZoneId: { } zone })
+            {
+                <AlertEditor @key="@(edited?.Id ?? Guid.Empty)" Rule="edited" Context="context" Address="address" Members="members" ZoneId="@zone" ListUrl="@choices.ListUrl" />
+            }
+            else
+            {
+                <AlertRules Rules="data.Rules" Context="context" Choices="choices" OnChanged="RefreshAsync" />
+                <FiredAlerts Alerts="data.Alerts" Context="context" />
+            }
+        }
+    </SiteFrame>
+}
+
+@code {
+    protected override bool IsOutOfDate(ReportState<AlertsData> state) => new SignalChoices(Address!, Context!, SiteSection.Alerts) is { IsNew: false, EditedId: null };
+
+    protected override Task<AlertsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

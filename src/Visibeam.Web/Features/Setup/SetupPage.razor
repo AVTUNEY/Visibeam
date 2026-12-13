@@ -58,7 +58,7 @@
             return;
         }
 
-        var token = await SignIn.SignInAsync(request.Email, request.Password, HttpContext.RequestAborted);
+        var token = await SignIn.SignInAsync(request.Email, request.Password, BrowserNames.Of(HttpContext.Request.Headers.UserAgent), HttpContext.RequestAborted);
         SignInCookie.Set(HttpContext, token!);
         Navigation.NavigateTo(Paths.Home);
     }

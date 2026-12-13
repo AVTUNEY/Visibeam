@@ -1,0 +1,68 @@
+@inject IStringLocalizer<Text> Text
+
+<div class="preview" aria-busy="@(IsLoading ? "true" : "false")">
+    <h3>@Text["AlertPreview"]</h3>
+    @if (HasFailed)
+    {
+        <PartFailed />
+    }
+    else if (Preview is { } preview && Condition is { } condition)
+    {
+        <p role="status">@Text[$"AlertWouldFire{condition.Unit}", preview.Fired.Count, preview.Checked]</p>
+        @if (!preview.HasEnoughHistory)
+        {
+            <p class="quiet small">@Text["AlertTooLittleHistory", NormalRange.FewestWeeks]</p>
+        }
+        @if (preview.Fired.Count > 0)
+        {
+            <VbTable Caption="@Text["AlertPreview"]">
+                <Head>
+                    <th scope="col">@Text["AlertWindow"]</th>
+                    <th scope="col" class="number">@Text["AlertValue"]</th>
+                    <th scope="col" class="expected">@Text["AlertExpected"]</th>
+                </Head>
+                <Body>
+                    @foreach (var reading in preview.Fired.Take(MostRows))
+                    {
+                        <tr>
+                            <td>@Words.Window(reading.Window, condition.Unit)</td>
+                            <td class="number">@Words.Value(condition.Metric, reading.Value)</td>
+                            <td class="expected">@Words.Expected(condition, reading.Normal)</td>
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+            @if (preview.Fired.Count > MostRows)
+            {
+                <p class="quiet small">@Text["AlertOnlyLatest", MostRows]</p>
+            }
+        }
+    }
+    else if (IsLoading)
+    {
+        <VbPlaceholder Rows="6" />
+    }
+    else
+    {
+        <p class="quiet small">@Text["AlertPreviewWaiting"]</p>
+    }
+</div>
+
+@code {
+    private const int MostRows = 12;
+
+    [Parameter, EditorRequired]
+    public AlertPreview? Preview { get; set; }
+
+    [Parameter, EditorRequired]
+    public AlertCondition? Condition { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool IsLoading { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool HasFailed { get; set; }
+
+    [Parameter, EditorRequired]
+    public required AlertWords Words { get; set; }
+}

@@ -31,7 +31,7 @@ public sealed class PartNames(IStringLocalizer<Text> text)
         _ => text[$"Part{part.Kind}"],
     };
 
-    public static string FigureKey(BoardFigure figure, SiteKind site) => figure == BoardFigure.Views ? Overview.OverviewChoices.ViewsKeyOf(site) : figure.ToString();
+    public static string FigureKey(BoardFigure figure, SiteKind site) => figure == BoardFigure.Views ? MetricNames.Views(site) : figure.ToString();
 
     public string FieldName(BoardPartKind kind, Domain.Reporting.FilterField field) =>
         text[kind == BoardPartKind.Campaigns ? CampaignViews.ShortName($"{field}") : kind == BoardPartKind.List ? BoardPartLoader.KindOf(field).ToString() : $"Field{field}"];

@@ -1,0 +1,43 @@
+@page "/w/{Slug}/log"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject CurrentWorkspace Workspaces
+@inject AuditLog Log
+@inject ViewerMoments Moments
+
+<PageTitle>@Text["AuditLog"]</PageTitle>
+@if (_access is { } access && _rows is { } rows)
+{
+    <Frame Access="access" IsWorkspaceSettings="true">
+        <PageHead Title="@access.Name" />
+        <AuditTable Address="_address!" ExportPath="@Paths.WorkspaceLogExport(access.Slug)" Rows="rows" Next="_next" />
+    </Frame>
+}
+
+@code {
+    private const int PageSize = 50;
+
+    private WorkspaceAccess? _access;
+    private AuditAddress? _address;
+    private IReadOnlyList<AuditRow>? _rows;
+    private AuditRow? _next;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, Aborted);
+        _address = AuditAddress.Parse(Paths.WorkspaceLog(Slug), Http.Request.Query);
+        var found = _access is null ? null : await Log.ListAsync(_access, _address.Filter(Moments.Zone), PageSize + 1, Aborted);
+        if (found is null)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        _rows = [.. found.Take(PageSize)];
+        _next = found.Count > PageSize ? _rows[^1] : null;
+    }
+}

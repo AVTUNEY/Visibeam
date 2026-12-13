@@ -13,6 +13,26 @@ public static class Paths
     public const string Language = "/language";
     public const string ReturnParameter = "to";
     public const string Editing = "/edit";
+    public const string Forgotten = "/forgotten";
+    public const string Password = "/password";
+    public const string Account = "/settings";
+    public const string Join = "/join";
+    public const string Administration = "/admin";
+    public const string AdministeredWorkspaces = "/admin/workspaces";
+    public const string AdministeredSites = "/admin/sites";
+    public const string InstallationSettings = "/admin/settings";
+    public const string InstallationLog = "/admin/log";
+    public const string InstallationLogExport = "/admin/log.csv";
+
+    public static string NewPassword(string token) => $"{Password}?key={Uri.EscapeDataString(token)}";
+
+    public static string JoinWith(string code) => $"{Join}?code={Uri.EscapeDataString(code)}";
+
+    public static string WorkspaceSettings(string slug) => $"/w/{slug}/settings";
+
+    public static string WorkspaceLog(string slug) => $"/w/{slug}/log";
+
+    public static string WorkspaceLogExport(string slug) => $"/w/{slug}/log.csv";
 
     public static string Workspace(string slug) => $"/w/{slug}";
 
@@ -42,6 +62,14 @@ public static class Paths
     public static string Settings(string slug, Guid siteId) => $"{Overview(slug, siteId)}/settings";
 
     public static string Audiences(string slug, Guid siteId) => $"{Overview(slug, siteId)}/audiences";
+
+    public static string Alerts(string slug, Guid siteId) => $"{Overview(slug, siteId)}/alerts";
+
+    public static string Schedules(string slug, Guid siteId) => $"{Overview(slug, siteId)}/reports";
+
+    public static string SchedulePreview(string slug, Guid siteId, Guid scheduleId) => $"{Schedules(slug, siteId)}/{scheduleId}/preview";
+
+    public static string Unsubscribe(string token) => $"/unsubscribe/{token}";
 
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 

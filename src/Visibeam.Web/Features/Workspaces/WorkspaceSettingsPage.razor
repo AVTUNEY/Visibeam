@@ -1,0 +1,65 @@
+@page "/w/{Slug}/settings"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject CurrentWorkspace Workspaces
+@inject WorkspaceService Service
+
+<PageTitle>@Text["WorkspaceSettings"]</PageTitle>
+@if (_access is { } access)
+{
+    <Frame Access="access" IsWorkspaceSettings="true">
+        <PageHead Title="@access.Name">
+            @if (access.Allows(WorkspaceRight.ViewAuditLog))
+            {
+                <VbButton Href="@Paths.WorkspaceLog(access.Slug)">@Text["AuditLog"]</VbButton>
+            }
+        </PageHead>
+        <Outcome Done="@DoneText" />
+        <WorkspaceMembers Access="access" />
+        @if (access.Allows(WorkspaceRight.ManageMembers))
+        {
+            <WorkspaceInvitations Access="access" />
+        }
+        <RoleRights Own="access.Role" />
+        @if (access.Allows(WorkspaceRight.ManageMembers))
+        {
+            <Question Id="name" Title="@Text["WorkspaceName"]">
+                <PostForm Name="rename" OnSubmit="RenameAsync">
+                    <VbField Id="workspace-name" Name="Form.Name" Label="@Text["WorkspaceName"]" Value="@(Form?.Name ?? access.Name)" Error="@WorkspaceWords.Of(_problem, Text)" maxlength="100" autocomplete="off" required />
+                    <div><VbButton Type="submit">@Text["Save"]</VbButton></div>
+                </PostForm>
+            </Question>
+        }
+        <WorkspaceEnding Access="access" />
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private WorkspaceProblem _problem;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    [SupplyParameterFromForm]
+    private WorkspaceForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, Aborted);
+        if (_access is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    private async Task RenameAsync()
+    {
+        _problem = await Service.RenameAsync(_access!, Form?.Name ?? "", Aborted);
+        if (_problem == WorkspaceProblem.None)
+        {
+            Finish(Paths.WorkspaceSettings(Slug));
+        }
+    }
+}

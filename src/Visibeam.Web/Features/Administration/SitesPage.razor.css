@@ -1,0 +1,5 @@
+.wide { grid-column: 1 / -1; }
+
+.name { display: block; font-weight: 500; }
+
+.note { display: block; color: var(--ink-3); overflow-wrap: anywhere; }

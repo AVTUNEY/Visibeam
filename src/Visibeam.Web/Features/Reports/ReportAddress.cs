@@ -28,6 +28,8 @@ public sealed record ReportAddress
 
     public RangeSelection Range { get; init; } = RangeSelection.Default;
 
+    public RangeSelection? StandardRange { get; init; }
+
     public ComparisonKind Comparison { get; init; } = ComparisonKind.PreviousPeriod;
 
     public FilterSet Filters { get; init; } = FilterSet.None;
@@ -40,13 +42,14 @@ public sealed record ReportAddress
 
     public bool HasAudience => !Filters.IsEmpty || Segment is not null || Cohort is not null;
 
-    public static ReportAddress Parse(Uri uri)
+    public static ReportAddress Parse(Uri uri, RangeSelection? standardRange = null)
     {
         var query = QueryHelpers.ParseQuery(uri.Query);
         return new()
         {
             Path = uri.AbsolutePath,
-            Range = RangeSelection.Parse(query.GetValueOrDefault(RangeKey)) ?? RangeSelection.Default,
+            Range = RangeSelection.Parse(query.GetValueOrDefault(RangeKey)) ?? standardRange ?? RangeSelection.Default,
+            StandardRange = standardRange,
             Comparison = _comparisons.FirstOrDefault(item => item.Code == query.GetValueOrDefault(CompareKey), _comparisons[0]).Kind,
             Filters = new()
             {
@@ -114,7 +117,7 @@ public sealed record ReportAddress
         get
         {
             List<KeyValuePair<string, string?>> query = [];
-            AddUnless(query, RangeKey, Range.Code, RangeSelection.Default.Code);
+            AddUnless(query, RangeKey, Range.Code, StandardRange is null ? RangeSelection.Default.Code : "");
             AddUnless(query, CompareKey, _comparisons.First(item => item.Kind == Comparison).Code, _comparisons[0].Code);
             query.AddRange(Filters.Fields.Select(static filter => KeyValuePair.Create(FieldKey, (string?)FilterCode.Format(filter))));
             query.AddRange(Filters.Properties.Select(static filter => KeyValuePair.Create(PropertyKey, (string?)PropertyFilterCode.Format(filter))));

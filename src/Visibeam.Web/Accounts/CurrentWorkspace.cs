@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components.Authorization;
+using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Tenancy;
 
@@ -17,4 +18,6 @@ public sealed class CurrentWorkspace(AuthenticationStateProvider authentication,
         var state = await authentication.GetAuthenticationStateAsync();
         return state.User.PersonId() is { } personId ? await workspaces.ForPersonAsync(personId, cancellationToken) : [];
     }
+
+    public async Task<RangeSelection?> StandardRangeAsync() => (await authentication.GetAuthenticationStateAsync()).User.StandardRange();
 }

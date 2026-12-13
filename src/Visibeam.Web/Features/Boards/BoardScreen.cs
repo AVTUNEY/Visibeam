@@ -108,7 +108,7 @@ public abstract class BoardScreen : ComponentBase, IDisposable
     private async Task ShowAddressAsync()
     {
         ZoneId ??= ViewerPreferences.Read(Http.HttpContext).TimeZoneId;
-        var asked = ReportAddress.Parse(new Uri(Navigation.Uri));
+        var asked = ReportAddress.Parse(new Uri(Navigation.Uri), await Workspaces.StandardRangeAsync());
         var path = PathOf(Navigation.Uri);
         if (Address?.Path == path && Access?.Slug == Slug)
         {
@@ -127,5 +127,6 @@ public abstract class BoardScreen : ComponentBase, IDisposable
         (Access, Address, IsEditing) = (access, OfBoard(asked), isEditing);
     }
 
-    private static ReportAddress OfBoard(ReportAddress asked) => new() { Path = asked.Path, Range = asked.Range, Comparison = asked.Comparison };
+    private static ReportAddress OfBoard(ReportAddress asked) =>
+        new() { Path = asked.Path, Range = asked.Range, StandardRange = asked.StandardRange, Comparison = asked.Comparison };
 }

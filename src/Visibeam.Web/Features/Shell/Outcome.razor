@@ -1,0 +1,16 @@
+@if (Problem is not null)
+{
+    <div class="outcome"><VbNotice IsProblem="true" Title="@Problem" /></div>
+}
+else if (Done is not null)
+{
+    <p role="status" class="outcome"><VbIcon Name="IconName.Check" /> @Done</p>
+}
+
+@code {
+    [Parameter]
+    public string? Problem { get; set; }
+
+    [Parameter]
+    public string? Done { get; set; }
+}

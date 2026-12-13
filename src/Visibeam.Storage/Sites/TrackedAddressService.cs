@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Visibeam.Domain.Sites;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
@@ -42,6 +43,7 @@ public sealed class TrackedAddressService(TenantSessions sessions, TimeProvider 
         };
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         session.Configuration.Add(site);
+        session.Record(now, new(AuditAction.SiteCreated, site.Name));
         return await SaveAsync(session, site, cancellationToken);
     }
 
@@ -61,10 +63,12 @@ public sealed class TrackedAddressService(TenantSessions sessions, TimeProvider 
             return new(null, TrackedAddressProblem.NotFound);
         }
 
+        var earlier = $"{site.Name}, {site.Slug}";
         site.Name = draft.Name.Trim();
         site.Domain = Host(draft, destination);
         site.Slug = slug;
         site.Destination = Url(draft, destination);
+        session.Record(clock.GetUtcNow(), new(AuditAction.SiteChanged, site.Name, earlier, $"{site.Name}, {site.Slug}"));
         return await SaveAsync(session, site, cancellationToken);
     }
 

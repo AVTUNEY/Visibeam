@@ -254,3 +254,7 @@ Values above 60 seconds, or 100 for CLS, are left out.
 
 The previous period covers as many calendar days in the viewer's time zone and ends right before the range. While the range is still running,
 both periods end at the same moment: today until 14:20 is compared with yesterday until 14:20. "Year before" moves both ends back one year and compares the same calendar days: February 28 with February 28, also around a leap year.
+
+## What changed, alerts and email reports
+
+How a movement is explained, when an alert fires and what an email report covers is defined in [metrics-signals.md](metrics-signals.md).

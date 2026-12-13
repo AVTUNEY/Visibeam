@@ -1,0 +1,51 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="deliveries" Title="@Text["Deliveries"]" IsWide="true">
+    @if (Deliveries is not { } deliveries)
+    {
+        <PartFailed />
+    }
+    else if (deliveries.Count == 0)
+    {
+        <p class="none">@Text["NoDeliveries"]</p>
+    }
+    else
+    {
+        <VbTable Caption="@Text["Deliveries"]">
+            <Head>
+                <th scope="col">@Text["DeliveryPeriod"]</th>
+                <th scope="col">@Text["DeliverySent"]</th>
+                <th scope="col" class="later">@Text["DeliveryReason"]</th>
+                <th scope="col" class="number">@Text["Recipients"]</th>
+            </Head>
+            <Body>
+                @foreach (var delivery in deliveries)
+                {
+                    var format = Format(delivery);
+                    <tr @key="delivery.Id">
+                        <td>@format.Span(new(delivery.PeriodFrom, delivery.PeriodUntil))</td>
+                        <td>@format.Timestamp(delivery.SentAt)</td>
+                        <td class="later">@Text[delivery.IsScheduled ? "DeliveryScheduled" : "DeliveryByHand"]</td>
+                        <td class="number">@format.Number(delivery.Recipients)</td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+    }
+</Question>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.ReportDelivery>? Deliveries { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.ReportSchedule>? Schedules { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format(Storage.Configuration.ReportDelivery delivery) =>
+        Schedules?.FirstOrDefault(schedule => schedule.Id == delivery.ScheduleId) is { } schedule
+            ? ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(schedule.TimeZone), Text)
+            : Context.Format;
+}

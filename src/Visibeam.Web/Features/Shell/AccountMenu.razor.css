@@ -18,7 +18,11 @@
 
 h3 { margin-bottom: var(--s2); color: var(--ink-3); font-size: var(--size-1); font-weight: 500; }
 
-.themes { display: grid; }
+.themes, .links { display: grid; }
+
+.links a { display: flex; align-items: center; min-height: 34px; margin-inline: -8px; padding: 0 8px; border-radius: var(--corner); font-size: var(--size-2); text-decoration: none; }
+
+.links a:hover { background: var(--sunk); }
 
 .themes button, .leave button { display: flex; align-items: center; gap: var(--s2); width: calc(100% + 16px); min-height: 34px; margin-inline: -8px; padding: 0 8px; border: 0; border-radius: var(--corner); background: none; font-size: var(--size-2); text-align: left; cursor: pointer; }
 
@@ -27,5 +31,5 @@ h3 { margin-bottom: var(--s2); color: var(--ink-3); font-size: var(--size-1); fo
 @media (pointer: coarse) {
   .who { width: 44px; height: 44px; }
 
-  .themes button, .leave button { min-height: 44px; }
+  .themes button, .leave button, .links a { min-height: 44px; }
 }

@@ -1,0 +1,102 @@
+@inject ViewerMoments Moments
+@inject IStringLocalizer<Text> Text
+
+<Question Id="log" Title="@Text["AuditLog"]">
+    <div class="wide">
+        <form method="get" action="@Address.Path" class="filters">
+            <VbSelect Id="action" Name="action" Label="@Text["AuditAction"]" Value="@(Address.Action?.ToString() ?? "")" Options="ActionOptions" />
+            <VbField Id="person" Name="person" Label="@Text["AuditPerson"]" Value="@Address.Person" maxlength="100" autocomplete="off" />
+            @if (Workspaces.Count > 0)
+            {
+                <VbSelect Id="workspace" Name="workspace" Label="@Text["Workspace"]" Value="@(Address.Workspace?.ToString() ?? "")" Options="WorkspaceOptions" />
+            }
+            <VbField Id="first" Name="first" Type="date" Label="@Text["FirstDay"]" Value="@AuditAddress.Text(Address.First)" />
+            <VbField Id="last" Name="last" Type="date" Label="@Text["LastDay"]" Value="@AuditAddress.Text(Address.Last)" />
+            <div class="actions">
+                <VbButton Type="submit">@Text["ApplyFilter"]</VbButton>
+                @if (Address.HasFilter)
+                {
+                    <a class="text-button" href="@Address.Path">@Text["ClearFilters"]</a>
+                }
+                <a class="text-button" href="@Address.Url(ExportPath)" download><VbIcon Name="IconName.Download" Size="14" /> @Text["DownloadCsv"]</a>
+            </div>
+        </form>
+        @if (Rows.Count == 0)
+        {
+            <p class="none">@Text["NothingFound"]</p>
+        }
+        else
+        {
+            <VbTable Caption="@Text["AuditLog"]">
+                <Head>
+                    <th scope="col">@Text["Moment"]</th>
+                    <th scope="col">@Text["AuditAction"]</th>
+                    <th scope="col">@Text["AuditPerson"]</th>
+                    <th scope="col" class="later">@Text["AuditDetails"]</th>
+                    @if (Workspaces.Count > 0)
+                    {
+                        <th scope="col" class="late">@Text["Workspace"]</th>
+                    }
+                </Head>
+                <Body>
+                    @foreach (var row in Rows)
+                    {
+                        var details = _words.Details(row.Fact);
+                        <tr>
+                            <td class="moment">@Moments.Show(row.OccurredAt)</td>
+                            <th scope="row">@_words.Action(row.Fact.Action)@if (row.Fact.Subject is not null)
+                            {
+                                <span class="subject">@row.Fact.Subject</span>
+                            }</th>
+                            <td>@(row.Person ?? "–")</td>
+                            <td class="later">@(details.Length == 0 ? "–" : details)</td>
+                            @if (Workspaces.Count > 0)
+                            {
+                                <td class="late">@(row.Workspace ?? "–")</td>
+                            }
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+            @if (Next is not null || Address.After is not null)
+            {
+                <nav class="pages" aria-label="@Text["AuditLog"]">
+                    @if (Address.After is not null)
+                    {
+                        <a class="text-button" href="@Address.Url(Address.Path)">@Text["Newest"]</a>
+                    }
+                    @if (Next is not null)
+                    {
+                        <a class="text-button" href="@Address.Url(Address.Path, Next)">@Text["Older"]</a>
+                    }
+                </nav>
+            }
+        }
+    </div>
+</Question>
+
+@code {
+    private AuditWords _words = null!;
+
+    [Parameter, EditorRequired]
+    public required AuditAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ExportPath { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<AuditRow> Rows { get; set; }
+
+    [Parameter]
+    public AuditRow? Next { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<SelectOption> Workspaces { get; set; } = [];
+
+    private IReadOnlyList<SelectOption> ActionOptions =>
+        [new("", Text["AllActions"]), .. Enum.GetValues<AuditAction>().Select(action => new SelectOption($"{action}", _words.Action(action)))];
+
+    private IReadOnlyList<SelectOption> WorkspaceOptions => [new("", Text["AllWorkspaces"]), .. Workspaces];
+
+    protected override void OnInitialized() => _words = new(Text);
+}

@@ -1,4 +1,4 @@
-<nav class="choice" aria-label="@Label">
+<nav class="choice" data-reveals aria-label="@Label">
     @foreach (var item in Items)
     {
         <a href="@item.Href" aria-current="@(item.IsCurrent ? "true" : null)">@item.Text</a>

@@ -7,7 +7,7 @@
             <p class="words">@Part.Words</p>
             break;
         case BoardPartKind.Figures when Data.Overview is { } overview:
-            <HeadlineReadouts Now="overview.Headline" Before="overview.HeadlineBefore" IsCompared="@(Request.Before is not null)" Metric="HeadlineMetric.Visitors" ViewsKey="@OverviewChoices.ViewsKeyOf(Context.Site.Kind)" Address="Request.Address" Format="Format" IsStatic="true" />
+            <HeadlineReadouts Now="overview.Headline" Before="overview.HeadlineBefore" IsCompared="@(Request.Before is not null)" Metric="HeadlineMetric.Visitors" ViewsKey="@MetricNames.Views(Context.Site.Kind)" Address="Request.Address" Format="Format" IsStatic="true" />
             break;
         case BoardPartKind.Weekly when Data.Weekly is { } weekly:
             <VbHourGrid Rows="WeeklyGrid.Rows(weekly, Format)" Description="@Text["WeeklyOf", Format.Span(Request.Scope.Range)]" TableLabel="@Text["ShowTable"]" HourHeader="@Text["WeeklyHour"]" />

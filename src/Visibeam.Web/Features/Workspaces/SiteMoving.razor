@@ -1,0 +1,57 @@
+@inject SiteMove Move
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <p>@Text["MoveHelp"]</p>
+    @if (Context.Site.MovedFrom is not null)
+    {
+        <p role="status">@Text["MoveRunning"]</p>
+    }
+    else if (_destinations.Count == 0)
+    {
+        <p class="quiet">@Text["MoveNowhere"]</p>
+    }
+    else
+    {
+        <div><VbButton data-opens="move-site">@Text["MoveSite"]</VbButton></div>
+        <dialog id="move-site" aria-labelledby="move-site-title">
+            <form @onsubmit="MoveAsync" class="editor">
+                <h2 id="move-site-title">@Text["MoveNamed", Context.Site.Name]</h2>
+                @if (_problem != MoveProblem.None)
+                {
+                    <VbNotice IsProblem="true" Title="@Text[$"Move{_problem}"]" />
+                }
+                <VbSelect Id="move-to" Label="@Text["MoveTo"]" Value="@Chosen" ValueChanged="value => _chosen = value" Options="[.. _destinations.Select(static item => new SelectOption(item.WorkspaceId.ToString(), item.Name))]" />
+                <p class="quiet">@Text["MoveConsequence"]</p>
+                <div class="actions">
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["MoveSite"]</VbButton>
+                    <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                </div>
+            </form>
+        </dialog>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<WorkspaceAccess> _destinations = [];
+    private MoveProblem _problem;
+    private string? _chosen;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private string Chosen => _chosen ?? _destinations[0].WorkspaceId.ToString();
+
+    protected override async Task OnInitializedAsync() => _destinations = await Move.DestinationsAsync(Context.Access, CancellationToken.None);
+
+    private async Task MoveAsync()
+    {
+        var destination = _destinations.First(item => item.WorkspaceId.ToString() == Chosen);
+        _problem = await Move.RequestAsync(Context.Access, Context.Site.Id, destination.WorkspaceId, CancellationToken.None);
+        if (_problem == MoveProblem.None)
+        {
+            Navigation.NavigateTo(Paths.Settings(destination.Slug, Context.Site.Id), forceLoad: true);
+        }
+    }
+}
