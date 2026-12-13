@@ -62,6 +62,11 @@ public sealed class RecordingReader(RecorderPasses passes, RecordingOptions opti
         }
 
         var sent = body[(end + 1)..];
+        if (sent.Length > options.LargestChunkBytes)
+        {
+            return null;
+        }
+
         var content = header.Packed ? ContentPacking.Unpack(sent, options.LargestChunkBytesUnpacked) : sent.ToArray();
         return content is not null && MomentScanner.Scan(content) is { } moments
             ? new(header, pass, moments, header.Packed ? sent : ContentPacking.Pack(content))
