@@ -6,4 +6,6 @@ public enum MoveProblem
     NotAllowed,
     NotFound,
     Busy,
+    PlanLimitReached,
+    PaymentOverdue,
 }

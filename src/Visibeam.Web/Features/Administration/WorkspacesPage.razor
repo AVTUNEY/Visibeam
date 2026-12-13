@@ -4,6 +4,8 @@
 @inherits AdministrationPage
 @inject WorkspaceAdministration Service
 @inject ViewerMoments Moments
+@inject PlanAdministration Plans
+@inject PlanCatalogue Catalogue
 
 @if (IsAllowed)
 {
@@ -13,12 +15,16 @@
             <div class="wide">
                 <p class="help">@Text["AdministratorSeesNoReports"]</p>
                 <FindForm Label="@Text["FindWorkspace"]" Value="@Search" />
-                <VbTable Caption="@Text["Workspaces"]">
+                <VbTable Caption="@Text["Workspaces"]" StacksOnPhones="Catalogue.HasChoice">
                     <Head>
                         <th scope="col">@Text["Workspace"]</th>
                         <th scope="col" class="later">@Text["Owners"]</th>
-                        <th scope="col" class="number">@Text["Members"]</th>
-                        <th scope="col" class="number">@Text["Sites"]</th>
+                        <th scope="col" class="@Counted">@Text["Members"]</th>
+                        <th scope="col" class="@Counted">@Text["Sites"]</th>
+                        @if (Catalogue.HasChoice)
+                        {
+                            <th scope="col">@Text["Plan"]</th>
+                        }
                         <th scope="col" class="late">@Text["CreatedAt"]</th>
                         <th scope="col"><span class="hidden-text">@Text["Delete"]</span></th>
                     </Head>
@@ -33,8 +39,12 @@
                                     </PostForm>
                                 </th>
                                 <td class="later">@string.Join(", ", workspace.Owners)</td>
-                                <td class="number">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
-                                <td class="number">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td class="@Counted">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td class="@Counted">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                @if (Catalogue.HasChoice)
+                                {
+                                    <td><PlanAssignment Workspace="workspace" Current="@(_plans.GetValueOrDefault(workspace.Id)?.Plan.Code ?? Catalogue.Standard.Code)" OnAssign="() => AssignAsync(workspace.Id)" /></td>
+                                }
                                 <td class="late">@Moments.Show(workspace.CreatedAt)</td>
                                 <td class="number acts"><div class="acts">
                                     <ConfirmDialog Id="@($"owner-{workspace.Id}")" Title="@Text["AppointOwner"]" Action="@Text["AppointOwner"]" Label="@Text["AppointOwnerOf", workspace.Name]" Help="@Text["AppointOwnerHelp"]" OnConfirm="() => AppointAsync(workspace.Id)">
@@ -55,6 +65,7 @@
 
 @code {
     private IReadOnlyList<WorkspaceRow> _workspaces = [];
+    private IReadOnlyDictionary<Guid, PlanStanding> _plans = new Dictionary<Guid, PlanStanding>();
     private AdministrationProblem _problem;
 
     [SupplyParameterFromQuery(Name = "q")]
@@ -63,10 +74,25 @@
     [SupplyParameterFromForm]
     private AdministrationForm? Form { get; set; }
 
+    private string Counted => Catalogue.HasChoice ? "number later" : "number";
+
     private IEnumerable<WorkspaceRow> Found =>
         _workspaces.Where(item => FindForm.Matches(Search, [item.Name, .. item.Owners])).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase);
 
-    protected override async Task LoadAsync() => _workspaces = await Service.ListAsync(PersonId, Aborted);
+    protected override async Task LoadAsync()
+    {
+        _workspaces = await Service.ListAsync(PersonId, Aborted);
+        _plans = Catalogue.HasChoice ? await Plans.ListAsync(PersonId, Aborted) : _plans;
+    }
+
+    private async Task AssignAsync(Guid workspaceId)
+    {
+        _problem = Catalogue.Find(Form?.Plan) is { } plan ? await Plans.AssignAsync(PersonId, workspaceId, plan, Aborted) : AdministrationProblem.NotFound;
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
 
     private async Task RequireAsync(WorkspaceRow workspace)
     {

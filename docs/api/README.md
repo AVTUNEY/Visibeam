@@ -57,7 +57,7 @@ Every failure is `application/problem+json`:
 |---|---|
 | 400 | A parameter or the body is wrong; `detail` says which |
 | 401 | No key, or one that is unknown, ended or revoked |
-| 403 | The key is read only, or its person may not do this |
+| 403 | The key is read only, its person may not do this, or the workspace is closed because its payment is overdue (`workspaceClosed`) |
 | 404 | Nothing of this kind in the workspaces of the key |
 | 409 | Somebody changed it in between, a name is taken, or there are too many |
 | 429 | Too many requests. Wait `Retry-After` seconds |

@@ -8,6 +8,8 @@ internal static class ApiProblems
         ["NotFound"] = StatusCodes.Status404NotFound,
         ["Changed"] = StatusCodes.Status409Conflict,
         ["SlugTaken"] = StatusCodes.Status409Conflict,
+        ["PlanLimitReached"] = StatusCodes.Status409Conflict,
+        ["PaymentOverdue"] = StatusCodes.Status409Conflict,
         ["TooMany"] = StatusCodes.Status409Conflict,
         ["NobodyToSendTo"] = StatusCodes.Status409Conflict,
         ["MailIsOff"] = StatusCodes.Status409Conflict,
@@ -18,6 +20,8 @@ internal static class ApiProblems
     public static ApiProblem ReadOnlyKey { get; } = Of(StatusCodes.Status403Forbidden, "ReadOnlyKey");
 
     public static ApiProblem AccessChanged { get; } = Of(StatusCodes.Status403Forbidden, "AccessChanged");
+
+    public static ApiProblem WorkspaceClosed { get; } = Of(StatusCodes.Status403Forbidden, "WorkspaceClosed");
 
     public static ApiProblem Unavailable { get; } = Of(StatusCodes.Status503ServiceUnavailable, "Unavailable");
 

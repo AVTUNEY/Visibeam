@@ -1,6 +1,6 @@
 @implements IDisposable
 @inject CurrentWorkspace Workspaces
-@inject NavigationManager Navigation
+@inject IJSRuntime Browser
 
 @code {
     private static readonly TimeSpan _interval = TimeSpan.FromSeconds(15);
@@ -33,7 +33,7 @@
                 await Task.Delay(_interval, _closing.Token);
                 if (!await IsUnchangedAsync())
                 {
-                    Navigation.Refresh(forceReload: true);
+                    await Browser.ReloadAsync();
                     return;
                 }
             }

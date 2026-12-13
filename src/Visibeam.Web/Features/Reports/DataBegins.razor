@@ -1,0 +1,14 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Context.Site.DataFrom is { } since && Range?.From < since)
+{
+    <p role="note" class="begins">@Text["DataBeginsOn", Context.Format.Date(Context.Format.LocalDate(since))]</p>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateRange? Range { get; set; }
+}

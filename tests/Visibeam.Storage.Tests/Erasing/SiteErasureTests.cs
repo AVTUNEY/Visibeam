@@ -66,11 +66,11 @@ public sealed class SiteErasureTests(TestDatabase database)
         var events = new EventBuilder(tenant);
         await database.ExecuteAsync($"insert into audiences (id, workspace_id, site_id, kind, name, definition, created_at, updated_at) values (gen_random_uuid(), '{tenant.Access.WorkspaceId}', '{tenant.SiteId}', 1, 'x', '{{}}', now(), now())");
 
-        Assert.Equal(SiteProblem.None, await At(60).DeleteAsync(tenant.Access, tenant.SiteId, " Shop ", Token));
-        await StoreAsync(events.View(61), events.View(0));
+        Assert.Equal(SiteProblem.None, await At(300).DeleteAsync(tenant.Access, tenant.SiteId, " Shop ", Token));
+        await StoreAsync(events.View(301), events.View(0));
 
         Assert.Empty(await database.Sites.ListAsync(tenant.Access, Token));
-        Assert.DoesNotContain(await new PostgresSiteSource(database.Collector).LoadAsync(Token), site => site.Id == tenant.SiteId);
+        Assert.DoesNotContain(await new PostgresSiteSource(database.Collector, TimeProvider.System).LoadAsync(Token), site => site.Id == tenant.SiteId);
         await EraseAsync();
         Assert.All(await CountAsync(tenant), static row => Assert.Equal(0, row.Value));
         Assert.Equal(1, await ScalarAsync(tenant, "select count(*) from sites", "id"));
@@ -78,7 +78,7 @@ public sealed class SiteErasureTests(TestDatabase database)
         await EraseAsync();
         Assert.Equal(0, await ScalarAsync(tenant, "select count(*) from sites", "id"));
         Assert.Equal(0, await ScalarAsync(tenant, "select count(*) from audiences"));
-        await StoreAsync(events.View(62));
+        await StoreAsync(events.View(302));
         Assert.All(await CountAsync(tenant), static row => Assert.Equal(0, row.Value));
     }
 

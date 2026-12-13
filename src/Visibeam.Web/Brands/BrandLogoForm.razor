@@ -1,0 +1,57 @@
+@inject BrandingService Service
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <Outcome Problem="@BrandWords.Of(_problem, Text)" Done="@(_isSaved ? Text["Saved"].Value : null)" />
+    @if (Settings is { HasLogo: true, Version: { } version })
+    {
+        <div class="shown">
+            <div class="theme-light"><img src="@Paths.BrandLogo(version)" alt="@Text["LogoOnLight"]" /></div>
+            <div class="theme-dark"><img src="@Paths.BrandLogo(version)" alt="@Text["LogoOnDark"]" /></div>
+        </div>
+    }
+    <div class="file">
+        <label for="logo-file">@Text[Settings.HasLogo ? "ReplaceLogo" : "ChooseLogo"]</label>
+        <p id="logo-help" class="quiet small">@Text["LogoHelp"]</p>
+        <InputFile id="logo-file" accept="image/png,image/jpeg,image/webp" aria-describedby="logo-help" OnChange="UploadAsync" />
+    </div>
+    @if (Settings.HasLogo)
+    {
+        <div><button type="button" class="text-button" @onclick="() => SaveAsync(null)">@Text["RemoveLogo"]</button></div>
+    }
+</div>
+
+@code {
+    private BrandProblem _problem;
+    private bool _isSaved;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BrandSettings Settings { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    private async Task UploadAsync(InputFileChangeEventArgs change)
+    {
+        if (change.File.Size > LogoImage.MostBytes)
+        {
+            (_problem, _isSaved) = (BrandProblem.InvalidLogo, false);
+            return;
+        }
+
+        using var content = new MemoryStream();
+        await using var file = change.File.OpenReadStream(LogoImage.MostBytes);
+        await file.CopyToAsync(content);
+        await SaveAsync(content.ToArray());
+    }
+
+    private async Task SaveAsync(byte[]? content)
+    {
+        _problem = await Service.ChangeLogoAsync(Access, content, CancellationToken.None);
+        _isSaved = _problem == BrandProblem.None;
+        await OnChanged.InvokeAsync();
+    }
+}

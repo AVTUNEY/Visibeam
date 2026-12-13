@@ -1,0 +1,59 @@
+@inject BrandingService Service
+@inject IStringLocalizer<Text> Text
+
+<form @onsubmit="() => SaveAsync(_text)" class="stack wide">
+    <div class="inputs">
+        <label class="picker"><span>@Text["PickColour"]</span><input type="color" value="@(Colour?.ToString() ?? Standard)" @oninput="Type" /></label>
+        <VbField Id="accent-code" Name="accent" Label="@Text["ColourCode"]" Value="@_text" Error="@Error" @oninput="Type" maxlength="7" autocomplete="off" spellcheck="false" placeholder="@Standard" />
+    </div>
+    @if (Colour is { } colour)
+    {
+        var shades = AccentShades.From(colour);
+        <div class="previews" aria-live="polite">
+            <BrandPreview Title="@Text["ThemeLight"]" Theme="theme-light" Shade="@shades.Light" Wash="@shades.LightWash" IsAdjusted="@(shades.Light != colour.ToString())" />
+            <BrandPreview Title="@Text["ThemeDark"]" Theme="theme-dark" Shade="@shades.Dark" Wash="@shades.DarkWash" IsAdjusted="@(shades.Dark != colour.ToString())" />
+        </div>
+    }
+    <p class="quiet small">@Text["AccentHelp"]</p>
+    <div class="actions">
+        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+        @if (Settings.Accent is not null)
+        {
+            <button type="button" class="text-button" @onclick="() => SaveAsync(null)">@Text["StandardColour"]</button>
+        }
+        <span role="status">@(_isSaved ? Text["Saved"].Value : null)</span>
+    </div>
+</form>
+
+@code {
+    private const string Standard = "#0071e3";
+
+    private string _text = "";
+    private BrandProblem _problem;
+    private bool _isSaved;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BrandSettings Settings { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    private RgbColor? Colour => RgbColor.Parse(_text);
+
+    private string? Error => _problem == BrandProblem.None ? null : BrandWords.Of(_problem, Text);
+
+    protected override void OnInitialized() => _text = Settings.Accent?.ToString() ?? "";
+
+    private void Type(ChangeEventArgs change) => (_text, _problem, _isSaved) = (change.Value?.ToString() ?? "", BrandProblem.None, false);
+
+    private async Task SaveAsync(string? accent)
+    {
+        _problem = await Service.ChangeAccentAsync(Access, accent, CancellationToken.None);
+        _isSaved = _problem == BrandProblem.None;
+        _text = accent ?? "";
+        await OnChanged.InvokeAsync();
+    }
+}

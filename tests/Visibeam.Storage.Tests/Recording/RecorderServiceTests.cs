@@ -84,5 +84,5 @@ public sealed class RecorderServiceTests(TestDatabase database)
     }
 
     private async Task<RecorderSettings?> CollectedAsync(TestTenant tenant) =>
-        (await new PostgresSiteSource(database.Collector).LoadAsync(Token)).Single(site => site.Id == tenant.SiteId).Recorder;
+        (await new PostgresSiteSource(database.Collector, TimeProvider.System).LoadAsync(Token)).Single(site => site.Id == tenant.SiteId).Recorder;
 }

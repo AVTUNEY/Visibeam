@@ -16,6 +16,9 @@ public sealed record PayloadProblem(string Code, string Message)
 
     public static PayloadProblem TooManyErrors { get; } = new("errors_too_many", "The site sent too many errors in this minute.");
 
+    public static PayloadProblem QuotaReached { get; } =
+        new("quota_reached", "The workspace has used up the events of its plan for this month. The event was not stored.");
+
     public static PayloadProblem InvalidUrl { get; } = new("url_invalid", "The address is neither a full URL nor a path.");
 
     public static PayloadProblem InvalidHost { get; } = new("host_invalid", "The host is not a valid hostname.");

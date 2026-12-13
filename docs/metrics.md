@@ -287,3 +287,14 @@ both periods end at the same moment: today until 14:20 is compared with yesterda
 ## What changed, alerts and email reports
 
 How a movement is explained, when an alert fires and what an email report covers is defined in [metrics-signals.md](metrics-signals.md).
+
+## Plan and usage
+
+| Metric | Definition |
+|---|---|
+| Events this month | Events stored in this calendar month in UTC, over all sites, links and pixels of the workspace, of every kind. By the moment of storing, once per event id. Erasing does not lower it |
+| Forecast | Events until yesterday, plus today at the larger of its count and the daily average, plus the average for every day left. The average is over the last 7 finished days, or over all if counting began later. None before the first finished day |
+| Level | Near from 80% of the plan, reached from 100%, refused from the plan plus its reserve |
+| Events a minute | Of a collector: stored within the last 60 seconds |
+
+Reports have no numbers from before the day on which the data of a site begins (ADR-0017); a visit across that day is counted from what is left.

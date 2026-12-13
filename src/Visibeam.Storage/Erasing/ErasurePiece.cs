@@ -23,6 +23,12 @@ internal sealed class ErasurePiece(TenantSession session, ErasureTarget target, 
         return await command.ExecuteScalarAsync(cancellationToken) is true;
     }
 
+    public async Task LockTablesAsync(string sql)
+    {
+        await using var command = session.Command(sql);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
     public async Task<int> ExecuteAsync(string sql, params object[] values)
     {
         await using var command = Command(sql, values);

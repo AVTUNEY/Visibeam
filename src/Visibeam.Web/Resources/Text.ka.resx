@@ -7,6 +7,11 @@
   <data name="AboutP50" xml:space="preserve"><value>ნახვების ნახევარი სულ მცირე ასეთი კარგი იყო.</value></data>
   <data name="AboutP75" xml:space="preserve"><value>ოთხიდან სამი ნახვა სულ მცირე ასეთი კარგი იყო. შეფასება ამ მნიშვნელობით ხდება.</value></data>
   <data name="AboutP95" xml:space="preserve"><value>ოციდან მხოლოდ ერთი ნახვა იყო უარესი.</value></data>
+  <data name="AccentAdjusted" xml:space="preserve"><value>შეიცვალა, რომ იკითხებოდეს: {0}.</value></data>
+  <data name="AccentAsChosen" xml:space="preserve"><value>გამოიყენება არჩეული ფერი: {0}.</value></data>
+  <data name="AccentColour" xml:space="preserve"><value>აქცენტის ფერი</value></data>
+  <data name="AccentHelp" xml:space="preserve"><value>ის აფერადებს დიაგრამებსა და სტრიქონების ფონს. მუქდება ან ნათდება, სანამ ამ ფერის ტექსტი ყველა ფონზე იკითხება.</value></data>
+  <data name="AccentSample" xml:space="preserve"><value>ტექსტის მაგალითი ამ ფერში</value></data>
   <data name="Account" xml:space="preserve"><value>ანგარიში</value></data>
   <data name="AccountSettings" xml:space="preserve"><value>ანგარიშის პარამეტრები</value></data>
   <data name="AccountUnknownChoice" xml:space="preserve"><value>ერთ-ერთი არჩევანი უცნობია. აირჩიეთ თავიდან.</value></data>
@@ -131,8 +136,10 @@
   <data name="AuditAction" xml:space="preserve"><value>მოქმედება</value></data>
   <data name="AuditBackupCodeUsed" xml:space="preserve"><value>გამოიყენა სარეზერვო კოდი</value></data>
   <data name="AuditBackupCodesRenewed" xml:space="preserve"><value>შექმნა ახალი სარეზერვო კოდები</value></data>
+  <data name="AuditBrandingChanged" xml:space="preserve"><value>შეცვალა იერსახე</value></data>
   <data name="AuditDataExported" xml:space="preserve"><value>გაიტანა მონაცემები</value></data>
   <data name="AuditDetails" xml:space="preserve"><value>დეტალები</value></data>
+  <data name="AuditDomainVerified" xml:space="preserve"><value>დაადასტურა საკუთარი მისამართი</value></data>
   <data name="AuditInstallationRoleChanged" xml:space="preserve"><value>შეცვალა როლი ინსტალაციაში</value></data>
   <data name="AuditInstallationSettingsChanged" xml:space="preserve"><value>შეცვალა ინსტალაციის პარამეტრები</value></data>
   <data name="AuditInvitationCreated" xml:space="preserve"><value>შექმნა მოწვევა</value></data>
@@ -147,11 +154,14 @@
   <data name="AuditPasswordChanged" xml:space="preserve"><value>შეცვალა პაროლი</value></data>
   <data name="AuditPasswordLinkCreated" xml:space="preserve"><value>შექმნა პაროლის ბმული</value></data>
   <data name="AuditPasswordRecoveryRequested" xml:space="preserve"><value>დავიწყებული პაროლის ბმული</value></data>
+  <data name="AuditPaymentOverdue" xml:space="preserve"><value>გადახდა დაგვიანდა</value></data>
+  <data name="AuditPaymentReceived" xml:space="preserve"><value>გადახდა შესრულდა</value></data>
   <data name="AuditPerson" xml:space="preserve"><value>ვინ</value></data>
   <data name="AuditPersonCreated" xml:space="preserve"><value>დაამატა ადამიანი</value></data>
   <data name="AuditPersonDeleted" xml:space="preserve"><value>წაშალა ადამიანი</value></data>
   <data name="AuditPersonDisabled" xml:space="preserve"><value>გათიშა ადამიანი</value></data>
   <data name="AuditPersonEnabled" xml:space="preserve"><value>ჩართო ადამიანი</value></data>
+  <data name="AuditPlanChanged" xml:space="preserve"><value>შეცვალა გეგმა</value></data>
   <data name="AuditProviderConnected" xml:space="preserve"><value>დააკავშირა ერთიანი შესვლა</value></data>
   <data name="AuditRecorderChanged" xml:space="preserve"><value>შეცვალა საიტის ჩამწერი</value></data>
   <data name="AuditRecorderState" xml:space="preserve"><value>ჩანაწერები {0}, სითბური რუკები {1}, დამალვა {2}, {3} წმ, {4} დღე</value></data>
@@ -173,10 +183,13 @@
   <data name="AuditSiteChanged" xml:space="preserve"><value>შეცვალა საიტი</value></data>
   <data name="AuditSiteCreated" xml:space="preserve"><value>დაამატა საიტი</value></data>
   <data name="AuditSiteDeleted" xml:space="preserve"><value>წაშალა საიტი</value></data>
+  <data name="AuditSiteKeepingChanged" xml:space="preserve"><value>შეცვალა მონაცემების შენახვის ვადა</value></data>
   <data name="AuditSiteMovedAway" xml:space="preserve"><value>გადაიტანა საიტი სხვა სივრცეში</value></data>
   <data name="AuditSiteReceived" xml:space="preserve"><value>გადმოიტანა საიტი აქ</value></data>
   <data name="AuditSiteReset" xml:space="preserve"><value>გაანულა საიტი</value></data>
   <data name="AuditSubject" xml:space="preserve"><value>ეხება</value></data>
+  <data name="AuditVisitorErased" xml:space="preserve"><value>წაშალა ვიზიტორი</value></data>
+  <data name="AuditVisitorExported" xml:space="preserve"><value>გაიტანა ვიზიტორის მონაცემები</value></data>
   <data name="AuditWorkspaceCreated" xml:space="preserve"><value>შექმნა სამუშაო სივრცე</value></data>
   <data name="AuditWorkspaceDeleted" xml:space="preserve"><value>წაშალა სამუშაო სივრცე</value></data>
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>გადაარქვა სამუშაო სივრცეს</value></data>
@@ -214,6 +227,14 @@
   <data name="BooleanHint" xml:space="preserve"><value>შეიყვანეთ true ან false.</value></data>
   <data name="BounceRate" xml:space="preserve"><value>უარის მაჩვენებელი</value></data>
   <data name="Bounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტები</value></data>
+  <data name="BrandDomainTaken" xml:space="preserve"><value>ამ მისამართს უკვე სხვა სივრცე იყენებს.</value></data>
+  <data name="BrandInvalidAccent" xml:space="preserve"><value>დაწერეთ ფერი # ნიშნითა და ექვსი სიმბოლოთი, მაგალითად #0071e3.</value></data>
+  <data name="BrandInvalidDomain" xml:space="preserve"><value>ეს დომენის სახელი არ არის.</value></data>
+  <data name="BrandInvalidLogo" xml:space="preserve"><value>ეს ფაილი არ გამოდგება. აირჩიეთ PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.</value></data>
+  <data name="BrandLookupFailed" xml:space="preserve"><value>დომენის შემოწმება ვერ მოხერხდა. სცადეთ ცოტა ხანში.</value></data>
+  <data name="BrandNotAllowed" xml:space="preserve"><value>თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
+  <data name="BrandNotInPlan" xml:space="preserve"><value>თქვენს გეგმაში საკუთარი იერსახე არ შედის.</value></data>
+  <data name="BrandRecordMissing" xml:space="preserve"><value>ჩანაწერი ჯერ არ ჩანს. შეამოწმეთ სახელი და მნიშვნელობა ან სცადეთ მოგვიანებით.</value></data>
   <data name="Breakdown" xml:space="preserve"><value>ჭრილი</value></data>
   <data name="BreakdownAdd" xml:space="preserve"><value>ველის დამატება</value></data>
   <data name="BreakdownBy" xml:space="preserve"><value>დაყოფა</value></data>
@@ -237,10 +258,13 @@
   <data name="Caught" xml:space="preserve"><value>დაიჭირა თქვენმა კოდმა</value></data>
   <data name="CaughtNo" xml:space="preserve"><value>არა</value></data>
   <data name="CaughtYes" xml:space="preserve"><value>დიახ, კოდმა გამოგზავნა</value></data>
+  <data name="ChangeAndRemove" xml:space="preserve"><value>შეცვლა და წაშლა</value></data>
   <data name="ChangeFrom" xml:space="preserve"><value>იყო {0}</value></data>
   <data name="ChangeHeader" xml:space="preserve"><value>ცვლილება</value></data>
   <data name="ChangeNote" xml:space="preserve"><value>შენიშვნის შეცვლა: {0}</value></data>
   <data name="ChangePassword" xml:space="preserve"><value>პაროლის შეცვლა</value></data>
+  <data name="ChangePlan" xml:space="preserve"><value>შეცვლა</value></data>
+  <data name="ChangePlanOf" xml:space="preserve"><value>გეგმის შეცვლა: {0}</value></data>
   <data name="ChangeRole" xml:space="preserve"><value>როლის შეცვლა</value></data>
   <data name="ChangeRoleOf" xml:space="preserve"><value>როლის შეცვლა: {0}</value></data>
   <data name="ChangesNotSaved" xml:space="preserve"><value>თქვენი ცვლილებები შენახული არ არის.</value></data>
@@ -262,10 +286,14 @@
   <data name="Channels" xml:space="preserve"><value>არხები</value></data>
   <data name="ChartFailed" xml:space="preserve"><value>გრაფიკი ვერ ჩაიტვირთა</value></data>
   <data name="ChartOver" xml:space="preserve"><value>{0} დროში, {1}</value></data>
+  <data name="CheckRecord" xml:space="preserve"><value>ჩანაწერის შემოწმება</value></data>
   <data name="ChooseComparison" xml:space="preserve"><value>აირჩიეთ, რომელ წინა პერიოდს შევადაროთ.</value></data>
   <data name="ChooseDates" xml:space="preserve"><value>თარიღების არჩევა</value></data>
   <data name="ChooseEvent" xml:space="preserve"><value>აირჩიეთ ღონისძიება მისი თვისებების სანახავად.</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>აირჩიეთ ფაილი</value></data>
   <data name="ChooseNewPassword" xml:space="preserve"><value>აირჩიეთ ახალი პაროლი</value></data>
+  <data name="ChoosePlan" xml:space="preserve"><value>არჩევა</value></data>
+  <data name="ChoosePlanNamed" xml:space="preserve"><value>აირჩიეთ {0}</value></data>
   <data name="ChooseShorterPeriod" xml:space="preserve"><value>იმავე ხანგრძლივობის წინა პერიოდი არ არის. აირჩიეთ უფრო მოკლე.</value></data>
   <data name="ChosenValues" xml:space="preserve"><value>არჩეული მნიშვნელობები</value></data>
   <data name="Cities" xml:space="preserve"><value>ქალაქები</value></data>
@@ -281,6 +309,12 @@
   <data name="CohortPeriod" xml:space="preserve"><value>როდის</value></data>
   <data name="Cohorts" xml:space="preserve"><value>კოჰორტები</value></data>
   <data name="CohortsHelp" xml:space="preserve"><value>ვიზიტორები, რომლებმაც რაღაც გააკეთეს პერიოდში.</value></data>
+  <data name="CollectorSetAside" xml:space="preserve"><value>ზოგი ღონისძიება გვერდზეა გადადებული და ოპერატორს ელის</value></data>
+  <data name="CollectorSilent" xml:space="preserve"><value>დუმს: {0}-დან</value></data>
+  <data name="CollectorSpools" xml:space="preserve"><value>ღონისძიებები დისკზე ელის მონაცემთა ბაზას</value></data>
+  <data name="CollectorWorks" xml:space="preserve"><value>მუშაობს</value></data>
+  <data name="Collectors" xml:space="preserve"><value>შემგროვებლები</value></data>
+  <data name="ColourCode" xml:space="preserve"><value>ფერის კოდი</value></data>
   <data name="ColumnBefore" xml:space="preserve"><value>{0}, წინა პერიოდი</value></data>
   <data name="ColumnDifference" xml:space="preserve"><value>{0}, სხვაობა</value></data>
   <data name="Compare" xml:space="preserve"><value>შედარება</value></data>
@@ -316,6 +350,7 @@
   <data name="ConsoleWaiting" xml:space="preserve"><value>ჯერ არაფერი გაგზავნილა.</value></data>
   <data name="Contains" xml:space="preserve"><value>შეიცავს</value></data>
   <data name="Continue" xml:space="preserve"><value>გაგრძელება</value></data>
+  <data name="ContinueToPayment" xml:space="preserve"><value>გადახდაზე გადასვლა</value></data>
   <data name="ConversionEvent" xml:space="preserve"><value>ღონისძიების სახელი</value></data>
   <data name="ConversionKind" xml:space="preserve"><value>მიზანი</value></data>
   <data name="ConversionKindEvent" xml:space="preserve"><value>ღონისძიება</value></data>
@@ -351,6 +386,7 @@
   <data name="CurrencyOnly" xml:space="preserve"><value>ყველა თანხა ვალუტაში {0}.</value></data>
   <data name="CurrencyOrders" xml:space="preserve"><value>შეკვეთები: {0}</value></data>
   <data name="CurrentPassword" xml:space="preserve"><value>მიმდინარე პაროლი</value></data>
+  <data name="CurrentPlan" xml:space="preserve"><value>მიმდინარე გეგმა</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>ორ თარიღს შორის</value></data>
   <data name="Dashboard" xml:space="preserve"><value>ჩემი დაფა</value></data>
   <data name="DashboardEmpty" xml:space="preserve"><value>თქვენი დაფა ჯერ ცარიელია</value></data>
@@ -360,9 +396,13 @@
   <data name="DashboardOnlyYou" xml:space="preserve"><value>ამ გვერდს მხოლოდ თქვენ ხედავთ.</value></data>
   <data name="DashboardOwn" xml:space="preserve"><value>საკუთარის აწყობა</value></data>
   <data name="DashboardSuggestion" xml:space="preserve"><value>შემოთავაზება</value></data>
+  <data name="DataBeginsOn" xml:space="preserve"><value>მონაცემები იწყება: {0}. უფრო ძველი წაშლილია.</value></data>
+  <data name="DataIsKept" xml:space="preserve"><value>მონაცემები ინახება</value></data>
+  <data name="DatabaseSize" xml:space="preserve"><value>მონაცემთა ბაზა</value></data>
   <data name="DateHint" xml:space="preserve"><value>მაგალითად, 2026-03-10.</value></data>
   <data name="DatesBetween" xml:space="preserve"><value>{0} – {1}</value></data>
   <data name="DatesTooFarApart" xml:space="preserve"><value>თარიღები გრაფიკისთვის ერთმანეთისგან მეტისმეტად შორსაა.</value></data>
+  <data name="DaysKept" xml:space="preserve"><value>{0} დღე</value></data>
   <data name="Delete" xml:space="preserve"><value>წაშლა</value></data>
   <data name="DeleteAlertRule" xml:space="preserve"><value>წაიშალოს ეს წესი?</value></data>
   <data name="DeleteAlertRuleHelp" xml:space="preserve"><value>მისი წარსული გაფრთხილებებიც წაიშლება. მათ შესანარჩუნებლად შეაჩერეთ წესი.</value></data>
@@ -404,7 +444,12 @@
   <data name="DisableNamed" xml:space="preserve"><value>გათიშვა: {0}</value></data>
   <data name="DoesNotContain" xml:space="preserve"><value>არ შეიცავს</value></data>
   <data name="DoesNotMatch" xml:space="preserve"><value>არ ემთხვევა შაბლონს</value></data>
+  <data name="DomainRecordHelp" xml:space="preserve"><value>დაამატეთ ეს TXT ჩანაწერი დომენის სამართავ პანელში და შეამოწმეთ. ახალი ჩანაწერის გამოჩენას შეიძლება ერთი საათი დასჭირდეს.</value></data>
+  <data name="DomainRecordName" xml:space="preserve"><value>სახელი</value></data>
+  <data name="DomainRecordValue" xml:space="preserve"><value>მნიშვნელობა</value></data>
+  <data name="DomainVerified" xml:space="preserve"><value>{0} თქვენია.</value></data>
   <data name="DownloadCsv" xml:space="preserve"><value>CSV-ის ჩამოტვირთვა</value></data>
+  <data name="DownloadJson" xml:space="preserve"><value>ჩამოტვირთვა JSON-ად</value></data>
   <data name="DraftVisitors" xml:space="preserve"><value>ვიზიტორები ბოლო 30 დღეში ამ ფილტრებით: {0}</value></data>
   <data name="Edit" xml:space="preserve"><value>შეცვლა</value></data>
   <data name="EditAlertRule" xml:space="preserve"><value>წესის შეცვლა</value></data>
@@ -429,6 +474,9 @@
   <data name="Entered" xml:space="preserve"><value>დაიწყო</value></data>
   <data name="EntryPages" xml:space="preserve"><value>შესვლის გვერდები</value></data>
   <data name="Environment" xml:space="preserve"><value>გარემო</value></data>
+  <data name="EraseVisitor" xml:space="preserve"><value>წაშლა</value></data>
+  <data name="EraseVisitorHelp" xml:space="preserve"><value>სესიები, ვიზიტები, ღონისძიებები, თვისებები, შემოსავალი და შეცდომები სამუდამოდ წაიშლება და წარსული რიცხვები შემცირდება. ახალი ვიზიტი იმავე იდენტიფიკატორით ისევ შეინახება.</value></data>
+  <data name="EraseVisitorTitle" xml:space="preserve"><value>წაიშალოს ამ ვიზიტორის ყველა მონაცემი?</value></data>
   <data name="ErrorHelp" xml:space="preserve"><value>შეცდომა ჩაიწერა. ცადეთ თავიდან; თუ განმეორდა, შეატყობინეთ ადმინისტრატორს.</value></data>
   <data name="ErrorOccurrences" xml:space="preserve"><value>შეცდომები</value></data>
   <data name="ErrorTags" xml:space="preserve"><value>ტეგები</value></data>
@@ -439,6 +487,12 @@
   <data name="EventNames" xml:space="preserve"><value>სხვადასხვა ღონისძიება</value></data>
   <data name="EventOrPage" xml:space="preserve"><value>ღონისძიება ან გვერდი</value></data>
   <data name="Events" xml:space="preserve"><value>ღონისძიებები</value></data>
+  <data name="EventsAMonth" xml:space="preserve"><value>ღონისძიება თვეში</value></data>
+  <data name="EventsCountHelp" xml:space="preserve"><value>ყოველი შენახული ღონისძიება ერთხელ ითვლება: გვერდის ნახვა, საკუთარი ღონისძიება, ამოცნობილი ვიზიტორი, ვებმაჩვენებლები და შეცდომა, ყველა საიტზე, ბმულსა და პიქსელზე. თვეები და დღეები UTC-შია და შენახვის მომენტს მიჰყვება.</value></data>
+  <data name="EventsPerDay" xml:space="preserve"><value>ღონისძიებები დღეში</value></data>
+  <data name="EventsPerMinute" xml:space="preserve"><value>ღონისძიება წუთში</value></data>
+  <data name="EventsTake" xml:space="preserve"><value>აქედან ღონისძიებები: {0}</value></data>
+  <data name="EventsThisMonth" xml:space="preserve"><value>ღონისძიებები ამ თვეში</value></data>
   <data name="EventsWithProperties" xml:space="preserve"><value>ღონისძიებები თვისებებით</value></data>
   <data name="ExitPages" xml:space="preserve"><value>გასვლის გვერდები</value></data>
   <data name="ExplainAgainst" xml:space="preserve"><value>{0} „{1}“ საპირისპიროდ შეიცვალა: {2}. დანარჩენი ბევრ მნიშვნელობაზე ნაწილდება.</value></data>
@@ -487,6 +541,7 @@
   <data name="FindPerson" xml:space="preserve"><value>ადამიანის ძებნა</value></data>
   <data name="FindPixel" xml:space="preserve"><value>პიქსელის პოვნა</value></data>
   <data name="FindSite" xml:space="preserve"><value>საიტის პოვნა</value></data>
+  <data name="FindVisitor" xml:space="preserve"><value>ვიზიტორის ძებნა</value></data>
   <data name="FindWorkspace" xml:space="preserve"><value>სამუშაო სივრცის ძებნა</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>მფლობელის ანგარიშის შექმნა</value></data>
   <data name="FiredAlerts" xml:space="preserve"><value>წარსული გაფრთხილებები</value></data>
@@ -494,6 +549,9 @@
   <data name="FirstDay" xml:space="preserve"><value>პირველი დღე</value></data>
   <data name="FirstDayOfWeek" xml:space="preserve"><value>კვირის პირველი დღე</value></data>
   <data name="FirstRecorded" xml:space="preserve"><value>პირველი ღონისძიება</value></data>
+  <data name="FirstSeen" xml:space="preserve"><value>პირველად ნანახია</value></data>
+  <data name="ForecastHelp" xml:space="preserve"><value>ბოლო 7 დღის ტემპით</value></data>
+  <data name="ForecastTooEarly" xml:space="preserve"><value>ცნობილი იქნება პირველი სრული დღის შემდეგ</value></data>
   <data name="ForgottenPassword" xml:space="preserve"><value>დაგავიწყდათ პაროლი?</value></data>
   <data name="FullPages" xml:space="preserve"><value>გვერდები პარამეტრებით</value></data>
   <data name="Funnels" xml:space="preserve"><value>ძაბრები</value></data>
@@ -502,6 +560,7 @@
   <data name="GoToHint" xml:space="preserve"><value>საიტი, ანგარიში ან პერიოდი</value></data>
   <data name="Goals" xml:space="preserve"><value>მიზნები</value></data>
   <data name="GoalsHelp" xml:space="preserve"><value>მიზანი არის გვერდი ან ღონისძიება, სადაც გსურთ რომ ვიზიტორი მივიდეს.</value></data>
+  <data name="GraceHelp" xml:space="preserve"><value>ლიმიტის შემდეგ კიდევ {0} ღონისძიება ინახება. შემდეგ ახალი ღონისძიებები მომდევნო თვემდე აღარ მიიღება. შენახული რჩება.</value></data>
   <data name="GradeFair" xml:space="preserve"><value>გასაუმჯობესებელი</value></data>
   <data name="GradeGood" xml:space="preserve"><value>კარგი</value></data>
   <data name="GradePoor" xml:space="preserve"><value>ცუდი</value></data>
@@ -540,16 +599,19 @@
   <data name="HeightTall" xml:space="preserve"><value>მაღალი</value></data>
   <data name="HideBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Hostnames" xml:space="preserve"><value>ჰოსტები</value></data>
+  <data name="HowEventsCount" xml:space="preserve"><value>როგორ ითვლება ღონისძიებები</value></data>
   <data name="IgnoreIssue" xml:space="preserve"><value>უგულებელყოფა</value></data>
   <data name="InDays" xml:space="preserve"><value>{0} დღე</value></data>
   <data name="InHours" xml:space="preserve"><value>{0} სთ</value></data>
   <data name="InMinutes" xml:space="preserve"><value>{0} წთ</value></data>
+  <data name="Included" xml:space="preserve"><value>შედის</value></data>
   <data name="Install" xml:space="preserve"><value>თვალთვალის კოდი</value></data>
   <data name="InstallIntro" xml:space="preserve"><value>ჩასვით ეს ხაზი {0}-ის ყველა გვერდის head ნაწილში.</value></data>
   <data name="InstallationAdministrator" xml:space="preserve"><value>ადმინისტრატორი</value></data>
   <data name="InstallationSettings" xml:space="preserve"><value>ინსტალაციის პარამეტრები</value></data>
   <data name="InstallationStandard" xml:space="preserve"><value>მომხმარებელი</value></data>
   <data name="InstallationViewOnly" xml:space="preserve"><value>ყველგან მხოლოდ ნახვა</value></data>
+  <data name="InvalidEvents" xml:space="preserve"><value>არასწორი, უარყოფილი</value></data>
   <data name="InvitationCode" xml:space="preserve"><value>მოწვევის კოდი</value></data>
   <data name="InvitationCodeHint" xml:space="preserve"><value>12 ასო და ციფრი, რომელსაც მომწვევი გადმოგცემთ.</value></data>
   <data name="InvitationOffer" xml:space="preserve"><value>თქვენ მოწვეული ხართ: {0}. თქვენი როლი: {1}.</value></data>
@@ -591,7 +653,14 @@
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} ვიზიტი</value></data>
   <data name="JourneyWeakMoves" xml:space="preserve"><value>{0} სუსტი გადასვლა არ არის დახატული. ხაზს სჭირდება იმავე ორ ნაბიჯს შორის უძლიერესის ვიზიტების მეოთხედი მაინც.</value></data>
   <data name="Journeys" xml:space="preserve"><value>გზები</value></data>
+  <data name="KeepAsPlan" xml:space="preserve"><value>გეგმის ვადით</value></data>
+  <data name="KeepDataFor" xml:space="preserve"><value>შენახვის ვადა</value></data>
   <data name="KeepEditing" xml:space="preserve"><value>რედაქტირების გაგრძელება</value></data>
+  <data name="KeepForever" xml:space="preserve"><value>ულიმიტო</value></data>
+  <data name="KeepingHelp" xml:space="preserve"><value>ყველაფერი, რაც უფრო ადრე შეგროვდა, დღეში ერთხელ სამუდამოდ იშლება.</value></data>
+  <data name="KeepingPlan" xml:space="preserve"><value>გეგმა მონაცემებს არაუმეტეს {0} დღეს ინახავს.</value></data>
+  <data name="KeepingRemoves" xml:space="preserve"><value>{0}-მდე მონაცემები სამუდამოდ წაიშლება. ამის გაუქმება შეუძლებელია.</value></data>
+  <data name="KeepingTitle" xml:space="preserve"><value>რამდენ ხანს ინახება მონაცემები</value></data>
   <data name="KeyDayInThePast" xml:space="preserve"><value>აირჩიეთ დღევანდელი ან მომდევნო დღე.</value></data>
   <data name="KeyLastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
   <data name="KeyLastDayOptional" xml:space="preserve"><value>ბოლო დღე (არასავალდებულო)</value></data>
@@ -618,7 +687,10 @@
   <data name="LargestRows" xml:space="preserve"><value>{0} უდიდესი.</value></data>
   <data name="LastDate" xml:space="preserve"><value>ბოლო დღე</value></data>
   <data name="LastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
+  <data name="LastFailure" xml:space="preserve"><value>ბოლო შეფერხება</value></data>
+  <data name="LastMinute" xml:space="preserve"><value>შენახულია ბოლო წუთში</value></data>
   <data name="LastRecorded" xml:space="preserve"><value>ბოლო ღონისძიება</value></data>
+  <data name="LastReplay" xml:space="preserve"><value>ბოლო აღდგენა დისკიდან</value></data>
   <data name="LastSeen" xml:space="preserve"><value>ბოლოს ნანახია</value></data>
   <data name="LeaveConfirm" xml:space="preserve"><value>წვდომას მაშინვე დაკარგავთ.</value></data>
   <data name="LeaveHelp" xml:space="preserve"><value>დაკარგავთ წვდომას მის საიტებზე. დასაბრუნებლად ახალი მოწვევა დაგჭირდებათ.</value></data>
@@ -643,6 +715,10 @@
   <data name="LogKindEvents" xml:space="preserve"><value>ღონისძიებები</value></data>
   <data name="LogKindEverything" xml:space="preserve"><value>ყველაფერი</value></data>
   <data name="LogKindViews" xml:space="preserve"><value>ნახვები</value></data>
+  <data name="Logo" xml:space="preserve"><value>ლოგო</value></data>
+  <data name="LogoHelp" xml:space="preserve"><value>PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.</value></data>
+  <data name="LogoOnDark" xml:space="preserve"><value>თქვენი ლოგო მუქ თემაში</value></data>
+  <data name="LogoOnLight" xml:space="preserve"><value>თქვენი ლოგო ნათელ თემაში</value></data>
   <data name="MailIsMissing" xml:space="preserve"><value>ელფოსტა გამართული არ არის, ამიტომ დავიწყებული პაროლის ბმული თქვენ უნდა მისცეთ.</value></data>
   <data name="MailIsOff" xml:space="preserve"><value>ამ ინსტალაციაზე ელფოსტა გამართული არ არის, ამიტომ არაფერი იგზავნება.</value></data>
   <data name="MailIsOn" xml:space="preserve"><value>ინსტალაციას შეუძლია დავიწყებული პაროლის ბმულის გაგზავნა.</value></data>
@@ -672,6 +748,8 @@
   <data name="MoveNotAllowed" xml:space="preserve"><value>ერთ-ერთ სივრცეში თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
   <data name="MoveNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
   <data name="MoveNowhere" xml:space="preserve"><value>სხვა სივრცე, სადაც საიტის დამატება შეგიძლიათ, არ გაქვთ.</value></data>
+  <data name="MovePaymentOverdue" xml:space="preserve"><value>მეორე სივრცის გადახდა დაგვიანებულია.</value></data>
+  <data name="MovePlanLimitReached" xml:space="preserve"><value>მეორე სივრცის გეგმა მეტი საიტის საშუალებას არ იძლევა.</value></data>
   <data name="MoveRunning" xml:space="preserve"><value>მონაცემები სხვა სივრციდან გადმოდის. რიცხვები სრული იქნება, როცა ეს შეტყობინება გაქრება.</value></data>
   <data name="MoveSite" xml:space="preserve"><value>გადატანა</value></data>
   <data name="MoveTitle" xml:space="preserve"><value>სხვა სივრცეში გადატანა</value></data>
@@ -691,11 +769,13 @@
   <data name="NewShare" xml:space="preserve"><value>ახალი გაზიარებული ბმული</value></data>
   <data name="Newest" xml:space="preserve"><value>უახლესი</value></data>
   <data name="NextPage" xml:space="preserve"><value>შემდეგი</value></data>
+  <data name="NextPartition" xml:space="preserve"><value>მომდევნო თვის დანაყოფი</value></data>
   <data name="NoAlertRules" xml:space="preserve"><value>წესები ჯერ არ არის. დაამატეთ, რომ უჩვეულო დღეების შესახებ გაიგოთ.</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>ჯერ არაფერია შენახული.</value></data>
   <data name="NoBoards" xml:space="preserve"><value>დაფები ჯერ არ არის</value></data>
   <data name="NoBoardsHelp" xml:space="preserve"><value>დაფა რამდენიმე საიტის, ბმულისა და პიქსელის რიცხვებს ერთ გვერდზე აჩვენებს ამ სივრცის ყველა წევრს.</value></data>
   <data name="NoCohorts" xml:space="preserve"><value>კოჰორტები ჯერ არ არის.</value></data>
+  <data name="NoCollectors" xml:space="preserve"><value>ბოლო შვიდ დღეში არცერთ შემგროვებელს არ მოუწერია.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>წინა მონაცემები არ არის</value></data>
   <data name="NoDeliveries" xml:space="preserve"><value>ჯერ არაფერი გაგზავნილა.</value></data>
   <data name="NoErrors" xml:space="preserve"><value>ამ პერიოდში შეცდომები არ არის</value></data>
@@ -707,6 +787,7 @@
   <data name="NoGoals" xml:space="preserve"><value>მიზნები ჯერ არ არის</value></data>
   <data name="NoGoalsHelp" xml:space="preserve"><value>აირჩიეთ გვერდი, მაგალითად /thank-you, ან ღონისძიება, მაგალითად sign-up.</value></data>
   <data name="NoHeat" xml:space="preserve"><value>ამ პერიოდში არაფერი ჩაწერილა.</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>ულიმიტო</value></data>
   <data name="NoLinkFound" xml:space="preserve"><value>{0}: ასეთი ბმული არ არის.</value></data>
   <data name="NoLinks" xml:space="preserve"><value>ბმულები ჯერ არ არის</value></data>
   <data name="NoLinksHelp" xml:space="preserve"><value>ბმულს აქვს მოკლე მისამართი, რომელიც ნებისმიერ გვერდზე გადადის და ყველა დაწკაპუნებას ითვლის. გამოიყენეთ პოსტებში, წერილებსა და ქაღალდზე.</value></data>
@@ -731,7 +812,9 @@
   <data name="NotAllowedShort" xml:space="preserve"><value>არა</value></data>
   <data name="NotFoundHelp" xml:space="preserve"><value>მისამართი არასწორია, ან ეკუთვნის სივრცეს, რომლის წევრიც არ ხართ.</value></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>აქ არაფერია</value></data>
+  <data name="NotIncluded" xml:space="preserve"><value>არ შედის</value></data>
   <data name="NotSet" xml:space="preserve"><value>არ არის</value></data>
+  <data name="NotYetStored" xml:space="preserve"><value>ჯერ არ შენახულა</value></data>
   <data name="NoteAllDay" xml:space="preserve"><value>მთელი დღე</value></data>
   <data name="NoteDay" xml:space="preserve"><value>თარიღი</value></data>
   <data name="NoteNotSaved" xml:space="preserve"><value>შენიშვნა არ შეინახა. საჭიროა ტექსტი, მაქსიმუმ 500 სიმბოლო, და თარიღი.</value></data>
@@ -749,7 +832,9 @@
   <data name="OccurrenceReplay" xml:space="preserve"><value>ჩანაწერი</value></data>
   <data name="OccurrenceWatch" xml:space="preserve"><value>ნახეთ, რა მოხდა</value></data>
   <data name="Occurrences" xml:space="preserve"><value>რაოდენობა</value></data>
+  <data name="OfLimit" xml:space="preserve"><value>ლიმიტი: {0}</value></data>
   <data name="Older" xml:space="preserve"><value>უფრო ძველი</value></data>
+  <data name="OldestPartition" xml:space="preserve"><value>უძველესი თვე: {0}.</value></data>
   <data name="OneTimeLink" xml:space="preserve"><value>ერთჯერადი ბმული</value></data>
   <data name="OneTimeLinkHelp" xml:space="preserve"><value>ამ ბმულით {0} აირჩევს პაროლს. ის ერთხელ მუშაობს, 7 დღის განმავლობაში, და მხოლოდ ახლა ჩანს. დააკოპირეთ და თავად გაგზავნეთ.</value></data>
   <data name="OnlyAdministratorsSignIn" xml:space="preserve"><value>აქ პაროლით მხოლოდ ადმინისტრატორები შედიან.</value></data>
@@ -760,6 +845,8 @@
   <data name="OpenReport" xml:space="preserve"><value>ანგარიშის გახსნა</value></data>
   <data name="Openings" xml:space="preserve"><value>ჩვენებები</value></data>
   <data name="OperatingSystems" xml:space="preserve"><value>სისტემები</value></data>
+  <data name="Operations" xml:space="preserve"><value>მუშაობა</value></data>
+  <data name="OperationsAsOf" xml:space="preserve"><value>მდგომარეობა: {0}.</value></data>
   <data name="OptionAuto" xml:space="preserve"><value>თავისით არაფერს ითვლის. ღონისძიებებს თქვენი კოდი აგზავნის.</value></data>
   <data name="OptionDoNotTrack" xml:space="preserve"><value>გამოტოვებს ბრაუზერებს, რომლებიც თვალთვალზე უარს აცხადებენ.</value></data>
   <data name="OptionDomains" xml:space="preserve"><value>ითვლის მხოლოდ ამ ჰოსტებზე.</value></data>
@@ -772,7 +859,14 @@
   <data name="OptionVitals" xml:space="preserve"><value>ზომავს, რამდენად სწრაფად იტვირთება და პასუხობს გვერდები. ტვირთავს მეორე პატარა სკრიპტს.</value></data>
   <data name="Or" xml:space="preserve"><value>ან</value></data>
   <data name="OtherProperties" xml:space="preserve"><value>სხვა თვისებები</value></data>
+  <data name="OverQuota" xml:space="preserve"><value>გეგმის ზევით უარყოფილი</value></data>
   <data name="Overview" xml:space="preserve"><value>მიმოხილვა</value></data>
+  <data name="OwnAddress" xml:space="preserve"><value>საკუთარი მისამართი</value></data>
+  <data name="OwnAddressHelp" xml:space="preserve"><value>ეს სივრცე შეიძლება თქვენი დომენით გაიხსნას. ჯერ DNS ჩანაწერით დაადასტურეთ, რომ ის თქვენია.</value></data>
+  <data name="OwnAddressHint" xml:space="preserve"><value>მაგალითად, stats.example.com</value></data>
+  <data name="OwnLook" xml:space="preserve"><value>საკუთარი იერსახე</value></data>
+  <data name="OwnLookHelp" xml:space="preserve"><value>ლოგო, ფერი და მისამართი გამოიყენება ამ სივრცის პანელში, წერილებსა და გაზიარებულ გვერდებზე.</value></data>
+  <data name="OwnLookNotInPlan" xml:space="preserve"><value>თქვენს გეგმაში საკუთარი იერსახე არ შედის</value></data>
   <data name="Owners" xml:space="preserve"><value>მფლობელები</value></data>
   <data name="PageFault" xml:space="preserve"><value>რაღაც შეფერხდა</value></data>
   <data name="PageFaultHelp" xml:space="preserve"><value>ბოლო ცვლილება შეიძლება არ შენახულა. ჩატვირთეთ გვერდი თავიდან, რომ ნახოთ მიმდინარე მდგომარეობა.</value></data>
@@ -846,6 +940,8 @@
   <data name="PartWords" xml:space="preserve"><value>ტექსტი</value></data>
   <data name="PartWordsHelp" xml:space="preserve"><value>შენიშვნა მათთვის, ვინც ამ დაფას კითხულობს.</value></data>
   <data name="PartWordsText" xml:space="preserve"><value>ტექსტი</value></data>
+  <data name="PartitionLater" xml:space="preserve"><value>შეიქმნება თვის დაწყებამდე ათი დღით ადრე</value></data>
+  <data name="PartitionReady" xml:space="preserve"><value>მზადაა</value></data>
   <data name="Password" xml:space="preserve"><value>პაროლი</value></data>
   <data name="PasswordEndsSessions" xml:space="preserve"><value>ყველა სხვა მოწყობილობა სისტემიდან გამოვა.</value></data>
   <data name="PasswordFormHelp" xml:space="preserve"><value>როცა გამორთულია, პაროლით მხოლოდ ადმინისტრატორები შედიან. გახსნილი სესიები რჩება.</value></data>
@@ -853,6 +949,9 @@
   <data name="PasswordHint" xml:space="preserve"><value>მინიმუმ 12 სიმბოლო.</value></data>
   <data name="PasswordSaved" xml:space="preserve"><value>პაროლი შენახულია. შედით მისი გამოყენებით.</value></data>
   <data name="PasswordWrong" xml:space="preserve"><value>ეს არ არის თქვენი მიმდინარე პაროლი.</value></data>
+  <data name="PastDueKeepWorking" xml:space="preserve"><value>ყველაფერი მუშაობს. გთხოვთ, დაფაროთ გადასახდელი.</value></data>
+  <data name="PastDueNoAccess" xml:space="preserve"><value>ამის შემდეგ ანგარიშები დაიკეტება. შეგროვება გრძელდება და არაფერი იკარგება.</value></data>
+  <data name="PastDueNothingNew" xml:space="preserve"><value>ამის შემდეგ საიტის, ბმულის ან წევრის დამატება შეუძლებელია. ანგარიშები და შეგროვება გრძელდება.</value></data>
   <data name="Pause" xml:space="preserve"><value>შეჩერება</value></data>
   <data name="PauseNamed" xml:space="preserve"><value>შეჩერება: {0}</value></data>
   <data name="Paused" xml:space="preserve"><value>შეჩერებულია</value></data>
@@ -864,10 +963,30 @@
   <data name="Period" xml:space="preserve"><value>პერიოდი</value></data>
   <data name="PersonIsDisabled" xml:space="preserve"><value>გათიშულია</value></data>
   <data name="PersonName" xml:space="preserve"><value>სახელი</value></data>
+  <data name="PickColour" xml:space="preserve"><value>ფერი</value></data>
   <data name="Pixel" xml:space="preserve"><value>პიქსელი</value></data>
   <data name="PixelAddress" xml:space="preserve"><value>ჩასასმელი სურათი</value></data>
   <data name="Pixels" xml:space="preserve"><value>პიქსელები</value></data>
   <data name="Place" xml:space="preserve"><value>ადგილი</value></data>
+  <data name="Plan" xml:space="preserve"><value>გეგმა</value></data>
+  <data name="PlanAndUsage" xml:space="preserve"><value>გეგმა და მოხმარება</value></data>
+  <data name="PlanChangedByAdministrator" xml:space="preserve"><value>გეგმას ამ ინსტალაციის ადმინისტრატორი ანიჭებს.</value></data>
+  <data name="PlanChangedByOwner" xml:space="preserve"><value>გეგმის შეცვლა სივრცის მფლობელს შეუძლია.</value></data>
+  <data name="PlanIsTheOnlyOne" xml:space="preserve"><value>ამ ინსტალაციაში ერთი გეგმაა.</value></data>
+  <data name="PlanKeepsLess" xml:space="preserve"><value>ეს გეგმა მონაცემებს {0} დღე ინახავს</value></data>
+  <data name="PlanKeepsLessHelp" xml:space="preserve"><value>უფრო ძველი მონაცემები ცვლილებიდან შვიდ დღეში სამუდამოდ წაიშლება. საჭირო მონაცემები მანამდე გაიტანეთ.</value></data>
+  <data name="PlanLimitReached" xml:space="preserve"><value>გეგმა მეტის საშუალებას არ იძლევა.</value></data>
+  <data name="PlanNotAllowed" xml:space="preserve"><value>თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
+  <data name="PlanNotFound" xml:space="preserve"><value>ჯერ არ არის ფასიანი გეგმა, რომლის გადახდაც დაგვიანდებოდა.</value></data>
+  <data name="PlanOf" xml:space="preserve"><value>გეგმა: {0}</value></data>
+  <data name="PlanPastDue" xml:space="preserve"><value>გადახდა დაგვიანებულია.</value></data>
+  <data name="PlanPastDueFrom" xml:space="preserve"><value>გადახდა დაგვიანებულია. შეზღუდვა მოქმედებს {0}-დან.</value></data>
+  <data name="PlanPaymentOverdue" xml:space="preserve"><value>გადახდა დაგვიანებულია.</value></data>
+  <data name="PlanUnlimited" xml:space="preserve"><value>შეუზღუდავი</value></data>
+  <data name="PretendPayment" xml:space="preserve"><value>სავარჯიშო გადახდა</value></data>
+  <data name="PretendPaymentHelp" xml:space="preserve"><value>ეს ინსტალაცია გადახდის სისტემის შემცვლელს იყენებს. ფული არ იხარჯება.</value></data>
+  <data name="PretendToFail" xml:space="preserve"><value>ვითომ ჩავარდნილი გადახდა</value></data>
+  <data name="PretendToPay" xml:space="preserve"><value>ვითომ გადახდა</value></data>
   <data name="Preview" xml:space="preserve"><value>ნახვა</value></data>
   <data name="PreviewNamed" xml:space="preserve"><value>ნახვა: {0}</value></data>
   <data name="PreviousPage" xml:space="preserve"><value>წინა</value></data>
@@ -943,6 +1062,8 @@
   <data name="QuestionVitals" xml:space="preserve"><value>ყველა საზომი</value></data>
   <data name="QuestionWeekly" xml:space="preserve"><value>როდის მოდიან?</value></data>
   <data name="QuestionWhy" xml:space="preserve"><value>რა შეიცვალა?</value></data>
+  <data name="Queue" xml:space="preserve"><value>რიგი</value></data>
+  <data name="QueueState" xml:space="preserve"><value>{0}, ლიმიტი {1}</value></data>
   <data name="RangeAllTime" xml:space="preserve"><value>მთელი დრო</value></data>
   <data name="RangeEarlier" xml:space="preserve"><value>წინა პერიოდი</value></data>
   <data name="RangeLast12Months" xml:space="preserve"><value>ბოლო 12 თვე</value></data>
@@ -1001,13 +1122,16 @@
   <data name="RecoverySent" xml:space="preserve"><value>თუ ამ მისამართით ანგარიში არსებობს, ბმული გზაშია.</value></data>
   <data name="ReferrerBrands" xml:space="preserve"><value>წყარო ბრენდები</value></data>
   <data name="Referrers" xml:space="preserve"><value>წყარო საიტები</value></data>
+  <data name="Refresh" xml:space="preserve"><value>განახლება</value></data>
   <data name="Regions" xml:space="preserve"><value>რეგიონები</value></data>
   <data name="Release" xml:space="preserve"><value>ვერსია</value></data>
   <data name="RemoveFilter" xml:space="preserve"><value>ფილტრის მოხსნა: {0}</value></data>
+  <data name="RemoveLogo" xml:space="preserve"><value>ლოგოს მოშორება</value></data>
   <data name="RemoveMember" xml:space="preserve"><value>მოცილება</value></data>
   <data name="RemoveMemberHelp" xml:space="preserve"><value>წვდომას მაშინვე დაკარგავს. მისი შექმნილი მოწვევები აღარ იმუშავებს.</value></data>
   <data name="RemoveNamed" xml:space="preserve"><value>მოცილება: {0}</value></data>
   <data name="RemoveValue" xml:space="preserve"><value>{0}: მოხსნა</value></data>
+  <data name="ReplaceLogo" xml:space="preserve"><value>აირჩიეთ სხვა ფაილი</value></data>
   <data name="Replay" xml:space="preserve"><value>ჩანაწერი</value></data>
   <data name="ReplayAnyLength" xml:space="preserve"><value>ნებისმიერი</value></data>
   <data name="ReplayAtLeast" xml:space="preserve"><value>სულ მცირე {0}</value></data>
@@ -1044,6 +1168,7 @@
   <data name="ReplaySkipIdle" xml:space="preserve"><value>უმოქმედობის გამოტოვება</value></data>
   <data name="ReplaySpeed" xml:space="preserve"><value>სიჩქარე</value></data>
   <data name="ReplayStarted" xml:space="preserve"><value>დაიწყო</value></data>
+  <data name="ReplayState" xml:space="preserve"><value>{0}, ღონისძიებები: {1}</value></data>
   <data name="ReplayTyped" xml:space="preserve"><value>ჩაწერა ველში</value></data>
   <data name="Replays" xml:space="preserve"><value>ჩანაწერები</value></data>
   <data name="ReplaysAll" xml:space="preserve"><value>ამ პერიოდში</value></data>
@@ -1088,6 +1213,8 @@
   <data name="RevokeOf" xml:space="preserve"><value>მოწვევის გაუქმება: {0}</value></data>
   <data name="Right" xml:space="preserve"><value>უფლება</value></data>
   <data name="RightDeleteWorkspace" xml:space="preserve"><value>სამუშაო სივრცის წაშლა</value></data>
+  <data name="RightManageBilling" xml:space="preserve"><value>გეგმის არჩევა და გადახდა</value></data>
+  <data name="RightManageBranding" xml:space="preserve"><value>სივრცის ლოგოს, ფერისა და მისამართის შეცვლა</value></data>
   <data name="RightManageMembers" xml:space="preserve"><value>სივრცის გადარქმევა, მოწვევა, როლების შეცვლა, წევრების მოცილება</value></data>
   <data name="RightManageOwners" xml:space="preserve"><value>მფლობელების დანიშვნა და შეცვლა</value></data>
   <data name="RightManageSites" xml:space="preserve"><value>საიტების, ბმულების, შენიშვნებისა და სეგმენტების დამატება, შეცვლა, განულება და წაშლა</value></data>
@@ -1103,6 +1230,7 @@
   <data name="RoleOwner" xml:space="preserve"><value>მფლობელი</value></data>
   <data name="RoleViewer" xml:space="preserve"><value>მხოლოდ ნახვა</value></data>
   <data name="RolesTitle" xml:space="preserve"><value>რა შეუძლია თითოეულ როლს</value></data>
+  <data name="RowsErased" xml:space="preserve"><value>{0} ჩანაწერი</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.</value></data>
   <data name="Save" xml:space="preserve"><value>შენახვა</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>ფილტრების სეგმენტად შენახვა</value></data>
@@ -1220,6 +1348,7 @@
   <data name="SessionVisitor" xml:space="preserve"><value>ვიზიტორი</value></data>
   <data name="Sessions" xml:space="preserve"><value>სესიები</value></data>
   <data name="SessionsAll" xml:space="preserve"><value>ყველა სესია</value></data>
+  <data name="SetAside" xml:space="preserve"><value>გვერდზე გადადებული ფაილები</value></data>
   <data name="SetUp" xml:space="preserve"><value>გამართვა</value></data>
   <data name="SetUpApp" xml:space="preserve"><value>აპის გამართვა</value></data>
   <data name="Settings" xml:space="preserve"><value>პარამეტრები</value></data>
@@ -1319,6 +1448,7 @@
   <data name="SignalTooMany" xml:space="preserve"><value>ამ საიტმა ზღვარს მიაღწია. ჯერ ერთი წაშალეთ.</value></data>
   <data name="SignedInAt" xml:space="preserve"><value>შესვლა</value></data>
   <data name="SignedInDevices" xml:space="preserve"><value>სად ხართ შესული</value></data>
+  <data name="SinceStart" xml:space="preserve"><value>გაშვებიდან: {0}</value></data>
   <data name="Site" xml:space="preserve"><value>საიტი</value></data>
   <data name="SiteChangeNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში საიტის შეცვლას არ ითვალისწინებს.</value></data>
   <data name="SiteDomain" xml:space="preserve"><value>დომენი</value></data>
@@ -1329,13 +1459,20 @@
   <data name="SiteNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.</value></data>
   <data name="SiteNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში საიტის დამატებას არ ითვალისწინებს.</value></data>
   <data name="SiteNotFound" xml:space="preserve"><value>ეს საიტი აღარ არსებობს.</value></data>
+  <data name="SitePaymentOverdue" xml:space="preserve"><value>გადახდა დაგვიანებულია. ახალი საიტის დამატება მის შემდეგ შეიძლება.</value></data>
+  <data name="SitePlanLimitReached" xml:space="preserve"><value>ამ სივრცის გეგმა მეტი საიტის საშუალებას არ იძლევა.</value></data>
   <data name="Sites" xml:space="preserve"><value>საიტები</value></data>
+  <data name="SitesCountHelp" xml:space="preserve"><value>საიტების ლიმიტი მხოლოდ ვებსაიტებს ითვლის. ბმულები და პიქსელები უფასოა, მათი ღონისძიებები კი ითვლება.</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>შიგთავსზე გადასვლა</value></data>
   <data name="SourceEventProperty" xml:space="preserve"><value>ღონისძიების თვისება</value></data>
   <data name="SourceField" xml:space="preserve"><value>გვერდი, კამპანია, ადგილი ან მოწყობილობა</value></data>
   <data name="SourceSessionProperty" xml:space="preserve"><value>ვიზიტორის თვისება</value></data>
   <data name="SplitBy" xml:space="preserve"><value>დაყოფა</value></data>
+  <data name="Spool" xml:space="preserve"><value>დისკზე ელის</value></data>
+  <data name="SpoolState" xml:space="preserve"><value>{0}, ფაილები: {1}</value></data>
+  <data name="SpooledEvents" xml:space="preserve"><value>ჯერ დისკზე შენახული</value></data>
   <data name="StackFrames" xml:space="preserve"><value>სტეკი</value></data>
+  <data name="StandardColour" xml:space="preserve"><value>სტანდარტული ფერის დაბრუნება</value></data>
   <data name="StandardPeriod" xml:space="preserve"><value>პერიოდი, რომლითაც ანგარიშები იხსნება</value></data>
   <data name="StatisticAverage" xml:space="preserve"><value>საშუალო</value></data>
   <data name="StatisticCount" xml:space="preserve"><value>რაოდენობა</value></data>
@@ -1369,6 +1506,7 @@
   <data name="StepWait" xml:space="preserve"><value>მედიანური დრო ამ ნაბიჯამდე: {0}</value></data>
   <data name="StepsOf" xml:space="preserve"><value>{0}: ნაბიჯები</value></data>
   <data name="StillRunning" xml:space="preserve"><value>ჯერ მიმდინარეობს</value></data>
+  <data name="StoredEvents" xml:space="preserve"><value>შენახულია</value></data>
   <data name="Strict" xml:space="preserve"><value>თითოეული ნაბიჯი უნდა იყოს ვიზიტორის მომდევნო მოქმედება</value></data>
   <data name="StrictWords" xml:space="preserve"><value>შუალედური მოქმედების გარეშე</value></data>
   <data name="SummaryIntro" xml:space="preserve"><value>{0}, წინა პერიოდთან შედარებით. დრო მოცემულია ზონაში {1}.</value></data>
@@ -1401,6 +1539,7 @@
   <data name="TrackedNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.</value></data>
   <data name="TrackedNotAllowed" xml:space="preserve"><value>თქვენი როლი ამ სივრცეში ბმულებისა და პიქსელების შეცვლას არ ითვალისწინებს.</value></data>
   <data name="TrackedNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
+  <data name="TrackedPaymentOverdue" xml:space="preserve"><value>გადახდა დაგვიანებულია. ახალი მისამართის დამატება მის შემდეგ შეიძლება.</value></data>
   <data name="TrackedResetHelp" xml:space="preserve"><value>შლის ყველაფერს, რაც აქამდე დაითვალა. მისამართი კვლავ მუშაობს და ამ მომენტის შემდეგ მომხდარი შენარჩუნდება.</value></data>
   <data name="TrackedSlug" xml:space="preserve"><value>მოკლე სახელი მისამართში</value></data>
   <data name="TrackedSlugHint" xml:space="preserve"><value>შეცვლის შემდეგ ძველი მისამართი აღარ იმუშავებს. ის ამ სივრცისთვის რჩება დაჯავშნილი.</value></data>
@@ -1415,6 +1554,7 @@
   <data name="TurnOffRequiredHelp" xml:space="preserve"><value>თქვენთვის სავალდებულოა. ყველგან გამოხვალთ და შესვლისას ხელახლა გამართავთ.</value></data>
   <data name="TurnOffTitle" xml:space="preserve"><value>გამორთვა ან ტელეფონის შეცვლა</value></data>
   <data name="TurnOn" xml:space="preserve"><value>ჩართვა</value></data>
+  <data name="TurnedAway" xml:space="preserve"><value>უარყოფილი, ხელახლა გამოსაგზავნი</value></data>
   <data name="TypeNameToConfirm" xml:space="preserve"><value>დასადასტურებლად აკრიფეთ {0}</value></data>
   <data name="Undo" xml:space="preserve"><value>გაუქმება</value></data>
   <data name="Undone" xml:space="preserve"><value>ბოლო ცვლილება გაუქმდა.</value></data>
@@ -1426,6 +1566,7 @@
   <data name="UnitSecond" xml:space="preserve"><value>წმ</value></data>
   <data name="UnitThousand" xml:space="preserve"><value>ათ.</value></data>
   <data name="UnknownDevice" xml:space="preserve"><value>უცნობი ბრაუზერი</value></data>
+  <data name="UnstorableEvents" xml:space="preserve"><value>ვერ შეინახა</value></data>
   <data name="Unsubscribe" xml:space="preserve"><value>გამოწერის გაუქმება</value></data>
   <data name="UnsubscribeAlertHelp" xml:space="preserve"><value>ამ გაფრთხილების წერილებს აღარ მიიღებთ: {0}. სხვა მიმღებები კვლავ მიიღებენ.</value></data>
   <data name="UnsubscribeReportHelp" xml:space="preserve"><value>ამ ანგარიშს აღარ მიიღებთ: {0}. სხვა მიმღებები კვლავ მიიღებენ.</value></data>
@@ -1434,6 +1575,17 @@
   <data name="UnsubscribedReportHelp" xml:space="preserve"><value>ამ ანგარიშს აღარ იღებთ: {0}. სივრცის წევრს შეუძლია ხელახლა დაგამატოთ.</value></data>
   <data name="UnusualHelp" xml:space="preserve"><value>ვიღებთ ბოლო 8 კვირის იმავე დღეს და საათს. მათი შუა მნიშვნელობა ჩვეულებრივია. უჩვეულოა ის, რაც მას ჩვეულებრივ გაფანტვაზე სამჯერ მეტად სცილდება, და მინიმუმ შუა მნიშვნელობის კვადრატული ფესვის გასამმაგებულზე მეტად.</value></data>
   <data name="UnusualRateHelp" xml:space="preserve"><value>ვიღებთ ბოლო 8 კვირის იმავე დღეს და საათს. მათი შუა მნიშვნელობა ჩვეულებრივია. უჩვეულოა ის, რაც მას ჩვეულებრივ გაფანტვაზე სამჯერ მეტად სცილდება. როცა ვიზიტები ცოტაა, შემთხვევითობა დიდია და დასაშვები მანძილი იზრდება.</value></data>
+  <data name="UsageForecast" xml:space="preserve"><value>თვის პროგნოზი</value></data>
+  <data name="UsageMailNear" xml:space="preserve"><value>ამ თვის ღონისძიებების უმეტესობა გამოყენებულია</value></data>
+  <data name="UsageMailNearIntro" xml:space="preserve"><value>თქვენმა სივრცემ გეგმის „{0}“ ღონისძიებების 80%-ზე მეტი გამოიყენა. ლიმიტის შემდეგ კიდევ {1} ღონისძიება შეინახება, შემდეგ კი ახლები მომდევნო თვემდე აღარ მიიღება.</value></data>
+  <data name="UsageMailReached" xml:space="preserve"><value>ამ თვის ღონისძიებები ამოიწურა</value></data>
+  <data name="UsageMailReachedIntro" xml:space="preserve"><value>თქვენმა სივრცემ გეგმის „{0}“ ყველა ღონისძიება გამოიყენა. კიდევ {1} ღონისძიება შეინახება, შემდეგ კი ახლები მომდევნო თვემდე აღარ მიიღება.</value></data>
+  <data name="UsageMailReason" xml:space="preserve"><value>ამ წერილს იღებთ, რადგან {0} თქვენია.</value></data>
+  <data name="UsageNear" xml:space="preserve"><value>ამ თვის ღონისძიებების {0} გამოყენებულია. თვლა თავიდან იწყება: {1}.</value></data>
+  <data name="UsageReached" xml:space="preserve"><value>გეგმის ღონისძიებები ამ თვისთვის ამოიწურა ({0}). თვლა თავიდან იწყება: {1}.</value></data>
+  <data name="UsageRefused" xml:space="preserve"><value>ახალი ღონისძიებები აღარ მიიღება: გეგმა და რეზერვი ამოიწურა ({0}). შეგროვება განახლდება: {1}.</value></data>
+  <data name="UseDomainHelp" xml:space="preserve"><value>ჩართეთ, როცა ეს მისამართი ბრაუზერში ამ ინსტალაციას ხსნის. სერვერის მმართველმა მისამართი უნდა დაუშვას და სერტიფიკატით უზრუნველყოს.</value></data>
+  <data name="UseDomainInLinks" xml:space="preserve"><value>ამ მისამართის გამოყენება წერილებსა და გაზიარებულ ბმულებში</value></data>
   <data name="UseSuggestion" xml:space="preserve"><value>შემოთავაზების გამოყენება</value></data>
   <data name="ValidFor" xml:space="preserve"><value>მოქმედების ვადა</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>მოქმედებს</value></data>
@@ -1445,6 +1597,16 @@
   <data name="VisitDuration" xml:space="preserve"><value>დრო ერთ ვიზიტზე</value></data>
   <data name="VisitSeconds" xml:space="preserve"><value>დრო ერთ ვიზიტზე, წამი</value></data>
   <data name="Visitor" xml:space="preserve"><value>ვიზიტორი</value></data>
+  <data name="VisitorBusy" xml:space="preserve"><value>ამ საიტის მონაცემები გადადის. სცადეთ, როცა დასრულდება.</value></data>
+  <data name="VisitorCoverage" xml:space="preserve"><value>ჩანს მხოლოდ ამ იდენტიფიკატორის მქონე სესიები. მის გარეშე შესრულებული მოქმედებები არ გამოირჩევა.</value></data>
+  <data name="VisitorData" xml:space="preserve"><value>ვიზიტორის მონაცემები</value></data>
+  <data name="VisitorDataIntro" xml:space="preserve"><value>იპოვეთ, გაიტანეთ ან წაშალეთ ყველაფერი, რაც ერთ ამოცნობილ ვიზიტორზე ინახება.</value></data>
+  <data name="VisitorErased" xml:space="preserve"><value>წაიშალა: {0} სესია, სულ {1} ჩანაწერი.</value></data>
+  <data name="VisitorId" xml:space="preserve"><value>ვიზიტორის იდენტიფიკატორი</value></data>
+  <data name="VisitorIdHint" xml:space="preserve"><value>იდენტიფიკატორი, რომელსაც თქვენი საიტი ვიზიტორის ამოცნობისას აგზავნის.</value></data>
+  <data name="VisitorIdPrivate" xml:space="preserve"><value>იდენტიფიკატორი არ ხვდება მისამართში, სერვერის ჟურნალსა და მოქმედებების ჟურნალში.</value></data>
+  <data name="VisitorNotAllowed" xml:space="preserve"><value>თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
+  <data name="VisitorNotFound" xml:space="preserve"><value>ამ იდენტიფიკატორზე არაფერი ინახება.</value></data>
   <data name="Visitors" xml:space="preserve"><value>ვიზიტორები</value></data>
   <data name="VisitorsInLast30Days" xml:space="preserve"><value>ვიზიტორები, ბოლო 30 დღე</value></data>
   <data name="VisitorsLast7Days" xml:space="preserve"><value>ვიზიტორები, ბოლო 7 დღე</value></data>
@@ -1476,8 +1638,10 @@
   <data name="WaitingForOpening" xml:space="preserve"><value>პირველი ნახვის მოლოდინში</value></data>
   <data name="WaitingForOpeningHelp" xml:space="preserve"><value>ჩასვით ეს სურათი გვერდში ან წერილში. ეს გვერდი თავად განახლდება.</value></data>
   <data name="WaitingHelp" xml:space="preserve"><value>კოდის ჩასმის შემდეგ გახსენით {0} სხვა ჩანართში. ეს გვერდი თავად განახლდება.</value></data>
+  <data name="WaitingInQueues" xml:space="preserve"><value>რიგში</value></data>
   <data name="WeeklyHour" xml:space="preserve"><value>საათი</value></data>
   <data name="WeeklyOf" xml:space="preserve"><value>ვიზიტორები კვირის დღეებისა და საათების მიხედვით, {0}</value></data>
+  <data name="WhatIsStored" xml:space="preserve"><value>რა ინახება</value></data>
   <data name="WhoCreatesWorkspaces" xml:space="preserve"><value>ვის შეუძლია სივრცის შექმნა</value></data>
   <data name="WhyList" xml:space="preserve"><value>ყველაზე დიდი ცვლილებები</value></data>
   <data name="WhyMethod" xml:space="preserve"><value>მხოლოდ ცვლილებები, რომლებსაც შემთხვევითობა ვერ ხსნის და რომლებიც დანარჩენი ტრაფიკისგან განსხვავდება. სტრიქონები შეიძლება იკვეთებოდეს.</value></data>
@@ -1498,6 +1662,8 @@
   <data name="WithoutBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Workspace" xml:space="preserve"><value>სამუშაო სივრცე</value></data>
   <data name="WorkspaceAlreadyMember" xml:space="preserve"><value>თქვენ უკვე წევრი ხართ.</value></data>
+  <data name="WorkspaceClosed" xml:space="preserve"><value>ანგარიშები დაკეტილია</value></data>
+  <data name="WorkspaceClosedHelp" xml:space="preserve"><value>ამ სივრცის გადახდა დაგვიანებულია. ღონისძიებები კვლავ გროვდება, ანგარიშები კი გადახდის შემდეგ გაიხსნება.</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>ჩვეულებრივ, თქვენი კომპანია ან გუნდი.</value></data>
   <data name="WorkspaceInvitationNotValid" xml:space="preserve"><value>ეს მოწვევა არ მოქმედებს. შესაძლოა ვადა გაუვიდა ან გაუქმდა.</value></data>
   <data name="WorkspaceLastOwner" xml:space="preserve"><value>სამუშაო სივრცეს მფლობელი სჭირდება. ჯერ სხვა დანიშნეთ მფლობელად.</value></data>
@@ -1506,8 +1672,11 @@
   <data name="WorkspaceNameRequired" xml:space="preserve"><value>შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.</value></data>
   <data name="WorkspaceNotAllowed" xml:space="preserve"><value>თქვენი როლი ამის უფლებას არ იძლევა.</value></data>
   <data name="WorkspaceNotFound" xml:space="preserve"><value>ის აღარ არსებობს.</value></data>
+  <data name="WorkspacePaymentOverdue" xml:space="preserve"><value>ამ სივრცის გადახდა დაგვიანებულია. ახალი წევრები მის შემდეგ შემოვლენ.</value></data>
+  <data name="WorkspacePlanLimitReached" xml:space="preserve"><value>ამ სივრცის გეგმა მეტი წევრის საშუალებას არ იძლევა.</value></data>
   <data name="WorkspaceSettings" xml:space="preserve"><value>წევრები და პარამეტრები</value></data>
   <data name="Workspaces" xml:space="preserve"><value>სამუშაო სივრცეები</value></data>
   <data name="YourName" xml:space="preserve"><value>თქვენი სახელი</value></data>
+  <data name="YourPlan" xml:space="preserve"><value>თქვენი გეგმა: {0}</value></data>
   <data name="YourRole" xml:space="preserve"><value>თქვენი როლი აქ: {0}.</value></data>
 </root>

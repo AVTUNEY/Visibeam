@@ -1,0 +1,37 @@
+@page "/w/{Slug}/plan/pay"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PlanChangePage
+
+<PageTitle>@Text["PretendPayment"]</PageTitle>
+@if (Access is { } access && Billing is LocalBilling billing)
+{
+    <Frame Access="access" IsWorkspaceSettings="true" IsPlan="true">
+        <PageHead Title="@Text["PretendPayment"]" />
+        <Outcome Problem="@ProblemText" />
+        <div class="card stack">
+            <p>@Text["PretendPaymentHelp"]</p>
+            <p><strong>@Words.Name(Plan.Code)</strong> @Words.Price(Plan.Code)</p>
+            <div class="actions">
+                <PostForm Name="pay" OnSubmit="() => FinishAsync(billing.PayAsync(access, Plan, Aborted))">
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["PretendToPay"]</VbButton>
+                </PostForm>
+                <PostForm Name="fail" OnSubmit="() => FinishAsync(billing.FailAsync(access, Aborted))">
+                    <VbButton Type="submit">@Text["PretendToFail"]</VbButton>
+                </PostForm>
+                <VbButton Tone="ButtonTone.Quiet" Href="@Paths.Plan(Slug)">@Text["Cancel"]</VbButton>
+            </div>
+        </div>
+    </Frame>
+}
+
+@code {
+    private async Task FinishAsync(Task<PlanProblem> payment)
+    {
+        Problem = await payment;
+        if (Problem == PlanProblem.None)
+        {
+            Navigation.NavigateTo(Paths.Plan(Slug));
+        }
+    }
+}

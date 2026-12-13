@@ -4,7 +4,7 @@
 @font-face { font-family: 'FiraGO'; font-weight: 500; font-display: swap; src: url('../fonts/firago-georgian-500.woff2') format('woff2'); unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
 @font-face { font-family: 'FiraGO'; font-weight: 600; font-display: swap; src: url('../fonts/firago-georgian-600.woff2') format('woff2'); unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
 
-:root {
+:root, .theme-light {
   color-scheme: light;
   --ground: #f5f5f7;
   --raised: #ffffff;
@@ -91,7 +91,7 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'], .theme-dark {
   color-scheme: dark;
   --ground: #000000;
   --raised: #1c1c1e;

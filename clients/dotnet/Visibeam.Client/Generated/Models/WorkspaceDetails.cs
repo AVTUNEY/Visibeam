@@ -9,4 +9,6 @@ public sealed record WorkspaceDetails
     public required string Slug { get; init; }
 
     public required bool MayChange { get; init; }
+
+    public required bool IsClosed { get; init; }
 }

@@ -1,0 +1,89 @@
+@inject PlanWords Words
+@inject PlanCatalogue Catalogue
+@inject IStringLocalizer<Text> Text
+
+@if (Words.Notice(Overview, Format) is { } notice)
+{
+    <div class="warning"><VbNotice IsProblem="true" Title="@notice"><p>@Consequence</p></VbNotice></div>
+}
+<section class="usage" aria-label="@Text["EventsThisMonth"]">
+    <div class="readouts">
+        <VbReadout Label="@Text["EventsThisMonth"]" Value="@Format.Number(Usage.Total)" ChangeDescription="@OfLimit(Plan.MonthlyEvents)" ShowsBefore="true" />
+        <VbReadout Label="@Text["UsageForecast"]" Value="@(_forecast is { } total ? Format.Number(total) : "–")" ChangeDescription="@Text[_forecast is null ? "ForecastTooEarly" : "ForecastHelp"]" ShowsBefore="true" />
+        <VbReadout Label="@Text["Sites"]" Value="@Format.Number(Overview.Sites)" ChangeDescription="@OfLimit(Plan.Sites)" ShowsBefore="true" />
+        <VbReadout Label="@Text["Members"]" Value="@Format.Number(Overview.Members)" ChangeDescription="@OfLimit(Plan.Members)" ShowsBefore="true" />
+    </div>
+    <SeriesEvidence Chart="_chart" Range="Month" Format="Format" />
+</section>
+<Question Id="plan" Title="@Text["YourPlan", Words.Name(Plan.Code)]">
+    <div class="wide">
+        @if (Catalogue.HasChoice)
+        {
+            <PlanTable Current="@Plan.Code" Format="Format" ChoiceFor="@(CanPay && Access.Allows(WorkspaceRight.ManageBilling) ? Access.Slug : null)" />
+        }
+        else
+        {
+            <PlanLimitList Plan="Plan" Format="Format" />
+        }
+        <p class="quiet small">@Text[Catalogue.HasChoice ? CanPay ? "PlanChangedByOwner" : "PlanChangedByAdministrator" : "PlanIsTheOnlyOne"]</p>
+    </div>
+</Question>
+<Question Id="counting" Title="@Text["HowEventsCount"]">
+    <div class="stack wide">
+        <p>@Text["EventsCountHelp"]</p>
+        @if (Plan.MonthlyEvents is not null)
+        {
+            <p>@Text["GraceHelp", Format.Number(Plan.GraceEvents)]</p>
+        }
+        <p>@Text["SitesCountHelp"]</p>
+    </div>
+</Question>
+
+@code {
+    private SeriesChartModel _chart = null!;
+    private long? _forecast;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PlanOverview Overview { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool CanPay { get; set; }
+
+    private ReportFormat Format { get; set; } = null!;
+
+    private Plan Plan => Overview.Standing.Plan;
+
+    private EventUsage Usage => Overview.Usage;
+
+    private DateRange Month => new(At(Usage.FirstDay), At(Usage.NextMonth));
+
+    private string Consequence => Overview.Standing.State == BillingState.PastDue
+        ? Text[$"PastDue{Plan.PastDueRule}"]
+        : Text["GraceHelp", Format.Number(Plan.GraceEvents)];
+
+    protected override void OnParametersSet()
+    {
+        Format = ReportFormats.In(TimeZoneInfo.Utc, Text);
+        _forecast = Usage.Forecast();
+        var days = Enumerable.Range(0, Usage.DaysInMonth).Select(index => Usage.FirstDay.AddDays(index)).ToArray();
+        _chart = new(
+            Text["EventsPerDay"],
+            "",
+            [.. days.Select(Point)],
+            [.. NiceScale.Ticks(days.Max(Usage.On)).Select(tick => new ChartTick(tick, Format.Compact(tick)))],
+            Usage.Today.Day - 1);
+    }
+
+    private static DateTimeOffset At(DateOnly day) => new(day.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+
+    private SeriesChartPoint Point(DateOnly day)
+    {
+        var isOver = day <= Usage.Today;
+        return new(Format.Bucket(At(day), BucketUnit.Day), Format.Moment(At(day), BucketUnit.Day), isOver ? Usage.On(day) : null, isOver ? Format.Number(Usage.On(day)) : "–");
+    }
+
+    private string OfLimit(long? limit) => limit is { } most ? Text["OfLimit", Format.Number(most)] : Text["NoLimit"];
+}

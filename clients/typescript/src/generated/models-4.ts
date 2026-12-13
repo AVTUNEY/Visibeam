@@ -67,6 +67,7 @@ export type WorkspaceDetails = {
   name: string;
   slug: string;
   mayChange: boolean;
+  isClosed: boolean;
 };
 
 export type WorkspaceList = {

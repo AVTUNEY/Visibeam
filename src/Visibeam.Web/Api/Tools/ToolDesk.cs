@@ -1,5 +1,6 @@
 using ModelContextProtocol;
 using Visibeam.Storage.Keys;
+using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Api.Contracts;
 using Visibeam.Web.Api.Reports;
 
@@ -29,10 +30,13 @@ internal sealed class ToolDesk(IHttpContextAccessor http, KeyPlaces places, Repo
         return ToolAnswer.Write(Value(await read(report)), report.Site.Name);
     }
 
-    public async Task<ApiSite> SiteAsync(string site, CancellationToken cancellationToken) =>
-        Guid.TryParse(site, out var id) && await places.SiteAsync(Key, id, cancellationToken) is { } found
-            ? found
-            : throw new McpException("This key sees no site with this id. Call list_sites for the ids.");
+    public async Task<ApiSite> SiteAsync(string site, CancellationToken cancellationToken)
+    {
+        var found = Guid.TryParse(site, out var id) ? await places.SiteAsync(Key, id, cancellationToken) : ApiProblems.NotFound;
+        return found.Problem == ApiProblems.NotFound ? throw new McpException("This key sees no site with this id. Call list_sites for the ids.") : Value(found);
+    }
+
+    public Task<bool> IsClosedAsync(WorkspaceAccess access, CancellationToken cancellationToken) => places.IsClosedAsync(access, cancellationToken);
 
     public static T Value<T>(Reading<T> reading)
         where T : class => reading.Value ?? throw new McpException(reading.Problem!.Detail);

@@ -15,16 +15,18 @@ internal static class ApiPlaces
     public static RouteGroupBuilder MapWorkspace(this RouteGroupBuilder api)
     {
         var group = api.MapGroup(Workspaces);
-        group.AddEndpointFilter(static (context, next) =>
+        group.AddEndpointFilter(static async (context, next) =>
         {
             var http = context.HttpContext;
-            if (KeyPlaces.Workspace(http.KeyAccess(), RouteId(http, WorkspaceId)) is not { } access)
+            var places = http.RequestServices.GetRequiredService<KeyPlaces>();
+            var found = await places.WorkspaceAsync(http.KeyAccess(), RouteId(http, WorkspaceId), http.RequestAborted);
+            if (found.Value is not { } access)
             {
-                return ValueTask.FromResult<object?>(ApiProblems.NotFound);
+                return found.Problem;
             }
 
             http.Features.Set(access);
-            return next(context);
+            return await next(context);
         });
         return group;
     }
@@ -36,9 +38,10 @@ internal static class ApiPlaces
         {
             var http = context.HttpContext;
             var places = http.RequestServices.GetRequiredService<KeyPlaces>();
-            if (await places.SiteAsync(http.KeyAccess(), RouteId(http, SiteId), http.RequestAborted) is not { } site)
+            var found = await places.SiteAsync(http.KeyAccess(), RouteId(http, SiteId), http.RequestAborted);
+            if (found.Value is not { } site)
             {
-                return ApiProblems.NotFound;
+                return found.Problem;
             }
 
             http.Features.Set(site);

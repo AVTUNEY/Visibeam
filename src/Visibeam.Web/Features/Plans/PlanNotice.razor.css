@@ -1,0 +1,5 @@
+.note { display: flex; align-items: baseline; gap: var(--s3); margin-top: var(--s5); padding: var(--s3) var(--s4); border-radius: var(--corner-card); background: var(--raised); color: var(--ink-2); font-size: var(--size-2); }
+
+.note ::deep svg { flex: none; align-self: center; }
+
+.note a { color: var(--link); white-space: nowrap; }

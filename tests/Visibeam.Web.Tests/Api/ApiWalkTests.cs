@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Visibeam.Domain.Plans;
 using Visibeam.Storage.Keys;
 using Visibeam.Testing;
 using Visibeam.Web.Api.Document;
@@ -167,6 +168,41 @@ public sealed class ApiWalkTests(TestDatabase database)
         await AllAsync(await CallerAsync(host, key), mine.Ids, static (name, answer) =>
             Assert.True(answer is { Status: HttpStatusCode.Unauthorized, IsProblem: true }, $"{name}: {answer.Status}"));
         Assert.Equal(before, await mine.StateAsync());
+    }
+
+    [Fact]
+    public async Task ClosedWorkspace_IsRefusedByEveryOperation()
+    {
+        await using var host = Host();
+        var mine = await ApiTenant.CreateAsync(database, host);
+        var owner = await CallerAsync(host, await mine.KeyAsync(mayChange: true));
+        await mine.SaveAsync(owner);
+        await database.GiveAsync(mine.Tenant, new() { WhenPastDue = PastDueRule.NoAccess, PastDueDays = 0 });
+        Assert.Equal(HttpStatusCode.OK, (await owner.SendAsync("getOverview", mine.Ids)).Status);
+        var before = await mine.StateAsync();
+        await database.MissPaymentAsync(mine.Tenant, EventBuilder.Start);
+
+        await AllAsync(owner, mine.Ids, static (name, answer) =>
+        {
+            var isList = _withoutIds.Contains(name);
+            Assert.True(answer.Status == (isList ? HttpStatusCode.OK : HttpStatusCode.Forbidden), $"{name}: {answer.Status} {answer.Body}");
+            Assert.Contains(isList ? "\"isClosed\":true" : "\"code\":\"workspaceClosed\"", answer.Body, StringComparison.Ordinal);
+        });
+
+        Assert.Equal(before, await mine.StateAsync());
+    }
+
+    [Fact]
+    public async Task ClosedWorkspace_IsNotRevealedToAStranger()
+    {
+        await using var host = Host();
+        var theirs = await ApiTenant.CreateAsync(database, host);
+        await database.GiveAsync(theirs.Tenant, new() { WhenPastDue = PastDueRule.NoAccess, PastDueDays = 0 });
+        await database.MissPaymentAsync(theirs.Tenant, EventBuilder.Start);
+        var stranger = await CallerAsync(host, await new ApiTenant(database, host, await database.CreateTenantAsync()).KeyAsync(mayChange: true));
+
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.SendAsync("getOverview", theirs.Ids)).Status);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.SendAsync("listSites", theirs.Ids)).Status);
     }
 
     private static string[] Names(ApiCaller caller) => [.. caller.Operations.Select(static item => (string)item.Operation["operationId"]!)];

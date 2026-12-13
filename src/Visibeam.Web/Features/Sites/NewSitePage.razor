@@ -17,6 +17,10 @@
             {
                 <VbNotice IsProblem="true" Title="@Text["SiteNotAllowed"]" />
             }
+            @if (_problem is SiteProblem.PlanLimitReached or SiteProblem.PaymentOverdue)
+            {
+                <VbNotice IsProblem="true" Title="@Text[$"Site{_problem}"]" />
+            }
             <VbField Id="name" Name="Form.Name" Label="@Text["SiteName"]" Hint="@Text["SiteNameHint"]" Value="@Form?.Name" Error="@(_problem == SiteProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" maxlength="100" required autofocus />
             <VbField Id="domain" Name="Form.Domain" Label="@Text["SiteDomain"]" Hint="@Text["SiteDomainHint"]" Value="@Form?.Domain" Error="@(_problem == SiteProblem.InvalidDomain ? Text["SiteDomainInvalid"].Value : null)" inputmode="url" autocapitalize="off" spellcheck="false" required />
             <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["CreateSite"]</VbButton></div>

@@ -1,0 +1,3 @@
+.card { max-width: 560px; margin-top: var(--s5); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }

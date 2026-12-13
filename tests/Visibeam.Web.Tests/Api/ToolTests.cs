@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
+using Visibeam.Domain.Plans;
 using Visibeam.Testing;
 using Visibeam.Web.Api.Document;
 
@@ -106,6 +107,28 @@ public sealed class ToolTests(TestDatabase database)
             Assert.Equal(name != "list_sites", isError);
             Assert.DoesNotContain(ApiTenant.Marker, text, StringComparison.Ordinal);
         }
+    }
+
+    [Fact]
+    public async Task ClosedWorkspace_IsRefusedByEveryTool()
+    {
+        await using var host = Host();
+        var mine = await ApiTenant.CreateAsync(database, host);
+        await database.GiveAsync(mine.Tenant, new() { WhenPastDue = PastDueRule.NoAccess, PastDueDays = 0 });
+        await using var client = await ConnectAsync(host, await mine.KeyAsync(mayChange: false));
+        Assert.False((await CallAsync(client, "get_overview", mine.Tenant.SiteId)).IsError);
+        await database.MissPaymentAsync(mine.Tenant, EventBuilder.Start);
+
+        foreach (var name in _expected.Except(["list_sites"]))
+        {
+            var (isError, text) = await CallAsync(client, name, mine.Tenant.SiteId);
+            Assert.True(isError, name);
+            Assert.Contains("payment is overdue", text, StringComparison.Ordinal);
+        }
+
+        var sites = JsonNode.Parse((await CallAsync(client, "list_sites", mine.Tenant.SiteId)).Text)!["answer"]!;
+        Assert.Empty(sites["sites"]!.AsArray());
+        Assert.Equal(ApiTenant.Marker, (string)Assert.Single(sites["closedWorkspaces"]!.AsArray())!);
     }
 
     [Theory]

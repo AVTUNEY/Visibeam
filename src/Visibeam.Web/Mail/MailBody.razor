@@ -13,7 +13,14 @@
         <tr>
             <td align="center" style="padding: 24px 12px;">
                 <main style="max-width: 600px; margin: 0 auto; text-align: left;">
-                    <p style="margin: 0 0 20px; font-size: 14px; font-weight: 600;">@Branding.ProductName</p>
+                    @if (Document.Brand?.LogoUrl is { } logo)
+                    {
+                        <p style="margin: 0 0 20px;"><img src="@logo" alt="@Document.Brand.Name" height="36" style="height: 36px; max-width: 220px; object-fit: contain;" /></p>
+                    }
+                    else
+                    {
+                        <p style="margin: 0 0 20px; font-size: 14px; font-weight: 600;">@(Document.Brand?.Name ?? Branding.ProductName)</p>
+                    }
                     <h1 style="margin: 0 0 4px; font-size: 26px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere;">@Document.Title</h1>
                     <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: #515154;">@Document.Intro</p>
                     @if (Document.Figures.Count > 0)
@@ -76,8 +83,11 @@
                             }
                         </div>
                     }
-                    <p style="margin: 24px 0;"><a href="@Document.Action.Url" style="display: inline-block; padding: 10px 20px; border-radius: 980px; background: #0071e3; color: #ffffff; font-size: 15px; text-decoration: none;">@Document.Action.Text</a></p>
-                    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6e6e73;">@Document.Reason <a href="@Document.Unsubscribe.Url" style="color: #0066cc;">@Document.Unsubscribe.Text</a></p>
+                    <p style="margin: 24px 0;"><a href="@Document.Action.Url" style="display: inline-block; padding: 10px 20px; border-radius: 980px; background: @(Document.Brand?.Accent ?? "#0071e3"); color: #ffffff; font-size: 15px; text-decoration: none;">@Document.Action.Text</a></p>
+                    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6e6e73;">@Document.Reason @if (Document.Unsubscribe.Url.Length > 0)
+                    {
+                        <a href="@Document.Unsubscribe.Url" style="color: @(Document.Brand?.Accent ?? "#0066cc");">@Document.Unsubscribe.Text</a>
+                    }</p>
                 </main>
             </td>
         </tr>

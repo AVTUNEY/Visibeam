@@ -1,0 +1,42 @@
+@page "/w/{Slug}/plan"
+@attribute [Authorize]
+@inject CurrentWorkspace Workspaces
+@inject PlanService Service
+@inject IBilling Billing
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["PlanAndUsage"]</PageTitle>
+@if (_access is { } access && _overview is { } overview)
+{
+    <Frame Access="access" IsWorkspaceSettings="true" IsPlan="true">
+        <PageHead Title="@Text["PlanAndUsage"]" />
+        <PlanView Access="access" Overview="overview" CanPay="Billing.TakesPayments" />
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private PlanOverview? _overview;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_access?.Slug == Slug)
+        {
+            return;
+        }
+
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        if (_access is not { } access || !access.Allows(WorkspaceRight.ManageMembers))
+        {
+            _access = null;
+            Navigation.NotFound();
+            return;
+        }
+
+        _overview = await Service.ReadAsync(access, CancellationToken.None);
+    }
+}

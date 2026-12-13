@@ -4,6 +4,8 @@ using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Testing;
+using Visibeam.Web.Billing;
+using Visibeam.Web.Brands;
 using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Mail;
 
@@ -24,6 +26,8 @@ internal sealed class SignalHost : IAsyncDisposable
         services.AddSingleton(new BrandingOptions());
         services.AddWebStorage(database.Options);
         services.AddSignals(settings);
+        services.AddPlans(settings);
+        services.AddBrands();
         services.AddSingleton<IMailSender>(mail);
         _services = services.BuildServiceProvider(validateScopes: true);
     }

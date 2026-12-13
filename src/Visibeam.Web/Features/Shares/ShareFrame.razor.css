@@ -2,6 +2,8 @@
 
 .brand { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--size-2); font-weight: 600; white-space: nowrap; }
 
+.logo { max-width: 140px; padding: 2px; object-fit: contain; border-radius: 6px; background: light-dark(transparent, var(--ink)); }
+
 .zone { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .page { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter) var(--s8); }

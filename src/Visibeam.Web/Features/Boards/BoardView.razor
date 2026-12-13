@@ -1,6 +1,6 @@
 @implements IDisposable
 @inject BoardReadings Readings
-@inject NavigationManager Navigation
+@inject IJSRuntime Browser
 @inject IStringLocalizer<Text> Text
 
 <VbArrange TValue="BoardPart" Items="_items" Label="@Text["BoardParts"]" IsFixed="true">
@@ -75,7 +75,7 @@
 
                 if (await Renew(_closing.Token) is not { } access)
                 {
-                    Navigation.Refresh(forceReload: true);
+                    await Browser.ReloadAsync();
                     return;
                 }
 

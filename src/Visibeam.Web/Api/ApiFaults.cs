@@ -80,9 +80,9 @@ internal sealed partial class ApiFaults(RequestDelegate next, ILogger<ApiFaults>
         return CultureInfo.ReadOnly(culture);
     }
 
-    [LoggerMessage(3201, LogLevel.Error, "A request to the API could not reach the database.")]
+    [LoggerMessage(3301, LogLevel.Error, "A request to the API could not reach the database.")]
     private partial void StorageFailed(Exception exception);
 
-    [LoggerMessage(3202, LogLevel.Error, "A request to the API failed.")]
+    [LoggerMessage(3302, LogLevel.Error, "A request to the API failed.")]
     private partial void RequestFailed(Exception exception);
 }

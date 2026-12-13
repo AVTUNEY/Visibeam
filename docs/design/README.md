@@ -37,7 +37,7 @@ Georgian text is never upper-cased and never letter-spaced: `--tight` is zero fo
 | `--alarm` | `#d70015` | `#ff6961` | Errors, with icon and text |
 
 Text reaches 4.5 to 1 on every ground it stands on, the edge of an input 3 to 1; the browser tests check both themes. A workspace's brand colour
-replaces `--beam` only. Change is shown with an arrow, a sign and words, never with green and red, because more visitors is not always good.
+replaces `--beam` and `--beam-wash` only (ADR-0017). Change is shown with an arrow, a sign and words, never with green and red, because more visitors is not always good.
 Green marks only that somebody is here now, orange only a note on a chart.
 
 ## Flags and marks

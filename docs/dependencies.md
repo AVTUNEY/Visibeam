@@ -15,6 +15,7 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | Document of the API, made from the endpoints | yes |
 | ModelContextProtocol.AspNetCore | 2.4.1 | Apache-2.0 | Official SDK of the Model Context Protocol: the server at `/mcp`. It brings `ModelContextProtocol`, `ModelContextProtocol.Core` (both Apache-2.0) and `Microsoft.Extensions.AI.Abstractions` (MIT) | yes |
 | Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | Background services in libraries | yes |
+| DnsClient | 1.8.0 | Apache-2.0 | Looks up the TXT record that proves a custom domain; .NET resolves addresses only | yes |
 | MaxMind.Db | 5.3.0 | Apache-2.0 | Reading a local geolocation database | yes |
 | OpenTelemetry.Extensions.Hosting | 1.21.0 | Apache-2.0 | Metrics and traces | yes |
 | OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.21.0 | Apache-2.0 | Export to a collector | yes |

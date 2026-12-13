@@ -14,12 +14,18 @@ internal sealed class SiteTools(ToolDesk desk, SiteService sites, TrackedAddress
     private const int MostSites = 200;
 
     [McpServerTool(Name = "list_sites", Title = "Sites", ReadOnly = true, Destructive = false, OpenWorld = false)]
-    [Description("Lists every website, short link and pixel this key may see, with the id that all other tools need. A link counts clicks and a pixel counts views; both answer the same questions as a website.")]
+    [Description("Lists every website, short link and pixel this key may see, with the id that all other tools need. A link counts clicks and a pixel counts views; both answer the same questions as a website. The reports of closedWorkspaces cannot be read, because their payment is overdue.")]
     public async Task<string> ListAsync(CancellationToken cancellationToken)
     {
-        var found = new List<ToolSite>();
+        var (found, closed) = (new List<ToolSite>(), new List<string>());
         foreach (var access in desk.Key.Workspaces)
         {
+            if (await desk.IsClosedAsync(access, cancellationToken))
+            {
+                closed.Add(access.Name);
+                continue;
+            }
+
             Site[] all =
             [
                 .. await sites.ListAsync(access, cancellationToken),
@@ -29,7 +35,7 @@ internal sealed class SiteTools(ToolDesk desk, SiteService sites, TrackedAddress
             found.AddRange(all.Select(site => new ToolSite(site.Id, site.Kind, site.Name, site.Domain, access.Name)));
         }
 
-        return ToolAnswer.Write(new ToolSites(found.Count, [.. found.Take(MostSites)]), null);
+        return ToolAnswer.Write(new ToolSites(found.Count, [.. found.Take(MostSites)], closed), null);
     }
 
     [McpServerTool(Name = "get_site_status", Title = "Is a site collecting data?", ReadOnly = true, Destructive = false, OpenWorld = false)]

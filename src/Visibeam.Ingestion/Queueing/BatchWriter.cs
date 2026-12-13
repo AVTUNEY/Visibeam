@@ -47,7 +47,7 @@ internal sealed partial class BatchWriter(
         if (batch.Count == 1)
         {
             EventRefused(batch[0].Event.Id, exception);
-            metrics.Rejected("storage");
+            metrics.Unstorable("storage");
             await spool.TryKeepRejectedAsync(batch[0].Event);
             batch[0].Complete(WriteResult.Refused);
             return;
@@ -67,7 +67,7 @@ internal sealed partial class BatchWriter(
         }
         else
         {
-            metrics.Rejected("spool");
+            metrics.Unavailable("spool", batch.Count);
         }
 
         CompleteAll(batch, isSpooled ? WriteResult.Spooled : WriteResult.Unavailable);

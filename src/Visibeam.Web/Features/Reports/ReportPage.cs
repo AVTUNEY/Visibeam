@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.Extensions.Localization;
+using Microsoft.JSInterop;
 using Visibeam.Storage;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Shares;
+using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Reports;
@@ -24,6 +26,9 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
 
     [Inject]
     public required NavigationManager Navigation { get; set; }
+
+    [Inject]
+    public required IJSRuntime Browser { get; set; }
 
     [Inject]
     public required IHttpContextAccessor Http { get; set; }
@@ -124,7 +129,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         }
         catch (AccessChangedException)
         {
-            Navigation.Refresh(forceReload: true);
+            await Browser.ReloadAsync();
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -141,7 +146,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
             await ReloadContextAsync();
             if (Context is null)
             {
-                Navigation.NotFound();
+                await LeaveAsync();
                 return;
             }
 
@@ -152,6 +157,17 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         {
             await RefreshAsync();
         }
+    }
+
+    private async Task LeaveAsync()
+    {
+        if (await Contexts.IsClosedAsync(Slug, Closing))
+        {
+            Navigation.NavigateTo(Paths.Workspace(Slug));
+            return;
+        }
+
+        Navigation.NotFound();
     }
 
     private async Task<bool> IsStillOpenAsync()
@@ -177,7 +193,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
                 await Task.Delay(State is { IsWaiting: true } ? _waitingInterval : RefreshInterval, _closing.Token);
                 if (!await IsStillOpenAsync())
                 {
-                    Navigation.Refresh(forceReload: true);
+                    await Browser.ReloadAsync();
                     return;
                 }
 
@@ -193,7 +209,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         }
         catch (AccessChangedException)
         {
-            Navigation.Refresh(forceReload: true);
+            await Browser.ReloadAsync();
         }
         catch (Exception exception)
         {

@@ -45,6 +45,10 @@
 {
     <p role="status" class="moving">@Text[Context.Share is null ? "MoveRunning" : "ShareMoving"]</p>
 }
+@if (HasPeriod)
+{
+    <DataBegins Context="Context" Range="Range" />
+}
 @if (Activity is { FirstEventAt: null } && Context.Share is not null)
 {
     <VbNotice Title="@Text["ShareWaiting"]"><p>@Text["ShareWaitingHelp"]</p></VbNotice>

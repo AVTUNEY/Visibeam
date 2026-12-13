@@ -7,6 +7,7 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Providers;
 
+[Collection("Installation")]
 public sealed class ProviderSignInTests(TestDatabase database)
 {
     private const string Issuer = "https://login.example";

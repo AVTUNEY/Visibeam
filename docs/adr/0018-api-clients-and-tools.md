@@ -9,7 +9,8 @@ cannot forget them:
 
 1. `MapSite` and `MapWorkspace` look the id of the address up among the workspaces of the key and answer 404 otherwise. An endpoint gets its
    `WorkspaceAccess` from them and has no other way to one. The lookup opens each workspace of the key until the site is found, so row-level
-   security decides, not a comparison in code.
+   security decides, not a comparison in code. Both then ask `PlanService.IsClosedAsync` and answer 403 `workspaceClosed` for a workspace whose
+   reports are closed (ADR-0017). `KeyPlaces` does this for the tools too. The lists of workspaces still name it and say that it is closed.
 2. `ChangeRight` refuses every method but GET to a read-only key. The services check the role again.
 3. `CallRules` refuses unknown parameters and numbers out of range. A misspelt `range` would otherwise give 30 days without a word.
 4. `ReportOpener` reads period, filters, segment and cohort with `ReportAddress`, as the pages do, and refuses what the pages would ignore.
@@ -65,7 +66,7 @@ growing wait with some chance in it. Other changes are not repeated, since they 
 ## Proof
 
 `ApiWalkTests` takes the list of operations from the document, checks that it holds every mapped endpoint, and calls each with its own key, the key of
-another workspace, ids of another workspace below an own site, a read-only key, the key of a removed member, of a disabled person and a revoked one.
+another workspace, ids of another workspace below an own site, a read-only key, the key of a removed member, of a disabled person, a revoked one, and in a closed workspace.
 Nothing but the first may succeed, and the stored configuration must stay the same. `ToolTests` does this for the tools with the client of the SDK.
 
 ## Rejected

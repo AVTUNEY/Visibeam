@@ -20,8 +20,11 @@
 | `Monitoring` | Status of an issue |
 | `Recording` | Settings of the recorder, recordings, clicks, pictures of pages, and their expiry (ADR-0014). `RecordingService` saves and deletes a recording |
 | `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
+| `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008), and data older than a site keeps (`DataTrim`, ADR-0017) |
+| `Plans` | Plans, usage, limits (`PlanLimits`, asked by the services that add something), billing state, notices (ADR-0017) |
+| `Branding` | Settings of logo, colour and domain; `WorkspaceBrands` for everybody who shows them |
+| `Visitors` | Finds, exports and erases everything of one distinct id |
 | `Shares` | `ShareDirectory` finds a share and checks its password, `ShareService` manages shares, `SharedView` is what an access of a share may see (ADR-0013) |
-| `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
 **Invariants.** An applied script is never edited; add a new one. A new tenant table gets a policy and grants in the same script, or

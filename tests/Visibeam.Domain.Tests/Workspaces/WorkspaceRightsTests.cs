@@ -14,7 +14,8 @@ public sealed class WorkspaceRightsTests
         WorkspaceRight.ShareReports,
         WorkspaceRight.MoveSites,
         WorkspaceRight.ManageMembers,
-        WorkspaceRight.ViewAuditLog)]
+        WorkspaceRight.ViewAuditLog,
+        WorkspaceRight.ManageBranding)]
     [InlineData(
         WorkspaceRole.Owner,
         WorkspaceRight.ViewReports,
@@ -23,7 +24,9 @@ public sealed class WorkspaceRightsTests
         WorkspaceRight.MoveSites,
         WorkspaceRight.ManageMembers,
         WorkspaceRight.ViewAuditLog,
+        WorkspaceRight.ManageBranding,
         WorkspaceRight.ManageOwners,
+        WorkspaceRight.ManageBilling,
         WorkspaceRight.RequireSecondFactor,
         WorkspaceRight.DeleteWorkspace)]
     public void Roles_AllowExactlyTheseThings(WorkspaceRole role, params WorkspaceRight[] expected) =>

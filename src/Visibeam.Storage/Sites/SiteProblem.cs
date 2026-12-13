@@ -8,4 +8,6 @@ public enum SiteProblem
     InvalidDomain,
     NotFound,
     NameDoesNotMatch,
+    PlanLimitReached,
+    PaymentOverdue,
 }

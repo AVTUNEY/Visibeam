@@ -8,11 +8,12 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Tenancy;
 
+[Collection("Recording usage")]
 public sealed class IsolationTests(TestDatabase database)
 {
     private const string RowLevelSecurityViolation = "42501";
 
-    private static readonly string[] _tablesOutsideWorkspaces = ["installation", "schema_migrations"];
+    private static readonly string[] _tablesOutsideWorkspaces = ["installation", "schema_migrations", "plans", "collector_reports"];
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 

@@ -15,6 +15,7 @@
     <InternalsVisibleTo Include="Visibeam.Web.Tests" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="DnsClient" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />

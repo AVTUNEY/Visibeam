@@ -14,7 +14,7 @@ status.500|Something went wrong
 status.503|Not available right now
 answer.400|A parameter or the body is not valid. The detail says which one.
 answer.401|The key is missing, unknown, ended or revoked.
-answer.403|The key is read only, or its person may not do this.
+answer.403|The key is read only, its person may not do this, or the workspace is closed because its payment is overdue.
 answer.404|There is no such thing in the workspaces of this key.
 answer.409|The change does not fit what is stored: something changed in between, a name is taken, or a limit is reached.
 answer.429|The key sent too many requests. Wait as long as Retry-After says.
@@ -730,3 +730,7 @@ prop.element|Short selector of the element, empty if unknown.|a.buy
 prop.typicalDepth|Half of the visits saw at least so much of the page, in percent. Null without visits.|70
 prop.ScrollHeatmap.steps|Ten steps from top to bottom.
 prop.depth|Part of the page from the top, in percent.|50
+problem.WorkspaceClosed|The reports of this workspace are closed, because its payment is overdue. Events are still collected.
+problem.PlanLimitReached|The plan of this workspace allows no more.
+problem.PaymentOverdue|The payment for this workspace is overdue, so nothing can be added.
+prop.isClosed|Whether the workspace is closed because its payment is overdue. Then everything in it answers 403.|false

@@ -18,7 +18,7 @@ internal sealed class FolderMailSender(MailOptions options, BrandingOptions bran
 
         var directory = Directory.CreateDirectory(Path.Combine(host.ContentRootPath, folder));
         var target = Path.Combine(directory.FullName, FileName(message.Id) + Extension);
-        await File.WriteAllTextAsync(target + Unfinished, MailFile.Write(message, branding.ProductName, options.From, clock.GetUtcNow()), cancellationToken);
+        await File.WriteAllTextAsync(target + Unfinished, MailFile.Write(message, message.FromName ?? branding.ProductName, options.From, clock.GetUtcNow()), cancellationToken);
         File.Move(target + Unfinished, target, overwrite: true);
     }
 

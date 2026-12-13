@@ -31,6 +31,7 @@ public static class Paths
     public const string InstallationLog = "/admin/log";
     public const string TestConsole = "/dev/console";
     public const string InstallationLogExport = "/admin/log.csv";
+    public const string Operations = "/admin/operations";
 
     public static string SignInWithProvider(string target) => $"{Provider}?{ReturnParameter}={Uri.EscapeDataString(target)}";
 
@@ -43,6 +44,22 @@ public static class Paths
     public static string WorkspaceLog(string slug) => $"/w/{slug}/log";
 
     public static string WorkspaceLogExport(string slug) => $"/w/{slug}/log.csv";
+
+    public static string Plan(string slug) => $"/w/{slug}/plan";
+
+    public static string ChoosePlan(string slug, string code) => $"{Plan(slug)}/choose?plan={Uri.EscapeDataString(code)}";
+
+    public static string PretendPayment(string slug, string code) => $"{Plan(slug)}/pay?plan={Uri.EscapeDataString(code)}";
+
+    public static string Branding(string slug) => $"/w/{slug}/brand";
+
+    public static string BrandLogo(Guid version) => $"/brands/{version}/logo";
+
+    public static string BrandStyle(Guid version) => $"/brands/{version}/accent.css";
+
+    public static string VisitorData(string slug, Guid siteId) => $"{Settings(slug, siteId)}/visitors";
+
+    public static string ExportVisitor(string slug, Guid siteId) => $"{VisitorData(slug, siteId)}/export";
 
     public static string Workspace(string slug) => $"/w/{slug}";
 

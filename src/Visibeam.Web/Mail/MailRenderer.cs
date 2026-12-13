@@ -26,7 +26,7 @@ public sealed class MailRenderer(IServiceScopeFactory scopes, ILoggerFactory log
         }
 
         Block(text, [$"{document.Action.Text}: {document.Action.Url}"]);
-        Block(text, [document.Reason, $"{document.Unsubscribe.Text}: {document.Unsubscribe.Url}"]);
+        Block(text, [document.Reason, .. document.Unsubscribe.Url.Length == 0 ? Array.Empty<string>() : [$"{document.Unsubscribe.Text}: {document.Unsubscribe.Url}"]]);
         return text.ToString();
     }
 

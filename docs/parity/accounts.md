@@ -26,5 +26,5 @@ Who can do what.
 | U20 | Admin: sites. A list; changing them needs a membership | `(main)/admin/websites` | M6 | partial |
 | U21 | Admin: security settings | `(main)/admin/security` | M6 | done |
 | U22 | Lists of my sites and my teams | `api/me` | M6 | done |
-| U23 | Subscription state blocks access when past due; closed cloud code in the reference, ours is plans and metering | `lib/subscription.ts`, `api/auth/subscription` | M6 | planned |
+| U23 | Subscription state blocks access when past due; closed cloud code in the reference, ours is plans and metering, with a stand-in for the payment provider | `lib/subscription.ts`, `api/auth/subscription` | M6 | done |
 | U24 | Forgotten-password recovery. Our addition; the reference has none, an administrator sets a new password | none | M6 | done |

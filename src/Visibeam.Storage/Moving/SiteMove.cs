@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Npgsql;
+using Visibeam.Domain.Sites;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 
@@ -35,11 +37,17 @@ public sealed partial class SiteMove(
         }
 
         var now = SiteService.ToStoredPrecision(clock.GetUtcNow());
+        await using (var receiving = await sessions.OpenAsync(destination, cancellationToken))
         await using (var session = await sessions.OpenAsync(access, cancellationToken))
         {
             if (await session.Configuration.Sites.AsNoTracking().SingleOrDefaultAsync(item => item.Id == siteId, cancellationToken) is not { } site)
             {
                 return MoveProblem.NotFound;
+            }
+
+            if (await CheckPlanAsync(receiving, site.Kind, now, cancellationToken) is var limit and not MoveProblem.None)
+            {
+                return limit;
             }
 
             if (!await BeginAsync(session, siteId, destination.WorkspaceId, now, cancellationToken))
@@ -73,6 +81,17 @@ public sealed partial class SiteMove(
             }
         }
     }
+
+    private static async Task<MoveProblem> CheckPlanAsync(TenantSession receiving, SiteKind kind, DateTimeOffset now, CancellationToken cancellationToken) =>
+        await (kind == SiteKind.Website
+            ? PlanLimits.CheckSiteAsync(receiving, now, cancellationToken)
+            : PlanLimits.CheckPaymentAsync(receiving, now, cancellationToken)) switch
+        {
+            PlanProblem.None => MoveProblem.None,
+            PlanProblem.PaymentOverdue => MoveProblem.PaymentOverdue,
+            PlanProblem.LimitReached => MoveProblem.PlanLimitReached,
+            _ => MoveProblem.NotAllowed,
+        };
 
     private static async Task<bool> BeginAsync(
         TenantSession session, Guid siteId, Guid destinationId, DateTimeOffset now, CancellationToken cancellationToken)

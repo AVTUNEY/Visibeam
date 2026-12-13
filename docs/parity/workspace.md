@@ -19,7 +19,7 @@ Boards, sharing and the life of a site.
 | W13 | Choose which sections a share shows | `permissions/share.ts` | M4 | done |
 | W14 | Allow or forbid filtering in a share; fix its theme | `lib/share.ts` | M4 | done |
 | W15 | Shares never show other sites, and board shares never show individual visitors | `permissions/share.ts` | M4 | done |
-| W16 | Owner's logo on share pages | `share/[slug]/ShareBranding.tsx` | M6 | planned |
+| W16 | Owner's logo on share pages, with colour and custom domain, also in the dashboard and in email | `share/[slug]/ShareBranding.tsx` | M6 | done |
 | W17 | CSV export in one archive, protected against spreadsheet formulas | `api/websites/[websiteId]/export` | M2 | done |
 | W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | done |
 | W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | done |
