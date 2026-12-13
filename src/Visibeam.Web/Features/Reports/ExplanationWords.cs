@@ -34,10 +34,13 @@ public sealed class ExplanationWords(IStringLocalizer<Text> text, ReportFormat f
         var along = explanation.Causes.FirstOrDefault(static cause => cause.Share > 0);
         var cause = along ?? explanation.Causes[0];
         var (field, name) = (text[$"Field{cause.Field}"], new ValueNames(text).Of(cause.Field, cause.Value));
-        return along is null
-            ? text["ExplainAgainst", field, name, format.Difference(cause.Difference)]
-            : text["ExplainLargest", field, name, format.Difference(cause.Difference), Share(cause)];
+        return cause.Share switch
+        {
+            > 1 => text["ExplainOver", field, name, format.Difference(cause.Difference)],
+            > 0 => text["ExplainLargest", field, name, format.Difference(cause.Difference), Share(cause)],
+            _ => text["ExplainAgainst", field, name, format.Difference(cause.Difference)],
+        };
     }
 
-    public string Share(Cause cause) => cause.Share is { } share ? (share < 0 ? "−" : "") + format.Percent(Math.Abs(share)) : "–";
+    public string Share(Cause cause) => cause.Share is { } share and >= 0 and <= 1 ? format.Percent(share) : "–";
 }

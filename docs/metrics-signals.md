@@ -18,8 +18,9 @@ and not sixty. `v(x)` is the chance part of `x`.
    - it moved differently from the rest. The rest is `N - n` now and `B - b` before, its pace `p = (N - n) / (B - b)`, or 1 if there was no rest
      before. At that pace the value would now be `b * p`. The distance `n - b * p` has the same sign as `n - b` and is at least three times
      `sqrt(v(n) + p² v(b) + (b / (B - b))² (v(N - n) + p² v(B - b)))`. Without any rest a value is everybody and explains nothing.
-3. **Contribution.** The difference `n - b`, and as a share `(n - b) / (N - B)`. A minus marks a value that moved against the total, and shares over
-   100% are possible. There is no share while the total is within normal variation.
+3. **Contribution.** The difference `n - b`, and as a share `(n - b) / (N - B)`. The page shows the share only
+   from 0% to 100%: a value that moved against the total, or by more than all of it, has a difference and a sentence, but no share.
+   There is no share while the total is within normal variation.
 4. **The list** has the largest differences first, at most two per field and six in all. Only the 50 largest differences of a field are tested. Rows
    overlap: the visitor of a campaign is also the visitor of a channel.
 

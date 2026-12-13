@@ -55,7 +55,7 @@ test('the overview says what changed, and a row adds its filter', async ({ page 
   await open(page, '?range=7d');
   const why = page.locator('section', { has: page.getByRole('heading', { name: 'What changed?' }) });
   await expect(why).toContainText('Visitors rose by 25 (+500%), from 5 to 30.', { timeout: 15_000 });
-  await expect(why).toContainText('The largest part is Channel “Email”: +30, or 120% of the difference.');
+  await expect(why).toContainText('Channel “Email” alone changed by +30, more than the whole difference. Other values made up for a part of it.');
   await expect(why.getByRole('row')).toHaveCount(4);
   expect(await violations(page)).toEqual([]);
   await why.getByRole('link', { name: 'spring' }).click();

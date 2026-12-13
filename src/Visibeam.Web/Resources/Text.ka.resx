@@ -269,6 +269,7 @@
   <data name="ExplainLargest" xml:space="preserve"><value>ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.</value></data>
   <data name="ExplainNothing" xml:space="preserve"><value>გამორჩეული არაფერია.</value></data>
   <data name="ExplainNothingBefore" xml:space="preserve"><value>{0}: {1}. წინა პერიოდში შესადარებელი მონაცემები არ არის.</value></data>
+  <data name="ExplainOver" xml:space="preserve"><value>მხოლოდ {0} „{1}“ შეიცვალა {2}-ით, რაც მთლიან სხვაობაზე მეტია. ნაწილი სხვა მნიშვნელობებმა დააბალანსა.</value></data>
   <data name="ExplainRose" xml:space="preserve"><value>{0}: ზრდა {1} ({2}), იყო {3}, გახდა {4}.</value></data>
   <data name="ExplainShifted" xml:space="preserve"><value>ჯამი თითქმის არ შეცვლილა, ეს მნიშვნელობები კი შეიცვალა.</value></data>
   <data name="ExplainSpread" xml:space="preserve"><value>ცალკე არცერთი მნიშვნელობა არ გამოირჩევა: ცვლილება ყველაზე ნაწილდება.</value></data>

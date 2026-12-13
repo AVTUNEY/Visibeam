@@ -269,6 +269,7 @@
   <data name="ExplainLargest" xml:space="preserve"><value>The largest part is {0} “{1}”: {2}, or {3} of the difference.</value></data>
   <data name="ExplainNothing" xml:space="preserve"><value>Nothing stands out.</value></data>
   <data name="ExplainNothingBefore" xml:space="preserve"><value>{0}: {1}. The period before has no data to compare with.</value></data>
+  <data name="ExplainOver" xml:space="preserve"><value>{0} “{1}” alone changed by {2}, more than the whole difference. Other values made up for a part of it.</value></data>
   <data name="ExplainRose" xml:space="preserve"><value>{0} rose by {1} ({2}), from {3} to {4}.</value></data>
   <data name="ExplainShifted" xml:space="preserve"><value>The total hardly moved, but these values did.</value></data>
   <data name="ExplainSpread" xml:space="preserve"><value>No single value stands out: the movement is spread over all of them.</value></data>

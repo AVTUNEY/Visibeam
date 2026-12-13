@@ -6,6 +6,7 @@ WhyMethod|Only movements that chance alone does not explain and that differ from
 ExplainRose|{0} rose by {1} ({2}), from {3} to {4}.|{0}: ზრდა {1} ({2}), იყო {3}, გახდა {4}.
 ExplainFell|{0} fell by {1} ({2}), from {3} to {4}.|{0}: კლება {1} ({2}), იყო {3}, გახდა {4}.
 ExplainLargest|The largest part is {0} “{1}”: {2}, or {3} of the difference.|ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.
+ExplainOver|{0} “{1}” alone changed by {2}, more than the whole difference. Other values made up for a part of it.|მხოლოდ {0} „{1}“ შეიცვალა {2}-ით, რაც მთლიან სხვაობაზე მეტია. ნაწილი სხვა მნიშვნელობებმა დააბალანსა.
 ExplainAgainst|{0} “{1}” moved the other way: {2}. The rest is spread over many values.|{0} „{1}“ საპირისპიროდ შეიცვალა: {2}. დანარჩენი ბევრ მნიშვნელობაზე ნაწილდება.
 ExplainSpread|No single value stands out: the movement is spread over all of them.|ცალკე არცერთი მნიშვნელობა არ გამოირჩევა: ცვლილება ყველაზე ნაწილდება.
 ExplainSteady|{0} went from {1} to {2}. A difference of up to {3} is normal here.|{0}: იყო {1}, გახდა {2}. აქ {3}-მდე სხვაობა ჩვეულებრივია.
