@@ -7,4 +7,6 @@ public sealed class Installation
     public byte[]? SetupCodeHash { get; set; }
 
     public DateTimeOffset? CompletedAt { get; set; }
+
+    public byte[] SigningKey { get; init; } = [];
 }

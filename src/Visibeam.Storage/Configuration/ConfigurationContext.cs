@@ -24,6 +24,14 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
 
+    public DbSet<AlertRule> AlertRules => Set<AlertRule>();
+
+    public DbSet<Alert> Alerts => Set<Alert>();
+
+    public DbSet<ReportSchedule> ReportSchedules => Set<ReportSchedule>();
+
+    public DbSet<ReportDelivery> ReportDeliveries => Set<ReportDelivery>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Installation>().ToTable("installation");
@@ -33,6 +41,10 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
+        modelBuilder.Entity<AlertRule>().ToTable("alert_rules").Ignore(static rule => rule.Condition);
+        modelBuilder.Entity<Alert>().ToTable("alerts").Ignore(static alert => alert.Condition);
+        modelBuilder.Entity<ReportSchedule>().ToTable("report_schedules");
+        modelBuilder.Entity<ReportDelivery>().ToTable("report_deliveries");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),
