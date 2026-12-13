@@ -112,7 +112,7 @@ test('a password is asked once', async ({ page, browser }) => {
   await expect(visitor.getByRole('button', { name: 'Add filter' })).toHaveCount(0);
   await expect(visitor.locator('#period-menu')).toHaveCount(0);
   await visitor.getByRole('link', { name: 'Show all' }).first().click();
-  await expect(visitor.getByRole('link', { name: 'Back to the overview' })).toBeVisible();
+  await expect(visitor.getByRole('link', { name: 'Back to overview' })).toBeVisible();
   expect((await visitor.context().cookies()).map(cookie => cookie.name)).toEqual([`share-${protectedShare.split('/').pop()}`]);
   await visitor.context().close();
 });

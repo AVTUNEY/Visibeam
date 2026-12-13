@@ -37,7 +37,10 @@
         }
     </div>
 </div>
-<SectionNavigation Context="Context" Address="Address" Section="Section" />
+@if (Context.Share is not { Sections.Count: 1 })
+{
+    <SectionNavigation Context="Context" Address="Address" Section="Section" />
+}
 @if (Context.Site.MovedFrom is not null)
 {
     <p role="status" class="moving">@Text[Context.Share is null ? "MoveRunning" : "ShareMoving"]</p>
