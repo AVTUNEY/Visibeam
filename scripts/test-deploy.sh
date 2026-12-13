@@ -15,6 +15,9 @@ cp deploy/new-installation.sh "$work/"
 "$work/new-installation.sh" dashboard.localhost collect.localhost > /dev/null
 echo "CERTIFICATES=internal" >> "$work/.env"
 mkdir -p deploy/geo
+docker run --rm -e DASHBOARD_DOMAIN=stats.example -e COLLECTOR_DOMAIN=collect.example -e CERTIFICATE_RULE= \
+  -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile > /dev/null 2>&1
+echo "The proxy accepts its configuration with public certificates"
 compose up --build --detach --wait --quiet-pull
 
 ask() { curl -sk --max-time 20 --resolve "dashboard.localhost:$HTTPS_PORT:127.0.0.1" --resolve "collect.localhost:$HTTPS_PORT:127.0.0.1" "$@"; }
