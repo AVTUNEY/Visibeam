@@ -25,8 +25,10 @@ using Visibeam.Web.Features.Realtime;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Features.Revenue;
 using Visibeam.Web.Features.SavedReports;
+using Visibeam.Web.Features.Schedules;
 using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
+using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Features.Sites;
 using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
@@ -39,8 +41,9 @@ services.AddSingleton(builder.Configuration.GetSection(BrandingOptions.Section).
 services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section).Get<CollectorAddress>() ?? new());
 services.AddSingleton(builder.Configuration.GetSection(IconOptions.Section).Get<IconOptions>() ?? new());
 services.AddSingleton<IconStore>();
+services.AddSignals(builder.Configuration);
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
-services.AddAccountPages(builder.Configuration);
+services.AddAccountPages();
 services.AddRazorComponents().AddInteractiveServerComponents(static options =>
         options.JSInteropDefaultCallTimeout = options.DisconnectedCircuitRetentionPeriod + TimeSpan.FromMinutes(1))
     .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
@@ -112,5 +115,6 @@ app.MapAccountActions();
 app.MapExports();
 app.MapAuditExports();
 app.MapIcons();
+app.MapSchedules();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 await app.RunAsync();

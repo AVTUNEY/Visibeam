@@ -1,5 +1,6 @@
 using Visibeam.Domain.Accounts;
 using Visibeam.Domain.Workspaces;
+using Visibeam.Storage.Signals;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Storage.Workspaces;
 using Visibeam.Testing;
@@ -114,6 +115,19 @@ public sealed class MemberServiceTests(TestDatabase database)
         Assert.Equal(
             WorkspaceProblem.NotAllowed,
             (await new WorkspaceService(database.Web, database.Sessions, new(), TimeProvider.System).CreateAsync(person, "Own", Token)).Problem);
+    }
+
+    [Fact]
+    public async Task DisabledPeople_GetNoMailFromTheWorkspace()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var member = await database.JoinAsync(tenant, WorkspaceRole.Member);
+        var recipients = new SignalMembers(database.Sessions);
+        Assert.Equal(2, (await recipients.ListAsync(tenant.Access, Token)).Count);
+
+        await database.ExecuteAsync($"update people set disabled_at = now() where id = '{member.PersonId}'");
+
+        Assert.Equal(tenant.PersonId, Assert.Single(await recipients.ListAsync(tenant.Access, Token)).PersonId);
     }
 
     [Fact]

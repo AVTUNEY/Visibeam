@@ -1,0 +1,7 @@
+form { max-width: 460px; }
+
+.help { color: var(--ink-3); font-size: var(--size-2); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.dialog { display: grid; gap: var(--s4); padding: var(--s6); }

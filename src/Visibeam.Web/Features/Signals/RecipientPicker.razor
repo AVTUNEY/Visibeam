@@ -1,0 +1,40 @@
+@inject IStringLocalizer<Text> Text
+
+<fieldset aria-describedby="recipients-help">
+    <legend>@Text["Recipients"]</legend>
+    <p id="recipients-help" class="hint">@Text["RecipientsHelp"]</p>
+    @foreach (var member in Members)
+    {
+        <div class="person">
+            <VbCheck Id="@($"to-{member.PersonId}")" Label="@member.Name" Value="@Chosen.Contains(member.PersonId)" ValueChanged="isChosen => ChangeAsync(member.PersonId, isChosen)" />
+            <span class="detail">@member.Email, @Language(member)</span>
+        </div>
+    }
+    @if (Error is not null)
+    {
+        <p class="error" role="alert"><VbIcon Name="IconName.Warning" /> @Error</p>
+    }
+</fieldset>
+
+@code {
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<SignalMember> Members { get; set; }
+
+    [Parameter, EditorRequired]
+    public required HashSet<Guid> Chosen { get; set; }
+
+    [Parameter]
+    public string? Error { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private static string Language(SignalMember member) =>
+        Languages.All.FirstOrDefault(culture => culture.Name == member.Culture, Languages.All[0]).NativeName;
+
+    private Task ChangeAsync(Guid personId, bool isChosen)
+    {
+        _ = isChosen ? Chosen.Add(personId) : Chosen.Remove(personId);
+        return OnChanged.InvokeAsync();
+    }
+}

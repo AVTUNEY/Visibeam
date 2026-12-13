@@ -38,14 +38,14 @@ internal static class AccountEndpoints
         return Results.LocalRedirect(Paths.Local(to));
     }
 
-    private static async Task<IResult> SetLanguageAsync(HttpContext context, AccountService accounts, [FromForm] string language, [FromForm] string? to)
+    private static async Task<IResult> SetLanguageAsync(HttpContext context, PersonPreferences preferences, [FromForm] string language, [FromForm] string? to)
     {
         if (Languages.All.Any(culture => culture.Name == language))
         {
             PreferenceCookies.SetLanguage(context, language);
             if (context.User.PersonId() is { } personId)
             {
-                await accounts.SetCultureAsync(personId, language, context.RequestAborted);
+                await preferences.ChangeLanguageAsync(personId, language, context.RequestAborted);
             }
         }
 

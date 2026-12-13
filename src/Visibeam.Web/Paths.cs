@@ -52,6 +52,14 @@ public static class Paths
 
     public static string Audiences(string slug, Guid siteId) => $"{Overview(slug, siteId)}/audiences";
 
+    public static string Alerts(string slug, Guid siteId) => $"{Overview(slug, siteId)}/alerts";
+
+    public static string Schedules(string slug, Guid siteId) => $"{Overview(slug, siteId)}/reports";
+
+    public static string SchedulePreview(string slug, Guid siteId, Guid scheduleId) => $"{Schedules(slug, siteId)}/{scheduleId}/preview";
+
+    public static string Unsubscribe(string token) => $"/unsubscribe/{token}";
+
     public static string Icon(string slug, Guid siteId) => $"{Overview(slug, siteId)}/icon";
 
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";

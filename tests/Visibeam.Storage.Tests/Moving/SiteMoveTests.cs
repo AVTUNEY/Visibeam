@@ -28,18 +28,17 @@ public sealed class SiteMoveTests(TestDatabase database)
         var (site, destination) = await FilledAsync();
         var neighbour = await FilledAsync();
         var before = await CountAsync(site, site.Tenant.Access);
-        await database.ExecuteAsync(
-            $"insert into audiences (id, workspace_id, site_id, kind, name, definition, created_at, updated_at) values (gen_random_uuid(), '{site.Tenant.Access.WorkspaceId}', '{site.Tenant.SiteId}', 1, 'x', '{{}}', now(), now())");
-        await database.ExecuteAsync(
-            $"insert into annotations (id, workspace_id, site_id, occurred_at, is_all_day, note, created_at, updated_at) values (gen_random_uuid(), '{site.Tenant.Access.WorkspaceId}', '{site.Tenant.SiteId}', now(), true, 'x', now(), now())");
-
+        await SaveForSiteAsync(site);
         await AddMonitoringAsync(site);
         Assert.All(before, static row => Assert.True(row.Value > 3));
         Assert.Equal(MoveProblem.None, await Move.RequestAsync(site.Tenant.Access, site.Tenant.SiteId, destination.WorkspaceId, Token));
         Assert.Null(await database.Sites.FindAsync(site.Tenant.Access, site.Tenant.SiteId, Token));
         Assert.NotNull((await database.Sites.FindAsync(destination, site.Tenant.SiteId, Token))!.MovedFrom);
-        Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from audiences where workspace_id = '{destination.WorkspaceId}'"));
-        Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from annotations where workspace_id = '{destination.WorkspaceId}'"));
+        foreach (var table in new[] { "audiences", "annotations", "saved_reports", "alert_rules", "report_schedules" })
+        {
+            Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from {table} where workspace_id = '{destination.WorkspaceId}' and site_id = '{site.Tenant.SiteId}'"));
+        }
+
         await Move.RunAsync(_small, Token);
 
         Assert.Equal(before, await CountAsync(site, destination));
@@ -143,6 +142,18 @@ public sealed class SiteMoveTests(TestDatabase database)
             select coalesce(string_agg(name, ', '), '') from site_tables()
             where not exists (select from pg_policies where tablename = name and policyname = 'site_moves')
             """));
+
+    private async Task SaveForSiteAsync(TestSite site)
+    {
+        var owner = $"gen_random_uuid(), '{site.Tenant.Access.WorkspaceId}', '{site.Tenant.SiteId}'";
+        await database.ExecuteAsync($"insert into audiences (id, workspace_id, site_id, kind, name, definition, created_at, updated_at) values ({owner}, 1, 'x', '{{}}', now(), now())");
+        await database.ExecuteAsync($"insert into saved_reports (id, workspace_id, site_id, kind, name, definition, created_at, updated_at) values ({owner}, 1, 'x', '{{}}', now(), now())");
+        await database.ExecuteAsync($"insert into annotations (id, workspace_id, site_id, occurred_at, is_all_day, note, created_at, updated_at) values ({owner}, now(), true, 'x', now(), now())");
+        await database.ExecuteAsync(
+            $"insert into alert_rules (id, workspace_id, site_id, metric, test, unit, time_zone, recipients, is_paused, next_from, due_at, created_at, updated_at) values ({owner}, 1, 3, 1, 'UTC', '{{}}', true, now(), now(), now(), now())");
+        await database.ExecuteAsync(
+            $"insert into report_schedules (id, workspace_id, site_id, rhythm, hour, time_zone, recipients, is_paused, due_at, created_at, updated_at) values ({owner}, 1, 8, 'UTC', '{{}}', true, now(), now(), now())");
+    }
 
     private async Task AddMonitoringAsync(TestSite site)
     {

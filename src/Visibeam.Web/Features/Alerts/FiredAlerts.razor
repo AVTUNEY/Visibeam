@@ -1,0 +1,41 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="fired" Title="@Text["FiredAlerts"]" IsWide="true">
+    @if (Alerts is not { } alerts)
+    {
+        <PartFailed />
+    }
+    else if (alerts.Count == 0)
+    {
+        <p class="none">@Text["NoFiredAlerts"]</p>
+    }
+    else
+    {
+        <VbTable Caption="@Text["FiredAlerts"]">
+            <Head>
+                <th scope="col">@Text["AlertHeader"]</th>
+                <th scope="col" class="number">@Text["AlertValue"]</th>
+                <th scope="col" class="expected">@Text["AlertExpected"]</th>
+            </Head>
+            <Body>
+                @foreach (var alert in alerts)
+                {
+                    var words = new AlertWords(Text, ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(alert.TimeZone), Text), Context.Site.Kind);
+                    <tr @key="alert.Id">
+                        <td>@words.Window(alert.Window(), alert.Unit)<div class="rule">@words.Rule(alert.Condition)</div></td>
+                        <td class="number">@words.Value(alert.Metric, alert.Value)</td>
+                        <td class="expected">@words.Expected(alert.Condition, alert.Normal())</td>
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+    }
+</Question>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.Alert>? Alerts { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+}

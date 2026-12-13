@@ -27,6 +27,14 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
 
+    public DbSet<AlertRule> AlertRules => Set<AlertRule>();
+
+    public DbSet<Alert> Alerts => Set<Alert>();
+
+    public DbSet<ReportSchedule> ReportSchedules => Set<ReportSchedule>();
+
+    public DbSet<ReportDelivery> ReportDeliveries => Set<ReportDelivery>();
+
     public DbSet<PasswordLink> PasswordLinks => Set<PasswordLink>();
 
     public DbSet<Invitation> Invitations => Set<Invitation>();
@@ -42,6 +50,10 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
+        modelBuilder.Entity<AlertRule>().ToTable("alert_rules").Ignore(static rule => rule.Condition);
+        modelBuilder.Entity<Alert>().ToTable("alerts").Ignore(static alert => alert.Condition);
+        modelBuilder.Entity<ReportSchedule>().ToTable("report_schedules");
+        modelBuilder.Entity<ReportDelivery>().ToTable("report_deliveries");
         modelBuilder.Entity<PasswordLink>().ToTable("password_links");
         modelBuilder.Entity<Invitation>().ToTable("invitations");
         modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");

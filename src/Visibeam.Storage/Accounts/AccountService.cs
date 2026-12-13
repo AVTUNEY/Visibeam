@@ -43,9 +43,6 @@ public sealed class AccountService(WebDataSource database, TimeProvider clock)
     public Task<AccountProblem> SetThemeAsync(Guid personId, string theme, CancellationToken cancellationToken) =>
         ChangeAsync(personId, person => person.Theme = theme, cancellationToken);
 
-    public Task<AccountProblem> SetCultureAsync(Guid personId, string culture, CancellationToken cancellationToken) =>
-        ChangeAsync(personId, person => person.Culture = culture, cancellationToken);
-
     public async Task<AccountProblem> ChangePasswordAsync(
         Guid personId, Guid sessionId, string current, string replacement, CancellationToken cancellationToken)
     {

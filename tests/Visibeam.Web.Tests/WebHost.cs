@@ -21,6 +21,7 @@ internal sealed class WebHost(TestDatabase database, Dictionary<string, string>?
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Icons:Enabled", "false");
+        builder.UseSetting("Signals:Enabled", "false");
         foreach (var (key, value) in settings ?? [])
         {
             builder.UseSetting(key, value);

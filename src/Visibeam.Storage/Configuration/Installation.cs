@@ -10,6 +10,8 @@ public sealed class Installation
 
     public DateTimeOffset? CompletedAt { get; set; }
 
+    public byte[] SigningKey { get; init; } = [];
+
     public bool PasswordSignIn { get; set; } = true;
 
     public WorkspaceCreation WorkspaceCreation { get; set; } = WorkspaceCreation.Everyone;
