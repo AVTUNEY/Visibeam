@@ -35,6 +35,8 @@ public sealed class PlainOwnerTests(TestDatabase database)
 
         Assert.Equal(2L, await ScalarAsync(web, null, $"select count(*) from administered_workspaces('{_person}')"));
         Assert.Equal(_source, await ScalarAsync(web, null, "select find_invitation('\\x01')"));
+        Assert.Equal((short)2, await ScalarAsync(web, null, "select role from find_api_key('\\x02', now())"));
+        Assert.Equal(1L, await ScalarAsync(administrator, null, "select count(*) from api_keys where last_used_at is not null"));
         Assert.Equal(true, await ScalarAsync(web, _source, $"select begin_site_move('{_site}', '{_receiver}', now())"));
         Assert.Equal(1L, await ScalarAsync(web, null, "select count(*) from sites_to_move()"));
         foreach (var part in new[] { "events", "sessions", "event_receipts" })
@@ -59,6 +61,9 @@ public sealed class PlainOwnerTests(TestDatabase database)
             $"insert into workspaces (id, name, slug, created_at) values ('{_source}', 'a', 'a', now()), ('{_receiver}', 'b', 'b', now())",
             $"insert into sites (id, workspace_id, name, domain, created_at) values ('{_site}', '{_source}', 'a', 'a', now())",
             $"insert into invitations (id, workspace_id, code_hash, role, created_by, created_at) values (gen_random_uuid(), '{_source}', '\\x01', 2, '{_person}', now())",
+            $"insert into memberships (workspace_id, person_id, role, created_at) values ('{_source}', '{_person}', 4, now())",
+            $"insert into api_keys (id, person_id, name, key_hash, hint, may_change, created_at) values ('{_site}', '{_person}', 'a', '\\x02', 'a', true, now())",
+            $"insert into api_key_workspaces (key_id, workspace_id) values ('{_site}', '{_source}')",
             $"insert into annotations (id, workspace_id, site_id, occurred_at, is_all_day, note, created_at, updated_at) values (gen_random_uuid(), '{_source}', '{_site}', now(), true, 'x', now(), now())",
             "select ensure_event_partitions(now()::date)",
             $"insert into events (id, workspace_id, site_id, session_id, visit_id, occurred_at, kind, channel, path) values (gen_random_uuid(), '{_source}', '{_site}', '{_site}', '{_site}', now(), 1, 1, '/')",

@@ -27,7 +27,7 @@ public sealed class WorkspaceAdministration(WebDataSource database, TenantSessio
                 .ToListAsync(cancellationToken);
             var members = await session.Configuration.Memberships.CountAsync(cancellationToken);
             var sites = await session.Configuration.Sites.CountAsync(cancellationToken);
-            return [new(workspace.Id, workspace.Name, workspace.Slug, workspace.CreatedAt, owners, members, sites)];
+            return [new(workspace.Id, workspace.Name, workspace.Slug, workspace.CreatedAt, owners, members, sites, workspace.RequiresSecondFactor)];
         }, cancellationToken);
 
     public Task<IReadOnlyList<SiteRow>> SitesAsync(Guid actorId, CancellationToken cancellationToken) =>
@@ -70,6 +70,29 @@ public sealed class WorkspaceAdministration(WebDataSource database, TenantSessio
 
         erasures.Wake();
         return AdministrationProblem.None;
+    }
+
+    public async Task<AdministrationProblem> RequireSecondFactorAsync(Guid actorId, Guid workspaceId, bool isRequired, CancellationToken cancellationToken)
+    {
+        if ((await _administrators.WorkspacesAsync(actorId, cancellationToken)).FirstOrDefault(item => item.WorkspaceId == workspaceId) is not { } access
+            || await _administrators.OpenAsync(actorId, cancellationToken) is not { Session: var installation, Administrator: var actor })
+        {
+            return AdministrationProblem.NotAllowed;
+        }
+
+        await using (installation)
+        {
+            await using var session = await sessions.OpenAsync(access, cancellationToken);
+            if (await MemberLock.TakeAsync(session, cancellationToken) is not { } workspace)
+            {
+                return AdministrationProblem.NotFound;
+            }
+
+            workspace.RequiresSecondFactor = isRequired;
+            session.Record(clock.GetUtcNow(), new(actor.Id, actor.DisplayName), PeopleAdministration.RequirementFact(isRequired));
+            await session.CommitAsync(cancellationToken);
+            return AdministrationProblem.None;
+        }
     }
 
     public async Task<AdministrationProblem> AppointOwnerAsync(Guid actorId, Guid workspaceId, string typedEmail, CancellationToken cancellationToken)

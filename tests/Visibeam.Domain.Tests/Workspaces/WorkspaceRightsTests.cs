@@ -24,6 +24,7 @@ public sealed class WorkspaceRightsTests
         WorkspaceRight.ManageMembers,
         WorkspaceRight.ViewAuditLog,
         WorkspaceRight.ManageOwners,
+        WorkspaceRight.RequireSecondFactor,
         WorkspaceRight.DeleteWorkspace)]
     public void Roles_AllowExactlyTheseThings(WorkspaceRole role, params WorkspaceRight[] expected) =>
         Assert.Equal(expected, Enum.GetValues<WorkspaceRight>().Where(right => role.Allows(right)));

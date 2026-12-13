@@ -1,0 +1,111 @@
+@inherits PersonPage
+@inject KeyService Keys
+@inject CurrentWorkspace Workspaces
+@inject ViewerMoments Moments
+
+<Question Id="keys" Title="@Text["ApiKeys"]">
+    <div class="wide">
+        @if (_key is { } secret)
+        {
+            <div class="made" role="status">
+                <p><strong>@Text["KeyReady"]</strong> @Text["ShownOnce"]</p>
+                <VbCopy Id="new-key" Value="@secret" Label="@Text["CopyKey"]" CopyText="@Text["CopyKey"]" CopiedText="@Text["Copied"]" />
+            </div>
+        }
+        <p class="quiet">@Text["ApiKeysHelp"]</p>
+        @if (_workspaces.Count > 0)
+        {
+            <PostForm Name="new-key" Class="draft" OnSubmit="CreateAsync">
+                @if (_problem == KeyProblem.TooMany)
+                {
+                    <div class="all"><VbNotice IsProblem="true" Title="@Text["KeyTooMany", KeyService.MostKeys]" /></div>
+                }
+                <VbField Id="key-name" Name="Draft.Name" Label="@Text["KeyName"]" Value="@Draft?.Name" Error="@Error(KeyProblem.NameRequired)" maxlength="@KeyService.LongestName" autocomplete="off" required />
+                <VbSelect Id="key-rights" Name="Draft.Rights" Label="@Text["KeyRights"]" Value="@(Draft?.Rights ?? NewKey.Read)" Options="Rights" />
+                <VbField Id="key-day" Name="Draft.LastDay" Type="date" Label="@Text["KeyLastDayOptional"]" Value="@Draft?.LastDay" Error="@Error(KeyProblem.DayInThePast)" />
+                <fieldset class="all">
+                    <legend>@Text["Workspaces"]</legend>
+                    @if (Error(KeyProblem.WorkspaceRequired) is { } missing)
+                    {
+                        <p class="wrong"><VbIcon Name="IconName.Warning" /> @missing</p>
+                    }
+                    @foreach (var workspace in _workspaces)
+                    {
+                        <VbCheck Id="@($"key-{workspace.WorkspaceId}")" Name="Draft.Workspaces" Choice="@($"{workspace.WorkspaceId}")" Label="@workspace.Name" Value="@(Draft?.Workspaces?.Contains(workspace.WorkspaceId) ?? _workspaces.Count == 1)" />
+                    }
+                </fieldset>
+                <div class="all"><VbButton Type="submit">@Text["CreateKey"]</VbButton></div>
+            </PostForm>
+        }
+        else
+        {
+            <p>@Text["KeyNeedsWorkspace"]</p>
+        }
+        @if (_keys.Count > 0)
+        {
+            <VbTable Caption="@Text["ApiKeys"]" StacksOnPhones="true">
+                <Head>
+                    <th scope="col">@Text["KeyName"]</th>
+                    <th scope="col">@Text["KeyRights"]</th>
+                    <th scope="col">@Text["KeyLastDay"]</th>
+                    <th scope="col">@Text["KeyLastUsed"]</th>
+                    <th scope="col"><span class="hidden-text">@Text["Revoke"]</span></th>
+                </Head>
+                <Body>
+                    @foreach (var key in _keys)
+                    {
+                        <tr>
+                            <th scope="row"><span class="name">@key.Name</span><span class="note">@key.Hint…</span></th>
+                            <td>@Text[key.MayChange ? "KeyMayChange" : "KeyMayRead"]<span class="note">@(key.Workspaces.Count == 0 ? Text["KeyReachesNothing"] : string.Join(", ", key.Workspaces))</span></td>
+                            <td>@(key.ExpiresAt is { } end ? DayBefore(end) : Text["KeyNoLastDay"])</td>
+                            <td>@(key.LastUsedAt is { } used ? Moments.Show(used) : Text["Never"])</td>
+                            <td class="number">
+                                <PostForm Name="@($"revoke-{key.Id}")" OnSubmit="() => RevokeAsync(key.Id)">
+                                    <button type="submit" class="text-button" aria-label="@Text["RevokeKey", key.Name]">@Text["Revoke"]</button>
+                                </PostForm>
+                            </td>
+                        </tr>
+                    }
+                </Body>
+            </VbTable>
+        }
+    </div>
+</Question>
+
+@code {
+    private IReadOnlyList<KeyRow> _keys = [];
+    private IReadOnlyList<WorkspaceAccess> _workspaces = [];
+    private KeyProblem _problem;
+    private string? _key;
+
+    [SupplyParameterFromForm]
+    private NewKey? Draft { get; set; }
+
+    private IReadOnlyList<SelectOption> Rights => [new(NewKey.Read, Text["KeyMayRead"]), new(NewKey.Change, Text["KeyMayChange"])];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _workspaces = await Workspaces.ListAsync(Aborted);
+        _keys = await Keys.ListAsync(PersonId, Aborted);
+    }
+
+    private string? Error(KeyProblem problem) => _problem == problem ? Text[$"Key{problem}"].Value : null;
+
+    private string DayBefore(DateTimeOffset end) => TimeZoneInfo.ConvertTime(end, Moments.Zone).AddDays(-1).ToString("d", CultureInfo.CurrentCulture);
+
+    private async Task CreateAsync()
+    {
+        (_key, _problem) = await Keys.CreateAsync(PersonId, (Draft ?? new()).Describe(Moments.Zone), Aborted);
+        if (_key is not null)
+        {
+            Draft = null;
+            _keys = await Keys.ListAsync(PersonId, Aborted);
+        }
+    }
+
+    private async Task RevokeAsync(Guid keyId)
+    {
+        await Keys.RevokeAsync(PersonId, keyId, Aborted);
+        Finish(Paths.Account);
+    }
+}

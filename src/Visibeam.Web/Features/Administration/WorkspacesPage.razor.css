@@ -1,3 +1,5 @@
 .wide { grid-column: 1 / -1; }
 
 .help { padding-bottom: var(--s4); color: var(--ink-3); }
+
+.wide ::deep th .text-button { text-align: left; }

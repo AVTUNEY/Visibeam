@@ -4,6 +4,7 @@
 @inherits AdministrationPage
 @inject InstallationService Service
 @inject PasswordRecovery Recovery
+@inject ProviderOptions Provider
 
 @if (IsAllowed && _settings is { } settings)
 {
@@ -14,6 +15,12 @@
                 <VbSelect Id="creation" Name="Form.Creation" Label="@Text["WhoCreatesWorkspaces"]" Value="@($"{settings.WorkspaceCreation}")" Options="CreationOptions" />
                 <VbCheck Id="password-sign-in" Name="Form.PasswordSignIn" Label="@Text["PasswordFormOn"]" Value="settings.PasswordSignIn" />
                 <p class="quiet small">@Text["PasswordFormHelp"]</p>
+                @if (Provider.IsConfigured)
+                {
+                    <p class="quiet small">@Text["ProviderBeforeFormOff", Provider.ShownName]</p>
+                }
+                <VbCheck Id="second-factor" Name="Form.RequiresSecondFactor" Label="@Text["SecondFactorForAll"]" Value="settings.RequiresSecondFactor" />
+                <p class="quiet small">@Text["SecondFactorNextSignIn"]</p>
                 <p class="quiet small">@Text[Recovery.IsAvailable ? "MailIsOn" : "MailIsMissing"]</p>
                 <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton></div>
             </PostForm>
@@ -35,7 +42,7 @@
 
     private async Task SaveAsync()
     {
-        _problem = await Service.SaveAsync(PersonId, new(Form?.PasswordSignIn == true, Form?.ChosenCreation ?? default), Aborted);
+        _problem = await Service.SaveAsync(PersonId, new(Form?.PasswordSignIn == true, Form?.ChosenCreation ?? default, Form?.RequiresSecondFactor == true), Aborted);
         if (_problem == AdministrationProblem.None)
         {
             Finish(Paths.InstallationSettings);

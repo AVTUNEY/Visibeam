@@ -12,7 +12,7 @@ public sealed class InstallationService(WebDataSource database, TimeProvider clo
     {
         await using var session = await DatabaseSession.OpenAsync(database, cancellationToken);
         return await session.Context.Installations
-            .Select(static installation => new InstallationSettings(installation.PasswordSignIn, installation.WorkspaceCreation))
+            .Select(static installation => new InstallationSettings(installation.PasswordSignIn, installation.WorkspaceCreation, installation.RequiresSecondFactor))
             .SingleAsync(cancellationToken);
     }
 
@@ -26,14 +26,22 @@ public sealed class InstallationService(WebDataSource database, TimeProvider clo
         await using (session)
         {
             var installation = await session.Context.Installations.SingleAsync(cancellationToken);
-            var earlier = new InstallationSettings(installation.PasswordSignIn, installation.WorkspaceCreation);
-            if (earlier != settings)
+            var earlier = new InstallationSettings(installation.PasswordSignIn, installation.WorkspaceCreation, installation.RequiresSecondFactor);
+            var who = new AuditActor(actor.Id, actor.DisplayName);
+            installation.PasswordSignIn = settings.PasswordSignIn;
+            installation.WorkspaceCreation = settings.WorkspaceCreation;
+            installation.RequiresSecondFactor = settings.RequiresSecondFactor;
+            if (earlier != settings with { RequiresSecondFactor = earlier.RequiresSecondFactor })
             {
-                installation.PasswordSignIn = settings.PasswordSignIn;
-                installation.WorkspaceCreation = settings.WorkspaceCreation;
-                session.Record(clock.GetUtcNow(), new(actor.Id, actor.DisplayName), new(AuditAction.InstallationSettingsChanged));
-                await session.CommitAsync(cancellationToken);
+                session.Record(clock.GetUtcNow(), who, new(AuditAction.InstallationSettingsChanged));
             }
+
+            if (earlier.RequiresSecondFactor != settings.RequiresSecondFactor)
+            {
+                session.Record(clock.GetUtcNow(), who, PeopleAdministration.RequirementFact(settings.RequiresSecondFactor));
+            }
+
+            await session.CommitAsync(cancellationToken);
 
             return AdministrationProblem.None;
         }

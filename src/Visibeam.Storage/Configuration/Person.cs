@@ -12,6 +12,10 @@ public sealed class Person
 
     public required string PasswordHash { get; set; }
 
+    public bool HasPassword { get; set; } = true;
+
+    public bool RequiresSecondFactor { get; set; }
+
     public string Theme { get; set; } = "system";
 
     public string? Culture { get; set; }

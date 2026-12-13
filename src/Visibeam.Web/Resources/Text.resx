@@ -100,6 +100,8 @@
   <data name="And" xml:space="preserve"><value>and</value></data>
   <data name="AnonymousFunction" xml:space="preserve"><value>(anonymous)</value></data>
   <data name="AnotherList" xml:space="preserve"><value>Another list</value></data>
+  <data name="ApiKeys" xml:space="preserve"><value>API keys</value></data>
+  <data name="ApiKeysHelp" xml:space="preserve"><value>With a key a program reads or changes data for you. It never reaches your password, people or administration, and never does more than you can.</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
   <data name="AppointOwner" xml:space="preserve"><value>Appoint an owner</value></data>
@@ -125,12 +127,16 @@
   <data name="AudienceNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
   <data name="Audiences" xml:space="preserve"><value>Segments and cohorts</value></data>
   <data name="AuditAction" xml:space="preserve"><value>Action</value></data>
+  <data name="AuditBackupCodeUsed" xml:space="preserve"><value>Used a backup code</value></data>
+  <data name="AuditBackupCodesRenewed" xml:space="preserve"><value>Made new backup codes</value></data>
   <data name="AuditDataExported" xml:space="preserve"><value>Exported data</value></data>
   <data name="AuditDetails" xml:space="preserve"><value>Details</value></data>
   <data name="AuditInstallationRoleChanged" xml:space="preserve"><value>Changed a role for the installation</value></data>
   <data name="AuditInstallationSettingsChanged" xml:space="preserve"><value>Changed installation settings</value></data>
   <data name="AuditInvitationCreated" xml:space="preserve"><value>Created an invitation</value></data>
   <data name="AuditInvitationRevoked" xml:space="preserve"><value>Revoked an invitation</value></data>
+  <data name="AuditKeyCreated" xml:space="preserve"><value>Created an API key</value></data>
+  <data name="AuditKeyRevoked" xml:space="preserve"><value>Revoked an API key</value></data>
   <data name="AuditLog" xml:space="preserve"><value>Audit log</value></data>
   <data name="AuditMemberJoined" xml:space="preserve"><value>Joined</value></data>
   <data name="AuditMemberLeft" xml:space="preserve"><value>Left</value></data>
@@ -144,6 +150,14 @@
   <data name="AuditPersonDeleted" xml:space="preserve"><value>Deleted a person</value></data>
   <data name="AuditPersonDisabled" xml:space="preserve"><value>Disabled a person</value></data>
   <data name="AuditPersonEnabled" xml:space="preserve"><value>Enabled a person</value></data>
+  <data name="AuditProviderConnected" xml:space="preserve"><value>Connected single sign-on</value></data>
+  <data name="AuditSecondFactorFailed" xml:space="preserve"><value>Wrong second factor</value></data>
+  <data name="AuditSecondFactorLocked" xml:space="preserve"><value>Second factor locked</value></data>
+  <data name="AuditSecondFactorNoLongerRequired" xml:space="preserve"><value>Stopped requiring two-factor sign-in</value></data>
+  <data name="AuditSecondFactorRequired" xml:space="preserve"><value>Required two-factor sign-in</value></data>
+  <data name="AuditSecondFactorReset" xml:space="preserve"><value>Reset a second factor</value></data>
+  <data name="AuditSecondFactorTurnedOff" xml:space="preserve"><value>Turned off two-factor sign-in</value></data>
+  <data name="AuditSecondFactorTurnedOn" xml:space="preserve"><value>Turned on two-factor sign-in</value></data>
   <data name="AuditSessionsEnded" xml:space="preserve"><value>Signed out other devices</value></data>
   <data name="AuditShareChanged" xml:space="preserve"><value>Changed a shared link</value></data>
   <data name="AuditShareCreated" xml:space="preserve"><value>Created a shared link</value></data>
@@ -165,6 +179,12 @@
   <data name="BackHome" xml:space="preserve"><value>Back to sites</value></data>
   <data name="BackToBoard" xml:space="preserve"><value>Back to the board</value></data>
   <data name="BackToOverview" xml:space="preserve"><value>Back to overview</value></data>
+  <data name="BackupCodes" xml:space="preserve"><value>Backup codes</value></data>
+  <data name="BackupCodesHelp" xml:space="preserve"><value>Each one replaces the app once. They are shown only now. Keep them somewhere safe.</value></data>
+  <data name="BackupCodesLeft" xml:space="preserve"><value>Backup codes left: {0}</value></data>
+  <data name="BackupCodesReady" xml:space="preserve"><value>These are your backup codes.</value></data>
+  <data name="BackupCodesRenew" xml:space="preserve"><value>Make new codes</value></data>
+  <data name="BackupCodesRenewHelp" xml:space="preserve"><value>New codes replace all earlier ones.</value></data>
   <data name="Board" xml:space="preserve"><value>Board</value></data>
   <data name="BoardChanged" xml:space="preserve"><value>Somebody saved this board while you were editing. Leave without saving to see the new version, then make your change again.</value></data>
   <data name="BoardChangedOn" xml:space="preserve"><value>Last changed</value></data>
@@ -285,11 +305,14 @@
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="CopyAddressOf" xml:space="preserve"><value>Copy the address of {0}</value></data>
   <data name="CopyCode" xml:space="preserve"><value>Copy code</value></data>
+  <data name="CopyCodes" xml:space="preserve"><value>Copy codes</value></data>
   <data name="CopyFrameOf" xml:space="preserve"><value>Copy the frame code of {0}</value></data>
+  <data name="CopyKey" xml:space="preserve"><value>Copy key</value></data>
   <data name="CopyLink" xml:space="preserve"><value>Copy link</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
   <data name="CreateBoard" xml:space="preserve"><value>Create board</value></data>
   <data name="CreateInvitation" xml:space="preserve"><value>Create invitation</value></data>
+  <data name="CreateKey" xml:space="preserve"><value>Create key</value></data>
   <data name="CreateLink" xml:space="preserve"><value>Create link</value></data>
   <data name="CreateNotAllowed" xml:space="preserve"><value>On this installation only administrators create workspaces.</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>Create pixel</value></data>
@@ -516,6 +539,21 @@
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} visits</value></data>
   <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
   <data name="KeepEditing" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="KeyDayInThePast" xml:space="preserve"><value>Choose today or a later day.</value></data>
+  <data name="KeyLastDay" xml:space="preserve"><value>Last day</value></data>
+  <data name="KeyLastDayOptional" xml:space="preserve"><value>Last day (optional)</value></data>
+  <data name="KeyLastUsed" xml:space="preserve"><value>Last used</value></data>
+  <data name="KeyMayChange" xml:space="preserve"><value>Read and change</value></data>
+  <data name="KeyMayRead" xml:space="preserve"><value>Read only</value></data>
+  <data name="KeyName" xml:space="preserve"><value>Name of the key</value></data>
+  <data name="KeyNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
+  <data name="KeyNeedsWorkspace" xml:space="preserve"><value>You need a workspace before you can make a key.</value></data>
+  <data name="KeyNoLastDay" xml:space="preserve"><value>no end</value></data>
+  <data name="KeyReachesNothing" xml:space="preserve"><value>Reaches no workspace any more</value></data>
+  <data name="KeyReady" xml:space="preserve"><value>The key is ready.</value></data>
+  <data name="KeyRights" xml:space="preserve"><value>Rights</value></data>
+  <data name="KeyTooMany" xml:space="preserve"><value>You have {0} keys. Revoke one first.</value></data>
+  <data name="KeyWorkspaceRequired" xml:space="preserve"><value>Choose at least one workspace.</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>Yes or no</value></data>
   <data name="KindDate" xml:space="preserve"><value>Date</value></data>
   <data name="KindList" xml:space="preserve"><value>List</value></data>
@@ -555,6 +593,7 @@
   <data name="MailIsOff" xml:space="preserve"><value>Email is not set up on this installation, so nothing is sent.</value></data>
   <data name="MailIsOn" xml:space="preserve"><value>This installation can send links for forgotten passwords.</value></data>
   <data name="ManageAudiences" xml:space="preserve"><value>Manage segments and cohorts</value></data>
+  <data name="ManageSecondFactor" xml:space="preserve"><value>Manage</value></data>
   <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
   <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
   <data name="MatchAny" xml:space="preserve"><value>Any of these</value></data>
@@ -782,6 +821,13 @@
   <data name="PropertyKind" xml:space="preserve"><value>Type</value></data>
   <data name="PropertyMatches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="PropertyName" xml:space="preserve"><value>Property name</value></data>
+  <data name="ProviderBeforeFormOff" xml:space="preserve"><value>People who have a password connect {0} by signing in with both once. Let them do that before you turn this off.</value></data>
+  <data name="ProviderDisabled" xml:space="preserve"><value>Your account here is disabled.</value></data>
+  <data name="ProviderDomainNotAllowed" xml:space="preserve"><value>Addresses of this domain cannot sign in here.</value></data>
+  <data name="ProviderEmailNotVerified" xml:space="preserve"><value>Your provider has not verified your email address.</value></data>
+  <data name="ProviderFailed" xml:space="preserve"><value>Single sign-on did not work. Try again.</value></data>
+  <data name="ProviderNoAccount" xml:space="preserve"><value>You have no account here. Ask an administrator to add you.</value></data>
+  <data name="ProviderSignInFirst" xml:space="preserve"><value>There is already an account with your address. Sign in once with its password to connect {0}.</value></data>
   <data name="Queries" xml:space="preserve"><value>Query strings</value></data>
   <data name="QuestionAttribution" xml:space="preserve"><value>What led to it?</value></data>
   <data name="QuestionBreakdown" xml:space="preserve"><value>Which combinations bring visitors?</value></data>
@@ -895,6 +941,7 @@
   <data name="RevenuePerVisitor" xml:space="preserve"><value>Revenue per visitor</value></data>
   <data name="RevenueSoFar" xml:space="preserve"><value>{0}, running total</value></data>
   <data name="Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="RevokeKey" xml:space="preserve"><value>Revoke {0}</value></data>
   <data name="RevokeOf" xml:space="preserve"><value>Revoke the invitation as {0}</value></data>
   <data name="Right" xml:space="preserve"><value>What</value></data>
   <data name="RightDeleteWorkspace" xml:space="preserve"><value>Delete the workspace</value></data>
@@ -902,6 +949,7 @@
   <data name="RightManageOwners" xml:space="preserve"><value>Make and change owners</value></data>
   <data name="RightManageSites" xml:space="preserve"><value>Add, change, reset and delete sites, links, notes and segments</value></data>
   <data name="RightMoveSites" xml:space="preserve"><value>Move sites to another workspace</value></data>
+  <data name="RightRequireSecondFactor" xml:space="preserve"><value>Require two-factor sign-in of members</value></data>
   <data name="RightShareReports" xml:space="preserve"><value>Share reports by link with people who have no account</value></data>
   <data name="RightViewAuditLog" xml:space="preserve"><value>Read the audit log</value></data>
   <data name="RightViewReports" xml:space="preserve"><value>See and export every report</value></data>
@@ -941,6 +989,37 @@
   <data name="SearchIssues" xml:space="preserve"><value>Search errors</value></data>
   <data name="SearchLog" xml:space="preserve"><value>Event or page</value></data>
   <data name="SearchRows" xml:space="preserve"><value>Search this table</value></data>
+  <data name="SecondFactor" xml:space="preserve"><value>Two-factor sign-in</value></data>
+  <data name="SecondFactorAlreadyOn" xml:space="preserve"><value>It is on already. Reload the page.</value></data>
+  <data name="SecondFactorAsk" xml:space="preserve"><value>Enter the code from your authenticator app.</value></data>
+  <data name="SecondFactorCode" xml:space="preserve"><value>Code from the app, or a backup code</value></data>
+  <data name="SecondFactorDemanded" xml:space="preserve"><value>An administrator or a workspace requires it. Set it up to go on.</value></data>
+  <data name="SecondFactorEndsSessions" xml:space="preserve"><value>Every other device is signed out.</value></data>
+  <data name="SecondFactorExpired" xml:space="preserve"><value>This took too long. Start again.</value></data>
+  <data name="SecondFactorFirstCode" xml:space="preserve"><value>The 6 digits the app shows now</value></data>
+  <data name="SecondFactorForAll" xml:space="preserve"><value>Everybody needs two-factor sign-in</value></data>
+  <data name="SecondFactorForMembers" xml:space="preserve"><value>Members need two-factor sign-in</value></data>
+  <data name="SecondFactorFree" xml:space="preserve"><value>Stop requiring two-factor</value></data>
+  <data name="SecondFactorFreeFor" xml:space="preserve"><value>Stop requiring two-factor sign-in: {0}</value></data>
+  <data name="SecondFactorIsOff" xml:space="preserve"><value>Off. With it, a stolen password is not enough to sign in.</value></data>
+  <data name="SecondFactorIsOn" xml:space="preserve"><value>On. After your password you enter a code from your app.</value></data>
+  <data name="SecondFactorIsRequired" xml:space="preserve"><value>It is required of you. You set it up now or at your next sign-in.</value></data>
+  <data name="SecondFactorLocked" xml:space="preserve"><value>Too many wrong codes. Try again in 15 minutes.</value></data>
+  <data name="SecondFactorLost" xml:space="preserve"><value>No phone and no backup codes? An administrator can reset this.</value></data>
+  <data name="SecondFactorNextSignIn" xml:space="preserve"><value>Whoever does not have it sets it up at the next sign-in. Open sessions stay.</value></data>
+  <data name="SecondFactorNotOn" xml:space="preserve"><value>It is off already. Reload the page.</value></data>
+  <data name="SecondFactorOnShort" xml:space="preserve"><value>Two-factor sign-in is on</value></data>
+  <data name="SecondFactorPicture" xml:space="preserve"><value>QR code with the key</value></data>
+  <data name="SecondFactorRequire" xml:space="preserve"><value>Require two-factor</value></data>
+  <data name="SecondFactorRequireFor" xml:space="preserve"><value>Require two-factor sign-in: {0}</value></data>
+  <data name="SecondFactorRequiredShort" xml:space="preserve"><value>Must set up two-factor sign-in</value></data>
+  <data name="SecondFactorReset" xml:space="preserve"><value>Reset two-factor</value></data>
+  <data name="SecondFactorResetFor" xml:space="preserve"><value>Reset two-factor sign-in of {0}</value></data>
+  <data name="SecondFactorResetHelp" xml:space="preserve"><value>Their app and backup codes stop working and they are signed out everywhere. Make sure that the person who asks is who they say.</value></data>
+  <data name="SecondFactorScan" xml:space="preserve"><value>Scan this picture with an authenticator app.</value></data>
+  <data name="SecondFactorType" xml:space="preserve"><value>Or type this key into the app.</value></data>
+  <data name="SecondFactorWrongCode" xml:space="preserve"><value>This code is not right or was used already. Wait for the next one.</value></data>
+  <data name="SecondFactorWrongPassword" xml:space="preserve"><value>This is not your current password.</value></data>
   <data name="SecondsValue" xml:space="preserve"><value>{0} s</value></data>
   <data name="Segment" xml:space="preserve"><value>Segment</value></data>
   <data name="SegmentFilters" xml:space="preserve"><value>Filters</value></data>
@@ -997,6 +1076,8 @@
   <data name="SessionVisitor" xml:space="preserve"><value>Visitor</value></data>
   <data name="Sessions" xml:space="preserve"><value>Sessions</value></data>
   <data name="SessionsAll" xml:space="preserve"><value>All sessions</value></data>
+  <data name="SetUp" xml:space="preserve"><value>Set up</value></data>
+  <data name="SetUpApp" xml:space="preserve"><value>Set up your app</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="SettingsOf" xml:space="preserve"><value>Settings of {0}</value></data>
   <data name="SetupCode" xml:space="preserve"><value>One-time code</value></data>
@@ -1084,6 +1165,7 @@
   <data name="SignInFailed" xml:space="preserve"><value>The email or password is not right.</value></data>
   <data name="SignInLimited" xml:space="preserve"><value>Too many attempts</value></data>
   <data name="SignInLimitedHelp" xml:space="preserve"><value>Wait a few minutes, then try again.</value></data>
+  <data name="SignInWith" xml:space="preserve"><value>Sign in with {0}</value></data>
   <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
   <data name="SignalEventRequired" xml:space="preserve"><value>Enter the name of an event.</value></data>
   <data name="SignalNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change this.</value></data>
@@ -1184,6 +1266,11 @@
   <data name="TrendsFailed" xml:space="preserve"><value>The numbers did not load. The sites still open.</value></data>
   <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
   <data name="TryAgainHelp" xml:space="preserve"><value>The rest of the page is up to date. Try again in a moment.</value></data>
+  <data name="TurnOff" xml:space="preserve"><value>Turn off</value></data>
+  <data name="TurnOffHelp" xml:space="preserve"><value>The key and the backup codes stop working. You can set it up again on another phone.</value></data>
+  <data name="TurnOffRequiredHelp" xml:space="preserve"><value>It is required of you. You are signed out everywhere and set it up again when you sign in.</value></data>
+  <data name="TurnOffTitle" xml:space="preserve"><value>Turn off or change phone</value></data>
+  <data name="TurnOn" xml:space="preserve"><value>Turn on</value></data>
   <data name="TypeNameToConfirm" xml:space="preserve"><value>Type {0} to confirm</value></data>
   <data name="Undo" xml:space="preserve"><value>Undo</value></data>
   <data name="Undone" xml:space="preserve"><value>The last change was undone.</value></data>

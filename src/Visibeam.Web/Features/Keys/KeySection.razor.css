@@ -1,0 +1,17 @@
+.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+
+.made { display: grid; gap: var(--s3); min-width: 0; }
+
+.wide ::deep .draft { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; gap: var(--s4) var(--s5); padding-bottom: var(--s3); }
+
+.all { grid-column: 1 / -1; }
+
+fieldset { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); min-width: 0; margin: 0; padding: 0; border: 0; }
+
+legend { padding: 0 0 var(--s2); font-size: var(--size-2); font-weight: 500; }
+
+.wrong { flex-basis: 100%; color: var(--alarm); font-size: var(--size-2); }
+
+.name { display: block; font-weight: 500; }
+
+.note { display: block; color: var(--ink-3); overflow-wrap: anywhere; }

@@ -1,0 +1,3 @@
+.code { display: block; width: 100%; max-width: 224px; height: auto; border-radius: var(--corner-control); background: #ffffff; }
+
+.code path { fill: #000000; }

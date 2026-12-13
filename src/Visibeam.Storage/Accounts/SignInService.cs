@@ -17,7 +17,10 @@ public sealed class SignInService(WebDataSource database, TimeProvider clock)
     public Task<string?> SignInAsync(string email, string password, CancellationToken cancellationToken) =>
         SignInAsync(email, password, null, cancellationToken);
 
-    public async Task<string?> SignInAsync(string email, string password, string? browser, CancellationToken cancellationToken)
+    public async Task<string?> SignInAsync(string email, string password, string? browser, CancellationToken cancellationToken) =>
+        await BeginAsync(email, password, browser, cancellationToken) is { Step: SignInStep.Done, Token: var token } ? token : null;
+
+    public async Task<SignInOutcome> BeginAsync(string email, string password, string? browser, CancellationToken cancellationToken)
     {
         await using var session = await DatabaseSession.OpenAsync(database, cancellationToken);
         var normalized = email.Trim().ToLowerInvariant();
@@ -27,7 +30,7 @@ public sealed class SignInService(WebDataSource database, TimeProvider clock)
         {
             session.Record(clock.GetUtcNow(), AuditActor.Unknown, new(AuditAction.SignInFailed, person?.DisplayName));
             await session.CommitAsync(cancellationToken);
-            return null;
+            return SignInOutcome.Refused;
         }
 
         if (needsRehash)
@@ -35,9 +38,9 @@ public sealed class SignInService(WebDataSource database, TimeProvider clock)
             person.PasswordHash = _passwords.Hash(password);
         }
 
-        var token = Start(session, person, browser);
+        var outcome = await SignInGate.PassAsync(session, person, browser, null, clock.GetUtcNow(), cancellationToken);
         await session.CommitAsync(cancellationToken);
-        return token;
+        return outcome;
     }
 
     public async Task<PersonIdentity?> FindPersonAsync(string token, CancellationToken cancellationToken)
@@ -84,24 +87,6 @@ public sealed class SignInService(WebDataSource database, TimeProvider clock)
         var hash = AccessTokens.Hash(token);
         await session.Context.SignInSessions.Where(item => item.TokenHash == hash).ExecuteDeleteAsync(cancellationToken);
         await session.CommitAsync(cancellationToken);
-    }
-
-    private string Start(DatabaseSession session, Person person, string? browser)
-    {
-        var now = clock.GetUtcNow();
-        var token = AccessTokens.Create();
-        session.Context.Add(new SignInSession
-        {
-            Id = Guid.CreateVersion7(now),
-            PersonId = person.Id,
-            TokenHash = AccessTokens.Hash(token),
-            Browser = browser,
-            CreatedAt = now,
-            LastSeenAt = now,
-            ExpiresAt = now + SessionLifetime,
-        });
-        session.Record(now, new(person.Id, person.DisplayName), new(AuditAction.SignedIn));
-        return token;
     }
 
     private static async Task<bool> MaySignInAsync(DatabaseSession session, Person person, CancellationToken cancellationToken) =>

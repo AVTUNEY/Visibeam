@@ -12,6 +12,8 @@ public sealed class AdministrationForm
 
     public bool PasswordSignIn { get; set; }
 
+    public bool RequiresSecondFactor { get; set; }
+
     public string? Creation { get; set; }
 
     internal InstallationRole ChosenRole => Enum.TryParse<InstallationRole>(Role, out var role) ? role : default;
