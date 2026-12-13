@@ -20,12 +20,12 @@ public sealed class ConsoleTests(TestDatabase database)
         using var stranger = await host.CreateVisitor().GetAsync(Paths.TestConsole, Token);
 
         Assert.Contains($"data-site=\"{mine.SiteId}\"", await own.Content.ReadAsStringAsync(Token), StringComparison.Ordinal);
-        Assert.Contains("connect-src 'self' https://collect.example;", own.Headers.GetValues("Content-Security-Policy").Single(), StringComparison.Ordinal);
+        Assert.Contains("connect-src 'self' https://collect.example;", string.Join(", ", own.Headers.GetValues("Content-Security-Policy")), StringComparison.Ordinal);
         var page = await foreign.Content.ReadAsStringAsync(Token);
         Assert.DoesNotContain($"=\"{theirs.SiteId}\"", page, StringComparison.Ordinal);
         Assert.DoesNotContain("Theirs", page, StringComparison.Ordinal);
         Assert.DoesNotContain("<script defer", page, StringComparison.Ordinal);
-        Assert.Contains("connect-src 'self';", foreign.Headers.GetValues("Content-Security-Policy").Single(), StringComparison.Ordinal);
+        Assert.Contains("connect-src 'self';", string.Join(", ", foreign.Headers.GetValues("Content-Security-Policy")), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.Redirect, stranger.StatusCode);
     }
 

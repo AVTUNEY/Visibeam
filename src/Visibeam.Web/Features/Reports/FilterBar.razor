@@ -24,8 +24,8 @@
             @foreach (var filter in Address.Filters.Fields)
             {
                 <li>
-                    <button type="button" class="edit" data-opens="filter-dialog" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
-                        <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>
+                    <button type="button" class="edit" data-opens="filter-dialog" disabled="@(!RendererInfo.IsInteractive)" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
+                        <span class="quiet">@Text[$"Field{filter.Field}"] @Text[filter.Operator.ToString()]</span>@(" ")
                         @if (ValueMarks.Of(filter) is { } mark)
                         {
                             <VbMark Value="mark" />
@@ -38,8 +38,8 @@
             @foreach (var filter in Address.Filters.Properties)
             {
                 <li>
-                    <button type="button" class="edit" data-opens="filter-dialog" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
-                        <span class="quiet">@filter.Key @Text[$"Property{filter.Operator}"]</span>
+                    <button type="button" class="edit" data-opens="filter-dialog" disabled="@(!RendererInfo.IsInteractive)" title="@Text["EditFilter"]" @onclick="() => _dialog.Edit(filter)">
+                        <span class="quiet">@filter.Key @Text[$"Property{filter.Operator}"]</span>@(" ")
                         <strong>@filter.Value</strong>
                     </button>
                     <a href="@Address.Without(filter).Url" aria-label="@Text["RemoveFilter", filter.Key]"><VbIcon Name="IconName.Close" Size="12" /></a>

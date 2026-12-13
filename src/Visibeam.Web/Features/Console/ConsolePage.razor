@@ -15,7 +15,7 @@
         <PageHead Title="@Text["Console"]" />
         <p class="intro">@Text["ConsoleIntro"]</p>
         <form method="get" class="card choice">
-            <VbSelect Id="console-site" Name="site" Label="@Text["ConsoleSite"]" Value="@Site?.ToString()" Options="sites" />
+            <VbSelect Id="console-site" Name="site" Label="@Text["ConsoleSite"]" Value="@_chosen?.ToString()" Options="sites" />
             <VbButton Type="submit" Tone="@(_chosen is null ? ButtonTone.Strong : ButtonTone.Plain)">@Text["ConsoleChoose"]</VbButton>
         </form>
         @if (_chosen is { } chosen)
