@@ -116,12 +116,12 @@ test('a funnel shows where visitors leave', async ({ page }) => {
 test('a step of a journey is followed', async ({ page }) => {
   await open(page, '/journeys');
   const picture = page.getByRole('region', { name: 'Which ways do visitors take?' }).last();
-  await picture.getByRole('link', { name: /^order, step 3, 1 visits/ }).click();
+  await picture.getByRole('link', { name: /^order 1 visits, step 3/ }).click();
   await expect(page).toHaveURL(/follow=3\.event/);
   await expect(page.getByText('Visits with step 3')).toBeVisible();
-  await expect(picture.getByRole('link', { name: /^\/cups\/blue, step 2, 1 visits/ })).toBeVisible();
+  await expect(picture.getByRole('link', { name: /^\/cups\/blue 1 visits, step 2/ })).toBeVisible();
   await page.getByRole('link', { name: 'Show all visits' }).click();
-  await expect(picture.getByRole('link', { name: /^\/cups\/blue, step 2, 2 visits/ })).toBeVisible();
+  await expect(picture.getByRole('link', { name: /^\/cups\/blue 2 visits, step 2/ })).toBeVisible();
   await page.getByLabel('Ends with').fill('order');
   await page.getByRole('button', { name: 'Apply', exact: true }).first().click();
   await expect(page).toHaveURL(/end=order/);
@@ -149,7 +149,7 @@ for (const theme of ['Light', 'Dark']) {
     const funnel = await page.getByRole('link', { name: 'Buying', exact: true }).getAttribute('href');
     for (const path of ['/goals', '/goals?new=1', '/funnels', funnel!.slice(home.length), '/funnels?new=1', '/journeys', '/journeys?view=table&steps=7', '/retention']) {
       await open(page, path);
-      await expect(page.locator('h2').first()).toBeVisible();
+      await expect(page.locator('h2:visible').first()).toBeVisible();
       expect(await violations(page)).toEqual([]);
       for (const width of [390, 720, 1080, 2560]) {
         await page.setViewportSize({ width, height: 900 });

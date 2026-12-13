@@ -74,8 +74,8 @@ JourneyView|Show as|ჩვენება
 JourneyEnded|{0} visits ended before|{0} ვიზიტი მანამდე დასრულდა
 JourneyVisitCount|{0} visits|{0} ვიზიტი
 JourneyOther|Other steps|სხვა ნაბიჯები
-JourneyFollow|{0}, step {1}, {2} visits. Follow|{0}, ნაბიჯი {1}, {2} ვიზიტი. გაყოლა
-JourneyFollowed|{0}, step {1}, {2} visits. Stop following|{0}, ნაბიჯი {1}, {2} ვიზიტი. გაყოლის შეწყვეტა
+JourneyFollow|{0} {2} visits, step {1}. Follow|{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლა
+JourneyFollowed|{0} {2} visits, step {1}. Stop following|{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლის შეწყვეტა
 JourneyFollowing|Visits with step {0}|ვიზიტები, სადაც ნაბიჯი {0} არის
 JourneyShowAll|Show all visits|ყველა ვიზიტის ჩვენება
 JourneyExplained|The first steps of each visit. The same page several times in a row is one step. Click a step to follow it.|თითოეული ვიზიტის პირველი ნაბიჯები. ერთი და იგივე გვერდი ზედიზედ ერთი ნაბიჯია. დააჭირეთ ნაბიჯს, რომ გაჰყვეთ.

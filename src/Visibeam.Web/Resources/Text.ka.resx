@@ -200,8 +200,8 @@
   <data name="JourneyEnd" xml:space="preserve"><value>მთავრდება</value></data>
   <data name="JourneyEnded" xml:space="preserve"><value>{0} ვიზიტი მანამდე დასრულდა</value></data>
   <data name="JourneyExplained" xml:space="preserve"><value>თითოეული ვიზიტის პირველი ნაბიჯები. ერთი და იგივე გვერდი ზედიზედ ერთი ნაბიჯია. დააჭირეთ ნაბიჯს, რომ გაჰყვეთ.</value></data>
-  <data name="JourneyFollow" xml:space="preserve"><value>{0}, ნაბიჯი {1}, {2} ვიზიტი. გაყოლა</value></data>
-  <data name="JourneyFollowed" xml:space="preserve"><value>{0}, ნაბიჯი {1}, {2} ვიზიტი. გაყოლის შეწყვეტა</value></data>
+  <data name="JourneyFollow" xml:space="preserve"><value>{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლა</value></data>
+  <data name="JourneyFollowed" xml:space="preserve"><value>{0} {2} ვიზიტი, ნაბიჯი {1}. გაყოლის შეწყვეტა</value></data>
   <data name="JourneyFollowing" xml:space="preserve"><value>ვიზიტები, სადაც ნაბიჯი {0} არის</value></data>
   <data name="JourneyHint" xml:space="preserve"><value>გვერდი, მაგალითად /plans, ან ღონისძიების სახელი</value></data>
   <data name="JourneyMostCommon" xml:space="preserve"><value>ყველაზე ხშირი {0} გზა, სულ {1}.</value></data>

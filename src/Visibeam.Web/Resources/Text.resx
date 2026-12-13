@@ -200,8 +200,8 @@
   <data name="JourneyEnd" xml:space="preserve"><value>Ends with</value></data>
   <data name="JourneyEnded" xml:space="preserve"><value>{0} visits ended before</value></data>
   <data name="JourneyExplained" xml:space="preserve"><value>The first steps of each visit. The same page several times in a row is one step. Click a step to follow it.</value></data>
-  <data name="JourneyFollow" xml:space="preserve"><value>{0}, step {1}, {2} visits. Follow</value></data>
-  <data name="JourneyFollowed" xml:space="preserve"><value>{0}, step {1}, {2} visits. Stop following</value></data>
+  <data name="JourneyFollow" xml:space="preserve"><value>{0} {2} visits, step {1}. Follow</value></data>
+  <data name="JourneyFollowed" xml:space="preserve"><value>{0} {2} visits, step {1}. Stop following</value></data>
   <data name="JourneyFollowing" xml:space="preserve"><value>Visits with step {0}</value></data>
   <data name="JourneyHint" xml:space="preserve"><value>A page such as /plans or an event name</value></data>
   <data name="JourneyMostCommon" xml:space="preserve"><value>The {0} most common of {1} paths.</value></data>
