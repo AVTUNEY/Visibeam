@@ -89,7 +89,7 @@ public sealed class BoardServiceTests(TestDatabase database)
         var addresses = new TrackedAddressService(database.Sessions, TimeProvider.System);
         var link = (await addresses.CreateAsync(tenant.Access, new(SiteKind.Link, "Letter", null, "https://shop.example/"), Token)).Site!;
 
-        Assert.Equal(BoardProblem.None, await CreateAsync(tenant.Access, Part(BoardPartKind.Figures, link.Id), Part(BoardPartKind.Map, tenant.SiteId)));
+        Assert.Equal(BoardProblem.None, await CreateAsync(tenant.Access, Part(BoardPartKind.Weekly, link.Id), Part(BoardPartKind.Now, link.Id), Part(BoardPartKind.Map, tenant.SiteId)));
         Assert.Equal(BoardProblem.PartForeign, await CreateAsync(tenant.Access, Part(BoardPartKind.List, link.Id) with { Field = FilterField.Path }));
         Assert.Equal(BoardProblem.PartForeign, await CreateAsync(tenant.Access, Part(BoardPartKind.Revenue, link.Id)));
     }
