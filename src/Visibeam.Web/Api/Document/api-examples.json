@@ -1,0 +1,264 @@
+{
+  "createSite": {
+    "name": "Shop",
+    "domain": "shop.example"
+  },
+  "changeSite": {
+    "name": "Shop",
+    "domain": "www.shop.example"
+  },
+  "resetSite": {
+    "name": "Shop"
+  },
+  "createLink": {
+    "name": "Spring sale",
+    "destination": "https://shop.example/spring"
+  },
+  "changeLink": {
+    "name": "Spring sale",
+    "destination": "https://shop.example/sale"
+  },
+  "createPixel": {
+    "name": "Newsletter March"
+  },
+  "changePixel": {
+    "name": "Newsletter April"
+  },
+  "createGoal": {
+    "name": "Signed up",
+    "step": {
+      "kind": "event",
+      "value": "signup"
+    }
+  },
+  "changeGoal": {
+    "name": "New accounts",
+    "step": {
+      "kind": "event",
+      "value": "signup"
+    }
+  },
+  "createFunnel": {
+    "name": "Checkout",
+    "steps": [
+      {
+        "kind": "page",
+        "value": "/pricing"
+      },
+      {
+        "kind": "page",
+        "value": "/checkout*"
+      },
+      {
+        "kind": "event",
+        "value": "purchase",
+        "properties": [
+          "event:number:above:total:10"
+        ]
+      }
+    ],
+    "windowMinutes": 1440,
+    "isStrict": false
+  },
+  "changeFunnel": {
+    "name": "Checkout",
+    "steps": [
+      {
+        "kind": "page",
+        "value": "/pricing"
+      },
+      {
+        "kind": "page",
+        "value": "/checkout*"
+      },
+      {
+        "kind": "event",
+        "value": "purchase",
+        "properties": [
+          "event:number:above:total:10"
+        ]
+      }
+    ],
+    "windowMinutes": 60,
+    "isStrict": false
+  },
+  "createSegment": {
+    "name": "Mobile visitors from Georgia",
+    "filters": [
+      "device:is:mobile",
+      "country:is:GE"
+    ],
+    "properties": [],
+    "matchAny": false
+  },
+  "changeSegment": {
+    "name": "Mobile visitors from Georgia",
+    "filters": [
+      "device:is:mobile",
+      "country:is:GE"
+    ],
+    "properties": [],
+    "matchAny": true
+  },
+  "createCohort": {
+    "name": "Read the prices",
+    "action": {
+      "kind": "page",
+      "value": "/pricing"
+    },
+    "range": "30d",
+    "filters": [
+      "device:is:mobile"
+    ]
+  },
+  "changeCohort": {
+    "name": "Read the prices",
+    "action": {
+      "kind": "page",
+      "value": "/pricing"
+    },
+    "range": "90d",
+    "filters": [
+      "device:is:mobile"
+    ]
+  },
+  "createNote": {
+    "text": "New prices",
+    "day": "2026-03-10",
+    "time": "14:30:00",
+    "zone": "Europe/Berlin"
+  },
+  "changeNote": {
+    "text": "New prices",
+    "day": "2026-03-11"
+  },
+  "createBoard": {
+    "name": "Weekly meeting",
+    "description": "Numbers for the weekly meeting",
+    "parts": [
+      {
+        "kind": "figures",
+        "siteId": "01980a3e-7f21-7c11-8a55-1b0c2d3e4f50",
+        "width": "full"
+      },
+      {
+        "kind": "list",
+        "siteId": "01980a3e-7f21-7c11-8a55-1b0c2d3e4f50",
+        "title": "Where they come from",
+        "field": "channel",
+        "width": "half",
+        "height": "medium"
+      },
+      {
+        "kind": "words",
+        "words": "Goals for this quarter"
+      }
+    ]
+  },
+  "changeBoard": {
+    "name": "Weekly meeting",
+    "parts": [
+      {
+        "kind": "figures",
+        "siteId": "01980a3e-7f21-7c11-8a55-1b0c2d3e4f50",
+        "width": "full"
+      }
+    ],
+    "basedOn": "2026-03-11T16:40:00.123456+00:00"
+  },
+  "copyBoard": {
+    "name": "Monthly meeting"
+  },
+  "changeDashboard": {
+    "parts": [
+      {
+        "kind": "figures",
+        "siteId": "01980a3e-7f21-7c11-8a55-1b0c2d3e4f50",
+        "width": "full"
+      }
+    ]
+  },
+  "createSiteShare": {
+    "name": "Report for the board",
+    "zone": "Europe/Berlin",
+    "lastDay": "2099-12-31",
+    "allowsFilters": true,
+    "showsNotes": false,
+    "theme": "system",
+    "sections": [
+      "overview",
+      "events"
+    ],
+    "properties": [
+      "plan"
+    ],
+    "frameOrigins": [
+      "https://intranet.example"
+    ]
+  },
+  "changeSiteShare": {
+    "name": "Report for the board",
+    "zone": "Europe/Berlin",
+    "lastDay": "2099-12-31",
+    "allowsFilters": false,
+    "showsNotes": false,
+    "theme": "system",
+    "sections": [
+      "overview",
+      "events"
+    ],
+    "properties": [
+      "plan"
+    ],
+    "frameOrigins": [
+      "https://intranet.example"
+    ]
+  },
+  "switchSiteShare": {
+    "isOn": false
+  },
+  "createBoardShare": {
+    "name": "Screen in the office",
+    "zone": "Europe/Berlin",
+    "range": "7d",
+    "theme": "dark"
+  },
+  "changeBoardShare": {
+    "name": "Screen in the office",
+    "zone": "Europe/Berlin",
+    "range": "7d",
+    "theme": "light"
+  },
+  "switchBoardShare": {
+    "isOn": false
+  },
+  "changeIssueStatus": {
+    "status": "resolved"
+  },
+  "createAlertRule": {
+    "metric": "visitors",
+    "test": "above",
+    "threshold": 1000,
+    "period": "day"
+  },
+  "changeAlertRule": {
+    "metric": "event",
+    "event": "signup",
+    "test": "unusual",
+    "period": "hour"
+  },
+  "pauseAlertRule": {
+    "isPaused": true
+  },
+  "createSchedule": {
+    "rhythm": "weekly",
+    "hour": 9
+  },
+  "changeSchedule": {
+    "rhythm": "monthly",
+    "hour": 8
+  },
+  "pauseSchedule": {
+    "isPaused": true
+  }
+}

@@ -13,6 +13,9 @@ scripts/check-file-sizes.sh
 step "Inventory and dependencies"
 scripts/check-docs.sh
 
+step "Clients"
+python3 scripts/build-clients.py --check
+
 step "Build"
 dotnet build Visibeam.slnx -c Release -warnaserror -nologo -v quiet
 

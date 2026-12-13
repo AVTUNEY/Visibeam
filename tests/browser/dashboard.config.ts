@@ -29,5 +29,6 @@ export default defineConfig({
     { name: 'access', testMatch: 'access.spec.ts', dependencies: ['first-run'] },
     { name: 'boards', testMatch: 'boards.spec.ts', dependencies: ['first-run'] },
     { name: 'shares', testMatch: 'shares.spec.ts', dependencies: ['first-run'] },
+    { name: 'clients', testMatch: 'clients.spec.ts', dependencies: ['first-run'] },
   ],
 });

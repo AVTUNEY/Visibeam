@@ -12,4 +12,13 @@ public sealed class StorageFaultsTests
         Assert.True(StorageFaults.IsFault(new TimeoutException()));
         Assert.False(StorageFaults.IsFault(new InvalidOperationException("a mistake of ours")));
     }
+
+    [Fact]
+    public void IsFault_IsNotAQueryThatWasCancelled()
+    {
+        var cancelled = new PostgresException("canceling statement due to user request", "ERROR", "ERROR", PostgresErrorCodes.QueryCanceled);
+
+        Assert.True(StorageFaults.IsFault(cancelled));
+        Assert.False(StorageFaults.IsFault(new OperationCanceledException("Query was cancelled", cancelled)));
+    }
 }

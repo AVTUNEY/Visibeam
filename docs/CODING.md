@@ -25,6 +25,7 @@ Domain ◄── Ingestion ◄─────────────── Coll
 | `Visibeam.Collector` | Ingestion host | Domain, Ingestion, Storage |
 | `Visibeam.Web` | Dashboard, API, MCP host | Domain, Storage, Analytics, Components |
 
+- `clients/` holds packages for customers. They reference nothing, and nothing in `src` references them.
 - No cycles and no upward references. Only the two hosts wire dependency injection together.
 - The web host never references `Ingestion`, and the collector never references `Analytics`, so a slow report cannot
   reach the ingestion path.

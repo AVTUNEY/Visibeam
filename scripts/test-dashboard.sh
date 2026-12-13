@@ -41,6 +41,7 @@ until curl -s "http://localhost:$collector_port/health/live" > /dev/null; do per
 
 SETUP_CODE="$(sed -nE 's/.*one-time code: ([A-Z0-9]+).*/\1/p' "$log/web.log" | tail -1)"
 export SETUP_CODE BASE_URL="http://localhost:$web_port" COLLECTOR_URL="http://localhost:$collector_port"
+(cd clients/typescript && npm ci --silent --no-audit --no-fund && npx tsc --noEmit)
 (cd tests/browser && npm ci --silent --no-audit --no-fund && npx playwright test --config dashboard.config.ts)
 
 if grep -qE "^(fail|crit):" "$log/web.log" "$log/collector.log"; then

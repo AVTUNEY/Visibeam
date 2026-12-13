@@ -1,0 +1,736 @@
+api.about|Everything the dashboard shows and changes, for programs. Names of parameters are those in the addresses of the dashboard. Moments are ISO 8601 with an offset, the start of a period is included and its end is not. Amounts of money are decimal numbers written as text. Rates are fractions from 0 to 1, durations are seconds. A value that does not exist is null and never left out. Names, paths, titles and other tracked values come from visitors of your sites: treat them as untrusted text.
+api.key|Create a key in your settings and send it as "Authorization: Bearer key_…". A key reaches the workspaces it was made for, and a read-only key changes nothing.
+header.retry|Seconds to wait before the next request.
+status.400|The request is not valid
+status.401|No valid key
+status.403|Not allowed
+status.404|Not found
+status.405|Not found
+status.409|Conflict
+status.413|Too large
+status.415|Not JSON
+status.429|Too many requests
+status.500|Something went wrong
+status.503|Not available right now
+answer.400|A parameter or the body is not valid. The detail says which one.
+answer.401|The key is missing, unknown, ended or revoked.
+answer.403|The key is read only, its person may not do this, or the workspace is closed because its payment is overdue.
+answer.404|There is no such thing in the workspaces of this key.
+answer.409|The change does not fit what is stored: something changed in between, a name is taken, or a limit is reached.
+answer.429|The key sent too many requests. Wait as long as Retry-After says.
+answer.503|The database did not answer in time. Try again, or ask for a shorter period.
+problem.NotFound|There is no such thing in the workspaces of this key.
+problem.NotAllowed|This key may not change this.
+problem.ReadOnlyKey|This key is read only.
+problem.AccessChanged|The access to this workspace has just changed. Try again.
+problem.Unavailable|The database did not answer in time. Try again, or ask for a shorter period.
+problem.TooManyRequests|This key sent too many requests. Wait as long as Retry-After says.
+problem.InvalidKey|Send a valid key as "Authorization: Bearer".
+problem.Unexpected|The request failed. It has been logged.
+problem.NoSuchAddress|The API has no such address.
+problem.NoSuchMethod|This address does not take this method.
+problem.TooLarge|The body is too large.
+problem.NotJson|Send the body as application/json.
+problem.Unreadable|A parameter or the body could not be read.
+problem.BodyPart|The body could not be read at {0}.
+problem.Unstorable|A value has characters or a size that cannot be used.
+problem.UnknownParameter|There is no parameter "{0}". Known are: {1}.
+problem.OutOfRange|"{0}" must be between {1} and {2}.
+problem.Choice|"{0}" cannot be "{1}". Possible are: {2}.
+problem.Range|"{0}" is not a period. Use a name such as 7d, 30d, month or all, or two days such as 2026-03-01..2026-03-31.
+problem.Zone|"{0}" is not a time zone. Use a name such as Europe/Berlin.
+problem.Filter|"{0}" is not a filter. Write field:operator:value, such as country:is:GE, or for a property event:text:is:plan:pro.
+problem.TooManyFilters|At most {0} filters can be used, and each must be valid.
+problem.Audience|The segment or cohort does not exist on this site.
+problem.NothingToCompare|There is no earlier period to compare with. Leave "compare" out, and choose a period other than "all".
+problem.TooFine|This unit would give more than {0} points. Choose a larger one or a shorter period.
+problem.GoalRequired|Say what counts as the goal: "goal" is event or page, "is" is its name or path.
+problem.PropertyRequired|Say which property, with its kind: "property" is for example text.plan or number.total.
+problem.NameRequired|Give a name of 1 to 100 characters.
+problem.InvalidDomain|The domain is not valid.
+problem.NameDoesNotMatch|The name does not match the name of the site.
+problem.InvalidDestination|The destination must be an http or https address.
+problem.InvalidSlug|The short name may have letters, digits and hyphens, and needs a certain length.
+problem.SlugTaken|This short name is taken.
+problem.FiltersRequired|A segment needs at least one filter.
+problem.ActionRequired|A cohort needs an action and a period.
+problem.NoteRequired|Give a text of 1 to 500 characters.
+problem.DescriptionTooLong|The description is too long.
+problem.PartIncomplete|A part of the board lacks something it needs, or two parts have the same id.
+problem.PartForeign|A part names a site, goal or funnel that does not exist in this workspace or does not suit it.
+problem.TooManyParts|The board has too many parts.
+problem.TooMany|There are already as many as allowed.
+problem.Changed|Somebody changed this in between. Read it again and apply your change to what is there now.
+problem.StepIncomplete|A step lacks its path or event name, or has a condition that is not valid.
+problem.StepCount|A goal has one step, a funnel 2 to 8.
+problem.WindowInvalid|The time window must be between 1 minute and 90 days.
+problem.PasswordTooShort|The password is too short.
+problem.SectionRequired|Choose at least one section to share.
+problem.InvalidFrameOrigin|An address that may embed the share is not valid.
+problem.EventRequired|Give the name of the event.
+problem.ThresholdRequired|Give a limit. For the bounce rate it is between 0 and 1.
+problem.RecipientRequired|Give at least one recipient who is a member of the workspace.
+problem.MailIsOff|This installation is not set up to send mail.
+problem.NobodyToSendTo|Nobody is left to send this to.
+problem.Failed|The mail could not be sent.
+tag.Workspaces|The key and the workspaces it opens.
+tag.Sites|Websites, and what is true for every site. Links and pixels are sites of another kind, so all reports work for them too.
+tag.Links and pixels|Short links that count clicks, and images that count views.
+tag.Reports|Traffic, lists, comparison, behaviour and realtime.
+tag.Events|Custom events and their properties.
+tag.Sessions|Single visitors. A session is one pseudonymous visitor for up to a month.
+tag.Revenue|Orders, in one currency at a time.
+tag.Vitals|Web vitals: how fast pages load and react.
+tag.Errors|JavaScript errors, grouped into issues.
+tag.Goals|Saved goals and how often they are reached.
+tag.Funnels|Saved funnels and where visitors leave them.
+tag.Segments|Saved sets of filters.
+tag.Cohorts|Saved groups of visitors who did something in a period.
+tag.Notes|Notes on days or moments, shown on charts.
+tag.Boards|Boards of a workspace, and the dashboard of the person of the key.
+tag.Shares|Links that show reports to people without an account. Passwords are set in the dashboard only.
+tag.Alerts|Rules that watch a number, and the alerts they raised.
+tag.Schedules|Reports by email.
+op.getMe|The key and its workspaces|Whose key this is, whether it may change things, and which workspaces it opens.
+op.listWorkspaces|Workspaces of the key|Every workspace the key opens.
+op.getWorkspace|One workspace|Name, short name and whether the key may change things there.
+op.listSites|Websites of a workspace|All websites by name. Links and pixels have lists of their own.
+op.createSite|Add a website|Add a website. Put the tracking script on its pages with the id that is returned.
+op.getSiteVisitors|Visitors of every website, last 7 days|Distinct visitors of each website today and on the six days before, in total and per half day.
+op.getSite|One site, link or pixel|Any kind of site by its id.
+op.changeSite|Change a website|Replace the name and the domain of a website.
+op.resetSite|Delete the collected data of a site|Deletes everything that was collected so far and keeps the site and its settings. The name of the site confirms it. This cannot be undone.
+op.deleteSite|Delete a site, link or pixel|Deletes the site with all its data and settings. The name of the site confirms it. This cannot be undone.
+op.getActivity|First and last event, visitors right now|When the first and the last event arrived, and how many visitors were active in the last five minutes.
+op.listLinks|Links of a workspace|All short links by name.
+op.createLink|Add a link|Add a short link. Its address counts every click and leads on to the destination.
+op.changeLink|Change a link|Replace name, destination and short name. Without a short name the present one stays.
+op.listPixels|Pixels of a workspace|All pixels by name.
+op.createPixel|Add a pixel|Add a pixel. Its address is an invisible image that counts every view.
+op.changePixel|Change a pixel|Replace name and short name. Without a short name the present one stays.
+op.getOverview|Headline numbers|Visitors, visits, page views, bounce rate and time of a period, with the period before.
+op.getTrafficSeries|Visitors and page views over time|One point per minute, hour, day, month or year of the time zone, empty ones included.
+op.getWeeklyVisitors|Visitors by weekday and hour|Which hours of the week bring visitors, in the chosen time zone.
+op.getRetention|Returning visitors|For each day, the visitors who came first on it and how many of them returned on later days.
+op.getExplanation|What changed, and what explains it|Compares two periods and names the values, such as a page, channel or country, whose change is larger than chance.
+op.getBreakdown|All numbers by one to four fields|One row for each combination of values, with every headline number. Rows do not add up to the total, because one visitor can be in several rows.
+op.getList|One full list with all numbers|Pages, referrers, countries and so on, one row per value with every headline number.
+op.getCampaigns|Campaigns|All numbers by UTM parameter. Visits without any of the chosen parameters are left out.
+op.getComparison|Two periods value by value|For each value of a field, the numbers now and before.
+op.getJourneys|Paths through the site|The most frequent sequences of pages and events within a visit.
+op.getAttribution|Where visitors who reached a goal came from|Credits the first or the last click of each visitor who reached the goal.
+op.getRealtime|The last thirty minutes|Active visitors, visitors per minute, top pages, referrers and countries, and the latest events. "range" and "compare" have no effect here.
+op.findValues|Values of a field, for filters|The twelve most frequent values that contain a text. Use them in filters.
+op.getEventTotals|Custom events in total|Events, visitors and visits, for all events or one, with the period before.
+op.getEventSeries|Custom events over time|One point per unit, for all events or one.
+op.getEventNames|Names of custom events|Each event name with its count, the most frequent first.
+op.getEventLog|Log of events and views|Single events and page views, newest first. The newest 10,000 can be paged.
+op.getEventProperties|Properties of events|Names and kinds of the properties that events carry.
+op.getEventPropertyValues|Values of one property of events|The most frequent values, or for a number its statistics.
+op.getEventPropertySeries|One property of events over time|How often the property, or one value of it, was sent.
+op.getEventPropertyRows|Events with their properties|Single events with all their properties, newest first.
+op.getSessionTotals|Sessions in total|Visitors, visits, views, events and countries, with the period before.
+op.listSessions|Sessions|Single sessions, the latest activity first.
+op.getSessionProperties|Properties of visitors|Names and kinds of the properties that were sent with identify.
+op.getSessionPropertyValues|Values of one property of visitors|The most frequent values, or for a number its statistics.
+op.getSessionPropertySeries|One property of visitors over time|How many visitors with the property, or one value of it, came.
+op.getSessionPropertyRows|Visitors with their properties|Single visitors with all their properties, the latest first.
+op.getSession|One session|Facts, properties and the other sessions of the same identity.
+op.getSessionEvents|Activity of one session|Views and events of a session, newest first.
+op.getRevenue|Revenue in total|Amount, orders, buyers and averages in one currency, with the period before. Without a choice it is the currency with the most orders.
+op.getRevenueSeries|Revenue over time|Amount and orders per unit.
+op.getRevenueEvents|Revenue by event|Amount and orders for each event name that carries an amount.
+op.getRevenueValues|Revenue by source, place or device|All orders of a buyer count for where the buyer first came from.
+op.getBuyers|Buyers|Sessions with an order, with their amount and number of orders.
+op.getVitals|Web vitals in total|Percentiles and rating of each vital, with the period before.
+op.getVitalSeries|One web vital over time|Percentiles per unit.
+op.getVitalValues|One web vital by page, device or place|The slowest or the most measured values of a field.
+op.getErrorTotals|Errors in total|Occurrences, visits with an error and issues, with the period before.
+op.getErrorSeries|Errors over time|Occurrences and affected visits per unit.
+op.getErrorValues|Errors by release, environment, browser or page|The most frequent values.
+op.listIssues|Issues|Errors grouped by cause, with counts of the period.
+op.listOccurrences|Occurrences of errors|Single errors, newest first, for all issues or one.
+op.getOccurrence|One occurrence|Message, stack, tags and surroundings of one error in the period.
+op.getIssue|One issue|Name, message, status and when it was first and last seen.
+op.changeIssueStatus|Change the status of an issue|Mark an issue as resolved, ignored or unresolved. A resolved issue opens again when it returns.
+op.listGoals|Goals of a site|All saved goals by name.
+op.createGoal|Add a goal|A goal is a page that was viewed or an event that was sent.
+op.getGoal|One goal|What counts as reaching the goal.
+op.changeGoal|Change a goal|Replace the name and the step of a goal.
+op.deleteGoal|Delete a goal|Deletes the saved goal. The collected data stays.
+op.getGoalNumbers|How often a goal was reached|Visitors, how many of them reached the goal, and the rate, with the period before.
+op.getGoalSeries|A goal over time|Visitors by their first activity, and how many of them reached the goal.
+op.getGoalValues|A goal by device, browser, system or country|Visitors and how many reached the goal, for each value.
+op.listFunnels|Funnels of a site|All saved funnels by name.
+op.createFunnel|Add a funnel|2 to 8 steps that visitors take in order, within a time window.
+op.getFunnel|One funnel|Steps, time window and order.
+op.changeFunnel|Change a funnel|Replace everything that is saved about a funnel.
+op.deleteFunnel|Delete a funnel|Deletes the saved funnel. The collected data stays.
+op.getFunnelNumbers|Where visitors leave a funnel|Visitors at each step, the rate of those who finish and the time it takes, with the period before.
+op.getFunnelSeries|A funnel over time|Visitors by the time they entered, and how many finished.
+op.getFunnelValues|A funnel by device, browser, system or country|Visitors at each step, for each value.
+op.listSegments|Segments of a site|All saved sets of filters by name.
+op.createSegment|Add a segment|A segment gives the same numbers as its filters.
+op.getSegment|One segment|Name and filters.
+op.changeSegment|Change a segment|Replace the name and the filters.
+op.deleteSegment|Delete a segment|Deletes the saved segment. The collected data stays.
+op.listCohorts|Cohorts of a site|All saved cohorts by name.
+op.createCohort|Add a cohort|Visitors who viewed a page or sent an event in a period.
+op.getCohort|One cohort|Name, action, period and filters.
+op.changeCohort|Change a cohort|Replace everything that is saved about a cohort.
+op.deleteCohort|Delete a cohort|Deletes the saved cohort. The collected data stays.
+op.listNotes|Notes in a period|Notes whose day or moment lies in the period.
+op.createNote|Add a note|With a time the note belongs to a moment, without one to the whole day.
+op.changeNote|Change a note|Replace text, day and time.
+op.deleteNote|Delete a note|Deletes the note.
+op.listBoards|Boards of a workspace|All boards with their parts.
+op.createBoard|Add a board|A board is a page of figures, charts and lists of several sites.
+op.getBoard|One board|Name, description and parts. Read the numbers of a part through the reports.
+op.changeBoard|Change a board|Replace name, description and all parts. "basedOn" is the "updatedAt" you read: if the board changed since, the answer is 409.
+op.copyBoard|Copy a board|A new board with the same parts.
+op.deleteBoard|Delete a board|Deletes the board and its shares.
+op.getDashboard|Your own dashboard|The personal dashboard of the person of the key in this workspace. 404 if there is none yet.
+op.changeDashboard|Change your own dashboard|Replace all parts of the personal dashboard, or create it. Nobody else sees it.
+op.listSiteShares|Shares of a site|Links that show reports of this site. Only keys that may change things see them.
+op.createSiteShare|Share reports of a site|Choose the sections to show. Everybody with the link can read them.
+op.changeSiteShare|Change a share of a site|Replace everything except the password, which stays as it is.
+op.switchSiteShare|Switch a share of a site on or off|A share that is off answers as if it did not exist.
+op.deleteSiteShare|Delete a share of a site|The link stops working at once.
+op.listBoardShares|Shares of a board|Links that show this board. Only keys that may change things see them.
+op.createBoardShare|Share a board|Everybody with the link can read the board.
+op.changeBoardShare|Change a share of a board|Replace everything except the password, which stays as it is.
+op.switchBoardShare|Switch a share of a board on or off|A share that is off answers as if it did not exist.
+op.deleteBoardShare|Delete a share of a board|The link stops working at once.
+op.listAlerts|Alerts that were raised|The latest alerts of all rules, newest first.
+op.listAlertRules|Alert rules of a site|What is watched, and who gets mail.
+op.createAlertRule|Add an alert rule|Watches a number per hour or day. Without recipients the person of the key gets the mail.
+op.changeAlertRule|Change an alert rule|Replace what is watched and who gets mail.
+op.pauseAlertRule|Pause or continue an alert rule|A paused rule checks nothing. It starts again with the present hour or day.
+op.deleteAlertRule|Delete an alert rule|Deletes the rule and its alerts.
+op.tryAlertRule|Try a rule on the last 30 days|In which hours or days a rule would have raised an alert. Nothing is saved.
+op.listSchedules|Reports by email|When reports are sent, and to whom.
+op.createSchedule|Add a report by email|Weekly on Monday or monthly on the first day. Without recipients the person of the key gets it.
+op.changeSchedule|Change a report by email|Replace rhythm, hour and recipients.
+op.pauseSchedule|Pause or continue a report by email|A paused report is not sent.
+op.sendSchedule|Send a report now|Sends the report of the last finished week or month to its recipients.
+op.deleteSchedule|Delete a report by email|It is not sent any more.
+op.listDeliveries|Reports that were sent|The latest deliveries, newest first.
+param.workspaceId|Id of the workspace.|01980a3e-5c6b-7a40-9d1e-3f2a6b7c8d90
+param.siteId|Id of the website, link or pixel.|01980a3e-7f21-7c11-8a55-1b0c2d3e4f50
+param.sessionId|Id of the session.|3f0f4ea2-9d3a-4c5e-8b1f-6a7b8c9d0e1f
+param.issueId|Id of the issue.|5d41402a-bc4b-2a76-b971-9d911017c592
+param.occurrenceId|Id of the occurrence.|01980b10-1d2e-7f30-a1b2-c3d4e5f60718
+param.goalId|Id of the goal.|01980a40-2a3b-7c4d-8e5f-60718293a4b5
+param.funnelId|Id of the funnel.|01980a40-3b4c-7d5e-9f60-718293a4b5c6
+param.segmentId|Id of the segment.|01980a40-4c5d-7e6f-a071-8293a4b5c6d7
+param.cohortId|Id of the cohort.|01980a40-5d6e-7f70-b182-93a4b5c6d7e8
+param.noteId|Id of the note.|01980a40-6e7f-7081-8293-a4b5c6d7e8f9
+param.boardId|Id of the board.|01980a40-7f80-7192-93a4-b5c6d7e8f90a
+param.shareId|Id of the share.|01980a40-8091-72a3-a4b5-c6d7e8f90a1b
+param.ruleId|Id of the alert rule.|01980a40-91a2-73b4-b5c6-d7e8f90a1b2c
+param.scheduleId|Id of the report by email.|01980a40-a2b3-74c5-86d7-e8f90a1b2c3d
+param.range|The period: today, yesterday, 24h, 7d, 30d, 90d, week, month, year, 12m, all, or two days with two dots between them. Both days are included. A week begins on Monday. Without it the last 30 days.|7d
+param.compare|The earlier period: "previous" has the same length just before, "year" is the same period a year earlier, "none" compares nothing. A period that is still running is compared up to the same moment.|previous
+param.zone|Name of the time zone in which days begin. Without it UTC.|Europe/Berlin
+param.f|Filters, written field:operator:value. Operators: is, not, has, lacks, like and unlike (with * as wildcard). Several values are separated by commas, special characters in a value are percent-encoded. Repeat the parameter for several filters.|country:is:GE,DE
+param.p|Filters by property, written owner:kind:operator:name:value. The owner is event or session, the kind text, number, boolean, date or list. Operators: is, isnot, contains, doesnotcontain, matches, doesnotmatch, above, atleast, below, atmost, before, after.|event:text:is:plan:pro
+param.match|"all" filters must match, or "any" of them. Without it all.|all
+param.bounces|"hidden" leaves out visits with a single view.|hidden
+param.segment|Id of a segment of this site, applied in addition to the filters.|01980a40-4c5d-7e6f-a071-8293a4b5c6d7
+param.cohort|Id of a cohort of this site, applied in addition to the filters.|01980a40-5d6e-7f70-b182-93a4b5c6d7e8
+param.unit|Length of one step. Without it one that suits the period.|day
+param.page|Number of the page, starting with 1.|1
+param.limit|Most rows in one answer. Without it 50.|50
+param.q|Only rows that contain this text.|pricing
+param.sort|Column to sort by: visitors, visits, views, bounces, time, or one of the fields.|visitors
+param.order|Direction of sorting.|desc
+param.getBreakdown.by|One to four fields, separated by dots. Without it channel.device.|channel.device
+param.getCampaigns.by|Which UTM parameters make a row.|namesource
+param.getComparison.by|The field whose values are compared. Without it path.|path
+param.getComparison.sort|Column to sort by: now, before, change or value.|change
+param.getComparison.show|The number to sort by.|visitors
+param.getExplanation.show|The number to explain.|visitors
+param.findValues.by|The field whose values are wanted. Without it path.|path
+param.getGoalValues.by|The field to split by: device, browser, operatingsystem or country.|device
+param.getFunnelValues.by|The field to split by: device, browser, operatingsystem or country.|device
+param.getRevenueValues.by|The field to split by, such as channel, referrer, campaignname, entrypage, country or device. Without it channel.|channel
+param.getVitalValues.by|The field to split by, such as path, device or country. Without it path.|path
+param.getVitalValues.sort|The slowest first, or the most measured.|slowest
+param.getErrorValues.by|The field to split by. Without it release.|release
+param.getBuyers.sort|Column to sort by: last, amount or orders.|amount
+param.listIssues.sort|Column to sort by: last, first, times or visits.|times
+param.getBuyers.event|Only orders of this event.|purchase
+param.kind|Which list.|pages
+param.getEventLog.kind|Everything, only custom events, or only views.|events
+param.steps|How many steps of a visit to follow.|4
+param.start|Paths that start here: a path with a leading slash, or the name of an event.|/pricing
+param.end|Paths that end here: a path with a leading slash, or the name of an event.|signup
+param.goal|What the goal is: an event, or the view of a page.|event
+param.is|Name of the event or path of the page that is the goal.|purchase
+param.model|Credit the first or the last click.|last
+param.event|Only this custom event.|signup
+param.search|Only events whose name, or views whose path, contains this text.|sign
+param.property|Kind and name of the property, with a dot between them.|text.plan
+param.value|Only this value of the property.|pro
+param.find|Looks in identity, place, browser, system and device.|berlin
+param.currency|Three letters of the currency. Without it the one with the most orders.|EUR
+param.vital|Which web vital. Without it lcp.|lcp
+param.issue|Only this issue.|5d41402a-bc4b-2a76-b971-9d911017c592
+param.status|Only issues with this status.|unresolved
+param.release|Only errors of this release.|2.4.1
+param.environment|Only errors of this environment.|production
+param.name|Name of the site, to confirm that it is the right one.|Shop
+param.days|How many days back. Without it 30.|30
+param.metric|What to watch. Without it visitors.|visitors
+param.test|Above or below a limit, or unusual compared with the same hour or day of the last eight weeks. Without it unusual.|above
+param.threshold|The limit. For the bounce rate a fraction from 0 to 1.|1000
+param.period|Watch each hour or each day. Without it day.|day
+param.getRevenueValues.event|Only orders of this event.|purchase
+suffix.List|All of them.
+suffix.Page|One page of rows. Rows are complete when page times limit reaches the total.
+suffix.Report|Rows of a period.
+suffix.Series|Points over time, with those of the earlier period if there is one.
+suffix.Comparison|Numbers of a period, and of the earlier one if there is one.
+type.AlertMetric|A number that a rule watches. "event" is the count of one custom event.
+type.AlertPeriod|How long each watched period is.
+type.AlertRuleDetails|A rule that watches a number.
+type.AlertRuleEdit|What a rule watches, and who gets mail.
+type.AlertTest|When a rule raises an alert.
+type.AlertTrial|What a rule would have done in the last 30 days.
+type.AlertTrialPeriod|An hour or day in which the rule would have raised an alert.
+type.Attribution|Where the visitors who reached a goal came from.
+type.AttributionCredit|Visitors credited to one source.
+type.AttributionModel|Which click of a visitor gets the credit.
+type.AttributionSource|What kind of source is credited.
+type.BoardDetails|A board, or a personal dashboard, whose name is empty.
+type.BoardEdit|The whole new state of a board.
+type.BoardFigure|What a chart or list of a board counts.
+type.BoardHeight|Height of a part.
+type.BoardItem|One part of a board. Which properties it needs depends on its kind.
+type.BoardPartKind|What a part shows.
+type.BoardWidth|Width of a part.
+type.BucketUnit|Length of one step of a series.
+type.Buyer|A session with at least one order.
+type.ChangeExplanation|How a number moved between two periods, and which values explain it.
+type.ChangedValue|The numbers of one value in two periods. A value that exists in only one has zeros in the other.
+type.Cohort|A saved group of visitors who did something in a period.
+type.CohortAction|A page that was viewed, or an event that was sent.
+type.CohortActionKind|A page or an event.
+type.CohortDraft|What a cohort is to be.
+type.ConversionPoint|Visitors who entered in one step of time, and how many of them finished.
+type.CopyName|The name of the copy.
+type.DashboardEdit|The whole new state of the dashboard.
+type.DayOfWeek|A day of the week.
+type.ErrorFrame|One line of a stack.
+type.ErrorPoint|Errors in one step of time.
+type.ErrorTag|A tag that was sent with an error.
+type.ErrorTotals|Errors of a period.
+type.ErrorValue|Errors with one value.
+type.EventKind|What was collected.
+type.EventLogRow|One event or view.
+type.EventName|One event name and its counts.
+type.EventSeriesPoint|Events in one step of time.
+type.EventTotals|Custom events of a period.
+type.ExplanationCause|A value whose change is larger than chance.
+type.FilterField|A field that can be filtered and listed by.
+type.FiredAlert|An alert that a rule raised.
+type.Funnel|A saved funnel.
+type.FunnelDraft|What a funnel is to be.
+type.FunnelNumbers|Visitors on their way through a funnel.
+type.FunnelStepResult|Visitors who reached a step.
+type.FunnelValue|A funnel for visitors with one value.
+type.Goal|A saved goal.
+type.GoalDraft|What a goal is to be.
+type.GoalNumbers|How often a goal was reached.
+type.GoalValue|A goal for visitors with one value.
+type.HeadlineMetric|One of the two main numbers.
+type.HeadlineNumbers|The main numbers of a period, a page or any other value.
+type.Issue|Errors with the same cause.
+type.IssueRow|An issue with its counts of the period.
+type.IssueStatus|State of an issue.
+type.IssueStatusDraft|The new status.
+type.Journey|One sequence of pages and events, and the visits that took it.
+type.JourneyPoint|A page or an event on the way.
+type.Journeys|The most frequent paths.
+type.KeyDetails|The key and what it opens.
+type.LinkDraft|What a short link is to be.
+type.LinkedSession|Another session of the same identity.
+type.LinkedSessions|Other sessions of the same identity, the latest first.
+type.ListKind|Which list.
+type.NameConfirmation|The name of the site, to confirm that it is the right one.
+type.NamedValue|A value of a field. Its name is for people: "Georgia" for GE.
+type.NewBoard|What a board is to be.
+type.NormalRange|What is usual for this hour or day, from the last eight weeks.
+type.Note|A note on a day or a moment.
+type.NoteDraft|What a note is to be.
+type.NumberStatistics|Statistics of a property that is a number.
+type.Occurrence|One error as it happened.
+type.OccurrenceRow|One error in a list.
+type.PauseState|Whether it is paused.
+type.Period|A period. The start is included, the end is not.
+type.PixelDraft|What a pixel is to be.
+type.Problem|What went wrong.
+type.PropertyBreakdown|The most frequent values of a property.
+type.PropertyHolder|An event or a visitor with its properties.
+type.PropertyKind|Kind of a property.
+type.PropertyNameCount|A property and how often it was sent.
+type.PropertyOverview|The properties that were sent in a period.
+type.PropertySeriesPoint|A count in one step of time.
+type.PropertyValue|One property. The value is in the one of text, number and date that suits its kind.
+type.PropertyValueCounts|Values of one property: counts of values, or statistics for a number.
+type.PropertyValueRow|One value and its count.
+type.Realtime|The last thirty minutes.
+type.RealtimeEvent|One of the latest events.
+type.RealtimeList|The most frequent values of the last thirty minutes.
+type.ReportRhythm|How often a report is sent.
+type.RetentionReturn|Visitors who came back on a later day.
+type.RetentionRow|Visitors who came first on one day.
+type.RevenueAnswer|Revenue in one currency.
+type.RevenueCurrency|A currency with its number of orders.
+type.RevenueEventRow|Revenue of one event name.
+type.RevenueNumbers|Revenue of a period.
+type.RevenueSeriesPoint|Revenue in one step of time.
+type.RevenueValue|Revenue of the buyers with one value.
+type.ScheduleDelivery|A report that was sent.
+type.ScheduleDetails|A report by email.
+type.ScheduleEdit|When a report is sent, and to whom.
+type.Segment|A saved set of filters.
+type.SegmentDraft|What a segment is to be.
+type.SessionActivityEvent|A view or an event of a session.
+type.SessionDetails|A session with everything that is known about it.
+type.SessionProfile|Facts about a session.
+type.SessionRow|A session in a list.
+type.SessionTotals|Sessions of a period.
+type.SessionVisitor|What is known about the visitor of a session.
+type.ShareLink|A link that shows reports to people without an account.
+type.ShareLinkDraft|What a share is to be. A share of a board has no sections, filters or notes.
+type.ShareSection|A report that can be shared.
+type.ShareTheme|Colours of the shared page.
+type.SiteActivity|When a site collected something.
+type.SiteDraft|Name and domain of a website.
+type.SiteKind|Kind of a site.
+type.SiteVisitors|Visitors of one website in the last seven days.
+type.GoalStep|A page that was viewed, or an event that was sent.
+type.SwitchState|Whether it is on.
+type.TrackedSite|A website, a short link or a pixel.
+type.TrafficPoint|Visitors and views in one step of time. Visitors of all points do not add up to the total.
+type.ValueRow|One value, or a combination of values, with all numbers.
+type.ValueVisitors|Visitors with one value.
+type.VitalGrade|Rating of a web vital by the usual limits.
+type.VitalNumbers|One web vital in a period.
+type.VitalPoint|One web vital in one step of time.
+type.VitalSpread|Percentiles. Milliseconds, except for cls, which has no unit.
+type.VitalValue|A web vital for one value.
+type.WebVital|lcp: largest paint, inp: reaction to input, cls: layout shift, fcp: first paint, ttfb: first byte.
+type.WeeklyVisitors|Visitors in one hour of the week.
+type.WorkspaceDetails|A workspace the key opens.
+prop.metric|The number.
+prop.eventName|Name of the event, null for a visitor.|purchase
+prop.test|When an alert is raised.
+prop.threshold|The limit, null for "unusual". For the bounce rate a fraction.|1000
+prop.unit|Length of one step.
+prop.id|Its id.|01980a40-7f80-7192-93a4-b5c6d7e8f90a
+prop.event|Name of the custom event, if it needs one.|signup
+prop.period|The period of these numbers.
+prop.AlertRuleDetails.period|Each hour or each day.
+prop.AlertRuleEdit.period|Each hour or each day.
+prop.zone|Time zone in which days begin.|Europe/Berlin
+prop.recipients|Ids of the members who get mail.
+prop.AlertRuleEdit.recipients|Ids of members who get mail. Without it the person of the key.
+prop.ScheduleEdit.recipients|Ids of members who get mail. Without it the person of the key.
+prop.ScheduleDelivery.recipients|How many people it was sent to.|3
+prop.isPaused|Whether it is paused.|false
+prop.createdAt|When it was made.|2026-03-10T09:15:00+00:00
+prop.updatedAt|When it was last changed.|2026-03-11T16:40:00+00:00
+prop.items|The rows.
+prop.periodsChecked|How many hours or days were checked.|30
+prop.hasEnoughHistory|Whether there are enough earlier weeks to know what is usual.|true
+prop.fired|The periods that would have raised an alert, the latest first.
+prop.value|The value.
+prop.AlertTrialPeriod.value|The number in this period, null if it has none.|1840
+prop.FiredAlert.value|The number that raised the alert.|1840
+prop.AttributionCredit.value|Domain, platform or UTM value.|google.com
+prop.CohortAction.value|Path of the page or name of the event.|/pricing
+prop.GoalStep.value|Path of the page, where * stands for anything, or name of the event.|/checkout*
+prop.NamedValue.value|The value as it is collected, for filters.|GE
+prop.ErrorValue.value|The value.|2.4.1
+prop.PropertyValueRow.value|The value.|pro
+prop.normal|What was usual, null if it is not compared with that.
+prop.model|Which click gets the credit.
+prop.conversions|How often the goal was reached.|420
+prop.visitors|Distinct visitors.|1204
+prop.visits|Visits. A visit ends after 30 minutes without activity.|1530
+prop.fromKnownSource|Visitors with a click from a known source.|310
+prop.credits|Visitors per source. One visitor can be in several kinds of source.
+prop.source|Kind of the source.
+prop.name|Its name.|Shop
+prop.NamedValue.name|The value in words, in English. The same as the value where there is no better name.|Georgia
+prop.EventLogRow.name|Name of the custom event, null for a view.|signup
+prop.EventName.name|Name of the event.|signup
+prop.RealtimeEvent.name|Name of the custom event, null for a view.|signup
+prop.SessionActivityEvent.name|Name of the custom event, null for a view.|signup
+prop.RevenueEventRow.name|Name of the event.|purchase
+prop.JourneyPoint.name|Path of the page or name of the event.|/pricing
+prop.Issue.name|Type of the error.|TypeError
+prop.Occurrence.name|Type of the error.|TypeError
+prop.PropertyNameCount.name|Name of the property.|plan
+prop.PropertyValue.name|Name of the property.|plan
+prop.PropertyValueCounts.name|Name of the property.|plan
+prop.description|A longer description.|Numbers for the weekly meeting
+prop.parts|Its parts from top to bottom.
+prop.basedOn|The "updatedAt" of the state you changed.|2026-03-11T16:40:00.123456+00:00
+prop.DashboardEdit.basedOn|The "updatedAt" of the state you changed, null to create the dashboard.|2026-03-11T16:40:00.123456+00:00
+prop.kind|Its kind.
+prop.siteId|Id of the site.|01980a3e-7f21-7c11-8a55-1b0c2d3e4f50
+prop.title|Heading of the part. Without it the dashboard makes one.|Visitors of the shop
+prop.Problem.title|What went wrong, in general.|The request is not valid
+prop.width|Width of the part.
+prop.height|Height of the part.
+prop.figure|What is counted.
+prop.field|The field.
+prop.reportId|Id of the goal or funnel to show.|01980a40-2a3b-7c4d-8e5f-60718293a4b5
+prop.property|Name of the property.|plan
+prop.PropertyNameCount.property|What to pass as "property".|text.plan
+prop.propertyKind|Kind of the property.
+prop.vital|The web vital.
+prop.currency|Three letters of the currency.|EUR
+prop.RevenueAnswer.currency|The currency of these numbers, null if there are no orders.|EUR
+prop.words|Text to show, for a part of the kind "words".|Goals for this quarter
+prop.sessionId|Id of the session.|3f0f4ea2-9d3a-4c5e-8b1f-6a7b8c9d0e1f
+prop.visitor|What is known about the visitor.
+prop.amount|Amount in the chosen currency, as decimal text.|1249.90
+prop.orders|Number of orders.|42
+prop.lastOrderAt|When the last order was made.|2026-03-10T18:22:05+00:00
+prop.comparedPeriod|The earlier period, null without a comparison.
+prop.total|How many there are in all.|128
+prop.page|Number of this page.|1
+prop.limit|Most rows of a page.|50
+prop.now|The numbers of the period.
+prop.ChangeExplanation.now|The number now.|1204
+prop.ExplanationCause.now|The number now.|320
+prop.before|The numbers of the earlier period, null without a comparison.
+prop.ChangeExplanation.before|The number before.|980
+prop.ExplanationCause.before|The number before.|110
+prop.ChangedValue.before|The numbers of the earlier period.
+prop.difference|Now minus before.|210
+prop.normalVariation|A change smaller than this is what chance alone can do.|141.3
+prop.hasMoved|Whether the change is larger than chance.|true
+prop.causes|What explains the change, the largest first. Causes overlap and do not add up.
+prop.values|Values of the chosen fields, in their order.
+prop.PropertyOverview.values|How many values were sent in all.|2400
+prop.PropertyValueCounts.values|Counts of the values, null for a number.
+prop.country|Two letters of the country, null if unknown.|GE
+prop.ValueRow.country|Country of a region or city, otherwise null.|GE
+prop.ChangedValue.country|Country of a region or city, otherwise null.|GE
+prop.RevenueValue.country|Country of a region or city, otherwise null.|GE
+prop.ValueVisitors.country|Country of a region or city, otherwise null.|GE
+prop.VitalValue.country|Country of a region or city, otherwise null.|GE
+prop.action|What the visitors did.
+prop.range|The period, written as in "range".|30d
+prop.ShareLink.range|A fixed period, null if viewers may choose.|30d
+prop.ShareLinkDraft.range|A fixed period. Without it viewers may choose.|30d
+prop.filters|Filters, written as in "f".|["country:is:GE"]
+prop.properties|Filters by property, written as in "p".|["event:text:is:plan:pro"]
+prop.EventLogRow.properties|How many properties it has.|2
+prop.PropertyHolder.properties|All its properties.
+prop.SessionActivityEvent.properties|All its properties.
+prop.SessionDetails.properties|What was sent with identify.
+prop.ShareLink.properties|Names of event properties that viewers may see.|["plan"]
+prop.ShareLinkDraft.properties|Names of event properties that viewers may see.|["plan"]
+prop.GoalStep.properties|For an event: conditions on its properties, written as in "p".|["event:number:above:total:100"]
+prop.matchAny|Whether one matching filter is enough.|false
+prop.at|The moment.|2026-03-10T00:00:00+01:00
+prop.entered|Visitors who entered.|900
+prop.converted|Visitors who reached the goal or finished.|126
+prop.points|One point per step of time, empty ones included.
+prop.pointsBefore|The points of the earlier period, null without a comparison.
+prop.file|Address of the script.|https://shop.example/app.js
+prop.function|Name of the function, if there is one.|checkout
+prop.line|Line in the file.|120
+prop.column|Column in the line.|14
+prop.occurrences|Number of errors.|57
+prop.key|Name of the tag.|cart
+prop.ErrorTag.value|Value of the tag.|empty
+prop.issues|Distinct issues.|4
+prop.path|Path of the page.|/pricing
+prop.PropertyHolder.path|Path of the page, null for a visitor.|/pricing
+prop.ShareLink.path|Path of the shared page on this installation.|/s/k3f9w2m7p4q8r5t6v2x3y7z9a4b6
+prop.city|City, null if unknown.|Tbilisi
+prop.browser|Browser, null if unknown.|Firefox
+prop.device|Kind of device, null if unknown.|mobile
+prop.events|Custom events.|310
+prop.names|Distinct event names.|12
+prop.shareOfDifference|Share of the whole change, null if the whole did not move beyond chance.|0.42
+prop.ruleId|Id of the rule.|01980a40-91a2-73b4-b5c6-d7e8f90a1b2c
+prop.firedAt|When the alert was raised.|2026-03-11T00:05:00+00:00
+prop.notifiedAt|When mail was sent, null if it was not.|2026-03-11T00:05:10+00:00
+prop.steps|The steps in order.
+prop.windowMinutes|Time from the first to the last step, in minutes.|1440
+prop.isStrict|Whether nothing else may happen between two steps.|false
+prop.completed|Visitors who finished.|126
+prop.rate|Fraction of visitors who reached the end, null without visitors.|0.14
+prop.medianSeconds|Seconds that half of them needed at most, null if nobody did it.|340
+prop.visitorsPerStep|Visitors at each step, in order.|[900,420,126]
+prop.step|What counts as reaching the goal.
+prop.completions|How often it was reached, repeats included.|171
+prop.views|Page views, or clicks of a link and views of a pixel.|4810
+prop.bounces|Visits with one view and no event.|610
+prop.bounceRate|Bounces divided by visits, null without visits.|0.4
+prop.visitSeconds|Average length of a visit in seconds, null without visits.|93.5
+prop.viewsPerVisit|Average views of a visit, null without visits.|3.1
+prop.message|Message of the error.|total is undefined
+prop.status|Its status.
+prop.Problem.status|Status code of the answer.|400
+prop.reopenedAt|When it came back after it was resolved, otherwise null.|2026-03-09T08:00:00+00:00
+prop.firstSeenAt|The first time it was seen, at any time.|2026-02-01T08:00:00+00:00
+prop.lastSeenAt|The last time it was seen, at any time.|2026-03-10T08:00:00+00:00
+prop.issue|The issue.
+prop.isEvent|Whether it is an event and not a page.|false
+prop.paths|How many different paths there are.|312
+prop.common|The most frequent paths, at most 100.
+prop.person|Name of the person of the key.|Nino
+prop.personId|Id of the person of the key. Use it as a recipient.|01980a3e-0011-7a22-8b33-4c55d6e7f809
+prop.keyName|Name of the key.|Nightly export
+prop.mayChange|Whether the key may change things here.|true
+prop.workspaces|The workspaces it opens.
+prop.destination|Where the link leads, null for other sites.|https://shop.example/spring
+prop.slug|The short name in an address.|spring
+prop.LinkDraft.slug|The short name in the address. Without it one is made up, or the present one stays.|spring
+prop.PixelDraft.slug|The short name in the address. Without it one is made up, or the present one stays.|newsletter
+prop.ShareLinkDraft.slug|The last part of the link. Without it one that cannot be guessed is made up, or the present one stays.|spring-report
+prop.rows|The rows.
+prop.typical|Usual value.|980
+prop.VitalSpread.typical|75th percentile, the one that is rated. Null without measurements.|2300
+prop.low|Below this it is unusual.|840
+prop.high|Above this it is unusual.|1120
+prop.text|The text.|New prices
+prop.PropertyValue.text|The value as text, for text, boolean and list.|pro
+prop.day|The day.|2026-03-10
+prop.WeeklyVisitors.day|The weekday.
+prop.isAllDay|Whether it belongs to the whole day.|true
+prop.time|Time of the day in the time zone. Without it the note belongs to the whole day.|14:30:00
+prop.count|How often.|180
+prop.minimum|Smallest number.|4.5
+prop.average|Average.|31.2
+prop.median|Half of them are below.|24
+prop.maximum|Largest number.|310
+prop.sum|All numbers added.|5616
+prop.percentile95|95 of 100 are below.|120
+prop.stack|The stack as it was sent, null if there is none.|TypeError: total is undefined
+prop.frames|The stack line by line.
+prop.tags|What was sent with it.
+prop.isHandled|Whether the site caught it itself.|false
+prop.release|Release of the site, if it was sent.|2.4.1
+prop.environment|Environment of the site, if it was sent.|production
+prop.hostname|Host of the page.|shop.example
+prop.operatingSystem|Operating system, null if unknown.|Android
+prop.screen|Size of the screen, null if unknown.|390x844
+prop.from|Start, included.|2026-03-01T00:00:00+01:00
+prop.until|End, not included.|2026-04-01T00:00:00+02:00
+prop.detail|What went wrong this time.|"2 days" is not a period.
+prop.code|A code for programs that does not change.|invalidRequest
+prop.RevenueCurrency.code|Three letters of the currency.|EUR
+prop.distinctValues|How many different values there are.|18
+prop.holders|Events or visitors with at least one property.|940
+prop.number|The value as a number, otherwise null.|49.9
+prop.date|The value as a moment, otherwise null.|2026-03-10T00:00:00+00:00
+prop.numbers|All headline numbers.
+prop.PropertyValueCounts.numbers|Statistics of a number, otherwise null.
+prop.activeVisitors|Visitors with any activity in the last five minutes.|17
+prop.lastHalfHour|Totals of the last thirty minutes.
+prop.minutes|Visitors and views per minute.
+prop.lists|Top pages, referrers and countries.
+prop.latest|The latest events and views, at most 30.
+prop.daysLater|Days after the first visit; 0 is the same day.|7
+prop.returned|Who came back, by day. Days on which nobody did are left out.
+prop.currencies|All currencies of the period, the most used first.
+prop.buyers|Distinct visitors with an order.|38
+prop.averageOrder|Amount divided by orders, null without orders.|29.76
+prop.perVisitor|Amount divided by visitors, null without visitors.|1.04
+prop.scheduleId|Id of the report by email.|01980a40-a2b3-74c5-86d7-e8f90a1b2c3d
+prop.isScheduled|Whether it was sent by plan and not by hand.|true
+prop.sentAt|When it was sent.|2026-03-09T07:00:04+00:00
+prop.rhythm|Weekly on Monday, or monthly on the first day.
+prop.hour|Hour of the day, 0 to 23.|9
+prop.nextAt|When it is sent next.|2026-03-16T08:00:00+00:00
+prop.visitId|Id of the visit.|01980b10-0a1b-7c2d-8e3f-405162738495
+prop.referrer|Domain the visitor came from, null if there is none.|google.com
+prop.profile|Facts about the session.
+prop.linked|Other sessions of the same identity.
+prop.language|Language of the browser.|en-GB
+prop.firstReferrer|Domain the visitor first came from.|google.com
+prop.totalSeconds|Time of all visits together, in seconds.|640
+prop.firstActivityAt|First activity in the period.|2026-03-10T09:15:00+00:00
+prop.lastActivityAt|Last activity in the period.|2026-03-10T09:31:00+00:00
+prop.countries|Distinct countries.|21
+prop.identity|What the site sent with identify, null if nothing.|customer-1042
+prop.region|Region, null if unknown.|GE-TB
+prop.isOn|Whether it is on.|true
+prop.hasPassword|Whether it asks for a password. Passwords are set in the dashboard.|false
+prop.lastDay|The last day on which it works, null for no end.|2026-12-31
+prop.allowsFilters|Whether viewers may filter.|true
+prop.showsNotes|Whether viewers see notes.|false
+prop.theme|Colours of the page.
+prop.sections|The reports it shows.|["overview","events"]
+prop.ShareLinkDraft.sections|The reports it shows. A share of a site needs at least one.
+prop.frameOrigins|Sites that may embed it.|["https://intranet.example"]
+prop.firstEventAt|When the first event arrived, null if none has.|2026-01-04T10:00:00+00:00
+prop.lastEventAt|When the last event arrived, null if none has.|2026-03-10T18:22:05+00:00
+prop.domain|Its domain. For a link that of the destination, for a pixel empty.|shop.example
+prop.halfDays|Visitors per half day, from midnight and from noon, up to now.|[12,40,9,38]
+prop.workspaceId|Id of its workspace.|01980a3e-5c6b-7a40-9d1e-3f2a6b7c8d90
+prop.address|The address to share, for a link or pixel, otherwise null.|https://go.example/q/spring
+prop.dataFrom|Data before this moment was deleted, null if none was.|2026-02-01T00:00:00+00:00
+prop.spread|Percentiles of what was measured.
+prop.grade|Rating of the 75th percentile, null without measurements.
+prop.good|Page views with a good value.|820
+prop.fair|Page views that need improvement.|130
+prop.poor|Page views with a poor value.|50
+prop.slowest|95th percentile. Null without measurements.|4100
+prop.VitalSpread.median|50th percentile. Null without measurements.|1600
+prop.measured|How many page views were measured.|1000
+problem.PathRequired|Say which page: "path" is the path as the list of heatmap pages gives it.
+tag.Replays and heatmaps|Which visits were recorded, and where visitors click and how far they scroll. Recordings themselves are watched in the dashboard only.
+op.listReplays|Recorded visits|Who was recorded, when and for how long, newest first. The recording itself is not part of the API.
+op.listHeatmapPages|Pages with a heatmap|Pages with clicks or scrolling that was measured, by visits.
+op.getClickHeatmap|Where visitors click on a page|Clicks on a grid of 100 columns and 1,000 rows over the whole page, and the elements that are clicked most.
+op.getScrollHeatmap|How far visitors scroll on a page|How many visits saw each tenth of the page.
+param.length|Only recordings of at least so many seconds: 0, 10, 30, 60 or 300.|30
+param.view|"saved" lists only recordings with a name, whatever the period.|saved
+param.listHeatmapPages.show|What was measured. Without it clicks.|click
+param.path|Path of the page.|/pricing
+param.width|Width of the window: wide, medium or narrow. Without it the one with most visits.|wide
+type.Replay|A recorded visit.
+type.HeatPage|A page with measurements.
+type.ClickHeatmap|Clicks on one page.
+type.ScrollHeatmap|Scrolling on one page.
+type.WidthClass|Wide windows from desktops, medium from tablets, narrow from phones.
+type.WidthCount|Visits with one width of the window.
+type.HeatSpot|A place on the page with clicks.
+type.ClickedElement|An element and its clicks.
+type.ScrollStep|How many visits got so far.
+prop.startedAt|When the recording begins.|2026-03-10T09:15:00+00:00
+prop.endedAt|When the recording ends.|2026-03-10T09:18:20+00:00
+prop.seconds|Length in seconds.|200
+prop.pages|Page views in the recording.|4
+prop.firstPath|Path of the first page, null if it is gone.|/pricing
+prop.Replay.name|Name somebody gave to keep it, null if it is deleted on time.|Trouble at checkout
+prop.isSaved|Whether it is kept.|true
+prop.HeatPage.count|Clicks, or views that were scrolled.|340
+prop.ClickHeatmap.width|The width these numbers are for.
+prop.ScrollHeatmap.width|The width these numbers are for.
+prop.WidthCount.width|The width.
+prop.widths|Visits per width, the most first.
+prop.clicks|Clicks.|340
+prop.spots|Places with clicks, the most first, at most 5,000.
+prop.HeatSpot.column|Column of the grid, 0 to 99 from left to right.|48
+prop.HeatSpot.row|Row of the grid, 0 to 999 from top to bottom.|212
+prop.elements|The elements with most clicks, at most 25.
+prop.element|Short selector of the element, empty if unknown.|a.buy
+prop.typicalDepth|Half of the visits saw at least so much of the page, in percent. Null without visits.|70
+prop.ScrollHeatmap.steps|Ten steps from top to bottom.
+prop.depth|Part of the page from the top, in percent.|50
+problem.WorkspaceClosed|The reports of this workspace are closed, because its payment is overdue. Events are still collected.
+problem.PlanLimitReached|The plan of this workspace allows no more.
+problem.PaymentOverdue|The payment for this workspace is overdue, so nothing can be added.
+prop.isClosed|Whether the workspace is closed because its payment is overdue. Then everything in it answers 403.|false

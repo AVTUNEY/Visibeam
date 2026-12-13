@@ -10,7 +10,7 @@
 | `Accounts` | Session cookie, authentication, `CurrentWorkspace`, small form actions |
 | `Protection` | Data protection: key ring in the database, encrypted with `Protection:Secret` (ADR-0016) |
 | `Providers` | Single sign-on with OpenID Connect (`SingleSignOn`) |
-| `Api` | Keys in `Authorization: Bearer`, and the endpoints under `/api` |
+| `Api` | Keys in `Authorization: Bearer`, the endpoints under `/api/v1`, their document, and the tools at `/mcp` |
 | `Features/<Area>` | Pages. `Shell` has the frame, menus and command palette |
 | `Icons` | Icons of sites, fetched by the server. See below |
 | `Resources` | `Text.resx` and one file per language; `names.<language>.json` with country and language names from CLDR |
@@ -96,9 +96,15 @@ language and first day of the week of the person, `ReportAddress.StandardRange` 
 **Signing in.** `SignInService.BeginAsync` and the provider return a `SignInOutcome`; `SignInProgress.Continue` sets the right cookie and names the next
 page. Only a finished sign-in has a session (ADR-0016). Never set the session cookie anywhere else.
 
-**API endpoints.** Map them on the group that `MapKeyApi()` returns, never on the application. `http.KeyAccess()` gives the key with its `Workspaces`; find
-the `WorkspaceAccess` there and pass it to the services. A key has no person: `User.PersonId()` is null. `KeyApiTests` fails if a key opens
-anything outside `/api`.
+**API endpoints** (ADR-0018). `ApiRegistration.MapApi` maps everything below `/api/v1`. Below `MapSite()` an endpoint gets its site and access from
+`http.Site()`, below `MapWorkspace()` from `http.Workspace()`; both have already checked the key. A key has no person: `User.PersonId()` is null.
+
+1. A report is a function from `ApiReport` and its choices to a `Reading<T>`, mapped with `MapReport`. Choices are a record with `[FromQuery]` names.
+2. A change calls the service and answers through `Saving`, which turns its problem into a problem document. A new problem needs `problem.<Name>`.
+3. Describe it in `Api/Document/api-texts.txt` (`op.`, `param.`, `prop.`, `type.`), put an example of its body into `api-examples.json`, and run
+   `scripts/build-api.sh`. `ApiDocumentTests` and `ApiWalkTests` then cover it; a new id in an address needs a value in `ApiTenant`.
+
+**Tools for models.** `Api/Tools` holds the tools at `/mcp`. They call the same functions through `ToolDesk`, only read, and show no single visitors.
 
 **Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
 
@@ -128,9 +134,9 @@ the key in `installation.signing_key`; opening one asks first, and only a POST c
 
 **Plans and billing.** `PlanCatalogue` holds the configured plans, `Billing` the providers. `WorkspaceShell` loads what the frame shows of a workspace:
 brand, note about usage, and whether reports are closed. `SiteContexts` opens nothing in a closed workspace, so reports and exports need no check of their own.
-Other doors to the data, such as an API, must ask `PlanService.IsClosedAsync`.
+Other doors to the data must ask `PlanService.IsClosedAsync`; for the API and the tools `KeyPlaces` does.
 
 **Brands.** `Brands` has the page, the two public addresses and `BrandedMail`, which gives a letter logo, colour and address. `DnsDomainRecords` looks up
 TXT records; tests use their own `IDomainRecords`.
 
-**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports, 3201 to 3299 brands.
+**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports, 3201 to 3299 brands, 3301 to 3399 the API.

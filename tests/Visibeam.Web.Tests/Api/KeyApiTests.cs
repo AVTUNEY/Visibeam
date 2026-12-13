@@ -13,7 +13,7 @@ namespace Visibeam.Web.Tests.Api;
 [Trait("Category", "Docker")]
 public sealed partial class KeyApiTests(TestDatabase database)
 {
-    private const string Me = "/api/me";
+    private const string Me = "/api/v1/me";
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
@@ -30,7 +30,7 @@ public sealed partial class KeyApiTests(TestDatabase database)
         Assert.True(answer.Headers.CacheControl!.NoStore);
         var me = JsonDocument.Parse(await answer.Content.ReadAsStringAsync(Token)).RootElement;
         Assert.Equal("Test", me.GetProperty("person").GetString());
-        Assert.True(me.GetProperty("key").GetProperty("mayChange").GetBoolean());
+        Assert.True(me.GetProperty("mayChange").GetBoolean());
         Assert.Equal(tenant.Access.WorkspaceId, Assert.Single(me.GetProperty("workspaces").EnumerateArray()).GetProperty("id").GetGuid());
     }
 
@@ -90,7 +90,8 @@ public sealed partial class KeyApiTests(TestDatabase database)
         var open = endpoints.Where(static endpoint => endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>().Any(static data => data.Policy == KeyAuthentication.Policy)).ToArray();
 
         Assert.NotEmpty(open);
-        Assert.All(open, static endpoint => Assert.StartsWith($"{KeyApi.Root}/", endpoint.RoutePattern.RawText, StringComparison.Ordinal));
+        Assert.All(open, static endpoint => Assert.True(
+            endpoint.RoutePattern.RawText!.StartsWith($"{KeyApi.Root}/", StringComparison.Ordinal) || endpoint.RoutePattern.RawText.Trim('/') == "mcp", endpoint.RoutePattern.RawText));
         var guarded = endpoints.Where(static endpoint => endpoint.Metadata.GetMetadata<IAuthorizeData>() is { Policy: null })
             .Select(endpoint => Fill(endpoint.RoutePattern.RawText!, tenant)).Distinct().ToArray();
         Assert.Contains(Paths.Account, guarded);

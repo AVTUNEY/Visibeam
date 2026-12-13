@@ -5,8 +5,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../../clients/dotnet/Visibeam.Client/Visibeam.Client.csproj" />
+    <ProjectReference Include="../../src/Visibeam.Collector/Visibeam.Collector.csproj" />
     <ProjectReference Include="../../src/Visibeam.Analytics/Visibeam.Analytics.csproj" />
     <ProjectReference Include="../../src/Visibeam.Components/Visibeam.Components.csproj" />
     <ProjectReference Include="../../src/Visibeam.Domain/Visibeam.Domain.csproj" />

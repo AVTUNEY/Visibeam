@@ -27,24 +27,28 @@ public sealed class AlertService(TenantSessions sessions, TimeProvider clock)
     }
 
     public async Task<SignalProblem> SaveAsync(
+        WorkspaceAccess access, Guid siteId, Guid? ruleId, AlertRuleDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken) =>
+        (await ChangeAsync(access, siteId, ruleId, draft, zone, cancellationToken)).Problem;
+
+    public async Task<AlertRuleChange> ChangeAsync(
         WorkspaceAccess access, Guid siteId, Guid? ruleId, AlertRuleDraft draft, TimeZoneInfo zone, CancellationToken cancellationToken)
     {
         var condition = draft.Condition.Cleaned();
         if (Validate(access, condition) is var problem and not SignalProblem.None)
         {
-            return problem;
+            return new(null, problem);
         }
 
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         if (!await SiteHold.TakeAsync(session, siteId, cancellationToken))
         {
-            return SignalProblem.NotFound;
+            return new(null, SignalProblem.NotFound);
         }
 
         var recipients = await SignalMembers.KeepMembersAsync(session, draft.Recipients, cancellationToken);
         if (recipients.Length == 0)
         {
-            return SignalProblem.RecipientRequired;
+            return new(null, SignalProblem.RecipientRequired);
         }
 
         var rule = ruleId is null
@@ -52,12 +56,12 @@ public sealed class AlertService(TenantSessions sessions, TimeProvider clock)
             : await FindAsync(session, siteId, ruleId.Value, cancellationToken);
         if (rule is null)
         {
-            return ruleId is null ? SignalProblem.TooMany : SignalProblem.NotFound;
+            return new(null, ruleId is null ? SignalProblem.TooMany : SignalProblem.NotFound);
         }
 
         Apply(rule, condition, recipients, ruleId is null || rule.Unit != condition.Unit);
         await session.CommitAsync(cancellationToken);
-        return SignalProblem.None;
+        return new(rule, SignalProblem.None);
     }
 
     public Task<SignalProblem> PauseAsync(WorkspaceAccess access, Guid siteId, Guid ruleId, bool isPaused, CancellationToken cancellationToken) =>
