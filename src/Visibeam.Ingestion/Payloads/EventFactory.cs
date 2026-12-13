@@ -4,6 +4,7 @@ using Visibeam.Domain.Text;
 using Visibeam.Ingestion.Enrichment;
 using Visibeam.Ingestion.Events;
 using Visibeam.Ingestion.Identity;
+using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Sites;
 
 namespace Visibeam.Ingestion.Payloads;
@@ -45,6 +46,13 @@ public sealed class EventFactory(
             return EventOutcome.Rejected(PayloadProblem.InvalidTime);
         }
 
+        var parts = new EventParts(kind, occurredAt.Value, address, userAgent);
+        return kind is EventKind.Vitals or EventKind.Error ? CreateMonitored(payload, site, origin, parts) : CreateActivity(payload, site, origin, parts);
+    }
+
+    private EventOutcome CreateActivity(EventPayload payload, CollectedSite site, RequestOrigin origin, EventParts parts)
+    {
+        var kind = parts.Kind;
         var properties = new List<EventProperty>();
         var problem = _pages.Read(payload, out var page) ?? Validate(payload, kind) ?? ReadProperties(payload, properties);
         if (problem is not null)
@@ -52,10 +60,35 @@ public sealed class EventFactory(
             return EventOutcome.Rejected(problem);
         }
 
-        return EventOutcome.Accepted(Build(payload, site, origin, new(kind, occurredAt.Value, address, userAgent, page, properties)));
+        return EventOutcome.Accepted(Build(payload, site, origin, parts, page) with
+        {
+            Name = kind == EventKind.Custom ? SafeText.Clean(payload.Name, FieldLengths.EventName) : null,
+            Properties = properties,
+            Revenue = kind == EventKind.Custom ? RevenueReader.Read(properties) : null,
+        });
     }
 
-    private CollectedEvent Build(EventPayload payload, CollectedSite site, RequestOrigin origin, EventParts parts)
+    private EventOutcome CreateMonitored(EventPayload payload, CollectedSite site, RequestOrigin origin, EventParts parts)
+    {
+        if (_pages.Read(payload, out var page) is { } problem)
+        {
+            return EventOutcome.Rejected(problem);
+        }
+
+        if (parts.Kind == EventKind.Vitals)
+        {
+            var seen = parts with { OccurredAt = parts.OccurredAt - VitalsReader.Age(payload.Vitals) };
+            return VitalsReader.Read(payload.Vitals) is { } vitals
+                ? EventOutcome.Accepted(Build(payload, site, origin, seen, page) with { Vitals = vitals })
+                : EventOutcome.Rejected(PayloadProblem.NoVitals);
+        }
+
+        return ErrorReader.Read(payload.Error, site.Id) is { } error
+            ? EventOutcome.Accepted(Build(payload, site, origin, parts, ErrorReader.WithoutSecrets(page)) with { Error = error })
+            : EventOutcome.Rejected(PayloadProblem.ErrorRequired);
+    }
+
+    private CollectedEvent Build(EventPayload payload, CollectedSite site, RequestOrigin origin, EventParts parts, PageDetails page)
     {
         var place = payload.Ip is null && origin.EdgePlace is { } edge ? edge : places.Find(parts.Address);
         return new()
@@ -68,11 +101,8 @@ public sealed class EventFactory(
             SessionKey = sessionKeys.Create(site.Id, parts.Address, parts.UserAgent, payload.Salt, parts.OccurredAt),
             DistinctId = SafeText.Clean(payload.Visitor, FieldLengths.DistinctId),
             Visitor = VisitorReader.Read(payload, parts.UserAgent, place),
-            Page = parts.Page,
-            Name = parts.Kind == EventKind.Custom ? SafeText.Clean(payload.Name, FieldLengths.EventName) : null,
+            Page = page,
             Tag = SafeText.Clean(payload.Tag, FieldLengths.Tag),
-            Properties = parts.Properties,
-            Revenue = parts.Kind == EventKind.Custom ? RevenueReader.Read(parts.Properties) : null,
         };
     }
 
@@ -81,6 +111,8 @@ public sealed class EventFactory(
         null or PayloadKinds.View => EventKind.View,
         PayloadKinds.Event => EventKind.Custom,
         PayloadKinds.Identify => EventKind.Identify,
+        PayloadKinds.Vitals => EventKind.Vitals,
+        PayloadKinds.Error => EventKind.Error,
         _ => null,
     };
 

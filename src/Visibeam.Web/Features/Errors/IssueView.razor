@@ -1,0 +1,96 @@
+@inject IStringLocalizer<Text> Text
+
+<p class="back"><a href="@Address.On(SiteSection.Errors.Path(Context)).Url"><VbIcon Name="IconName.Left" Size="14" /> @Text["AllIssues"]</a></p>
+@if (Data.Issue is { } issue)
+{
+    <div class="head">
+        <div class="words">
+            <h2>@issue.Name</h2>
+            @if (issue.Message.Length > 0)
+            {
+                <p class="message">@issue.Message</p>
+            }
+            <p class="seen">
+                <span class="status" data-status="@issue.Status.ToString().ToLowerInvariant()"><VbIcon Name="@IssueNames.Icon(issue.Status)" Size="14" /> @_names.Status(issue)</span>
+                <span>@Text["IssueSeen", Format.Timestamp(issue.FirstSeenAt), Format.Timestamp(issue.LastSeenAt)]</span>
+                @if (issue.ReopenedAt is { } reopened)
+                {
+                    <span>@Text["IssueReopened", Format.Timestamp(reopened)]</span>
+                }
+            </p>
+        </div>
+        @if (Context.Access.CanManageSites)
+        {
+            <IssueActions Issue="issue" Context="Context" OnChanged="OnChanged" />
+        }
+    </div>
+}
+else
+{
+    <PartFailed />
+}
+<ErrorEvidence Totals="Data.Totals" Before="Data.TotalsBefore" Series="Data.Series" SeriesBefore="Data.SeriesBefore" LoadedAt="State.LoadedAt" Range="State.Range" ComparedRange="State.ComparedRange" Unit="State.Unit" Choices="_choices" Address="Address" Context="Context" />
+@if (Data.Occurrence is not { } lookup)
+{
+    <PartFailed />
+}
+else if (lookup.Occurrence is { } occurrence)
+{
+    <Question Id="occurrence" Title="@Text[_choices.Occurrence is null ? "QuestionLatest" : "QuestionOccurrence"]" IsWide="true">
+        <OccurrenceDetails Occurrence="occurrence" SessionHref="@Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, occurrence.SessionId)).Url" Format="Format" />
+    </Question>
+}
+<Question Id="occurrences" Title="@Text["QuestionOccurrences"]" IsWide="true">
+    @if (Data.Occurrences is { } list)
+    {
+        <VbDataTable Columns="@Columns" Rows="@list.Rows.Select(Row).ToArray()" Caption="@Text["QuestionOccurrences"]" EmptyText="@Text["NothingInPeriod"]" />
+        <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="ErrorChoices.OccurrencesPerPage" Total="list.Total" Format="Format" />
+    }
+    else
+    {
+        <PartFailed />
+    }
+</Question>
+
+@code {
+    private ErrorChoices _choices = null!;
+    private IssueNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public required IssueData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<IssueData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<TableColumn> Columns =>
+        [new(Text["Moment"]), new(Text["FieldPath"]), new(Text["FieldBrowser"]), new(Text["FieldOperatingSystem"]), new(Text["Release"]), new(Text["Environment"])];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _names = new(Text);
+    }
+
+    private TableRow Row(OccurrenceRow row) => new(
+    [
+        new($"{Format.Date(Format.LocalDate(row.At))}, {Format.ExactTime(row.At)}", _choices.OfOccurrence(row.Id)),
+        new(row.Path),
+        Cell(row.Browser, ValueMarks.Of(FilterField.Browser, row.Browser ?? "")),
+        Cell(row.OperatingSystem, ValueMarks.Of(FilterField.OperatingSystem, row.OperatingSystem ?? "")),
+        Cell(row.Release),
+        Cell(row.Environment),
+    ]);
+
+    private static TableCell Cell(string? text, Mark? mark = null) => new(text ?? "–", Mark: text is null ? null : mark, IsQuiet: text is null);
+}

@@ -20,7 +20,7 @@ public sealed class SiteMoveTests(TestDatabase database)
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    private SiteMove Move => new(database.Web, database.Sessions, database.Workspaces, new(), _clock);
+    private SiteMove Move => new(database.Web, database.Sessions, database.Workspaces, new(), _clock, NullLogger<SiteMove>.Instance);
 
     [Fact]
     public async Task Move_TakesEveryRowAndEverythingSavedWithTheSite()
@@ -33,6 +33,7 @@ public sealed class SiteMoveTests(TestDatabase database)
         await database.ExecuteAsync(
             $"insert into annotations (id, workspace_id, site_id, occurred_at, is_all_day, note, created_at, updated_at) values (gen_random_uuid(), '{site.Tenant.Access.WorkspaceId}', '{site.Tenant.SiteId}', now(), true, 'x', now(), now())");
 
+        await AddMonitoringAsync(site);
         Assert.All(before, static row => Assert.True(row.Value > 3));
         Assert.Equal(MoveProblem.None, await Move.RequestAsync(site.Tenant.Access, site.Tenant.SiteId, destination.WorkspaceId, Token));
         Assert.Null(await database.Sites.FindAsync(site.Tenant.Access, site.Tenant.SiteId, Token));
@@ -44,6 +45,11 @@ public sealed class SiteMoveTests(TestDatabase database)
         Assert.Equal(before, await CountAsync(site, destination));
         Assert.All(await CountAsync(site, site.Tenant.Access), static row => Assert.Equal(0, row.Value));
         Assert.Equal(before, await CountAsync(neighbour.Site, neighbour.Site.Tenant.Access));
+        foreach (var table in new[] { "vitals", "error_issues", "error_occurrences" })
+        {
+            Assert.Equal(7L, await database.ScalarAsync<long>($"select count(*) from {table} where workspace_id = '{destination.WorkspaceId}'"));
+        }
+
         _clock.Advance(TimeSpan.FromMinutes(2));
         await Move.RunAsync(_small, Token);
         Assert.Null((await database.Sites.FindAsync(destination, site.Tenant.SiteId, Token))!.MovedFrom);
@@ -137,6 +143,18 @@ public sealed class SiteMoveTests(TestDatabase database)
             select coalesce(string_agg(name, ', '), '') from site_tables()
             where not exists (select from pg_policies where tablename = name and policyname = 'site_moves')
             """));
+
+    private async Task AddMonitoringAsync(TestSite site)
+    {
+        var (workspace, id) = (site.Tenant.Access.WorkspaceId, site.Tenant.SiteId);
+        await database.ExecuteAsync("select ensure_monitoring_partitions('2026-03-01')");
+        await database.ExecuteAsync(
+            $"insert into vitals (id, workspace_id, site_id, session_id, visit_id, occurred_at, path) select gen_random_uuid(), '{workspace}', '{id}', '{id}', '{id}', '2026-03-10'::timestamptz + n * interval '1 minute', '/' from generate_series(1, 7) as n");
+        await database.ExecuteAsync(
+            $"insert into error_issues (id, workspace_id, site_id, name, message, first_seen_at, last_seen_at) select gen_random_uuid(), '{workspace}', '{id}', 'x', 'x', now(), now() from generate_series(1, 7)");
+        await database.ExecuteAsync(
+            $"insert into error_occurrences (id, workspace_id, site_id, session_id, visit_id, occurred_at, issue_id, name, message, frames, tags, is_handled, path) select gen_random_uuid(), '{workspace}', '{id}', '{id}', '{id}', '2026-03-10', '{id}', 'x', 'x', '[]', '{{}}', false, '/' from generate_series(1, 7)");
+    }
 
     private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock, NullLogger<SiteErasure>.Instance).RunAsync(new(50, 50), Token);
 

@@ -32,6 +32,10 @@ public sealed record EventPayload
 
     public JsonElement? Properties { get; init; }
 
+    public VitalsPayload? Vitals { get; init; }
+
+    public ErrorPayload? Error { get; init; }
+
     public long? At { get; init; }
 
     public string? Ip { get; init; }

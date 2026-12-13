@@ -11,7 +11,7 @@ Read `CLAUDE.md` first. This file says where the work stands and what comes next
 | M2 | Core analytics: events, properties, sessions, realtime, compare, breakdown, filters, segments, cohorts, annotations, export | Shared reports match the reference or the differences are documented | in progress |
 | M3 | Goals, funnels, journeys, retention, UTM, revenue, attribution, links, pixels | Same | not started |
 | M4 | Boards, dashboard, share links, "what changed", alerts, scheduled reports | End-to-end tests pass, including share isolation | not started |
-| M5 | Replay, heatmaps, web vitals, error tracking | Masking verified; recorder adds no visible slowdown to the test page | not started |
+| M5 | Replay, heatmaps, web vitals, error tracking | Masking verified; recorder adds no visible slowdown to the test page | web vitals and errors done |
 | M6 | Teams, roles, API keys, two-factor, SSO, admin, audit log, plans and metering, white label | Cross-tenant test suite passes | not started |
 | M7 | REST API with OpenAPI, .NET and TypeScript clients, MCP server, integration interfaces | Both clients and the MCP server pass the cross-tenant tests | not started |
 | M8 | Localisation, performance, security review, accessibility, documentation, production compose file | Every parity row is done or deferred with a reason; a fresh clone starts by following the README alone | not started |

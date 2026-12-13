@@ -3,6 +3,10 @@
     {
         <VbMark Value="Cell.Mark" />
     }
+    @if (Cell.Icon is { } icon)
+    {
+        <VbIcon Name="icon" Size="14" />
+    }
     @if (Cell.Trend != TableTrend.None)
     {
         <VbIcon Name="@(Cell.Trend == TableTrend.Up ? IconName.Up : IconName.Down)" Size="12" />

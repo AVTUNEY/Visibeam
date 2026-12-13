@@ -10,6 +10,8 @@ public sealed class SeriesCharts(ReportFormat format, ReportAddress address, ISt
 {
     private const string NoValue = "–";
 
+    public Func<double?, string>? ValueText { get; init; }
+
     public SeriesChartModel? OverRange(string name, IReadOnlyList<ChartValue>? series, IReadOnlyList<ChartValue>? before, BucketUnit unit)
     {
         if (series is not { Count: > 0 })
@@ -31,9 +33,11 @@ public sealed class SeriesCharts(ReportFormat format, ReportAddress address, ISt
         : new(
             name,
             "",
-            [.. series.Select(point => new SeriesChartPoint(format.Bucket(point.At, unit), Moment(point.At, unit), point.Value, format.Number(point.Value)))],
+            [.. series.Select(point => new SeriesChartPoint(format.Bucket(point.At, unit), Moment(point.At, unit), point.Value, Show(point.Value)))],
             Ticks(series),
             -1);
+
+    private string Show(double? value) => ValueText?.Invoke(value) ?? format.Number(value);
 
     private string Moment(DateTimeOffset at, BucketUnit unit) => unit == BucketUnit.Day
         ? format.Date(DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime))
@@ -45,7 +49,7 @@ public sealed class SeriesCharts(ReportFormat format, ReportAddress address, ISt
         var ticks = values.All(static value => double.IsInteger(value) && value >= 0)
             ? NiceScale.Ticks((long)values.Max()).Select(static tick => (double)tick)
             : NiceScale.Ticks(values.Min(), values.Max());
-        return [.. ticks.Select(tick => new ChartTick(tick, format.Compact(tick)))];
+        return [.. ticks.Select(tick => new ChartTick(tick, ValueText?.Invoke(tick) ?? format.Compact(tick)))];
     }
 
     private SeriesChartPoint Point(ChartValue point, ChartValue? before, BucketUnit unit)
@@ -55,9 +59,9 @@ public sealed class SeriesCharts(ReportFormat format, ReportAddress address, ISt
             format.Bucket(point.At, unit),
             format.Moment(point.At, unit),
             hasStarted ? point.Value : null,
-            hasStarted ? point.Words ?? format.Number(point.Value) : NoValue,
+            hasStarted ? point.Words ?? Show(point.Value) : NoValue,
             before?.Value,
-            before is null ? null : before.Words ?? format.Number(before.Value),
+            before is null ? null : before.Words ?? Show(before.Value),
             before is null ? null : format.Moment(before.At, unit),
             hasStarted ? Zoom(point.At, unit) : null);
     }

@@ -1,0 +1,103 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Data.Totals is { Occurrences: 0 } && Data.TotalsBefore is null or { Occurrences: 0 } && !_choices.IsNarrowed)
+{
+    <MonitoringNotice Title="@Text["NoErrors"]" Help="@Text["NoErrorsHelp"]" Attribute="data-errors" Address="Address" Context="Context" />
+}
+else
+{
+    <ErrorEvidence Totals="Data.Totals" Before="Data.TotalsBefore" Series="Data.Series" SeriesBefore="Data.SeriesBefore" CountsIssues="true" LoadedAt="State.LoadedAt" Range="State.Range" ComparedRange="State.ComparedRange" Unit="State.Unit" Choices="_choices" Address="Address" Context="Context" />
+    <Question Id="issues" Title="@Text["QuestionIssues"]" IsWide="true">
+        <div class="tools">
+            <VbChoice Label="@Text["IssueStatus"]" Items="@Statuses" />
+            <div class="narrow">
+                @if (Data.Releases is { Count: > 0 } || _choices.Release is not null)
+                {
+                    <VbSelect Id="release" Label="@Text["Release"]" Value="@(_choices.Release ?? "")" Options="@Options("AllReleases", Data.Releases, _choices.Release)" ValueChanged="@(value => Navigation.NavigateTo(_choices.OfRelease(value)))" />
+                }
+                @if (Data.Environments is { Count: > 0 } || _choices.Environment is not null)
+                {
+                    <VbSelect Id="environment" Label="@Text["Environment"]" Value="@(_choices.Environment ?? "")" Options="@Options("AllEnvironments", Data.Environments, _choices.Environment)" ValueChanged="@(value => Navigation.NavigateTo(_choices.OfEnvironment(value)))" />
+                }
+                <VbSearch Id="issue-search" Label="@Text["SearchIssues"]" Value="@_choices.Table.Search" SubmitText="@Text["Search"]" OnSearch="@(text => Navigation.NavigateTo(_choices.Table.SearchFor(text).Url))" />
+            </div>
+        </div>
+        @if (Data.Issues is { } issues)
+        {
+            <VbDataTable Columns="@Columns" Rows="@issues.Rows.Select(Row).ToArray()" Caption="@Text["QuestionIssues"]" EmptyText="@Text[_choices.IsNarrowed ? "NoMatch" : "NothingInPeriod"]" />
+            <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="TableChoices.RowsPerPage" Total="issues.Total" Format="Format" />
+            <p class="quiet small">@Text["IssuesExplained"]</p>
+        }
+        else
+        {
+            <PartFailed />
+        }
+    </Question>
+}
+
+@code {
+    private ErrorChoices _choices = null!;
+    private IssueNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public required ErrorsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<ErrorsData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<MenuItem> Statuses =>
+        [.. ErrorChoices.Statuses.Select(status => new MenuItem(Text[$"Status{status}"], _choices.Of(status), status == _choices.Status))];
+
+    private IReadOnlyList<TableColumn> Columns =>
+    [
+        new(Text["Issue"]),
+        Column(0),
+        Column(1),
+        new(Text["IssueStatus"]),
+        Column(2),
+        Column(3),
+    ];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _names = new(Text);
+    }
+
+    private TableColumn Column(int position)
+    {
+        var (code, order) = ErrorChoices.Orders[position];
+        return _choices.Table.Column(Text[$"Issue{order}"], true, code, _choices.Sort, ErrorChoices.StandardSort);
+    }
+
+    private TableRow Row(IssueRow row) => new(
+        [
+            new(IssueNames.Title(row.Issue.Name, row.Issue.Message), Address.On(Paths.Issue(Context.Access.Slug, Context.Site.Id, row.Issue.Id)).Url),
+            new(Format.Number(row.Occurrences)),
+            new(Format.Number(row.Visits)),
+            new(_names.Status(row.Issue), Icon: IssueNames.Icon(row.Issue.Status)),
+            new(Format.Timestamp(row.Issue.FirstSeenAt)),
+            new(Format.Timestamp(row.Issue.LastSeenAt)),
+        ],
+        Data.Totals is { Occurrences: > 0 } totals ? Math.Min(1, (double)row.Occurrences / totals.Occurrences) : 0);
+
+    private SelectOption[] Options(string all, IReadOnlyList<ErrorValue>? values, string? chosen)
+    {
+        var known = (values ?? []).Select(value => new SelectOption(value.Value, $"{value.Value} ({Format.Number(value.Occurrences)})")).ToList();
+        if (chosen is not null && known.All(option => option.Value != chosen))
+        {
+            known.Add(new(chosen, chosen));
+        }
+
+        return [new("", Text[all]), .. known];
+    }
+}

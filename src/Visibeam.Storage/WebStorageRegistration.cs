@@ -6,6 +6,7 @@ using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Migrations;
+using Visibeam.Storage.Monitoring;
 using Visibeam.Storage.Moving;
 using Visibeam.Storage.SavedReports;
 using Visibeam.Storage.Sites;
@@ -44,6 +45,7 @@ public static class WebStorageRegistration
         services.AddSingleton<WorkspaceAdministration>();
         services.AddSingleton<InstallationService>();
         services.AddSingleton<SavedReportService>();
+        services.AddSingleton<IssueService>();
         return services;
     }
 }

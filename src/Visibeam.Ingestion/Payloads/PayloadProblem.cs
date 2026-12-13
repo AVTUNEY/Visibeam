@@ -6,9 +6,15 @@ public sealed record PayloadProblem(string Code, string Message)
 
     public static PayloadProblem UnknownSite { get; } = new("site_unknown", "No site has this id.");
 
-    public static PayloadProblem UnknownKind { get; } = new("kind_unknown", "The kind must be view, event or identify.");
+    public static PayloadProblem UnknownKind { get; } = new("kind_unknown", "The kind must be view, event, identify, vitals or error.");
 
     public static PayloadProblem NameRequired { get; } = new("name_required", "An event needs a name.");
+
+    public static PayloadProblem NoVitals { get; } = new("vitals_required", "The payload needs at least one valid measurement.");
+
+    public static PayloadProblem ErrorRequired { get; } = new("error_required", "The payload needs an error with a name or a message.");
+
+    public static PayloadProblem TooManyErrors { get; } = new("errors_too_many", "The site sent too many errors in this minute.");
 
     public static PayloadProblem InvalidUrl { get; } = new("url_invalid", "The address is neither a full URL nor a path.");
 

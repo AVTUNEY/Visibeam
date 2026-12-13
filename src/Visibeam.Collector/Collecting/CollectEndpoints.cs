@@ -10,6 +10,7 @@ internal static class CollectEndpoints
     private const int BatchBodyLimit = 8 * 1024 * 1024;
     private const int LargestBatch = 500;
     private const string RetryAfterSeconds = "5";
+    private const string NextMinuteSeconds = "60";
 
     public static void MapCollection(this IEndpointRouteBuilder routes, string path)
     {
@@ -65,9 +66,9 @@ internal static class CollectEndpoints
     private static Task WriteAsync<T>(HttpContext context, int statusCode, T response, JsonTypeInfo<T> type)
     {
         context.Response.StatusCode = statusCode;
-        if (statusCode == StatusCodes.Status503ServiceUnavailable)
+        if (statusCode is StatusCodes.Status503ServiceUnavailable or StatusCodes.Status429TooManyRequests)
         {
-            context.Response.Headers.RetryAfter = RetryAfterSeconds;
+            context.Response.Headers.RetryAfter = statusCode == StatusCodes.Status429TooManyRequests ? NextMinuteSeconds : RetryAfterSeconds;
         }
 
         return context.Response.WriteAsJsonAsync(response, type, cancellationToken: context.RequestAborted);

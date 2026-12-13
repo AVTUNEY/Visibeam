@@ -1,0 +1,23 @@
+.back { font-size: var(--size-2); }
+
+.back a { display: inline-flex; align-items: center; gap: var(--s1); min-height: 36px; color: var(--link); text-decoration: none; }
+
+.back a:hover { text-decoration: underline; }
+
+.head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--s4) var(--s6); padding: var(--s3) 0 var(--s6); }
+
+.words { display: grid; gap: var(--s2); flex: 1 1 320px; min-width: 0; }
+
+h2 { font-size: var(--size-5); overflow-wrap: anywhere; unicode-bidi: isolate; }
+
+.message { max-height: 12em; max-width: 90ch; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; unicode-bidi: isolate; }
+
+.seen { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); color: var(--ink-2); font-size: var(--size-2); }
+
+.status { display: inline-flex; align-items: center; gap: var(--s1); color: var(--ink); font-weight: 600; }
+
+.status[data-status='unresolved'] { color: var(--alarm); }
+
+@media (pointer: coarse) {
+  .back a { min-height: 44px; }
+}

@@ -38,7 +38,7 @@ internal static class PropertyTables
 
     private static async Task WriteSessionPropertiesAsync(WriteScope scope, IReadOnlyList<PlacedEvent> events)
     {
-        var latest = Rows(events.Where(static placed => !placed.IsActivity))
+        var latest = Rows(events.Where(static placed => placed.Event.Kind == EventKind.Identify))
             .GroupBy(static row => (row.Placed.Session.SiteId, row.Placed.Session.Id, row.Property.Key))
             .Select(static group => group.Last())
             .ToArray();

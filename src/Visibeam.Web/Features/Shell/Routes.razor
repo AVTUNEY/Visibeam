@@ -15,7 +15,6 @@
                 <PageFault />
             </ErrorContent>
         </ErrorBoundary>
-        <FocusOnNavigate RouteData="route" Selector="[data-page-title]" />
     </Found>
 </Router>
 
@@ -35,7 +34,7 @@
                 Navigation.NavigateTo(shown, replace: true);
             }
         }
-        catch (JSDisconnectedException)
+        catch (Exception exception) when (exception is JSDisconnectedException or OperationCanceledException)
         {
             return;
         }

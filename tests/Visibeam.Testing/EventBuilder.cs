@@ -16,6 +16,17 @@ public sealed class EventBuilder(TestTenant tenant)
     public CollectedEvent Identify(int minute, string distinctId, Guid? session = null, params EventProperty[] properties) =>
         Create(EventKind.Identify, minute, session, "/", distinctId) with { Properties = properties };
 
+    public CollectedEvent Vitals(int minute, WebVitals vitals, Guid? session = null, string path = "/") =>
+        Create(EventKind.Vitals, minute, session, path, null) with { Vitals = vitals };
+
+    public CollectedEvent Error(int minute, string message, Guid? session = null, string path = "/", Guid? issue = null) =>
+        Create(EventKind.Error, minute, session, path, null) with
+        {
+            Error = new() { IssueId = issue ?? IssueId(message), Name = "TypeError", Message = message },
+        };
+
+    public static Guid IssueId(string message) => new(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(message)).AsSpan(0, 16));
+
     private CollectedEvent Create(EventKind kind, int minute, Guid? session, string path, string? distinctId) => new()
     {
         Id = Guid.CreateVersion7(),

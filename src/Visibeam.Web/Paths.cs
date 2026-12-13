@@ -56,6 +56,8 @@ public static class Paths
 
     public static string Session(string slug, Guid siteId, Guid sessionId) => $"/w/{slug}/{siteId}/sessions/{sessionId}";
 
+    public static string Issue(string slug, Guid siteId, Guid issueId) => $"/w/{slug}/{siteId}/errors/{issueId}";
+
     public static string SessionProperties(string slug, Guid siteId) => $"/w/{slug}/{siteId}/sessions/properties";
 
     public static string List(string slug, Guid siteId, ListKind kind) => $"/w/{slug}/{siteId}/lists/{Code(kind)}";

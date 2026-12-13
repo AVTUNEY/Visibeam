@@ -5,14 +5,13 @@ namespace Visibeam.Collector.Tracking;
 
 internal sealed record TrackerScript(byte[] Content, string EntityTag)
 {
-    private const string Resource = "tracker.js";
     private const string GlobalPlaceholder = "__GLOBAL__";
     private const string PathPlaceholder = "__PATH__";
     private const int TagLength = 16;
 
-    public static TrackerScript Load(string globalName, string collectPath)
+    public static TrackerScript Load(string part, string globalName, string collectPath)
     {
-        using var reader = new StreamReader(typeof(TrackerScript).Assembly.GetManifestResourceStream(Resource)!);
+        using var reader = new StreamReader(typeof(TrackerScript).Assembly.GetManifestResourceStream($"tracker{part}.js")!);
         var text = reader.ReadToEnd()
             .Replace(GlobalPlaceholder, globalName, StringComparison.Ordinal)
             .Replace(PathPlaceholder, collectPath, StringComparison.Ordinal);

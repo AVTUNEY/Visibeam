@@ -38,7 +38,14 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
         foreach (var access in await DeletedWorkspacesAsync(cancellationToken))
         {
-            await FinishWorkspaceAsync(access, cancellationToken);
+            try
+            {
+                await FinishWorkspaceAsync(access, cancellationToken);
+            }
+            catch (Exception exception) when (StorageFaults.IsFault(exception))
+            {
+                WorkspaceSkipped(access.WorkspaceId, exception);
+            }
         }
     }
 
@@ -80,6 +87,7 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
         }
 
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseSessionsAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
+        await WalkAsync(target, (piece, after) => ErasureSteps.EraseIssuesAsync(piece, after, limits.SessionsPerPiece), cancellationToken);
         await WalkAsync(target, (piece, after) => ErasureSteps.EraseReceiptsAsync(piece, after, limits.RowsPerPiece), cancellationToken);
         await InPieceAsync(target, FinishAsync, cancellationToken);
     }
@@ -156,6 +164,9 @@ public sealed partial class SiteErasure(WebDataSource database, TenantSessions s
 
     [LoggerMessage(2202, LogLevel.Warning, "The data of site {SiteId} could not be removed now. The next run continues.")]
     private partial void SiteSkipped(Guid siteId, Exception exception);
+
+    [LoggerMessage(2203, LogLevel.Warning, "The deleted workspace {WorkspaceId} could not be removed now. The next run continues.")]
+    private partial void WorkspaceSkipped(Guid workspaceId, Exception exception);
 
     private static DateTime? Moment(NpgsqlDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.GetDateTime(column);
 }

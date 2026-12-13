@@ -7,4 +7,6 @@ public enum EventKind : short
     LinkClick = 3,
     PixelView = 4,
     Identify = 5,
+    Vitals = 6,
+    Error = 7,
 }

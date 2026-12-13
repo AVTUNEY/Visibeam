@@ -23,5 +23,6 @@ public enum IconName
     Download,
     Page,
     Event,
+    Minus,
     Pixel,
 }

@@ -59,30 +59,7 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
                 return new(null, AdministrationProblem.InvalidEmail);
             }
 
-            var now = clock.GetUtcNow();
-            var person = new Person
-            {
-                Id = Guid.CreateVersion7(now),
-                Email = address,
-                DisplayName = name.Trim(),
-                PasswordHash = _passwords.HashOfNothing(),
-                Role = role,
-                CreatedAt = now,
-            };
-            session.Context.Add(person);
-            try
-            {
-                await session.Context.SaveChangesAsync(cancellationToken);
-            }
-            catch (DbUpdateException exception) when (exception.InnerException is PostgresException { ConstraintName: EmailIndex })
-            {
-                return new(null, AdministrationProblem.EmailTaken);
-            }
-
-            var token = PasswordLinks.Add(session, person.Id, now, PasswordLinks.InvitationLifetime);
-            session.Record(now, new(actor.Id, actor.DisplayName), new(AuditAction.PersonCreated, person.DisplayName, null, $"{role}"));
-            await session.CommitAsync(cancellationToken);
-            return new(token, AdministrationProblem.None);
+            return await AddAsync(session, actor, name.Trim(), address, role, cancellationToken);
         }
     }
 
@@ -178,6 +155,35 @@ public sealed class PeopleAdministration(WebDataSource database, TenantSessions 
         person.Role == InstallationRole.Administrator
         && !await session.Context.People.AnyAsync(
             item => item.Id != person.Id && item.Role == InstallationRole.Administrator && item.DisabledAt == null, cancellationToken);
+
+    private async Task<PersonCreation> AddAsync(
+        DatabaseSession session, Person actor, string name, string email, InstallationRole role, CancellationToken cancellationToken)
+    {
+        var now = clock.GetUtcNow();
+        var person = new Person
+        {
+            Id = Guid.CreateVersion7(now),
+            Email = email,
+            DisplayName = name,
+            PasswordHash = _passwords.HashOfNothing(),
+            Role = role,
+            CreatedAt = now,
+        };
+        session.Context.Add(person);
+        try
+        {
+            await session.Context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is PostgresException { ConstraintName: EmailIndex })
+        {
+            return new(null, AdministrationProblem.EmailTaken);
+        }
+
+        var token = PasswordLinks.Add(session, person.Id, now, PasswordLinks.InvitationLifetime);
+        session.Record(now, new(actor.Id, actor.DisplayName), new(AuditAction.PersonCreated, person.DisplayName, null, $"{role}"));
+        await session.CommitAsync(cancellationToken);
+        return new(token, AdministrationProblem.None);
+    }
 
     private async Task<AdministrationProblem> ChangeAsync(
         Guid actorId,

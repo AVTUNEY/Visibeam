@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Npgsql;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
@@ -9,8 +10,8 @@ using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Moving;
 
-public sealed class SiteMove(
-    WebDataSource database, TenantSessions sessions, WorkspaceDirectory workspaces, WorkSignal<SiteMove> moves, TimeProvider clock)
+public sealed partial class SiteMove(
+    WebDataSource database, TenantSessions sessions, WorkspaceDirectory workspaces, WorkSignal<SiteMove> moves, TimeProvider clock, ILogger<SiteMove> logger)
 {
     private const string Pending = "select workspace_id, site_id from sites_to_move()";
     private const string Parts = "select name from site_tables() where not is_configuration order by name = 'sessions', name";
@@ -34,31 +35,25 @@ public sealed class SiteMove(
         }
 
         var now = SiteService.ToStoredPrecision(clock.GetUtcNow());
-        Site site;
         await using (var session = await sessions.OpenAsync(access, cancellationToken))
         {
-            if (await session.Configuration.Sites.AsNoTracking().SingleOrDefaultAsync(item => item.Id == siteId, cancellationToken) is not { } found)
+            if (await session.Configuration.Sites.AsNoTracking().SingleOrDefaultAsync(item => item.Id == siteId, cancellationToken) is not { } site)
             {
                 return MoveProblem.NotFound;
             }
 
-            site = found;
-            await using var begin = session.Command("select begin_site_move($1, $2, $3)");
-            begin.Parameters.Add(new() { Value = siteId });
-            begin.Parameters.Add(new() { Value = destination.WorkspaceId });
-            begin.Parameters.Add(new() { Value = now.UtcDateTime });
-            if (await begin.ExecuteScalarAsync(cancellationToken) is not true)
+            if (!await BeginAsync(session, siteId, destination.WorkspaceId, now, cancellationToken))
             {
                 return MoveProblem.Busy;
             }
 
             session.Record(now, new(AuditAction.SiteMovedAway, site.Name));
             await session.CommitAsync(cancellationToken);
+            await using var receiving = await sessions.OpenAsync(destination, cancellationToken);
+            receiving.Record(now, new(AuditAction.SiteReceived, site.Name));
+            await receiving.CommitAsync(cancellationToken);
         }
 
-        await using var receiving = await sessions.OpenAsync(destination, cancellationToken);
-        receiving.Record(now, new(AuditAction.SiteReceived, site.Name));
-        await receiving.CommitAsync(cancellationToken);
         moves.Wake();
         return MoveProblem.None;
     }
@@ -69,14 +64,36 @@ public sealed class SiteMove(
     {
         foreach (var (access, siteId) in await PendingAsync(cancellationToken))
         {
-            var startedAt = clock.GetUtcNow();
-            foreach (var part in await PartsAsync(cancellationToken))
+            try
             {
-                await MovePartAsync(access, siteId, part, part == Visitors ? limits.SessionsPerPiece : limits.RowsPerPiece, cancellationToken);
+                await MoveAsync(access, siteId, limits, cancellationToken);
             }
-
-            await FinishAsync(access, siteId, startedAt - _graceForCollectors, cancellationToken);
+            catch (Exception exception) when (StorageFaults.IsFault(exception))
+            {
+                SiteWaits(siteId, exception);
+            }
         }
+    }
+
+    private static async Task<bool> BeginAsync(
+        TenantSession session, Guid siteId, Guid destinationId, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        await using var begin = session.Command("select begin_site_move($1, $2, $3)");
+        begin.Parameters.Add(new() { Value = siteId });
+        begin.Parameters.Add(new() { Value = destinationId });
+        begin.Parameters.Add(new() { Value = now.UtcDateTime });
+        return await begin.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
+    private async Task MoveAsync(WorkspaceAccess access, Guid siteId, MoveLimits limits, CancellationToken cancellationToken)
+    {
+        var startedAt = clock.GetUtcNow();
+        foreach (var part in await PartsAsync(cancellationToken))
+        {
+            await MovePartAsync(access, siteId, part, part == Visitors ? limits.SessionsPerPiece : limits.RowsPerPiece, cancellationToken);
+        }
+
+        await FinishAsync(access, siteId, startedAt - _graceForCollectors, cancellationToken);
     }
 
     private async Task MovePartAsync(WorkspaceAccess access, Guid siteId, string part, int rows, CancellationToken cancellationToken)
@@ -137,4 +154,7 @@ public sealed class SiteMove(
 
         return parts;
     }
+
+    [LoggerMessage(2302, LogLevel.Warning, "The data of site {SiteId} could not be moved now. The next run continues.")]
+    private partial void SiteWaits(Guid siteId, Exception exception);
 }

@@ -23,6 +23,8 @@
 | `RetentionQuery` | Visitors by day of first activity, and how many came back on each later day |
 | `Revenue/*` | Totals, currencies, events, series, lists and buyers of one currency. `RevenueSql` selects the orders of matching visitors |
 | `AttributionQuery` | Visitors who reached a goal, and the first or last click credited for it |
+| `Vitals/*` | Percentiles and ratings of the web vitals: in total, over time, by one field |
+| `Errors/*` | Totals, series and values of errors; issues; occurrences of one issue and one occurrence whole |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from
@@ -40,6 +42,8 @@ opposite order can end in a deadlock.
 **Funnels.** `FunnelSql` reads the events that match any step once and walks them with one window function per step in the order of time, so the cost
 grows with the number of events and not with the pairs of them. A strict funnel reads every event of the visitors who entered. `StepSql` holds
 the one definition of a step, for goals too.
+
+**Other tables.** `vitals` and `error_occurrences` have the context columns of `events`. A query reads them `as events` and uses `ReportSql.Matching`.
 
 **Properties.** `PropertySource` gives events and visitors the same columns, so every query works for both. A value of an event belongs to the moment
 of the event; a value of a visitor belongs to the visitor's first matching event in the range. `PropertyTableQuery` returns a page of rows with all

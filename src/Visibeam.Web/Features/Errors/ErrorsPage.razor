@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/errors"
+@attribute [Authorize]
+@inherits ReportPage<ErrorsData>
+@inject ErrorsLoader Loader
+
+<PageTitle>@Text["Errors"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Errors" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+        <ErrorsView Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<ErrorsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

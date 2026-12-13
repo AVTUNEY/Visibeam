@@ -1,10 +1,11 @@
+using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Payloads;
 using Visibeam.Ingestion.Queueing;
 using Visibeam.Ingestion.Sites;
 
 namespace Visibeam.Collector.Collecting;
 
-internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics)
+internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics, ErrorAllowance errors)
 {
     public async Task<CollectResult> CollectAsync(EventPayload payload, RequestOrigin origin, CancellationToken cancellationToken)
     {
@@ -19,6 +20,11 @@ internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, 
             return lookup.IsAvailable
                 ? Reject(StatusCodes.Status404NotFound, PayloadProblem.UnknownSite)
                 : new(StatusCodes.Status503ServiceUnavailable, CollectResponse.Retry);
+        }
+
+        if (payload.Kind == PayloadKinds.Error && !errors.TryTake(lookup.Site.Id))
+        {
+            return Reject(StatusCodes.Status429TooManyRequests, PayloadProblem.TooManyErrors);
         }
 
         return await StoreAsync(payload, lookup.Site, origin);
