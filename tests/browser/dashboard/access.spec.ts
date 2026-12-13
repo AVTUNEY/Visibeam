@@ -121,7 +121,7 @@ test('a key is shown once, opens the API, and stops when revoked', async ({ page
   await page.getByRole('button', { name: 'Create key' }).click();
   const secret = (await page.locator('#new-key').textContent())!;
   expect(await violations(page)).toEqual([]);
-  const me = () => request.get('/api/me', { headers: { authorization: `Bearer ${secret}` } });
+  const me = () => request.get('/api/v1/me', { headers: { authorization: `Bearer ${secret}` } });
   const answer = await me();
   expect(answer.status()).toBe(200);
   expect((await answer.json()).workspaces.map((item: { name: string }) => item.name)).toEqual(['Browser tests']);
