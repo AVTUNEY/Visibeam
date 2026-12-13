@@ -31,6 +31,16 @@
                 </PostForm>
             </Question>
         }
+        @if (access.Allows(WorkspaceRight.RequireSecondFactor))
+        {
+            <Question Id="two-factor" Title="@Text["SecondFactor"]">
+                <PostForm Name="second-factor" OnSubmit="RequireAsync">
+                    <VbCheck Id="second-factor" Name="Form.RequiresSecondFactor" Label="@Text["SecondFactorForMembers"]" Value="_isRequired" />
+                    <p class="quiet small">@Text["SecondFactorNextSignIn"]</p>
+                    <div><VbButton Type="submit">@Text["Save"]</VbButton></div>
+                </PostForm>
+            </Question>
+        }
         <WorkspaceEnding Access="access" />
     </Frame>
 }
@@ -38,6 +48,7 @@
 @code {
     private WorkspaceAccess? _access;
     private WorkspaceProblem _problem;
+    private bool _isRequired;
 
     [Parameter]
     public required string Slug { get; set; }
@@ -51,6 +62,18 @@
         if (_access is null)
         {
             Navigation.NotFound();
+            return;
+        }
+
+        _isRequired = await Service.RequiresSecondFactorAsync(_access, Aborted);
+    }
+
+    private async Task RequireAsync()
+    {
+        _problem = await Service.RequireSecondFactorAsync(_access!, Form?.RequiresSecondFactor == true, Aborted);
+        if (_problem == WorkspaceProblem.None)
+        {
+            Finish(Paths.WorkspaceSettings(Slug));
         }
     }
 

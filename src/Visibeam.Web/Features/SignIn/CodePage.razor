@@ -1,0 +1,58 @@
+@page "/sign-in/code"
+@attribute [ExcludeFromInteractiveRouting]
+@layout EntryLayout
+@inherits PersonPage
+@inject SecondStepService Steps
+
+<PageTitle>@Text["SecondFactor"]</PageTitle>
+<PostForm Name="code" OnSubmit="CheckAsync">
+    <h1>@Text["SecondFactor"]</h1>
+    @if (_isLocked)
+    {
+        <VbNotice IsProblem="true" Title="@Text["SignInLimited"]"><p>@Text["SecondFactorLocked"]</p></VbNotice>
+    }
+    <p>@Text["SecondFactorAsk"]</p>
+    <VbField Id="code" Name="Form.Code" Label="@Text["SecondFactorCode"]" Error="@(_problem == SecondFactorProblem.WrongCode ? SecondFactorWords.Of(_problem, Text) : null)" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="30" required autofocus />
+    <p class="quiet small">@Text["SecondFactorLost"]</p>
+    <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["SignIn"]</VbButton></div>
+</PostForm>
+
+@code {
+    private bool _isLocked;
+    private SecondFactorProblem _problem;
+
+    [SupplyParameterFromQuery(Name = Paths.ReturnParameter)]
+    private string? ReturnTo { get; set; }
+
+    [SupplyParameterFromForm]
+    private SecondFactorForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var pending = SignInProgress.Token(Http) is { } token ? await Steps.FindAsync(token, Aborted) : null;
+        _isLocked = pending?.IsLocked == true;
+        if (pending is null or { NeedsSetup: true })
+        {
+            Navigation.NavigateTo(SignInProgress.Next(pending is null ? Paths.SignIn : Paths.SignInSetup, ReturnTo));
+        }
+    }
+
+    private async Task CheckAsync()
+    {
+        (_problem, _, var session) = await Steps.AnswerAsync(SignInProgress.Token(Http) ?? "", Form?.Code ?? "", Aborted);
+        _isLocked = _problem == SecondFactorProblem.Locked;
+        if (session is not null)
+        {
+            SignInProgress.Finish(Http, session);
+            Navigation.NavigateTo(Paths.Local(ReturnTo));
+        }
+        else if (_problem == SecondFactorProblem.Expired)
+        {
+            Navigation.NavigateTo(SignInProgress.Next(Paths.SignIn, ReturnTo));
+        }
+        else
+        {
+            Http.Response.StatusCode = _isLocked ? StatusCodes.Status429TooManyRequests : StatusCodes.Status401Unauthorized;
+        }
+    }
+}

@@ -1,5 +1,5 @@
 <label class="check">
-    <input type="checkbox" id="@Id" name="@Name" value="true" checked="@Value" @onchange="change => ValueChanged.InvokeAsync(change.Value is true)" />
+    <input type="checkbox" id="@Id" name="@Name" value="@Choice" checked="@Value" @onchange="change => ValueChanged.InvokeAsync(change.Value is true)" />
     <span>@Label</span>
 </label>
 
@@ -12,6 +12,9 @@
 
     [Parameter]
     public string? Name { get; set; }
+
+    [Parameter]
+    public string Choice { get; set; } = "true";
 
     [Parameter]
     public bool Value { get; set; }

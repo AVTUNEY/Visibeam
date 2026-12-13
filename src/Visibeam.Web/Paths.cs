@@ -9,6 +9,10 @@ public static class Paths
     public const string Home = "/";
     public const string Setup = "/setup";
     public const string SignIn = "/sign-in";
+    public const string SignInCode = "/sign-in/code";
+    public const string SignInSetup = "/sign-in/two-factor";
+    public const string Provider = "/sign-in/provider";
+    public const string ProviderAnswer = "/sign-in/answer";
     public const string SignOut = "/sign-out";
     public const string Appearance = "/appearance";
     public const string Language = "/language";
@@ -18,6 +22,7 @@ public static class Paths
     public const string Forgotten = "/forgotten";
     public const string Password = "/password";
     public const string Account = "/settings";
+    public const string SecondFactor = "/settings/two-factor";
     public const string Join = "/join";
     public const string Administration = "/admin";
     public const string AdministeredWorkspaces = "/admin/workspaces";
@@ -25,6 +30,8 @@ public static class Paths
     public const string InstallationSettings = "/admin/settings";
     public const string InstallationLog = "/admin/log";
     public const string InstallationLogExport = "/admin/log.csv";
+
+    public static string SignInWithProvider(string target) => $"{Provider}?{ReturnParameter}={Uri.EscapeDataString(target)}";
 
     public static string NewPassword(string token) => $"{Password}?key={Uri.EscapeDataString(token)}";
 

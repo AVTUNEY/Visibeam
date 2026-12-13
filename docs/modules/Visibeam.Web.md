@@ -8,6 +8,9 @@
 |---|---|
 | `Hosting` | Start-up, security headers, rate limits, languages, health |
 | `Accounts` | Session cookie, authentication, `CurrentWorkspace`, small form actions |
+| `Protection` | Data protection: key ring in the database, encrypted with `Protection:Secret` (ADR-0016) |
+| `Providers` | Single sign-on with OpenID Connect (`SingleSignOn`) |
+| `Api` | Keys in `Authorization: Bearer`, and the endpoints under `/api` |
 | `Features/<Area>` | Pages. `Shell` has the frame, menus and command palette |
 | `Icons` | Icons of sites, fetched by the server. See below |
 | `Resources` | `Text.resx` and one file per language; `names.<language>.json` with country and language names from CLDR |
@@ -80,6 +83,13 @@ plain forms, so every request checks the role anew. They inherit `PersonPage` or
 token, `ConfirmDialog` asks before something is lost. Pages never decide about rights, services do (ADR-0012). `UsePersonCulture` applies the
 language and first day of the week of the person, `ReportAddress.StandardRange` the period.
 
+**Signing in.** `SignInService.BeginAsync` and the provider return a `SignInOutcome`; `SignInProgress.Continue` sets the right cookie and names the next
+page. Only a finished sign-in has a session (ADR-0016). Never set the session cookie anywhere else.
+
+**API endpoints.** Map them on the group that `MapKeyApi()` returns, never on the application. `http.KeyAccess()` gives the key with its `Workspaces`; find
+the `WorkspaceAccess` there and pass it to the services. A key has no person: `User.PersonId()` is null. `KeyApiTests` fails if a key opens
+anything outside `/api`.
+
 **Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
 
 **Boards.** `BoardView` shows a `BoardLayout` to anybody with a `WorkspaceAccess`, signed in or not; the caller passes `Renew`, which returns a fresh access
@@ -106,4 +116,4 @@ the key in `installation.signing_key`; opening one asks first, and only a POST c
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
-**Log events.** 3001 to 3099 pages, 3101 to 3199 alerts and email reports.
+**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports.

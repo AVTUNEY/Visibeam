@@ -5,6 +5,7 @@
 @inject SetupService Setup
 @inject SignInAttempts Attempts
 @inject InstallationService Installation
+@inject ProviderOptions Provider
 @inject NavigationManager Navigation
 @inject IStringLocalizer<Text> Text
 
@@ -19,6 +20,18 @@
     else if (_failed)
     {
         <VbNotice IsProblem="true" Title="@Text["SignInFailed"]" />
+    }
+    else if (ProviderProblemText is { } refusal)
+    {
+        <VbNotice IsProblem="true" Title="@refusal" />
+    }
+    else if (Done == nameof(ProviderProblem.SignInFirst))
+    {
+        <p role="status">@Text["ProviderSignInFirst", Provider.ShownName]</p>
+    }
+    @if (Provider.IsConfigured)
+    {
+        <p class="provider"><VbButton Href="@Paths.SignInWithProvider(Paths.Local(ReturnTo))">@Text["SignInWith", Provider.ShownName]</VbButton></p>
     }
     @if (Done == "password")
     {
@@ -51,6 +64,14 @@
     [SupplyParameterFromForm]
     private SignInForm? Form { get; set; }
 
+    private string? ProviderProblemText => Done switch
+    {
+        nameof(ProviderProblem.EmailNotVerified) or nameof(ProviderProblem.DomainNotAllowed) or nameof(ProviderProblem.NoAccount) or nameof(ProviderProblem.Disabled)
+            => Text[$"Provider{Done}"].Value,
+        ProviderEndpoints.Failed => Text[ProviderEndpoints.Failed].Value,
+        _ => null,
+    };
+
     protected override async Task OnInitializedAsync()
     {
         if (!await Setup.IsCompletedAsync(HttpContext.RequestAborted))
@@ -70,15 +91,14 @@
             return;
         }
 
-        var token = await SignIn.SignInAsync(Form?.Email ?? "", Form?.Password ?? "", BrowserNames.Of(HttpContext.Request.Headers.UserAgent), HttpContext.RequestAborted);
-        if (token is null)
+        var outcome = await SignIn.BeginAsync(Form?.Email ?? "", Form?.Password ?? "", BrowserNames.Of(HttpContext.Request.Headers.UserAgent), HttpContext.RequestAborted);
+        if (outcome.Step == SignInStep.Refused)
         {
             _failed = true;
             HttpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
 
-        SignInCookie.Set(HttpContext, token);
-        Navigation.NavigateTo(Paths.Local(ReturnTo));
+        Navigation.NavigateTo(SignInProgress.Continue(HttpContext, outcome, Paths.Local(ReturnTo)));
     }
 }

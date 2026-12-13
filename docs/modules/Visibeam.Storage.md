@@ -9,6 +9,7 @@
 | `Migrations` | Numbered SQL scripts, applied once in order under an advisory lock; creation of the two service roles |
 | `Tenancy` | `WorkspaceAccess`, `TenantSessions`, `TenantSession`: the only way to tenant data (ADR-0004) |
 | `Accounts` | First-run set-up, sign-in, profile, password, sessions, one-time password links, workspaces of a person |
+| `SecondFactors`, `Keys`, `Providers`, `Protection` | Codes and backup codes, API keys, single sign-on, and the key ring (ADR-0016) |
 | `Workspaces` | Creating, renaming and deleting workspaces, members, invitations (ADR-0012) |
 | `Administration` | What installation administrators do. Every method checks the administrator in the database |
 | `Auditing` | The audit log. `session.Record(...)` writes an entry in the transaction of the action |

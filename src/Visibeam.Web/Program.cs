@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
@@ -11,6 +10,7 @@ using OpenTelemetry.Trace;
 using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Api;
 using Visibeam.Web.Features.Attribution;
 using Visibeam.Web.Features.Audiences;
 using Visibeam.Web.Features.Auditing;
@@ -38,6 +38,8 @@ using Visibeam.Web.Features.Sites;
 using Visibeam.Web.Features.Vitals;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Icons;
+using Visibeam.Web.Protection;
+using Visibeam.Web.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
@@ -57,9 +59,8 @@ services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(Limit
 services.AddLocalization();
 services.AddHttpContextAccessor();
 services.AddCascadingAuthenticationState();
-services.AddAuthentication(SignInCookie.Scheme)
-    .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(SignInCookie.Scheme, null);
-services.AddAuthorization();
+services.AddProtection(builder.Configuration);
+services.AddSignIn(builder.Configuration);
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
@@ -122,6 +123,8 @@ app.MapStaticAssets();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static _ => false });
 app.MapHealthChecks("/health/ready");
 app.MapAccountActions();
+app.MapProvider();
+app.MapKeyApi().MapMe();
 app.MapExports();
 app.MapAuditExports();
 app.MapIcons();

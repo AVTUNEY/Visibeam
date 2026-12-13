@@ -11,6 +11,8 @@ public sealed class WorkspaceForm
 
     public string? Lifetime { get; set; }
 
+    public bool RequiresSecondFactor { get; set; }
+
     public string? Code { get; set; }
 
     internal WorkspaceRole ChosenRole => Enum.TryParse<WorkspaceRole>(Role, out var role) ? role : default;

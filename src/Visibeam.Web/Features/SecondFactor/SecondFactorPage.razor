@@ -1,0 +1,99 @@
+@page "/settings/two-factor"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject SecondFactorService Service
+@inject SignInAttempts Attempts
+
+<PageTitle>@Text["SecondFactor"]</PageTitle>
+<Frame Access="null">
+    <PageHead Title="@Text["SecondFactor"]">
+        <VbButton Href="@Paths.Account">@Text["AccountSettings"]</VbButton>
+    </PageHead>
+    @if (_codes.Count > 0)
+    {
+        <Question Id="codes" Title="@Text["BackupCodes"]">
+            <div><BackupCodeList Codes="_codes" /></div>
+        </Question>
+    }
+    else if (_setup is { } setup)
+    {
+        <Question Id="set-up" Title="@Text["SetUpApp"]">
+            <PostForm Name="confirm" OnSubmit="ConfirmAsync">
+                <SetupSteps Setup="setup" Problem="_problem" />
+                <p class="quiet small">@Text["SecondFactorEndsSessions"]</p>
+                <div><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["TurnOn"]</VbButton></div>
+            </PostForm>
+        </Question>
+    }
+    else
+    {
+        <Question Id="codes" Title="@Text["BackupCodes"]">
+            <PostForm Name="renew" OnSubmit="RenewAsync">
+                <p>@Text["BackupCodesLeft", _state.CodesLeft]</p>
+                <p class="quiet small">@Text["BackupCodesRenewHelp"]</p>
+                <VbField Id="renew-code" Name="Form.Code" Label="@Text["SecondFactorCode"]" Error="@(_renews ? SecondFactorWords.Of(_problem, Text) : null)" autocomplete="one-time-code" maxlength="30" required />
+                <div><VbButton Type="submit">@Text["BackupCodesRenew"]</VbButton></div>
+            </PostForm>
+        </Question>
+        <Question Id="off" Title="@Text["TurnOffTitle"]">
+            <PostForm Name="turn-off" OnSubmit="TurnOffAsync">
+                @if (_limited)
+                {
+                    <VbNotice IsProblem="true" Title="@Text["SignInLimited"]"><p>@Text["SignInLimitedHelp"]</p></VbNotice>
+                }
+                <p>@Text[_state.IsRequired ? "TurnOffRequiredHelp" : "TurnOffHelp"]</p>
+                <VbField Id="off-password" Name="Form.Password" Type="password" Label="@Text["CurrentPassword"]" Error="@(_problem == SecondFactorProblem.WrongPassword ? Text["PasswordWrong"].Value : null)" autocomplete="current-password" required />
+                <VbField Id="off-code" Name="Form.Code" Label="@Text["SecondFactorCode"]" Error="@(_renews || _problem == SecondFactorProblem.WrongPassword ? null : SecondFactorWords.Of(_problem, Text))" autocomplete="one-time-code" maxlength="30" required />
+                <div><VbButton Type="submit">@Text["TurnOff"]</VbButton></div>
+            </PostForm>
+        </Question>
+    }
+</Frame>
+
+@code {
+    private SecondFactorState _state = new(false, false, 0, null);
+    private SecondFactorKey? _setup;
+    private SecondFactorProblem _problem;
+    private IReadOnlyList<string> _codes = [];
+    private bool _limited;
+    private bool _renews;
+
+    [SupplyParameterFromForm]
+    private SecondFactorForm? Form { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _state = await Service.StateAsync(PersonId, Aborted);
+        _setup = _state.IsOn ? null : await Service.BeginAsync(PersonId, Aborted);
+    }
+
+    private async Task ConfirmAsync()
+    {
+        if (Http.User.SessionId() is { } session)
+        {
+            (_problem, _codes, _) = await Service.ConfirmAsync(PersonId, session, Form?.Code ?? "", Aborted);
+        }
+    }
+
+    private async Task RenewAsync()
+    {
+        _renews = true;
+        (_problem, _codes, _) = await Service.RenewCodesAsync(PersonId, Form?.Code ?? "", Aborted);
+    }
+
+    private async Task TurnOffAsync()
+    {
+        _limited = !Attempts.TryTake(Http.Connection.RemoteIpAddress, Http.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value);
+        if (_limited)
+        {
+            return;
+        }
+
+        _problem = await Service.TurnOffAsync(PersonId, Form?.Password ?? "", Form?.Code ?? "", Aborted);
+        if (_problem == SecondFactorProblem.None)
+        {
+            Finish(Paths.Account);
+        }
+    }
+}
