@@ -26,6 +26,7 @@ public sealed class VitalNames(IStringLocalizer<Text> text, ReportFormat format)
     public string Value(WebVital vital, double? value) => value switch
     {
         null => NoValue,
+        0 => format.Number(0),
         { } shift when vital == WebVital.Cls => format.Number(Math.Round(shift, ShiftDigits)),
         { } large when large >= MillisecondsPerSecond => text["SecondsValue", format.Number(Math.Round(large / MillisecondsPerSecond, 2))],
         { } small => text["MillisecondsValue", format.Number(Math.Round(small))],

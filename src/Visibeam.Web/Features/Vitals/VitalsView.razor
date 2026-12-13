@@ -98,7 +98,7 @@ else
     private ChartValue[]? Values(IReadOnlyList<VitalPoint>? points) => points?.Select(point => new ChartValue(point.At, _choices.Value(point.Spread))).ToArray();
 
     private IReadOnlyList<TableColumn> SpreadColumns(string first) =>
-        [new(first), new(Text["Rating"]), new(Text["PercentileP50"], true), new(Text["PercentileP75"], true), new(Text["PercentileP95"], true), new(Text["PageViews"], true)];
+        [new(first), new(Text["PercentileP75"], true), new(Text["Rating"]), new(Text["PercentileP50"], true), new(Text["PercentileP95"], true), new(Text["PageViews"], true)];
 
     private TableRow Row(VitalSummary item) =>
         new([new(VitalNames.Code(item.Vital), _choices.Of(item.Vital), Detail: _names.Name(item.Vital)), .. Cells(item.Vital, item.Spread)]);
@@ -114,9 +114,9 @@ else
 
     private TableCell[] Cells(WebVital vital, VitalSpread spread) =>
     [
+        new(_names.Value(vital, spread.Typical)),
         _names.GradeCell(vital, spread.Typical),
         new(_names.Value(vital, spread.Median)),
-        new(_names.Value(vital, spread.Typical)),
         new(_names.Value(vital, spread.Slowest)),
         new(Format.Number(spread.Measured)),
     ];

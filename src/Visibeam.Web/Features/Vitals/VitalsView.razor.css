@@ -4,6 +4,8 @@
 
 .about { display: grid; align-content: start; gap: var(--s4); }
 
+.about ::deep .choice { justify-self: start; max-width: 100%; }
+
 .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
 
 @media (width >= 720px) {

@@ -12,10 +12,10 @@
             }
             <p class="seen">
                 <span class="status" data-status="@issue.Status.ToString().ToLowerInvariant()"><VbIcon Name="@IssueNames.Icon(issue.Status)" Size="14" /> @_names.Status(issue)</span>
-                <span>@Text["IssueSeen", Format.Moment(issue.FirstSeenAt, BucketUnit.Minute), Format.Moment(issue.LastSeenAt, BucketUnit.Minute)]</span>
+                <span>@Text["IssueSeen", Format.Timestamp(issue.FirstSeenAt), Format.Timestamp(issue.LastSeenAt)]</span>
                 @if (issue.ReopenedAt is { } reopened)
                 {
-                    <span>@Text["IssueReopened", Format.Moment(reopened, BucketUnit.Minute)]</span>
+                    <span>@Text["IssueReopened", Format.Timestamp(reopened)]</span>
                 }
             </p>
         </div>
