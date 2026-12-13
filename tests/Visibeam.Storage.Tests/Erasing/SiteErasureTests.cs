@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Events;
+using Visibeam.Domain.Sites;
 using Visibeam.Ingestion.Events;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Events;
@@ -79,6 +80,29 @@ public sealed class SiteErasureTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Links_AreResetAndDeletedLikeSitesAndGiveTheirSlugBack()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var addresses = new TrackedAddressService(database.Sessions, _clock);
+        var draft = new TrackedAddressDraft(SiteKind.Link, "Spring", $"spring-{tenant.SiteId:N}", "https://shop.example/");
+        var link = tenant with { SiteId = (await addresses.CreateAsync(tenant.Access, draft, Token)).Site!.Id };
+        await StoreAsync(new EventBuilder(link).View(0), new EventBuilder(tenant).View(0));
+        await ReceiveEarlierAsync(link);
+
+        Assert.Equal(SiteProblem.None, await At(10).ResetAsync(link.Access, link.SiteId, "Spring", Token));
+        await EraseAsync();
+        Assert.All(await CountAsync(link), static row => Assert.Equal(0, row.Value));
+        Assert.Equal(1, await ScalarAsync(tenant, "select count(*) from events"));
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await addresses.CreateAsync(tenant.Access, draft, Token)).Problem);
+
+        Assert.Equal(SiteProblem.None, await At(20).DeleteAsync(link.Access, link.SiteId, "Spring", Token));
+        Assert.Empty(await addresses.ListAsync(tenant.Access, SiteKind.Link, Token));
+        _clock.Advance(TimeSpan.FromMinutes(1));
+        await EraseAsync();
+        Assert.Equal(TrackedAddressProblem.None, (await addresses.CreateAsync(tenant.Access, draft, Token)).Problem);
+    }
+
+    [Fact]
     public async Task Reset_RunsOnceWhenTwoHostsWorkOnIt()
     {
         var tenant = await FilledTenantAsync();
@@ -142,9 +166,12 @@ public sealed class SiteErasureTests(TestDatabase database)
                 events.Identify(visitor + 2, $"person-{visitor}", session, new EventProperty("plan", PropertyKind.Text, "pro")));
         }
 
-        await database.ExecuteAsync($"update event_receipts set received_at = '2026-03-10 10:30Z' where site_id = '{tenant.SiteId}'");
+        await ReceiveEarlierAsync(tenant);
         return tenant;
     }
+
+    private Task ReceiveEarlierAsync(TestTenant tenant) =>
+        database.ExecuteAsync($"update event_receipts set received_at = '2026-03-10 10:05Z' where site_id = '{tenant.SiteId}'");
 
     private async Task<Dictionary<string, long>> CountAsync(TestTenant tenant)
     {
