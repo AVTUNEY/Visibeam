@@ -1,0 +1,22 @@
+<div class="stack">
+    <VbStepBars Label="Example funnel" Steps="_steps" />
+    <VbJourney Description="Example journey" Columns="_columns" Threads="[new(0, 0, 0, 0.6), new(0, 0, 1, 0.2), new(0, 1, 0, 0.2)]" />
+    <VbTintTable Caption="Example retention" NameHeader="First visit" TotalHeader="Visitors" Columns="@(["Day 0", "Day 1", "Day 2"])" Rows="_rows" />
+</div>
+
+@code {
+    private static readonly StepBar[] _steps =
+    [
+        new("/pricing", "1,204", "100%", 1),
+        new("sign-up", "431", "36%", 0.36) { IsEvent = true, Detail = "plan is pro", Loss = "773 left, 64%", Wait = "Median 2m 10s" },
+    ];
+
+    private static readonly JourneyColumn[] _columns =
+    [
+        new("Step 1", "1,000", null, [new("/", "800", 0.8, "/design") { IsCurrent = true }, new("sign-up", "200", 0.2, "/design") { IsEvent = true }]),
+        new("Step 2", "1,000", "12 visits ended before", [new("/a/very/long/path/that/does/not/fit", "800", 0.8, "/design"), new("Other steps", "200", 0.2)]),
+    ];
+
+    private static readonly TintRow[] _rows =
+        [new("Mar 10", "40", [new("100%", 1), new("35%", 0.35), new("10%", 0.1)]), new("Mar 11", "12", [new("100%", 1), new("0%", 0), null])];
+}

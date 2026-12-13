@@ -16,6 +16,8 @@
   <data name="AddNote" xml:space="preserve"><value>Add note</value></data>
   <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
   <data name="AllEvents" xml:space="preserve"><value>All events</value></data>
+  <data name="AllFunnels" xml:space="preserve"><value>All funnels</value></data>
+  <data name="AllGoals" xml:space="preserve"><value>All goals</value></data>
   <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
   <data name="AllValues" xml:space="preserve"><value>All values</value></data>
   <data name="And" xml:space="preserve"><value>and</value></data>
@@ -86,8 +88,15 @@
   <data name="CompareWith" xml:space="preserve"><value>Compare with</value></data>
   <data name="CompareYearBefore" xml:space="preserve"><value>Year before</value></data>
   <data name="ComparedTo" xml:space="preserve"><value>compared with {0}</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Completions" xml:space="preserve"><value>Completions</value></data>
+  <data name="ConditionAdd" xml:space="preserve"><value>Add a condition</value></data>
+  <data name="ConditionRemove" xml:space="preserve"><value>Remove condition</value></data>
+  <data name="ConditionWrong" xml:space="preserve"><value>Complete this condition or remove it.</value></data>
   <data name="ConnectionLost" xml:space="preserve"><value>The connection was lost. The numbers on this page may be out of date.</value></data>
   <data name="Contains" xml:space="preserve"><value>contains</value></data>
+  <data name="ConversionRate" xml:space="preserve"><value>Conversion rate</value></data>
+  <data name="Converted" xml:space="preserve"><value>Converted</value></data>
   <data name="Copied" xml:space="preserve"><value>Copied</value></data>
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
@@ -98,6 +107,8 @@
   <data name="DatesTooFarApart" xml:space="preserve"><value>The dates are too far apart for a chart.</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="DeleteAudienceHelp" xml:space="preserve"><value>Reports opened with it will show everyone.</value></data>
+  <data name="DeleteFunnelHelp" xml:space="preserve"><value>Only the funnel goes. The visits it counted stay.</value></data>
+  <data name="DeleteGoalHelp" xml:space="preserve"><value>Only the goal goes. The visits it counted stay.</value></data>
   <data name="DeleteNamed" xml:space="preserve"><value>Delete {0}</value></data>
   <data name="DeleteNote" xml:space="preserve"><value>Delete note: {0}</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>Delete site</value></data>
@@ -117,11 +128,14 @@
   <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="EditCohort" xml:space="preserve"><value>Edit cohort</value></data>
+  <data name="EditFunnel" xml:space="preserve"><value>Edit funnel</value></data>
+  <data name="EditGoal" xml:space="preserve"><value>Edit goal</value></data>
   <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
   <data name="EditNote" xml:space="preserve"><value>Edit note</value></data>
   <data name="EditSegment" xml:space="preserve"><value>Edit segment</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Entered" xml:space="preserve"><value>Entered</value></data>
   <data name="EntryPages" xml:space="preserve"><value>Entry pages</value></data>
   <data name="ErrorHelp" xml:space="preserve"><value>The error was logged. Try again; if it stays, tell the person who runs this installation.</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
@@ -165,8 +179,12 @@
   <data name="FindSite" xml:space="preserve"><value>Find a site</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
+  <data name="Funnels" xml:space="preserve"><value>Funnels</value></data>
+  <data name="FunnelsHelp" xml:space="preserve"><value>A funnel is a row of steps. It shows where visitors leave.</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
   <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
+  <data name="Goals" xml:space="preserve"><value>Goals</value></data>
+  <data name="GoalsHelp" xml:space="preserve"><value>A goal is a page or an event you want visitors to reach.</value></data>
   <data name="GroupBehaviour" xml:space="preserve"><value>Behaviour</value></data>
   <data name="GroupGrowth" xml:space="preserve"><value>Growth</value></data>
   <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
@@ -176,6 +194,26 @@
   <data name="InstallIntro" xml:space="preserve"><value>Place this line in the head of every page of {0}.</value></data>
   <data name="Is" xml:space="preserve"><value>is</value></data>
   <data name="IsNot" xml:space="preserve"><value>is not</value></data>
+  <data name="JourneyEnd" xml:space="preserve"><value>Ends with</value></data>
+  <data name="JourneyEnded" xml:space="preserve"><value>{0} visits ended before</value></data>
+  <data name="JourneyExplained" xml:space="preserve"><value>The first steps of each visit. The same page several times in a row is one step. Click a step to follow it.</value></data>
+  <data name="JourneyFollow" xml:space="preserve"><value>{0}, step {1}, {2} visits. Follow</value></data>
+  <data name="JourneyFollowed" xml:space="preserve"><value>{0}, step {1}, {2} visits. Stop following</value></data>
+  <data name="JourneyFollowing" xml:space="preserve"><value>Visits with step {0}</value></data>
+  <data name="JourneyHint" xml:space="preserve"><value>A page such as /plans or an event name</value></data>
+  <data name="JourneyMostCommon" xml:space="preserve"><value>The {0} most common of {1} paths.</value></data>
+  <data name="JourneyOther" xml:space="preserve"><value>Other steps</value></data>
+  <data name="JourneyPath" xml:space="preserve"><value>Path</value></data>
+  <data name="JourneyShowAll" xml:space="preserve"><value>Show all visits</value></data>
+  <data name="JourneyStart" xml:space="preserve"><value>Starts with</value></data>
+  <data name="JourneyStepCount" xml:space="preserve"><value>{0} steps</value></data>
+  <data name="JourneySteps" xml:space="preserve"><value>Number of steps</value></data>
+  <data name="JourneyView" xml:space="preserve"><value>Show as</value></data>
+  <data name="JourneyViewPicture" xml:space="preserve"><value>Picture</value></data>
+  <data name="JourneyViewTable" xml:space="preserve"><value>Table</value></data>
+  <data name="JourneyVisitCount" xml:space="preserve"><value>{0} visits</value></data>
+  <data name="JourneyVisits" xml:space="preserve"><value>Visits followed</value></data>
+  <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>Yes or no</value></data>
   <data name="KindDate" xml:space="preserve"><value>Date</value></data>
   <data name="KindList" xml:space="preserve"><value>List</value></data>
@@ -197,19 +235,27 @@
   <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
   <data name="MatchAny" xml:space="preserve"><value>Any of these</value></data>
   <data name="Matches" xml:space="preserve"><value>matches pattern</value></data>
+  <data name="MedianTime" xml:space="preserve"><value>Median time</value></data>
   <data name="Moment" xml:space="preserve"><value>Time</value></data>
   <data name="MoreProperties" xml:space="preserve"><value>The {0} most frequent of {1} properties.</value></data>
   <data name="MostFrequentOf" xml:space="preserve"><value>The {0} most frequent of {1} values.</value></data>
   <data name="NameAndDomain" xml:space="preserve"><value>Name and domain</value></data>
   <data name="NameDoesNotMatch" xml:space="preserve"><value>This is not the name of the site.</value></data>
   <data name="NewCohort" xml:space="preserve"><value>New cohort</value></data>
+  <data name="NewFunnel" xml:space="preserve"><value>New funnel</value></data>
+  <data name="NewGoal" xml:space="preserve"><value>New goal</value></data>
   <data name="NewSegment" xml:space="preserve"><value>New segment</value></data>
   <data name="NextPage" xml:space="preserve"><value>Next</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>Nothing saved yet.</value></data>
   <data name="NoCohorts" xml:space="preserve"><value>No cohorts yet.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
   <data name="NoEventsHelp" xml:space="preserve"><value>No events in this period. Record one by adding an attribute to a button:</value></data>
+  <data name="NoFunnels" xml:space="preserve"><value>No funnels yet</value></data>
+  <data name="NoFunnelsHelp" xml:space="preserve"><value>Name the pages and events that lead to a purchase or a sign-up, in order.</value></data>
+  <data name="NoGoals" xml:space="preserve"><value>No goals yet</value></data>
+  <data name="NoGoalsHelp" xml:space="preserve"><value>Choose a page such as /thank-you or an event such as sign-up.</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
+  <data name="NoSavedReportsHelp" xml:space="preserve"><value>Somebody with the right to change this site can add the first one.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>No segments yet.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>No site matches {0}.</value></data>
   <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
@@ -268,14 +314,17 @@
   <data name="Queries" xml:space="preserve"><value>Query strings</value></data>
   <data name="QuestionBreakdown" xml:space="preserve"><value>Which combinations bring visitors?</value></data>
   <data name="QuestionChanges" xml:space="preserve"><value>What changed? {0}</value></data>
+  <data name="QuestionConverts" xml:space="preserve"><value>Who converts?</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>What do they use?</value></data>
   <data name="QuestionEventRows" xml:space="preserve"><value>What came with each event?</value></data>
   <data name="QuestionEvents" xml:space="preserve"><value>What do visitors do?</value></data>
   <data name="QuestionFeed" xml:space="preserve"><value>Latest activity</value></data>
+  <data name="QuestionJourneys" xml:space="preserve"><value>Which ways do visitors take?</value></data>
   <data name="QuestionLog" xml:space="preserve"><value>What happened, one by one?</value></data>
   <data name="QuestionNow" xml:space="preserve"><value>What is happening now?</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
+  <data name="QuestionRetention" xml:space="preserve"><value>Do visitors come back?</value></data>
   <data name="QuestionSessionActivity" xml:space="preserve"><value>What did they do?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>What is known?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>Other sessions of this identity</value></data>
@@ -284,6 +333,7 @@
   <data name="QuestionSessionRows" xml:space="preserve"><value>Who has which?</value></data>
   <data name="QuestionSessions" xml:space="preserve"><value>Who came?</value></data>
   <data name="QuestionSources" xml:space="preserve"><value>Where do visitors come from?</value></data>
+  <data name="QuestionSteps" xml:space="preserve"><value>Where do they leave?</value></data>
   <data name="QuestionValues" xml:space="preserve"><value>What are the values?</value></data>
   <data name="QuestionWeekly" xml:space="preserve"><value>When do they come?</value></data>
   <data name="RangeAllTime" xml:space="preserve"><value>All time</value></data>
@@ -318,10 +368,26 @@
   <data name="ResetDone" xml:space="preserve"><value>Data was last reset on {0}.</value></data>
   <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties and revenue collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>Removing the data. This can take a few minutes, and numbers fall until it is done.</value></data>
+  <data name="Retention" xml:space="preserve"><value>Retention</value></data>
+  <data name="RetentionDay" xml:space="preserve"><value>Day {0}</value></data>
+  <data name="RetentionExplained" xml:space="preserve"><value>How many came back, by the day of their first visit in this period. Without an identity a visitor is recognised only within one calendar month by default; after that a return looks like a new visitor.</value></data>
+  <data name="RetentionFirst" xml:space="preserve"><value>First visit</value></data>
+  <data name="RetentionOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="RetentionShare" xml:space="preserve"><value>Share</value></data>
+  <data name="RetentionShow" xml:space="preserve"><value>Show</value></data>
+  <data name="RetentionVisitors" xml:space="preserve"><value>Visitors</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>Each row shows the overview as it looks when filtered by that row.</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="SavedReportNameRequired" xml:space="preserve"><value>Enter a name of up to 100 characters.</value></data>
+  <data name="SavedReportNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change goals and funnels.</value></data>
+  <data name="SavedReportNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
+  <data name="SavedReportStepCount" xml:space="preserve"><value>A funnel has 2 to 8 steps.</value></data>
+  <data name="SavedReportStepIncomplete" xml:space="preserve"><value>Complete every step.</value></data>
+  <data name="SavedReportTooMany" xml:space="preserve"><value>A site can have up to 50 of these. Delete one first.</value></data>
+  <data name="SavedReportWindowInvalid" xml:space="preserve"><value>Enter a whole number, up to 90 days.</value></data>
+  <data name="SavedReportsFailed" xml:space="preserve"><value>The list did not load</value></data>
   <data name="Screens" xml:space="preserve"><value>Screens</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
   <data name="SearchLog" xml:space="preserve"><value>Event or page</value></data>
@@ -409,6 +475,7 @@
   <data name="SourceEventProperty" xml:space="preserve"><value>Event property</value></data>
   <data name="SourceField" xml:space="preserve"><value>Page, campaign, place or device</value></data>
   <data name="SourceSessionProperty" xml:space="preserve"><value>Visitor property</value></data>
+  <data name="SplitBy" xml:space="preserve"><value>Split by</value></data>
   <data name="StatisticAverage" xml:space="preserve"><value>Average</value></data>
   <data name="StatisticCount" xml:space="preserve"><value>Count</value></data>
   <data name="StatisticMaximum" xml:space="preserve"><value>Largest</value></data>
@@ -417,7 +484,27 @@
   <data name="StatisticOf" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="StatisticPercentile95" xml:space="preserve"><value>95th percentile</value></data>
   <data name="StatisticSum" xml:space="preserve"><value>Sum</value></data>
+  <data name="StepAdd" xml:space="preserve"><value>Add a step</value></data>
+  <data name="StepEarlier" xml:space="preserve"><value>Move step {0} up</value></data>
+  <data name="StepEvent" xml:space="preserve"><value>Event name</value></data>
+  <data name="StepEventHint" xml:space="preserve"><value>A star stands for anything: sign-up*</value></data>
+  <data name="StepEventWrong" xml:space="preserve"><value>Enter the name of the event.</value></data>
+  <data name="StepKind" xml:space="preserve"><value>What visitors do</value></data>
+  <data name="StepKindEvent" xml:space="preserve"><value>Do an event</value></data>
+  <data name="StepKindPage" xml:space="preserve"><value>Open a page</value></data>
+  <data name="StepLater" xml:space="preserve"><value>Move step {0} down</value></data>
+  <data name="StepLoss" xml:space="preserve"><value>{0} left ({1})</value></data>
+  <data name="StepNoLoss" xml:space="preserve"><value>Nobody left</value></data>
+  <data name="StepNumber" xml:space="preserve"><value>Step {0}</value></data>
+  <data name="StepPage" xml:space="preserve"><value>Page</value></data>
+  <data name="StepPageHint" xml:space="preserve"><value>A star stands for anything: /plans/*</value></data>
+  <data name="StepPageWrong" xml:space="preserve"><value>Start with / or a star.</value></data>
+  <data name="StepRemove" xml:space="preserve"><value>Remove step {0}</value></data>
+  <data name="StepWait" xml:space="preserve"><value>Median {0} to this step</value></data>
+  <data name="StepsOf" xml:space="preserve"><value>Steps of {0}</value></data>
   <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
+  <data name="Strict" xml:space="preserve"><value>Each step must be the very next thing a visitor does</value></data>
+  <data name="StrictWords" xml:space="preserve"><value>with nothing in between</value></data>
   <data name="TableFailed" xml:space="preserve"><value>The table did not load</value></data>
   <data name="TableFailedHelp" xml:space="preserve"><value>A shorter period or fewer fields may help.</value></data>
   <data name="Tags" xml:space="preserve"><value>Tags</value></data>
@@ -452,6 +539,12 @@
   <data name="WaitingHelp" xml:space="preserve"><value>Open {0} in another tab after placing the code. This page updates by itself.</value></data>
   <data name="WeeklyHour" xml:space="preserve"><value>Hour</value></data>
   <data name="WeeklyOf" xml:space="preserve"><value>Visitors by weekday and hour, {0}</value></data>
+  <data name="Window" xml:space="preserve"><value>Time between two steps, at most</value></data>
+  <data name="WindowDays" xml:space="preserve"><value>Days</value></data>
+  <data name="WindowHours" xml:space="preserve"><value>Hours</value></data>
+  <data name="WindowMinutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="WindowUnit" xml:space="preserve"><value>Unit</value></data>
+  <data name="WindowWords" xml:space="preserve"><value>up to {0} between steps</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>Without bounces</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>
   <data name="WorkspaceName" xml:space="preserve"><value>Workspace name</value></data>

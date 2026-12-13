@@ -1,0 +1,45 @@
+.scroll { overflow-x: auto; }
+
+.journey { display: grid; grid-template-columns: repeat(var(--columns), minmax(152px, 1fr)); gap: 40px; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+
+.column { min-width: 0; }
+
+.title { display: flex; justify-content: space-between; gap: var(--s2); }
+
+.title strong { font-weight: 600; }
+
+.title span, .note { color: var(--ink-2); }
+
+.note { min-height: 2.6em; padding-bottom: var(--s2); font-size: var(--size-1); }
+
+.body { position: relative; }
+
+.block { height: 52px; }
+
+.entry { position: relative; z-index: 0; display: flex; align-items: center; gap: var(--s2); height: 44px; padding: 0 var(--s3); border-radius: var(--corner-control); background: var(--ground); text-decoration: none; overflow: hidden; }
+
+.entry::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--fraction) * 100%); background: var(--beam-wash); }
+
+.entry ::deep svg { flex: none; color: var(--ink-2); }
+
+a.entry:hover .name { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+.entry:focus-visible { outline-offset: -3px; border-radius: var(--corner-control); }
+
+.block[data-current] .entry { box-shadow: inset 0 0 0 2px var(--beam); }
+
+.block[data-current] .name { font-weight: 600; }
+
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.other .name { color: var(--ink-2); }
+
+.value { flex: none; font-weight: 600; }
+
+.threads { position: absolute; left: 100%; top: 0; overflow: visible; pointer-events: none; }
+
+.threads path { fill: none; stroke: color-mix(in srgb, var(--beam) 34%, transparent); }
+
+@media (forced-colors: active) {
+  .threads path { stroke: CanvasText; }
+}

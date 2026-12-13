@@ -1,0 +1,13 @@
+.lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); color: var(--ink-2); }
+
+.name { font-weight: 500; }
+
+.rule { display: block; color: var(--ink-2); overflow-wrap: anywhere; }
+
+strong { font-size: var(--size-3); font-weight: 600; }
+
+.edit { width: 1%; padding-left: var(--s5) !important; color: var(--link); }
+
+@media (pointer: coarse) {
+  .edit a { display: inline-block; padding: var(--s3) 0; }
+}

@@ -1,0 +1,17 @@
+@page "/w/{Slug}/{SiteId:guid}/goals"
+@attribute [Authorize]
+@inherits ReportPage<SavedReportsData>
+@inject SavedReportLoader Loader
+
+<PageTitle>@Text["Goals"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SavedReportsView Kind="SavedReportKind.Goal" Context="context" Address="address" State="State" IsLoading="IsLoading" OnAudiencesChanged="ReloadContextAsync" />
+}
+
+@code {
+    protected override TimeSpan RefreshInterval => TimeSpan.FromMinutes(State?.Data?.Shown is null ? 5 : 1);
+
+    protected override Task<SavedReportsData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) =>
+        Loader.LoadAsync(request, SavedReportKind.Goal, cancellationToken);
+}

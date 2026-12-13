@@ -15,10 +15,12 @@ using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Events;
 using Visibeam.Web.Features.Export;
+using Visibeam.Web.Features.Journeys;
 using Visibeam.Web.Features.Overview;
 using Visibeam.Web.Features.Properties;
 using Visibeam.Web.Features.Realtime;
 using Visibeam.Web.Features.Reports;
+using Visibeam.Web.Features.SavedReports;
 using Visibeam.Web.Features.Sessions;
 using Visibeam.Web.Features.Shell;
 using Visibeam.Web.Features.Sites;
@@ -60,6 +62,8 @@ services.AddScoped<SessionsLoader>();
 services.AddScoped<SessionProfileLoader>();
 services.AddScoped<PropertyLoader>();
 services.AddScoped<EventsLoader>();
+services.AddScoped<SavedReportLoader>();
+services.AddScoped<JourneyLoader>();
 services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 services.Configure<RequestLocalizationOptions>(static options =>
 {
