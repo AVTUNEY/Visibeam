@@ -41,7 +41,7 @@
     private const int RowHeight = 52;
     private const int BlockHeight = 44;
     private const double Thickest = 18;
-    private const double Faintest = 0.08;
+    private const double Faintest = 0.25;
 
     [Parameter, EditorRequired]
     public required IReadOnlyList<JourneyColumn> Columns { get; set; }
@@ -56,9 +56,10 @@
 
     private IEnumerable<(JourneyThread Thread, double Strength)> Drawn(int column)
     {
+        var strongest = Threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
         JourneyThread[] threads = [.. Threads.Where(thread => thread.Column == column)];
-        var strongest = threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
-        return threads.Select(thread => (thread, thread.Fraction / strongest)).Where(static item => item.Item2 >= Faintest);
+        var faintest = threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max() * Faintest;
+        return threads.Where(thread => thread.Fraction >= faintest).Select(thread => (thread, thread.Fraction / strongest));
     }
 
     private static RenderFragment Content(JourneyBlock block) =>

@@ -182,7 +182,8 @@ A goal is a page or an event. A star in its name stands for any text, all other 
 
 The first 2 to 7 steps of each visit: its matching views and custom events in order. The same page or event several times in a row is one step.
 Start is the first step. End is the last of these steps, so a longer visit ends where the steps end. The picture counts all visits: the eight most
-common places of every step, and the rest together. Shares are of the visits shown. The table has the 100 most common paths.
+common places of every step, and the rest together. Between two steps it draws only moves with at least a quarter of the
+visits of the strongest one. Shares are of the visits shown. The table has the 100 most common paths.
 
 ## Retention
 
