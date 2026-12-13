@@ -1,0 +1,25 @@
+.list { display: grid; gap: var(--s5); margin: 0; padding: 0; list-style: none; }
+
+.list li { display: grid; gap: var(--s2); min-width: 0; padding-bottom: var(--s5); border-bottom: 1px solid var(--rule); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+
+.top h3 { overflow-wrap: anywhere; }
+
+.state { color: var(--ink-2); font-size: var(--size-2); }
+
+.state::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: var(--s2); border-radius: 50%; background: var(--rule-2); }
+
+.state[data-open]::before { background: light-dark(#248a3d, #30d158); }
+
+.tools { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-left: auto; }
+
+.tools .text-button { min-height: 32px; }
+
+@media (width < 720px) {
+  .tools { flex-basis: 100%; margin-left: 0; }
+}
+
+@media (pointer: coarse) {
+  .tools .text-button { min-height: 44px; }
+}

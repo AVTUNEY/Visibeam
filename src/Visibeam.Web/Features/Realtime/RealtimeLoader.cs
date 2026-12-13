@@ -19,10 +19,12 @@ public sealed class RealtimeLoader(ReportRunner runner)
         var context = request.Context;
         var scope = Recent(request);
         var figures = LoadFiguresAsync(request, cancellationToken);
-        var feed = runner.TryAsync(context, session => RecentEventsQuery.RunAsync(session, scope, FeedRows, cancellationToken), cancellationToken);
+        var feed = context.ShowsVisitors
+            ? runner.TryAsync(context, session => RecentEventsQuery.RunAsync(session, scope, FeedRows, cancellationToken), cancellationToken)
+            : null;
         var lists = await Task.WhenAll(Kinds.Select(async kind => (
             kind, rows: await runner.TryAsync(context, session => ListQuery.RunAsync(session, scope, kind, RowsPerList, cancellationToken), cancellationToken))));
-        return await figures with { Feed = await feed, Lists = lists.ToDictionary(static list => list.kind, static list => list.rows) };
+        return await figures with { Feed = feed is null ? null : await feed, Lists = lists.ToDictionary(static list => list.kind, static list => list.rows) };
     }
 
     public async Task<RealtimeData> LoadFiguresAsync(ReportRequest request, CancellationToken cancellationToken)

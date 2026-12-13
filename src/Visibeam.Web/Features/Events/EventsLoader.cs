@@ -23,7 +23,9 @@ public sealed class EventsLoader(ReportRunner runner, PropertyLoader properties)
         var names = runner.TryAsync(
             request.Context, session => EventNamesQuery.RunAsync(session, request.Scope, MostNames, cancellationToken), cancellationToken);
         var wanted = new EventLogRequest(new(choices.Page, RowsPerPage), choices.Kind, choices.Event, choices.Search);
-        var log = runner.TryAsync(request.Context, session => EventLogQuery.RunAsync(session, request.Scope, wanted, cancellationToken), cancellationToken);
+        var log = request.Context.ShowsVisitors
+            ? runner.TryAsync(request.Context, session => EventLogQuery.RunAsync(session, request.Scope, wanted, cancellationToken), cancellationToken)
+            : null;
         return new()
         {
             Totals = await totals,
@@ -32,7 +34,7 @@ public sealed class EventsLoader(ReportRunner runner, PropertyLoader properties)
             SeriesBefore = seriesBefore is null ? null : await seriesBefore,
             Names = await names,
             Properties = details is null ? null : await details,
-            Log = await log,
+            Log = log is null ? null : await log,
         };
     }
 

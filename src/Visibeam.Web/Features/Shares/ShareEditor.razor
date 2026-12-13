@@ -1,0 +1,116 @@
+@inject ShareService Shares
+@inject ShareableProperties Properties
+@inject IStringLocalizer<Text> Text
+
+<form @onsubmit="SaveAsync" class="editor">
+    <h3>@Text[Share is null ? "NewShare" : "EditShare"]</h3>
+    @if (_problem is ShareProblem.NotAllowed or ShareProblem.NotFound or ShareProblem.TooMany)
+    {
+        <VbNotice IsProblem="true" Title="@Text[_problem == ShareProblem.TooMany ? "ShareTooMany" : "ShareNotChanged"]" />
+    }
+    <VbField Id="share-name" Name="name" Label="@Text["ShareName"]" Hint="@Text["ShareNameHint"]" Value="@_form.Name" Error="@Error(ShareProblem.NameRequired, "ShareNameRequired")" @oninput="change => _form.Name = Read(change)" maxlength="@ShareRules.LongestName" autocomplete="off" required />
+    <VbField Id="share-slug" Name="slug" Label="@Text["ShareSlug"]" Hint="@Text[Share is null ? "ShareSlugNewHint" : "ShareSlugHint"]" Value="@_form.Slug" Error="@(Error(ShareProblem.InvalidSlug, "ShareSlugInvalid") ?? Error(ShareProblem.SlugTaken, "ShareSlugTaken"))" @oninput="change => _form.Slug = Read(change)" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    @if (Subject.IsSite)
+    {
+        <fieldset>
+            <legend>@Text["ShareSections"]</legend>
+            @if (_problem == ShareProblem.SectionRequired)
+            {
+                <p class="failed" role="alert"><VbIcon Name="IconName.Warning" /> @Text["ShareSectionRequired"]</p>
+            }
+            <div class="checks">
+                @foreach (var section in Enum.GetValues<ShareSection>())
+                {
+                    <VbCheck @key="section" Id="@($"section-{section}")" Label="@Text[section.ToString()]" Value="@_form.Sections.Contains(section)" ValueChanged="@(value => Choose(_form.Sections, section, value))" />
+                }
+            </div>
+            <p class="hint">@Text["ShareNeverShown"]</p>
+        </fieldset>
+    }
+    <fieldset>
+        <legend>@Text["ShareProperties"]</legend>
+        <p class="hint">@Text[Subject.IsSite ? "SharePropertiesHint" : "ShareBoardPropertiesHint"]</p>
+        <div class="checks">
+            @foreach (var (key, index) in _known.Select(static (key, index) => (key, index)))
+            {
+                <VbCheck @key="key" Id="@($"property-{index}")" Label="@key" Value="@_form.Properties.Contains(key)" ValueChanged="@(value => Choose(_form.Properties, key, value))" />
+            }
+        </div>
+        @if (_known.Count == 0)
+        {
+            <p class="quiet small">@Text[Subject.IsSite ? "ShareNoProperties" : "ShareBoardNoProperties"]</p>
+        }
+    </fieldset>
+    <fieldset>
+        <legend>@Text["ShareFreedom"]</legend>
+        <VbSelect Id="share-range" Label="@Text["Period"]" Value="@_form.Range" Options="@Ranges" ValueChanged="@(value => _form.Range = value)" />
+        @if (Subject.IsSite)
+        {
+            <VbCheck Id="share-filters" Label="@Text["ShareAllowsFilters"]" Value="@_form.AllowsFilters" ValueChanged="@(value => _form.AllowsFilters = value)" />
+            <VbCheck Id="share-notes" Label="@Text["ShareShowsNotes"]" Value="@_form.ShowsNotes" ValueChanged="@(value => _form.ShowsNotes = value)" />
+        }
+        <VbSelect Id="share-theme" Label="@Text["ShareTheme"]" Value="@_form.Theme.ToString()" Options="@Themes" ValueChanged="@(value => _form.Theme = Enum.Parse<ShareTheme>(value))" />
+        <p class="hint">@Text["ShareZoneHint", Zone]</p>
+    </fieldset>
+    <fieldset>
+        <legend>@Text["ShareProtection"]</legend>
+        <VbField Id="share-password" Name="password" Type="password" Label="@Text["SharePassword"]" Hint="@Text[HasPassword ? "SharePasswordKeep" : "SharePasswordHint", ShareRules.ShortestPassword]" Value="@_form.Password" Error="@Error(ShareProblem.PasswordTooShort, "SharePasswordShort")" @oninput="change => _form.Password = Read(change)" maxlength="@ShareRules.LongestPassword" autocomplete="new-password" />
+        @if (HasPassword)
+        {
+            <VbCheck Id="share-no-password" Label="@Text["ShareRemovePassword"]" Value="@_form.RemovesPassword" ValueChanged="@(value => _form.RemovesPassword = value)" />
+        }
+        <VbField Id="share-last-day" Name="last-day" Type="date" Label="@Text["ShareLastDay"]" Hint="@Text["ShareLastDayHint"]" Value="@_form.LastDay" @onchange="change => _form.LastDay = Read(change)" />
+    </fieldset>
+    <VbField Id="share-frames" Name="frames" Lines="3" Label="@Text["ShareFrames"]" Hint="@Text["ShareFramesHint"]" Value="@_form.FrameOrigins" Error="@Error(ShareProblem.InvalidFrameOrigin, "ShareFrameInvalid")" @oninput="change => _form.FrameOrigins = Read(change)" autocapitalize="off" spellcheck="false" />
+    <div class="actions">
+        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text[Share is null ? "CreateShare" : "Save"]</VbButton>
+        <VbButton Tone="ButtonTone.Quiet" @onclick="OnDone">@Text["Cancel"]</VbButton>
+    </div>
+</form>
+
+@code {
+    private ShareForm _form = new();
+    private ShareProblem _problem;
+    private IReadOnlyList<string> _known = [];
+
+    [Parameter, EditorRequired]
+    public required ShareSubject Subject { get; set; }
+
+    [Parameter, EditorRequired]
+    public Storage.Configuration.Share? Share { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnDone { get; set; }
+
+    private bool HasPassword => Share?.PasswordHash is not null;
+
+    private string Zone => Share?.TimeZone ?? Subject.ZoneId;
+
+    private IReadOnlyList<SelectOption> Ranges =>
+        [new("", Text["ShareRangeFree"]), .. Enum.GetValues<RangePreset>().Select(preset => new SelectOption(RangeSelection.Of(preset).Code, Text[$"Range{preset}"]))];
+
+    private IReadOnlyList<SelectOption> Themes => [.. Enum.GetValues<ShareTheme>().Select(theme => new SelectOption(theme.ToString(), Text[$"ShareTheme{theme}"]))];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _form = Share is null ? new() : ShareForm.Of(Share);
+        _known = [.. _form.Properties];
+        var found = await Properties.FindAsync(Subject, CancellationToken.None);
+        _known = [.. _form.Properties.Union(found).Order(StringComparer.Ordinal)];
+    }
+
+    private static string Read(ChangeEventArgs change) => change.Value?.ToString() ?? "";
+
+    private static void Choose<T>(HashSet<T> chosen, T item, bool value) => _ = value ? chosen.Add(item) : chosen.Remove(item);
+
+    private string? Error(ShareProblem problem, string key) => _problem == problem ? Text[key, ShareRules.ShortestPassword].Value : null;
+
+    private async Task SaveAsync()
+    {
+        _problem = (await Shares.SaveAsync(Subject.Access, Subject.Target, Share?.Id, _form.ToDraft(Zone), CancellationToken.None)).Problem;
+        if (_problem == ShareProblem.None)
+        {
+            await OnDone.InvokeAsync();
+        }
+    }
+}

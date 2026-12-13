@@ -1,4 +1,5 @@
 using Visibeam.Domain.Workspaces;
+using Visibeam.Storage.Shares;
 
 namespace Visibeam.Storage.Tenancy;
 
@@ -14,6 +15,12 @@ public sealed record WorkspaceAccess
         PersonName = personName;
     }
 
+    internal WorkspaceAccess(Guid workspaceId, SharedView share)
+        : this(workspaceId, "", "", WorkspaceRole.Viewer)
+    {
+        Share = share;
+    }
+
     public Guid WorkspaceId { get; }
 
     public string Name { get; }
@@ -24,9 +31,11 @@ public sealed record WorkspaceAccess
 
     public Guid? PersonId { get; }
 
+    public SharedView? Share { get; }
+
     public string? PersonName { get; }
 
     public bool CanManageSites => Allows(WorkspaceRight.ManageSites);
 
-    public bool Allows(WorkspaceRight right) => Role.Allows(right);
+    public bool Allows(WorkspaceRight right) => Share is null && Role.Allows(right);
 }

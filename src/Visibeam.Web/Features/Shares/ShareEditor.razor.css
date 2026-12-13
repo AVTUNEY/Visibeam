@@ -1,0 +1,11 @@
+.editor { display: grid; gap: var(--s5); max-width: 640px; min-width: 0; }
+
+fieldset { display: grid; gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0; }
+
+legend { padding: 0 0 var(--s2); font-size: var(--size-3); font-weight: 600; }
+
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s2) var(--s4); }
+
+.hint { color: var(--ink-2); font-size: var(--size-2); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); }

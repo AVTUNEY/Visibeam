@@ -2,6 +2,7 @@
 @page "/w/{Slug}/boards/{BoardId:guid}/edit"
 @attribute [Authorize]
 @inherits BoardScreen
+@using Visibeam.Domain.Workspaces
 
 <PageTitle>@(_board?.Name ?? Text["Boards"])</PageTitle>
 @if (Access is { } access && Address is { } address && _board is { } board)
@@ -13,7 +14,7 @@
         }
         else
         {
-            <BoardHead Name="@board.Name" Description="@board.Description" Address="address" ZoneId="@Zone" EditUrl="@(CanEdit(access) ? EditUrl : null)">
+            <BoardHead Name="@board.Name" Description="@board.Description" Address="address" ZoneId="@Zone" EditUrl="@(CanEdit(access) ? EditUrl : null)" ShareUrl="@(access.Allows(WorkspaceRight.ShareReports) ? Paths.BoardShares(Slug, BoardId) : null)">
                 <a href="@Paths.Boards(Slug)" class="back"><VbIcon Name="IconName.Left" Size="14" /> @Text["AllBoards"]</a>
             </BoardHead>
             @if (board.Layout.Parts.Count == 0)

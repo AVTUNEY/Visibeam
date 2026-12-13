@@ -62,7 +62,9 @@ public sealed class RevenueLoader(ReportRunner runner, IStringLocalizer<Text> te
             context, session => RevenueEventsQuery.RunAsync(session, scope, revenue.Currency, RowsPerList, cancellationToken), cancellationToken);
         var lists = ListsAsync(request, choices, revenue, cancellationToken);
         var wanted = choices.Buyers(revenue) with { Search = SessionSearches.For(choices.Table.Search.Trim(), text) };
-        var buyers = runner.TryAsync(context, session => RevenueBuyersQuery.RunAsync(session, scope, wanted, cancellationToken), cancellationToken);
+        var buyers = context.ShowsVisitors
+            ? runner.TryAsync(context, session => RevenueBuyersQuery.RunAsync(session, scope, wanted, cancellationToken), cancellationToken)
+            : null;
         return new()
         {
             Totals = await totals,
@@ -71,7 +73,7 @@ public sealed class RevenueLoader(ReportRunner runner, IStringLocalizer<Text> te
             SeriesBefore = seriesBefore is null ? null : await seriesBefore,
             Events = await events,
             Lists = await lists,
-            Buyers = await buyers,
+            Buyers = buyers is null ? null : await buyers,
         };
     }
 

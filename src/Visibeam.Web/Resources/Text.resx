@@ -145,6 +145,11 @@
   <data name="AuditPersonDisabled" xml:space="preserve"><value>Disabled a person</value></data>
   <data name="AuditPersonEnabled" xml:space="preserve"><value>Enabled a person</value></data>
   <data name="AuditSessionsEnded" xml:space="preserve"><value>Signed out other devices</value></data>
+  <data name="AuditShareChanged" xml:space="preserve"><value>Changed a shared link</value></data>
+  <data name="AuditShareCreated" xml:space="preserve"><value>Created a shared link</value></data>
+  <data name="AuditShareDeleted" xml:space="preserve"><value>Deleted a shared link</value></data>
+  <data name="AuditShareSwitchedOff" xml:space="preserve"><value>Switched a shared link off</value></data>
+  <data name="AuditShareSwitchedOn" xml:space="preserve"><value>Switched a shared link on</value></data>
   <data name="AuditSignInFailed" xml:space="preserve"><value>Failed sign-in</value></data>
   <data name="AuditSignedIn" xml:space="preserve"><value>Signed in</value></data>
   <data name="AuditSiteChanged" xml:space="preserve"><value>Changed a site</value></data>
@@ -158,6 +163,7 @@
   <data name="AuditWorkspaceDeleted" xml:space="preserve"><value>Deleted a workspace</value></data>
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>Renamed the workspace</value></data>
   <data name="BackHome" xml:space="preserve"><value>Back to sites</value></data>
+  <data name="BackToBoard" xml:space="preserve"><value>Back to the board</value></data>
   <data name="BackToOverview" xml:space="preserve"><value>Back to overview</value></data>
   <data name="Board" xml:space="preserve"><value>Board</value></data>
   <data name="BoardChanged" xml:space="preserve"><value>Somebody saved this board while you were editing. Leave without saving to see the new version, then make your change again.</value></data>
@@ -279,6 +285,7 @@
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="CopyAddressOf" xml:space="preserve"><value>Copy the address of {0}</value></data>
   <data name="CopyCode" xml:space="preserve"><value>Copy code</value></data>
+  <data name="CopyFrameOf" xml:space="preserve"><value>Copy the frame code of {0}</value></data>
   <data name="CopyLink" xml:space="preserve"><value>Copy link</value></data>
   <data name="Countries" xml:space="preserve"><value>Countries</value></data>
   <data name="CreateBoard" xml:space="preserve"><value>Create board</value></data>
@@ -286,6 +293,7 @@
   <data name="CreateLink" xml:space="preserve"><value>Create link</value></data>
   <data name="CreateNotAllowed" xml:space="preserve"><value>On this installation only administrators create workspaces.</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>Create pixel</value></data>
+  <data name="CreateShare" xml:space="preserve"><value>Create link</value></data>
   <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
   <data name="CreateWorkspace" xml:space="preserve"><value>Create workspace</value></data>
   <data name="CreatedAt" xml:space="preserve"><value>Created</value></data>
@@ -326,6 +334,8 @@
   <data name="DeletePixelHelp" xml:space="preserve"><value>The image stops loading within seconds, and its data is removed in the background.</value></data>
   <data name="DeleteSchedule" xml:space="preserve"><value>Delete this email report?</value></data>
   <data name="DeleteScheduleHelp" xml:space="preserve"><value>Nobody gets it any more, and its list of sent reports is deleted.</value></data>
+  <data name="DeleteShare" xml:space="preserve"><value>Delete shared link</value></data>
+  <data name="DeleteShareHelp" xml:space="preserve"><value>{0} stops working at once, also for people who have it open.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>Delete site</value></data>
   <data name="DeleteSiteHelp" xml:space="preserve"><value>The site disappears at once, and its data is removed in the background. Events from pages that still have the code are refused.</value></data>
   <data name="DeleteWorkspace" xml:space="preserve"><value>Delete workspace</value></data>
@@ -360,6 +370,7 @@
   <data name="EditNote" xml:space="preserve"><value>Edit note</value></data>
   <data name="EditSchedule" xml:space="preserve"><value>Edit email report</value></data>
   <data name="EditSegment" xml:space="preserve"><value>Edit segment</value></data>
+  <data name="EditShare" xml:space="preserve"><value>Edit shared link</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
   <data name="EmailFixed" xml:space="preserve"><value>You sign in with it. It cannot be changed.</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
@@ -559,7 +570,7 @@
   <data name="MostFrequentOf" xml:space="preserve"><value>The {0} most frequent of {1} values.</value></data>
   <data name="MoveBusy" xml:space="preserve"><value>Its data is being removed or moved right now. Try again when that is done.</value></data>
   <data name="MoveConsequence" xml:space="preserve"><value>Members of this workspace lose it at once.</value></data>
-  <data name="MoveHelp" xml:space="preserve"><value>All its data, segments, cohorts and notes go with it. Collection does not stop.</value></data>
+  <data name="MoveHelp" xml:space="preserve"><value>All its data, segments, cohorts, notes and shared links go with it. Collection does not stop.</value></data>
   <data name="MoveNamed" xml:space="preserve"><value>Move {0}</value></data>
   <data name="MoveNotAllowed" xml:space="preserve"><value>Your role in one of the two workspaces does not allow this.</value></data>
   <data name="MoveNotFound" xml:space="preserve"><value>It no longer exists.</value></data>
@@ -580,6 +591,7 @@
   <data name="NewPassword" xml:space="preserve"><value>New password</value></data>
   <data name="NewSchedule" xml:space="preserve"><value>New email report</value></data>
   <data name="NewSegment" xml:space="preserve"><value>New segment</value></data>
+  <data name="NewShare" xml:space="preserve"><value>New shared link</value></data>
   <data name="Newest" xml:space="preserve"><value>Newest</value></data>
   <data name="NextPage" xml:space="preserve"><value>Next</value></data>
   <data name="NoAlertRules" xml:space="preserve"><value>No rules yet. Add one to hear about unusual days.</value></data>
@@ -890,6 +902,7 @@
   <data name="RightManageOwners" xml:space="preserve"><value>Make and change owners</value></data>
   <data name="RightManageSites" xml:space="preserve"><value>Add, change, reset and delete sites, links, notes and segments</value></data>
   <data name="RightMoveSites" xml:space="preserve"><value>Move sites to another workspace</value></data>
+  <data name="RightShareReports" xml:space="preserve"><value>Share reports by link with people who have no account</value></data>
   <data name="RightViewAuditLog" xml:space="preserve"><value>Read the audit log</value></data>
   <data name="RightViewReports" xml:space="preserve"><value>See and export every report</value></data>
   <data name="Role" xml:space="preserve"><value>Role</value></data>
@@ -995,7 +1008,67 @@
   <data name="SetupTitle" xml:space="preserve"><value>Set up this installation</value></data>
   <data name="SetupWorkspaceRequired" xml:space="preserve"><value>Give the workspace a name.</value></data>
   <data name="SetupWrongCode" xml:space="preserve"><value>This is not the code from the latest start of the server.</value></data>
+  <data name="ShareAllowsFilters" xml:space="preserve"><value>Visitors may filter</value></data>
+  <data name="ShareBlocked" xml:space="preserve"><value>Too many attempts</value></data>
+  <data name="ShareBlockedHelp" xml:space="preserve"><value>Wait 15 minutes and try again.</value></data>
+  <data name="ShareBoardEmpty" xml:space="preserve"><value>This board shows nothing yet</value></data>
+  <data name="ShareBoardEmptyHelp" xml:space="preserve"><value>Its parts are not shared, or it has none.</value></data>
+  <data name="ShareBoardNoProperties" xml:space="preserve"><value>No part of this board uses event properties.</value></data>
+  <data name="ShareBoardPropertiesHint" xml:space="preserve"><value>Parts, goals and funnels that use a property are shown only if it is chosen here.</value></data>
+  <data name="ShareClosed" xml:space="preserve"><value>This link does not work</value></data>
+  <data name="ShareClosedHelp" xml:space="preserve"><value>It may have been switched off, or the address is not complete. Ask the person who gave it to you.</value></data>
+  <data name="ShareFrameCode" xml:space="preserve"><value>Code for a frame on {0}:</value></data>
+  <data name="ShareFrameInvalid" xml:space="preserve"><value>Enter up to 20 addresses without a path, such as https://example.com.</value></data>
+  <data name="ShareFrames" xml:space="preserve"><value>Websites that may show it in a frame</value></data>
+  <data name="ShareFramesHint" xml:space="preserve"><value>One address per line, such as https://example.com. Leave it empty to refuse every frame.</value></data>
+  <data name="ShareFreedom" xml:space="preserve"><value>How it is shown</value></data>
+  <data name="ShareHasEnded" xml:space="preserve"><value>Last day has passed</value></data>
+  <data name="ShareHasPassword" xml:space="preserve"><value>with a password</value></data>
   <data name="ShareHeader" xml:space="preserve"><value>Share</value></data>
+  <data name="ShareIsOff" xml:space="preserve"><value>Switched off</value></data>
+  <data name="ShareIsOn" xml:space="preserve"><value>Works</value></data>
+  <data name="ShareLastDay" xml:space="preserve"><value>Last day</value></data>
+  <data name="ShareLastDayHint" xml:space="preserve"><value>Optional. The link stops working when this day ends.</value></data>
+  <data name="ShareMoving" xml:space="preserve"><value>Some numbers are still being copied. They are complete when this note disappears.</value></data>
+  <data name="ShareName" xml:space="preserve"><value>Name</value></data>
+  <data name="ShareNameHint" xml:space="preserve"><value>Only people of this workspace see it.</value></data>
+  <data name="ShareNameRequired" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="ShareNeverShown" xml:space="preserve"><value>Single visitors, their sessions and error reports are never shown.</value></data>
+  <data name="ShareNoProperties" xml:space="preserve"><value>No event of the last 12 months has properties.</value></data>
+  <data name="ShareNotChanged" xml:space="preserve"><value>The link was not changed. Load the page again.</value></data>
+  <data name="ShareOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="SharePassword" xml:space="preserve"><value>Password</value></data>
+  <data name="SharePasswordHint" xml:space="preserve"><value>Optional. At least {0} characters.</value></data>
+  <data name="SharePasswordKeep" xml:space="preserve"><value>Leave it empty to keep the current password.</value></data>
+  <data name="SharePasswordShort" xml:space="preserve"><value>Use at least {0} characters.</value></data>
+  <data name="SharePasswordTitle" xml:space="preserve"><value>Enter the password</value></data>
+  <data name="SharePasswordWrong" xml:space="preserve"><value>The password is not correct.</value></data>
+  <data name="ShareProperties" xml:space="preserve"><value>Event properties</value></data>
+  <data name="SharePropertiesHint" xml:space="preserve"><value>Only the chosen properties are visible. Goals and funnels that ask for another property are left out.</value></data>
+  <data name="ShareProtection" xml:space="preserve"><value>Protection</value></data>
+  <data name="ShareRangeFree" xml:space="preserve"><value>Visitors choose</value></data>
+  <data name="ShareRemovePassword" xml:space="preserve"><value>Remove the password</value></data>
+  <data name="ShareSectionRequired" xml:space="preserve"><value>Choose at least one report.</value></data>
+  <data name="ShareSections" xml:space="preserve"><value>What it shows</value></data>
+  <data name="ShareShowsNotes" xml:space="preserve"><value>Show the notes on charts</value></data>
+  <data name="ShareSlug" xml:space="preserve"><value>End of the address</value></data>
+  <data name="ShareSlugHint" xml:space="preserve"><value>If you change it, the old address stops working.</value></data>
+  <data name="ShareSlugInvalid" xml:space="preserve"><value>Use 3 to 64 letters, digits, hyphens or underscores.</value></data>
+  <data name="ShareSlugNewHint" xml:space="preserve"><value>Leave it empty for an address that nobody can guess. A chosen word can be guessed, so add a password.</value></data>
+  <data name="ShareSlugTaken" xml:space="preserve"><value>This address is taken. Choose another.</value></data>
+  <data name="ShareTheme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ShareThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ShareThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ShareThemeSystem" xml:space="preserve"><value>As on the visitor's device</value></data>
+  <data name="ShareTooMany" xml:space="preserve"><value>There are 50 links already. Delete one first.</value></data>
+  <data name="ShareUntil" xml:space="preserve"><value>until {0}</value></data>
+  <data name="ShareWaiting" xml:space="preserve"><value>No data yet</value></data>
+  <data name="ShareWaitingHelp" xml:space="preserve"><value>Numbers appear here after the first visit.</value></data>
+  <data name="ShareZone" xml:space="preserve"><value>Time zone: {0}</value></data>
+  <data name="ShareZoneHint" xml:space="preserve"><value>Days begin at midnight in {0} for everybody who opens the link.</value></data>
+  <data name="Shares" xml:space="preserve"><value>Shared links</value></data>
+  <data name="SharesBoardHelp" xml:space="preserve"><value>A shared link shows this board to anyone who has it, without an account. Nothing can be changed through it, and the reports behind the parts stay closed.</value></data>
+  <data name="SharesHelp" xml:space="preserve"><value>A shared link shows chosen reports to anyone who has it, without an account. Nothing can be changed through it, and no other site is visible.</value></data>
   <data name="ShowAlerts" xml:space="preserve"><value>Show alerts</value></data>
   <data name="ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
   <data name="ShowAllOf" xml:space="preserve"><value>Show all: {0}</value></data>
@@ -1077,6 +1150,10 @@
   <data name="SummaryReasonWeekly" xml:space="preserve"><value>You get this every week because you were chosen as a recipient for {0}.</value></data>
   <data name="SummaryTitleMonthly" xml:space="preserve"><value>{0}: your month</value></data>
   <data name="SummaryTitleWeekly" xml:space="preserve"><value>{0}: your week</value></data>
+  <data name="SwitchOff" xml:space="preserve"><value>Switch off</value></data>
+  <data name="SwitchOffNamed" xml:space="preserve"><value>Switch off {0}</value></data>
+  <data name="SwitchOn" xml:space="preserve"><value>Switch on</value></data>
+  <data name="SwitchOnNamed" xml:space="preserve"><value>Switch on {0}</value></data>
   <data name="TableFailed" xml:space="preserve"><value>The table did not load</value></data>
   <data name="TableFailedHelp" xml:space="preserve"><value>A shorter period or fewer fields may help.</value></data>
   <data name="Tags" xml:space="preserve"><value>Tags</value></data>

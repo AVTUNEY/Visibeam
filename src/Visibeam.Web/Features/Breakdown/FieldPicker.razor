@@ -33,6 +33,7 @@
     [
         .. position == 0 && _chosen.Count == 1 ? Array.Empty<SelectOption>() : [new("", Text[position < _chosen.Count ? "BreakdownRemove" : "BreakdownAdd"])],
         .. Enum.GetValues<FilterField>()
+            .Where(Address.Shows)
             .Where(field => !_chosen.Contains(field) || (position < _chosen.Count && _chosen[position] == field))
             .Select(field => new SelectOption(BreakdownFields.Code(field), Text[$"Field{field}"])),
     ];

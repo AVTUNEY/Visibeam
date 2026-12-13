@@ -24,7 +24,9 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
         var headlineBefore = before is null ? null : runner.TryAsync(context, session => HeadlineQuery.RunAsync(session, before, cancellationToken), cancellationToken);
         var seriesBefore = before is null ? null : runner.TryAsync(context, session => SeriesQuery.RunAsync(session, before, unit, cancellationToken), cancellationToken);
         var notes = runner.TryAsync(() => annotations.ListAsync(context.Access, context.Site.Id, scope.Range, context.Zone, cancellationToken));
-        var fired = runner.TryAsync(() => alerts.AlertsAsync(context.Access, context.Site.Id, request.Now - _recently, RecentAlerts, cancellationToken));
+        var fired = context.Share is null
+            ? runner.TryAsync(() => alerts.AlertsAsync(context.Access, context.Site.Id, request.Now - _recently, RecentAlerts, cancellationToken))
+            : null;
         var lists = LoadListsAsync(request, cancellationToken);
         return new()
         {
@@ -33,7 +35,7 @@ public sealed class OverviewLoader(ReportRunner runner, AnnotationService annota
             HeadlineBefore = headlineBefore is null ? null : await headlineBefore,
             SeriesBefore = seriesBefore is null ? null : await seriesBefore,
             Notes = await notes,
-            Alerts = await fired,
+            Alerts = fired is null ? null : await fired,
             Lists = await lists,
         };
     }

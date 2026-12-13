@@ -14,12 +14,14 @@ public sealed class PropertyLoader(ReportRunner runner)
         var (context, scope) = (request.Context, request.Scope);
         var choices = new PropertyChoices(request.Address);
         var totals = runner.TryAsync(context, session => PropertyTotalsQuery.RunAsync(session, scope, subject, cancellationToken), cancellationToken);
-        var table = runner.TryAsync(
-            context, session => PropertyTableQuery.RunAsync(session, scope, subject, new(choices.Page, RowsPerPage), cancellationToken), cancellationToken);
+        var table = context.ShowsVisitors
+            ? runner.TryAsync(
+                context, session => PropertyTableQuery.RunAsync(session, scope, subject, new(choices.Page, RowsPerPage), cancellationToken), cancellationToken)
+            : null;
         var names = await runner.TryAsync(context, session => PropertyNamesQuery.RunAsync(session, scope, subject, cancellationToken), cancellationToken);
-        var selected = choices.Property ?? (names is [var first, ..] ? new(first.Key, first.Kind) : null);
+        var selected = choices.Property is { } wanted && context.Shows(wanted.Name) ? wanted : (names is [var first, ..] ? new(first.Key, first.Kind) : null);
         var values = selected is null ? new() : await LoadValuesAsync(request, subject, selected, choices.Value, cancellationToken);
-        return values with { Names = names, Selected = selected, Totals = await totals, Table = await table };
+        return values with { Names = names, Selected = selected, Totals = await totals, Table = table is null ? null : await table };
     }
 
     public Task<PropertyData> LoadValuesAsync(

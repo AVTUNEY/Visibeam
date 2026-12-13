@@ -11,6 +11,7 @@ public static class EventLogQuery
 
     public static async Task<EventLog> RunAsync(TenantSession session, ReportScope scope, EventLogRequest request, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var counted = await CountAsync(session, scope, request, cancellationToken);
         var total = Math.Min(counted, MostRows);
         var rows = total == 0 ? [] : await RowsAsync(session, scope, request, request.Page.Within(total), cancellationToken);

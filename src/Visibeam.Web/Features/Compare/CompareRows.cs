@@ -38,7 +38,7 @@ public sealed class CompareRows(ReportAddress address, CompareData data, ReportF
             [
                 new(
                     _names.Of(data.Field, value),
-                    address.Choose("page", null).Narrow(data.Field, value, country).Url,
+                    address.Choose("page", null).NarrowUrl(data.Field, value, country),
                     ValueMarks.Of(data.Field, value, country),
                     country is null ? null : ValueNames.Country(country)),
                 new(format.Number(now), IsQuiet: now == 0),

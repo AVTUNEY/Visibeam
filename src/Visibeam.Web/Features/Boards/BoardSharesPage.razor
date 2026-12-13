@@ -1,0 +1,32 @@
+@page "/w/{Slug}/boards/{BoardId:guid}/shares"
+@attribute [Authorize]
+@inherits BoardScreen
+@using Visibeam.Domain.Workspaces
+
+<PageTitle>@Text["Shares"]</PageTitle>
+@if (Access is { } access && _board is { } board)
+{
+    <Frame Access="access" Place="@Frame.BoardsPlace">
+        <div class="head">
+            <a href="@Paths.Board(Slug, BoardId)" class="back"><VbIcon Name="IconName.Left" Size="14" /> @Text["BackToBoard"]</a>
+            <h1 data-page-title tabindex="-1">@board.Name</h1>
+        </div>
+        <Question Id="shares" Title="@Text["Shares"]" IsWide="true">
+            <ShareSettings Subject="new(access, SharedTarget.Board(board.Id), board.Name, Zone, ViewPath)" />
+        </Question>
+    </Frame>
+}
+
+@code {
+    private Storage.Configuration.Board? _board;
+
+    [Parameter]
+    public Guid BoardId { get; set; }
+
+    protected override string ViewPath => Paths.BoardShares(Slug, BoardId);
+
+    protected override bool CanEdit(WorkspaceAccess access) => false;
+
+    protected override async Task<bool> LoadAsync(WorkspaceAccess access) =>
+        access.Allows(WorkspaceRight.ShareReports) && (_board = await Boards.FindAsync(access, BoardId, Closing)) is not null;
+}

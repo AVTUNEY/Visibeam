@@ -30,4 +30,9 @@ public enum AuditAction : short
     SiteMovedAway = 64,
     SiteReceived = 65,
     DataExported = 80,
+    ShareCreated = 100,
+    ShareChanged = 101,
+    ShareDeleted = 102,
+    ShareSwitchedOn = 103,
+    ShareSwitchedOff = 104,
 }

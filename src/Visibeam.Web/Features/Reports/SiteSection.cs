@@ -43,5 +43,5 @@ public sealed record SiteSection(string TextKey, string Segment)
     public static IReadOnlyList<SiteSection> All { get; } = [.. SectionGroup.All.SelectMany(static group => group.Sections)];
 
     public string Path(SiteContext context) =>
-        Segment.Length == 0 ? Paths.Overview(context.Access.Slug, context.Site.Id) : $"{Paths.Overview(context.Access.Slug, context.Site.Id)}/{Segment}";
+        Segment.Length == 0 ? context.Root : $"{context.Root}/{Segment}";
 }
