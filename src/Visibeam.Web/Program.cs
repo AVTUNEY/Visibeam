@@ -113,5 +113,5 @@ app.MapAccountActions();
 app.MapExports();
 app.MapIcons();
 app.MapShares();
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode(static options => options.ContentSecurityFrameAncestorsPolicy = null);
 await app.RunAsync();

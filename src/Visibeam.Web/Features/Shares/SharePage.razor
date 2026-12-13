@@ -75,7 +75,11 @@ else if (_page is { } page)
         _view = Visit.IsBlocked ? ShareState.Blocked : opening is { NeedsPassword: true } ? ShareState.Password : _page is null ? ShareState.Closed : ShareState.Open;
         if (_view == ShareState.Closed && Http is { } http)
         {
-            http.Response.StatusCode = StatusCodes.Status404NotFound;
+            http.Response.OnStarting(() =>
+            {
+                http.Response.StatusCode = StatusCodes.Status404NotFound;
+                return Task.CompletedTask;
+            });
         }
 
         if (_view == ShareState.Open)

@@ -1,0 +1,141 @@
+using Visibeam.Domain.Sharing;
+using Visibeam.Domain.Workspaces;
+using Visibeam.Storage.Shares;
+using Visibeam.Storage.Tenancy;
+using Visibeam.Testing;
+
+namespace Visibeam.Storage.Tests.Shares;
+
+public sealed class ShareServiceTests(TestDatabase database)
+{
+    private const string Password = "correct horse";
+
+    private readonly TestShares _shares = new(database);
+
+    private static CancellationToken Token => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task Share_IsFoundByItsTokenAndKnowsOnlyItsSite()
+    {
+        var tenant = await database.CreateTenantAsync("Secret");
+        var draft = TestShares.Everything with { Properties = ["plan"], Range = "7d", AllowsFilters = false, TimeZone = "Asia/Tbilisi", Sections = [ShareSection.Events, ShareSection.Overview] };
+
+        var share = await _shares.CreateAsync(tenant, draft);
+        var opening = await _shares.Directory.OpenAsync(share.Slug.ToUpperInvariant(), null, Token);
+        var access = opening!.Access!;
+
+        Assert.Equal((share.Id, 28), (opening.ShareId, share.Slug.Length));
+        Assert.Equal(("", "", false), (access.Name, access.Slug, access.CanManageSites));
+        Assert.Equal([tenant.SiteId], access.Share!.Sites);
+        Assert.Equal([ShareSection.Overview, ShareSection.Events], access.Share.Sections);
+        Assert.Equal(("7d", false, "Asia/Tbilisi"), (access.Share.Range!.Code, access.Share.AllowsFilters, access.Share.TimeZone));
+        Assert.Equal(["plan"], access.Share.Properties);
+        Assert.Null(await _shares.Directory.OpenAsync("made-up", null, Token));
+        Assert.Null(await _shares.Directory.OpenAsync("' or true --", null, Token));
+    }
+
+    [Fact]
+    public async Task Password_IsNeededAndAChangedOneEndsTheOldProof()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var share = await _shares.CreateAsync(tenant, TestShares.Everything with { Password = Password });
+
+        Assert.True((await _shares.Directory.OpenAsync(share.Slug, null, Token))!.NeedsPassword);
+        Assert.True((await _shares.Directory.OpenAsync(share.Slug, "made-up", Token))!.NeedsPassword);
+        Assert.Null(await _shares.Directory.ProveAsync(share.Slug, "wrong password", Token));
+        Assert.Null(await _shares.Directory.ProveAsync("made-up", Password, Token));
+        var proof = await _shares.Directory.ProveAsync(share.Slug, Password, Token);
+        Assert.False((await _shares.Directory.OpenAsync(share.Slug, proof, Token))!.NeedsPassword);
+
+        await _shares.Service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything, Token);
+        Assert.False((await _shares.Directory.OpenAsync(share.Slug, proof, Token))!.NeedsPassword);
+        await _shares.Service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything with { Password = "another password" }, Token);
+        Assert.True((await _shares.Directory.OpenAsync(share.Slug, proof, Token))!.NeedsPassword);
+        await _shares.Service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything with { RemovesPassword = true }, Token);
+        Assert.False((await _shares.Directory.OpenAsync(share.Slug, null, Token))!.NeedsPassword);
+    }
+
+    [Theory]
+    [InlineData("update shares set is_on = false, revision = revision + 1 where id = '{0}'")]
+    [InlineData("update shares set revision = revision + 1 where id = '{0}'")]
+    [InlineData("update shares set last_day = current_date - 2 where id = '{0}'")]
+    [InlineData("delete from shares where id = '{0}'")]
+    public async Task OpenAccess_EndsWithAnyChange(string change)
+    {
+        var tenant = await database.CreateTenantAsync();
+        var access = await _shares.OpenAsync(tenant);
+        await using (await database.Sessions.OpenAsync(access, Token))
+        {
+        }
+
+        await database.ExecuteAsync(change.Replace("{0}", access.Share!.Id.ToString(), StringComparison.Ordinal));
+
+        await Assert.ThrowsAsync<AccessChangedException>(() => database.Sessions.OpenAsync(access, Token));
+    }
+
+    [Fact]
+    public async Task Share_ClosesWhenSwitchedOffExpiredOrWithoutItsSite()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var share = await _shares.CreateAsync(tenant);
+        var heard = new List<Guid>();
+        var signal = new ShareSignal();
+        signal.Changed += heard.Add;
+        var service = new ShareService(database.Sessions, signal, TimeProvider.System);
+
+        Assert.Equal(ShareProblem.None, await service.SwitchAsync(tenant.Access, tenant.SiteId, share.Id, false, Token));
+        Assert.Null(await _shares.Directory.OpenAsync(share.Slug, null, Token));
+        Assert.Equal(ShareProblem.None, await service.SwitchAsync(tenant.Access, tenant.SiteId, share.Id, true, Token));
+        Assert.NotNull(await _shares.Directory.OpenAsync(share.Slug, null, Token));
+        await service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything with { LastDay = today.AddDays(1) }, Token);
+        Assert.NotNull(await _shares.Directory.OpenAsync(share.Slug, null, Token));
+        await service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything with { LastDay = today.AddDays(-1) }, Token);
+        Assert.Null(await _shares.Directory.OpenAsync(share.Slug, null, Token));
+        await service.SaveAsync(tenant.Access, tenant.SiteId, share.Id, TestShares.Everything, Token);
+        await database.ExecuteAsync($"update sites set deleted_at = now() where id = '{tenant.SiteId}'");
+        Assert.Null(await _shares.Directory.OpenAsync(share.Slug, null, Token));
+        Assert.Equal(Enumerable.Repeat(share.Id, 5), heard);
+    }
+
+    [Fact]
+    public async Task Drafts_AreChecked()
+    {
+        var tenant = await database.CreateTenantAsync();
+        var taken = $"taken-{tenant.SiteId:N}";
+        Assert.Equal(taken, (await _shares.CreateAsync(await database.CreateTenantAsync(), TestShares.Everything with { Slug = taken.ToUpperInvariant() })).Slug);
+
+        Assert.Equal(ShareProblem.NameRequired, await ProblemAsync(tenant, TestShares.Everything with { Name = " " }));
+        Assert.Equal(ShareProblem.InvalidSlug, await ProblemAsync(tenant, TestShares.Everything with { Slug = "a/b" }));
+        Assert.Equal(ShareProblem.SlugTaken, await ProblemAsync(tenant, TestShares.Everything with { Slug = taken }));
+        Assert.Equal(ShareProblem.PasswordTooShort, await ProblemAsync(tenant, TestShares.Everything with { Password = "short" }));
+        Assert.Equal(ShareProblem.SectionRequired, await ProblemAsync(tenant, TestShares.Everything with { Sections = [] }));
+        Assert.Equal(ShareProblem.SectionRequired, await ProblemAsync(tenant, TestShares.Everything with { Sections = [(ShareSection)99] }));
+        Assert.Equal(ShareProblem.InvalidFrameOrigin, await ProblemAsync(tenant, TestShares.Everything with { FrameOrigins = ["https://a.example; script-src *"] }));
+        Assert.Empty(await _shares.Service.ListAsync(tenant.Access, tenant.SiteId, Token));
+    }
+
+    [Fact]
+    public async Task Shares_AreManagedOnlyInsideTheWorkspaceAndNotByViewers()
+    {
+        var mine = await database.CreateTenantAsync();
+        var theirs = await database.CreateTenantAsync();
+        var share = await _shares.CreateAsync(theirs);
+        var viewer = new WorkspaceAccess(theirs.Access.WorkspaceId, "", "", WorkspaceRole.Viewer, theirs.PersonId);
+        var visitor = (await _shares.Directory.OpenAsync(share.Slug, null, Token))!.Access!;
+
+        foreach (var (access, expected) in new[] { (mine.Access, ShareProblem.NotFound), (viewer, ShareProblem.NotAllowed), (visitor, ShareProblem.NotAllowed) })
+        {
+            Assert.Empty(await _shares.Service.ListAsync(access, theirs.SiteId, Token));
+            Assert.Equal(expected, (await _shares.Service.SaveAsync(access, theirs.SiteId, null, TestShares.Everything, Token)).Problem);
+            Assert.Equal(expected, (await _shares.Service.SaveAsync(access, theirs.SiteId, share.Id, TestShares.Everything, Token)).Problem);
+            Assert.Equal(expected, await _shares.Service.SwitchAsync(access, theirs.SiteId, share.Id, false, Token));
+            Assert.Equal(expected, await _shares.Service.DeleteAsync(access, theirs.SiteId, share.Id, Token));
+        }
+
+        Assert.Equal(share.Revision, Assert.Single(await _shares.Service.ListAsync(theirs.Access, theirs.SiteId, Token)).Revision);
+    }
+
+    private async Task<ShareProblem> ProblemAsync(TestTenant tenant, ShareDraft draft) =>
+        (await _shares.Service.SaveAsync(tenant.Access, tenant.SiteId, null, draft, Token)).Problem;
+}
