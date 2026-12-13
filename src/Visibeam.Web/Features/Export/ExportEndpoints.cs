@@ -13,6 +13,9 @@ namespace Visibeam.Web.Features.Export;
 
 internal static class ExportEndpoints
 {
+    private const string ListsName = "lists";
+    private const string ComparisonName = "comparison";
+
     public static void MapExports(this IEndpointRouteBuilder routes)
     {
         var exports = routes.MapGroup("/w/{slug}/{siteId:guid}/export").RequireAuthorization();
@@ -25,14 +28,14 @@ internal static class ExportEndpoints
     private static async Task<IResult> ListsAsync(
         HttpContext http, string slug, Guid siteId, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text)
     {
-        if (await access.OpenAsync(http, slug, siteId) is not { } request)
+        if (await access.OpenAsync(http, slug, siteId, ListsName) is not { } request)
         {
             return Results.NotFound();
         }
 
         var cancellationToken = http.RequestAborted;
         await using var session = await sessions.OpenAsync(request.Context.Access, cancellationToken);
-        ExportFile.Describe(http.Response, request, "lists", ExportFile.Zip);
+        ExportFile.Describe(http.Response, request, ListsName, ExportFile.Zip);
         await using var output = new ResponseStream(http.Response.BodyWriter);
         await using var archive = await ZipArchive.CreateAsync(output, ZipArchiveMode.Create, leaveOpen: true, entryNameEncoding: null, cancellationToken);
         foreach (var kind in Enum.GetValues<ListKind>())
@@ -61,7 +64,7 @@ internal static class ExportEndpoints
     private static async Task<IResult> TableAsync(
         HttpContext http, string slug, Guid siteId, string name, Func<ReportAddress, IReadOnlyList<FilterField>> fields, bool keepsEmpty, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text)
     {
-        if (await access.OpenAsync(http, slug, siteId) is not { } request)
+        if (await access.OpenAsync(http, slug, siteId, name) is not { } request)
         {
             return Results.NotFound();
         }
@@ -76,13 +79,13 @@ internal static class ExportEndpoints
     private static async Task<IResult> ComparisonAsync(
         HttpContext http, string slug, Guid siteId, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text)
     {
-        if (await access.OpenAsync(http, slug, siteId) is not { Before: { } before } request)
+        if (await access.OpenAsync(http, slug, siteId, ComparisonName) is not { Before: { } before } request)
         {
             return Results.NotFound();
         }
 
         await using var session = await sessions.OpenAsync(request.Context.Access, http.RequestAborted);
-        ExportFile.Describe(http.Response, request, "comparison", ExportFile.Csv);
+        ExportFile.Describe(http.Response, request, ComparisonName, ExportFile.Csv);
         var rows = new CompareChoices(request.Address).Request(new(text));
         await tables.WriteAsync(http.Response.Body, session, request.Scope, before.Range, rows, http.RequestAborted);
         return Results.Empty;

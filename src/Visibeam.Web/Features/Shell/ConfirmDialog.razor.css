@@ -1,0 +1,5 @@
+dialog { text-align: left; white-space: normal; }
+
+dialog ::deep .confirm { display: grid; gap: var(--s4); padding: var(--s6); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }

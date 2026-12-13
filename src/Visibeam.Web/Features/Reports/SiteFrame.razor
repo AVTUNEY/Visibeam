@@ -35,6 +35,10 @@
         </div>
     </div>
     <SectionNavigation Context="Context" Address="Address" Section="Section" />
+    @if (Context.Site.MovedFrom is not null)
+    {
+        <p role="status" class="moving">@Text["MoveRunning"]</p>
+    }
     @if (Activity is { FirstEventAt: null } && Context.Site.Kind != SiteKind.Website)
     {
         <TrackedWaiting Site="Context.Site" />

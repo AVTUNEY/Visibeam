@@ -1,0 +1,58 @@
+@implements IDisposable
+@inject CurrentWorkspace Workspaces
+@inject NavigationManager Navigation
+
+@code {
+    private static readonly TimeSpan _interval = TimeSpan.FromSeconds(15);
+
+    private readonly CancellationTokenSource _closing = new();
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ = InvokeAsync(WatchAsync);
+        }
+    }
+
+    private async Task WatchAsync()
+    {
+        try
+        {
+            while (!_closing.IsCancellationRequested)
+            {
+                await Task.Delay(_interval, _closing.Token);
+                if (!await IsUnchangedAsync())
+                {
+                    Navigation.Refresh(forceReload: true);
+                    return;
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+    }
+
+    private async Task<bool> IsUnchangedAsync()
+    {
+        try
+        {
+            return (await Workspaces.FindAsync(Access.Slug, _closing.Token))?.Role == Access.Role;
+        }
+        catch (Npgsql.NpgsqlException)
+        {
+            return true;
+        }
+    }
+}

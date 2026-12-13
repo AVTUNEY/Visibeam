@@ -1,0 +1,193 @@
+AccountSettings|Account settings|ანგარიშის პარამეტრები
+JoinOrCreate|Join or create a workspace|სამუშაო სივრცეში შესვლა ან შექმნა
+Administration|Administration|ადმინისტრირება
+Members|Members|წევრები
+Profile|Profile and display|პროფილი და ჩვენება
+EmailByAdministrator|An administrator can change it.|მისი შეცვლა ადმინისტრატორს შეუძლია.
+TimeZone|Time zone|დროის სარტყელი
+FirstDayOfWeek|First day of the week|კვირის პირველი დღე
+StandardPeriod|Period that reports open with|პერიოდი, რომლითაც ანგარიშები იხსნება
+LikeThisBrowser|Like this browser|როგორც ამ ბრაუზერში
+LikeTheLanguage|Usual for the language|როგორც ენაშია მიღებული
+AccountUnknownChoice|One of the choices is not known. Choose again.|ერთ-ერთი არჩევანი უცნობია. აირჩიეთ თავიდან.
+CurrentPassword|Current password|მიმდინარე პაროლი
+NewPassword|New password|ახალი პაროლი
+PasswordWrong|This is not your current password.|ეს არ არის თქვენი მიმდინარე პაროლი.
+PasswordEndsSessions|Every other device is signed out.|ყველა სხვა მოწყობილობა სისტემიდან გამოვა.
+ChangePassword|Change password|პაროლის შეცვლა
+SignedInDevices|Where you are signed in|სად ხართ შესული
+SignedInAt|Signed in|შესვლა
+LastSeen|Last seen|ბოლოს ნანახია
+EndSession|Sign out|გამოსვლა
+EndSessionOf|Sign out of {0}|გამოსვლა: {0}
+EndOtherSessions|Sign out everywhere else|სხვაგან ყველგან გამოსვლა
+UnknownDevice|Unknown browser|უცნობი ბრაუზერი
+ThisDevice|This device|ეს მოწყობილობა
+NoWorkspaces|You are not a member of a workspace.|თქვენ არცერთი სამუშაო სივრცის წევრი არ ხართ.
+SettingsOf|Settings of {0}|პარამეტრები: {0}
+WorkspaceSettings|Members and settings|წევრები და პარამეტრები
+Role|Role|როლი
+RoleViewer|View only|მხოლოდ ნახვა
+RoleMember|Member|წევრი
+RoleManager|Manager|მენეჯერი
+RoleOwner|Owner|მფლობელი
+RoleOf|Role of {0}|როლი: {0}
+ChangeRole|Change role|როლის შეცვლა
+ChangeRoleOf|Change the role of {0}|როლის შეცვლა: {0}
+RolesTitle|What each role may do|რა შეუძლია თითოეულ როლს
+Right|What|უფლება
+RightViewReports|See and export every report|ყველა ანგარიშის ნახვა და ექსპორტი
+RightManageSites|Add, change, reset and delete sites, links, notes and segments|საიტების, ბმულების, შენიშვნებისა და სეგმენტების დამატება, შეცვლა, განულება და წაშლა
+RightMoveSites|Move sites to another workspace|საიტების სხვა სივრცეში გადატანა
+RightManageMembers|Rename the workspace, invite people, change roles, remove members|სივრცის გადარქმევა, მოწვევა, როლების შეცვლა, წევრების მოცილება
+RightViewAuditLog|Read the audit log|ჟურნალის ნახვა
+RightManageOwners|Make and change owners|მფლობელების დანიშვნა და შეცვლა
+RightDeleteWorkspace|Delete the workspace|სამუშაო სივრცის წაშლა
+Allowed|Yes|კი
+NotAllowedShort|No|არა
+YourRole|Your role here: {0}.|თქვენი როლი აქ: {0}.
+RemoveMember|Remove|მოცილება
+RemoveNamed|Remove {0}|მოცილება: {0}
+RemoveMemberHelp|They lose access at once. Invitations they made stop working.|წვდომას მაშინვე დაკარგავს. მისი შექმნილი მოწვევები აღარ იმუშავებს.
+MemberDisabled|Account is disabled|ანგარიში გათიშულია
+MemberViewOnly|View only in every workspace|ყველა სივრცეში მხოლოდ ნახვა
+Invitations|Invitations|მოწვევები
+InvitationsHelp|Whoever has the link and an account here can join with the role you choose.|ვისაც ბმული და აქ ანგარიში აქვს, შეძლებს შემოსვლას თქვენ მიერ არჩეული როლით.
+InvitationReady|The invitation is ready.|მოწვევა მზადაა.
+ShownOnce|It is shown only now. Copy it and send it yourself.|ის მხოლოდ ახლა ჩანს. დააკოპირეთ და თავად გაგზავნეთ.
+CopyLink|Copy link|ბმულის კოპირება
+CopyCode|Copy code|კოდის კოპირება
+ValidFor|Valid for|მოქმედების ვადა
+LifetimeDay|1 day|1 დღე
+LifetimeWeek|7 days|7 დღე
+LifetimeMonth|30 days|30 დღე
+LifetimeUnlimited|Until revoked|გაუქმებამდე
+CreateInvitation|Create invitation|მოწვევის შექმნა
+OpenInvitations|Open invitations|მოქმედი მოწვევები
+CreatedBy|Created by|ვინ შექმნა
+CreatedAt|Created|შექმნილია
+ValidUntil|Valid until|მოქმედებს
+Revoke|Revoke|გაუქმება
+RevokeOf|Revoke the invitation as {0}|მოწვევის გაუქმება: {0}
+LeaveWorkspace|Leave workspace|სივრცის დატოვება
+LeaveNamed|Leave {0}|დატოვება: {0}
+LeaveHelp|You lose access to its sites. To return you need a new invitation.|დაკარგავთ წვდომას მის საიტებზე. დასაბრუნებლად ახალი მოწვევა დაგჭირდებათ.
+LeaveConfirm|You lose access at once.|წვდომას მაშინვე დაკარგავთ.
+DeleteWorkspace|Delete workspace|სამუშაო სივრცის წაშლა
+DeleteWorkspaceHelp|Everybody loses access at once. All its sites, links and pixels and their data are removed in the background.|ყველა მაშინვე დაკარგავს წვდომას. საიტები, ბმულები, პიქსელები და მათი მონაცემები ფონურად წაიშლება.
+WorkspaceNotAllowed|Your role does not allow this.|თქვენი როლი ამის უფლებას არ იძლევა.
+WorkspaceNotFound|It no longer exists.|ის აღარ არსებობს.
+WorkspaceNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.
+WorkspaceNameDoesNotMatch|This is not the name of the workspace.|ეს არ არის სამუშაო სივრცის სახელი.
+WorkspaceLastOwner|A workspace needs an owner. Make somebody else an owner first.|სამუშაო სივრცეს მფლობელი სჭირდება. ჯერ სხვა დანიშნეთ მფლობელად.
+WorkspaceInvitationNotValid|This invitation is not valid. It may have ended or been revoked.|ეს მოწვევა არ მოქმედებს. შესაძლოა ვადა გაუვიდა ან გაუქმდა.
+WorkspaceAlreadyMember|You are already a member.|თქვენ უკვე წევრი ხართ.
+JoinWorkspace|Join workspace|სივრცეში შესვლა
+InvitationOffer|You are invited to {0}. Your role: {1}.|თქვენ მოწვეული ხართ: {0}. თქვენი როლი: {1}.
+InvitationCode|Invitation code|მოწვევის კოდი
+InvitationCodeHint|12 letters and digits, from the person who invites you.|12 ასო და ციფრი, რომელსაც მომწვევი გადმოგცემთ.
+Continue|Continue|გაგრძელება
+CreateWorkspace|Create workspace|სამუშაო სივრცის შექმნა
+CreateNotAllowed|On this installation only administrators create workspaces.|ამ ინსტალაციაში სამუშაო სივრცეებს მხოლოდ ადმინისტრატორები ქმნიან.
+MoveTitle|Move to another workspace|სხვა სივრცეში გადატანა
+MoveHelp|All its data, segments, cohorts and notes go with it. Collection does not stop.|მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა და შენიშვნა. შეგროვება არ ჩერდება.
+MoveRunning|The data is being moved from another workspace. Numbers are complete when this note disappears.|მონაცემები სხვა სივრციდან გადმოდის. რიცხვები სრული იქნება, როცა ეს შეტყობინება გაქრება.
+MoveNowhere|You have no other workspace where you may add sites.|სხვა სივრცე, სადაც საიტის დამატება შეგიძლიათ, არ გაქვთ.
+MoveSite|Move|გადატანა
+MoveNamed|Move {0}|გადატანა: {0}
+MoveTo|To workspace|სამუშაო სივრცეში
+MoveConsequence|Members of this workspace lose it at once.|ამ სივრცის წევრები მასზე წვდომას მაშინვე დაკარგავენ.
+MoveNotAllowed|Your role in one of the two workspaces does not allow this.|ერთ-ერთ სივრცეში თქვენი როლი ამის უფლებას არ იძლევა.
+MoveNotFound|It no longer exists.|ის აღარ არსებობს.
+MoveBusy|Its data is being removed or moved right now. Try again when that is done.|მისი მონაცემები ახლა იშლება ან გადადის. სცადეთ, როცა დასრულდება.
+People|People|ადამიანები
+PersonName|Name|სახელი
+AddPerson|Add person|ადამიანის დამატება
+FindPerson|Find a person|ადამიანის ძებნა
+FindWorkspace|Find a workspace|სამუშაო სივრცის ძებნა
+Find|Find|ძებნა
+Actions|Actions|მოქმედებები
+Never|never|არასოდეს
+Owners|Owners|მფლობელები
+OneTimeLink|One-time link|ერთჯერადი ბმული
+OneTimeLinkHelp|With this link {0} chooses a password. It works once, for 7 days, and is shown only now. Copy it and send it yourself.|ამ ბმულით {0} აირჩევს პაროლს. ის ერთხელ მუშაობს, 7 დღის განმავლობაში, და მხოლოდ ახლა ჩანს. დააკოპირეთ და თავად გაგზავნეთ.
+NewLink|Password link|პაროლის ბმული
+NewLinkFor|Make a password link for {0}|პაროლის ბმული: {0}
+Disable|Disable|გათიშვა
+DisableNamed|Disable {0}|გათიშვა: {0}
+Enable|Enable|ჩართვა
+EnableNamed|Enable {0}|ჩართვა: {0}
+PersonIsDisabled|Disabled|გათიშულია
+DeletePersonHelp|The account, its memberships and its sessions are removed. The audit log keeps the name. This cannot be undone.|ანგარიში, წევრობები და სესიები წაიშლება. ჟურნალში სახელი დარჩება. ამის გაუქმება შეუძლებელია.
+InstallationViewOnly|View only everywhere|ყველგან მხოლოდ ნახვა
+InstallationStandard|Person|მომხმარებელი
+InstallationAdministrator|Administrator|ადმინისტრატორი
+AdministrationNotAllowed|Only an administrator can do this.|ეს მხოლოდ ადმინისტრატორს შეუძლია.
+AdministrationNotFound|It no longer exists.|ის აღარ არსებობს.
+AdministrationNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, არაუმეტეს 100 სიმბოლოსი.
+AdministrationInvalidEmail|Enter a complete email address.|შეიყვანეთ სრული ელფოსტის მისამართი.
+AdministrationEmailTaken|Somebody already uses this email address.|ამ ელფოსტას უკვე იყენებს ვიღაც.
+AdministrationLastAdministrator|An installation needs an administrator. Make somebody else one first.|ინსტალაციას ადმინისტრატორი სჭირდება. ჯერ სხვა დანიშნეთ.
+AdministrationOwnAccount|You cannot do this to your own account.|საკუთარ ანგარიშზე ამას ვერ გააკეთებთ.
+AdministrationOwnsWorkspaces|This person is the only owner of a workspace. It needs another owner first, or must be deleted.|ეს ადამიანი სამუშაო სივრცის ერთადერთი მფლობელია. სივრცეს ჯერ სხვა მფლობელი სჭირდება, ან უნდა წაიშალოს.
+AdministrationNameDoesNotMatch|What you typed does not match.|შეყვანილი ტექსტი არ ემთხვევა.
+AdministratorSeesNoReports|Administrators manage workspaces. They see reports only where they are members.|ადმინისტრატორები მართავენ სივრცეებს. ანგარიშებს მხოლოდ იქ ხედავენ, სადაც წევრები არიან.
+InstallationSettings|Installation settings|ინსტალაციის პარამეტრები
+WhoCreatesWorkspaces|Who may create workspaces|ვის შეუძლია სივრცის შექმნა
+CreationEveryone|Everyone except people who may only view|ყველას, გარდა მათი, ვისაც მხოლოდ ნახვა შეუძლია
+CreationAdministrators|Only administrators|მხოლოდ ადმინისტრატორებს
+PasswordFormOn|People sign in with email and password|შესვლა ელფოსტითა და პაროლით
+PasswordFormHelp|When this is off, only administrators can sign in with a password. Open sessions stay.|როცა გამორთულია, პაროლით მხოლოდ ადმინისტრატორები შედიან. გახსნილი სესიები რჩება.
+MailIsOn|This installation can send links for forgotten passwords.|ინსტალაციას შეუძლია დავიწყებული პაროლის ბმულის გაგზავნა.
+MailIsMissing|Mail is not set up, so people with a forgotten password need a link from you.|ელფოსტა გამართული არ არის, ამიტომ დავიწყებული პაროლის ბმული თქვენ უნდა მისცეთ.
+NothingFound|Nothing found.|ვერაფერი მოიძებნა.
+ForgottenPassword|Forgotten password?|დაგავიწყდათ პაროლი?
+RecoveryHelp|Enter your email. If there is an account, we send a link that works once, for an hour.|შეიყვანეთ ელფოსტა. თუ ანგარიში არსებობს, გამოგიგზავნით ბმულს, რომელიც ერთხელ მუშაობს, ერთი საათის განმავლობაში.
+RecoverySent|If there is an account with this address, a link is on its way.|თუ ამ მისამართით ანგარიში არსებობს, ბმული გზაშია.
+RecoveryNotAvailable|This installation cannot send mail. Ask an administrator for a link.|ეს ინსტალაცია ელფოსტას ვერ აგზავნის. ბმული ადმინისტრატორს სთხოვეთ.
+SendLink|Send link|ბმულის გაგზავნა
+ChooseNewPassword|Choose a new password|აირჩიეთ ახალი პაროლი
+LinkNotValid|This link no longer works|ეს ბმული აღარ მუშაობს
+LinkNotValidHelp|It was used already or its time is over. Ask for a new one.|ის უკვე გამოყენებულია ან ვადა გაუვიდა. მოითხოვეთ ახალი.
+PasswordSaved|The password is saved. Sign in with it.|პაროლი შენახულია. შედით მისი გამოყენებით.
+OnlyAdministratorsSignIn|Only administrators sign in with a password here.|აქ პაროლით მხოლოდ ადმინისტრატორები შედიან.
+RecoveryMailSubject|New password for {0}|ახალი პაროლი: {0}
+RecoveryMailIntro|Hello {0}, open this link to choose a new password. It works once, for an hour.|გამარჯობა, {0}. გახსენით ბმული და აირჩიეთ ახალი პაროლი. ის ერთხელ მუშაობს, ერთი საათის განმავლობაში.
+RecoveryMailIgnore|If you did not ask for it, ignore this message. Your password stays as it is.|თუ ეს არ მოგითხოვიათ, უგულებელყავით ეს შეტყობინება. თქვენი პაროლი არ შეიცვლება.
+AuditLog|Audit log|ჟურნალი
+AuditAction|Action|მოქმედება
+AuditSubject|Concerns|ეხება
+AuditPerson|Who|ვინ
+AuditDetails|Details|დეტალები
+AllActions|Every action|ყველა მოქმედება
+AllWorkspaces|Everywhere|ყველგან
+Newest|Newest|უახლესი
+Older|Older|უფრო ძველი
+AuditSignedIn|Signed in|შევიდა
+AuditSignInFailed|Failed sign-in|წარუმატებელი შესვლა
+AuditPasswordChanged|Changed the password|შეცვალა პაროლი
+AuditPasswordLinkCreated|Made a password link|შექმნა პაროლის ბმული
+AuditPasswordRecoveryRequested|Link for a forgotten password|დავიწყებული პაროლის ბმული
+AuditSessionsEnded|Signed out other devices|სხვა მოწყობილობებიდან გამოვიდა
+AuditPersonCreated|Added a person|დაამატა ადამიანი
+AuditPersonDisabled|Disabled a person|გათიშა ადამიანი
+AuditPersonEnabled|Enabled a person|ჩართო ადამიანი
+AuditPersonDeleted|Deleted a person|წაშალა ადამიანი
+AuditInstallationRoleChanged|Changed a role for the installation|შეცვალა როლი ინსტალაციაში
+AuditInstallationSettingsChanged|Changed installation settings|შეცვალა ინსტალაციის პარამეტრები
+AuditWorkspaceCreated|Created the workspace|შექმნა სამუშაო სივრცე
+AuditWorkspaceRenamed|Renamed the workspace|გადაარქვა სამუშაო სივრცეს
+AuditWorkspaceDeleted|Deleted a workspace|წაშალა სამუშაო სივრცე
+AuditMemberJoined|Joined|შემოუერთდა
+AuditMemberRoleChanged|Changed a role|შეცვალა როლი
+AuditMemberRemoved|Removed a member|მოაცილა წევრი
+AuditMemberLeft|Left|დატოვა
+AuditInvitationCreated|Created an invitation|შექმნა მოწვევა
+AuditInvitationRevoked|Revoked an invitation|გააუქმა მოწვევა
+AuditSiteCreated|Added a site|დაამატა საიტი
+AuditSiteChanged|Changed a site|შეცვალა საიტი
+AuditSiteReset|Reset a site|გაანულა საიტი
+AuditSiteDeleted|Deleted a site|წაშალა საიტი
+AuditSiteMovedAway|Moved a site to another workspace|გადაიტანა საიტი სხვა სივრცეში
+AuditSiteReceived|Moved a site here|გადმოიტანა საიტი აქ
+AuditDataExported|Exported data|გაიტანა მონაცემები

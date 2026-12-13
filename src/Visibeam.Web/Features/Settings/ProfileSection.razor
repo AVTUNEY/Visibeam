@@ -1,0 +1,66 @@
+@inherits PersonPage
+@inject AccountService Accounts
+
+<Question Id="profile" Title="@Text["Profile"]">
+    <PostForm Name="profile" Class="wide fields" OnSubmit="SaveAsync">
+        @if (_problem == AccountProblem.UnknownChoice)
+        {
+            <VbNotice IsProblem="true" Title="@Text["AccountUnknownChoice"]" />
+        }
+        <VbField Id="person-name" Name="Form.Name" Label="@Text["YourName"]" Value="@(Form?.Name ?? Http.User.Identity?.Name)" Error="@(_problem == AccountProblem.NameRequired ? Text["SiteNameRequired"].Value : null)" maxlength="100" autocomplete="name" required />
+        <VbField Id="person-email" Name="email" Label="@Text["Email"]" Value="@Http.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" Hint="@Text["EmailByAdministrator"]" disabled />
+        <VbSelect Id="language" Name="Form.Language" Label="@Text["Language"]" Value="@(Form?.Language ?? Http.User.Culture())" Options="LanguageOptions" />
+        <VbSelect Id="theme" Name="Form.Theme" Label="@Text["Appearance"]" Value="@(Form?.Theme ?? Http.User.Theme())" Options="ThemeOptions" />
+        <VbSelect Id="time-zone" Name="Form.TimeZone" Label="@Text["TimeZone"]" Value="@(Form?.TimeZone ?? Http.User.TimeZoneId())" Options="ZoneOptions" />
+        <VbSelect Id="first-day" Name="Form.FirstDay" Label="@Text["FirstDayOfWeek"]" Value="@(Form?.FirstDay ?? Http.User.FirstDayOfWeek()?.ToString())" Options="DayOptions" />
+        <VbSelect Id="period" Name="Form.Period" Label="@Text["StandardPeriod"]" Value="@(Form?.Period ?? Http.User.StandardRange()?.Code ?? "")" Options="PeriodOptions" />
+        <div class="actions"><VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton></div>
+    </PostForm>
+</Question>
+
+@code {
+    private AccountProblem _problem;
+
+    [SupplyParameterFromForm]
+    private SettingsForm? Form { get; set; }
+
+    private IReadOnlyList<SelectOption> LanguageOptions =>
+        [new("", Text["LikeThisBrowser"]), .. Hosting.Languages.All.Select(static culture => new SelectOption(culture.Name, culture.NativeName))];
+
+    private IReadOnlyList<SelectOption> ThemeOptions =>
+        [.. ViewerPreferences.Themes.Select(theme => new SelectOption(theme, Text[$"Theme{char.ToUpperInvariant(theme[0])}{theme[1..]}"]))];
+
+    private IReadOnlyList<SelectOption> ZoneOptions =>
+    [
+        new("", Text["LikeThisBrowser"]),
+        .. TimeZoneInfo.GetSystemTimeZones().Select(static zone => zone.Id).Where(static id => id.Contains('/', StringComparison.Ordinal) && !id.StartsWith("Etc/", StringComparison.Ordinal))
+            .Append(TimeZoneInfo.Utc.Id).Distinct().Order(StringComparer.Ordinal).Select(static id => new SelectOption(id, id.Replace('_', ' '))),
+    ];
+
+    private IReadOnlyList<SelectOption> DayOptions =>
+    [
+        new("", Text["LikeTheLanguage"]),
+        .. Enum.GetValues<DayOfWeek>().Select(static day => new SelectOption($"{day}", CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day))),
+    ];
+
+    private IReadOnlyList<SelectOption> PeriodOptions =>
+        [.. Enum.GetValues<RangePreset>().Select(preset => new SelectOption(RangeCode(preset), Text[$"Range{preset}"]))];
+
+    private static string RangeCode(RangePreset preset) => preset == RangeSelection.Default.Preset ? "" : RangeSelection.Of(preset).Code;
+
+    private async Task SaveAsync()
+    {
+        var draft = (Form ?? new()).Draft();
+        _problem = await Accounts.SaveProfileAsync(PersonId, draft, Aborted);
+        if (_problem == AccountProblem.None)
+        {
+            PreferenceCookies.SetTheme(Http, draft.Theme);
+            if (draft.Culture is { } language)
+            {
+                PreferenceCookies.SetLanguage(Http, language);
+            }
+
+            Finish(Paths.Account);
+        }
+    }
+}

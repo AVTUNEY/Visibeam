@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Http.Extensions;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Auditing;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Reports;
 
 namespace Visibeam.Web.Features.Export;
 
-public sealed class ExportAccess(WorkspaceDirectory workspaces, SiteContexts contexts, ReportRunner runner)
+public sealed class ExportAccess(WorkspaceDirectory workspaces, SiteContexts contexts, ReportRunner runner, AuditLog audit)
 {
-    public async Task<ReportRequest?> OpenAsync(HttpContext http, string slug, Guid siteId)
+    public async Task<ReportRequest?> OpenAsync(HttpContext http, string slug, Guid siteId, string name)
     {
         var cancellationToken = http.RequestAborted;
         if (http.User.PersonId() is not { } personId || await workspaces.FindAsync(personId, slug, cancellationToken) is not { } access)
@@ -16,6 +17,12 @@ public sealed class ExportAccess(WorkspaceDirectory workspaces, SiteContexts con
         }
 
         var context = await contexts.OpenAsync(access, siteId, ViewerPreferences.Read(http).TimeZoneId, cancellationToken);
-        return context is null ? null : await runner.PrepareAsync(context, ReportAddress.Parse(new(http.Request.GetEncodedUrl())), cancellationToken);
+        if (context is null)
+        {
+            return null;
+        }
+
+        await audit.RecordAsync(access, new(AuditAction.DataExported, context.Site.Name, null, name), cancellationToken);
+        return await runner.PrepareAsync(context, ReportAddress.Parse(new(http.Request.GetEncodedUrl()), http.User.StandardRange()), cancellationToken);
     }
 }

@@ -1,0 +1,90 @@
+@inherits PersonPage
+@inject MemberService Members
+
+<Question Id="members" Title="@Text["Members"]">
+    <div class="wide">
+        @if (WorkspaceWords.Of(_problem, Text) is { } problem)
+        {
+            <div class="problem"><VbNotice IsProblem="true" Title="@problem" /></div>
+        }
+        <VbTable Caption="@Text["Members"]">
+            <Head>
+                <th scope="col">@Text["PersonName"]</th>
+                <th scope="col">@Text["Role"]</th>
+                @if (Manages)
+                {
+                    <th scope="col"><span class="hidden-text">@Text["RemoveMember"]</span></th>
+                }
+            </Head>
+            <Body>
+                @foreach (var member in _members)
+                {
+                    <tr>
+                        <th scope="row">
+                            <span class="name">@member.Name</span>
+                            @if (member.Email is not null)
+                            {
+                                <span class="note">@member.Email</span>
+                            }
+                            @if (member.IsDisabled || member.IsViewOnlyEverywhere)
+                            {
+                                <span class="note">@Text[member.IsDisabled ? "MemberDisabled" : "MemberViewOnly"]</span>
+                            }
+                        </th>
+                        <td>
+                            @if (Manages && Access.Role.CanAssign(member.Role))
+                            {
+                                <PostForm Name="@($"role-{member.PersonId}")" Class="change" OnSubmit="() => ChangeAsync(member)">
+                                    <VbSelect Id="@($"role-of-{member.PersonId}")" Name="Form.Role" Label="@Text["RoleOf", member.Name]" HidesLabel="true" Value="@($"{member.Role}")" Options="WorkspaceWords.Roles(Access.Role, Text)" />
+                                    <button type="submit" class="text-button" aria-label="@Text["ChangeRoleOf", member.Name]">@Text["ChangeRole"]</button>
+                                </PostForm>
+                            }
+                            else
+                            {
+                                @Text[$"Role{member.Role}"]
+                            }
+                        </td>
+                        @if (Manages)
+                        {
+                            <td class="number">
+                                @if (member.PersonId != Access.PersonId && Access.Role.CanAssign(member.Role))
+                                {
+                                    <ConfirmDialog Id="@($"remove-{member.PersonId}")" Title="@Text["RemoveNamed", member.Name]" Action="@Text["RemoveMember"]" Label="@Text["RemoveNamed", member.Name]" Help="@Text["RemoveMemberHelp"]" OnConfirm="() => RemoveAsync(member)" />
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </Body>
+        </VbTable>
+    </div>
+</Question>
+
+@code {
+    private IReadOnlyList<WorkspaceMember> _members = [];
+    private WorkspaceProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [SupplyParameterFromForm]
+    private WorkspaceForm? Form { get; set; }
+
+    private bool Manages => Access.Allows(WorkspaceRight.ManageMembers);
+
+    protected override async Task OnInitializedAsync() => _members = await Members.ListAsync(Access, Aborted);
+
+    private async Task ChangeAsync(WorkspaceMember member) =>
+        Show(await Members.ChangeRoleAsync(Access, member.PersonId, Form?.ChosenRole ?? default, Aborted));
+
+    private async Task RemoveAsync(WorkspaceMember member) => Show(await Members.RemoveAsync(Access, member.PersonId, Aborted));
+
+    private void Show(WorkspaceProblem problem)
+    {
+        _problem = problem;
+        if (problem == WorkspaceProblem.None)
+        {
+            Finish(Paths.WorkspaceSettings(Access.Slug));
+        }
+    }
+}

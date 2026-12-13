@@ -11,6 +11,7 @@ using Visibeam.Domain.Branding;
 using Visibeam.Storage;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Features.Audiences;
+using Visibeam.Web.Features.Auditing;
 using Visibeam.Web.Features.Breakdown;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Events;
@@ -33,6 +34,7 @@ services.AddSingleton(builder.Configuration.GetSection(CollectorAddress.Section)
 services.AddSingleton(builder.Configuration.GetSection(IconOptions.Section).Get<IconOptions>() ?? new());
 services.AddSingleton<IconStore>();
 services.AddWebStorage(builder.Configuration.GetSection(DatabaseOptions.Section).Get<DatabaseOptions>() ?? new());
+services.AddAccountPages(builder.Configuration);
 services.AddRazorComponents().AddInteractiveServerComponents()
     .AddHubOptions(static options => options.MaximumReceiveMessageSize = LimitedStateSerializer<object>.LargestMessage);
 services.AddSingleton(typeof(PersistentComponentStateSerializer<>), typeof(LimitedStateSerializer<>));
@@ -45,6 +47,7 @@ services.AddAuthorization();
 services.AddSingleton<SignInAttempts>();
 services.AddScoped<AuthenticationStateProvider, SessionStateProvider>();
 services.AddScoped<CurrentWorkspace>();
+services.AddScoped<ViewerMoments>();
 services.AddScoped<SiteContexts>();
 services.AddScoped<ReportRunner>();
 services.AddScoped<ValueSuggestions>();
@@ -87,6 +90,7 @@ if (!app.Environment.IsDevelopment())
 app.UseSecurityHeaders();
 app.UseRequestLocalization();
 app.UseAuthentication();
+app.UsePersonCulture();
 app.UseAuthorization();
 app.UseAntiforgery();
 app.MapStaticAssets();
@@ -94,6 +98,7 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = static 
 app.MapHealthChecks("/health/ready");
 app.MapAccountActions();
 app.MapExports();
+app.MapAuditExports();
 app.MapIcons();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 await app.RunAsync();

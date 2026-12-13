@@ -1,0 +1,9 @@
+.wide { grid-column: 1 / -1; }
+
+.role { width: 14%; }
+
+.role[aria-current] { color: var(--ink); font-weight: 600; }
+
+.no { color: var(--ink-3); }
+
+.own { padding-top: var(--s4); color: var(--ink-3); font-size: var(--size-2); }
