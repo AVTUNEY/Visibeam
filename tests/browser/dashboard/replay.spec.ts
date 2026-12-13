@@ -101,6 +101,8 @@ const ownViolations = async (page: Page) => {
   return result.violations.map(item => `${item.id}: ${item.nodes[0].html.slice(0, 160)}`);
 };
 
+const stageOf = (page: Page) => page.frames().find(frame => frame.url().endsWith('/replay-stage'))!;
+
 const recorded = (page: Page) => page.frameLocator('.replay iframe, .heat iframe').frameLocator('iframe');
 
 test('a visit is listed, found, and played with what happened in it', async ({ page }) => {
@@ -135,7 +137,8 @@ test('a visit is listed, found, and played with what happened in it', async ({ p
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible({ timeout: 10_000 });
   await list.getByRole('button', { name: 'Event buy' }).first().press('Enter');
   await expect(list.getByRole('button', { name: /Event buy|Clicked/ }).and(page.locator('[aria-current="true"]'))).toBeVisible();
-  const text = await recorded(page).locator('html').evaluate(element => element.outerHTML);
+  const text = await stageOf(page).evaluate(() => document.querySelector('iframe')!.contentDocument!.documentElement.outerHTML);
+  expect(text).toContain('Blue cups');
   expect(text).not.toContain(secret);
   expect(text).not.toContain('ada@mail');
 });
