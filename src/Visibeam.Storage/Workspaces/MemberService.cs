@@ -72,6 +72,11 @@ public sealed class MemberService(TenantSessions sessions, TimeProvider clock)
 
     public async Task<WorkspaceProblem> LeaveAsync(WorkspaceAccess access, CancellationToken cancellationToken)
     {
+        if (access.IsThroughKey)
+        {
+            return WorkspaceProblem.NotAllowed;
+        }
+
         await using var session = await sessions.OpenAsync(access, cancellationToken);
         if (await MemberLock.TakeAsync(session, cancellationToken) is null
             || await session.Configuration.Memberships.SingleOrDefaultAsync(item => item.PersonId == access.PersonId, cancellationToken) is not { } member)

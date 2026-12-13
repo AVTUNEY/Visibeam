@@ -4,7 +4,7 @@ namespace Visibeam.Storage.Tenancy;
 
 public sealed record WorkspaceAccess
 {
-    internal WorkspaceAccess(Guid workspaceId, string name, string slug, WorkspaceRole role, Guid? personId = null, string? personName = null)
+    internal WorkspaceAccess(Guid workspaceId, string name, string slug, WorkspaceRole role, Guid? personId = null, string? personName = null, bool isThroughKey = false)
     {
         WorkspaceId = workspaceId;
         Name = name;
@@ -12,6 +12,7 @@ public sealed record WorkspaceAccess
         Role = role;
         PersonId = personId;
         PersonName = personName;
+        IsThroughKey = isThroughKey;
     }
 
     public Guid WorkspaceId { get; }
@@ -25,6 +26,8 @@ public sealed record WorkspaceAccess
     public Guid? PersonId { get; }
 
     public string? PersonName { get; }
+
+    public bool IsThroughKey { get; }
 
     public bool CanManageSites => Allows(WorkspaceRight.ManageSites);
 

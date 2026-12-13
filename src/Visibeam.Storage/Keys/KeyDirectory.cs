@@ -40,7 +40,10 @@ public sealed class KeyDirectory(WebDataSource database, TimeProvider clock)
             description.MayChange,
             [
                 .. workspaces.Join(
-                    found, static workspace => workspace.Id, static row => row.WorkspaceId, (workspace, row) => new WorkspaceAccess(workspace.Id, workspace.Name, workspace.Slug, row.Role, personId, person)),
+                    found,
+                    static workspace => workspace.Id,
+                    static row => row.WorkspaceId,
+                    (workspace, row) => new WorkspaceAccess(workspace.Id, workspace.Name, workspace.Slug, row.Role, personId, person, isThroughKey: true)),
             ]);
     }
 
