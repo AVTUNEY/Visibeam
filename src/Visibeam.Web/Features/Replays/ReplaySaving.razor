@@ -1,0 +1,90 @@
+@using Visibeam.Analytics.Recording
+@using Visibeam.Storage.Recording
+@inject RecordingService Recordings
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<form class="stack" @onsubmit="SaveAsync">
+    <VbField Id="replay-name" Name="name" Label="@Text["ReplayName"]" Hint="@Text[Recording.IsSaved ? "ReplaySavedHint" : "ReplaySaveHint"]" Value="@_name" Error="@(_problem is null ? null : Text[_problem].Value)" maxlength="100" autocomplete="off" @oninput="change => _name = change.Value?.ToString() ?? string.Empty" />
+    <div class="actions">
+        <VbButton Type="submit">@Text[Recording.IsSaved ? "ReplayRename" : "ReplaySave"]</VbButton>
+        @if (Recording.IsSaved)
+        {
+            <VbButton @onclick="ReleaseAsync">@Text["ReplayRelease"]</VbButton>
+        }
+        @if (_isSure)
+        {
+            <VbButton @onclick="DeleteAsync">@Text["ReplayDeleteNow"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" @onclick="() => _isSure = false">@Text["Cancel"]</VbButton>
+        }
+        else
+        {
+            <VbButton Tone="ButtonTone.Quiet" @onclick="() => _isSure = true">@Text["ReplayDelete"]</VbButton>
+        }
+        <span role="status">@(_isDone ? Text["Saved"].Value : null)</span>
+    </div>
+</form>
+
+@code {
+    private string _name = "";
+    private string? _problem;
+    private bool _isDone;
+    private bool _isSure;
+
+    [Parameter, EditorRequired]
+    public required RecordingRow Recording { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnInitialized() => _name = Recording.Name ?? "";
+
+    private Task SaveAsync() => ChangeAsync(() => Recordings.SaveAsync(Context.Access, Context.Site.Id, Recording.VisitId, _name, CancellationToken.None));
+
+    private async Task ReleaseAsync()
+    {
+        _name = "";
+        await ChangeAsync(() => Recordings.ReleaseAsync(Context.Access, Context.Site.Id, Recording.VisitId, CancellationToken.None));
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (await RunAsync(() => Recordings.DeleteAsync(Context.Access, Context.Site.Id, Recording.VisitId, CancellationToken.None)))
+        {
+            Navigation.NavigateTo(SiteSection.Replays.Path(Context));
+        }
+    }
+
+    private async Task ChangeAsync(Func<Task<RecordingChange>> change)
+    {
+        _isDone = await RunAsync(change);
+        if (_isDone)
+        {
+            await OnChanged.InvokeAsync();
+        }
+    }
+
+    private async Task<bool> RunAsync(Func<Task<RecordingChange>> change)
+    {
+        RecordingChange? result = null;
+        try
+        {
+            result = await change();
+        }
+        catch (Npgsql.NpgsqlException)
+        {
+            _problem = "ReplayNotChanged";
+        }
+
+        _problem = result switch
+        {
+            RecordingChange.Done => null,
+            RecordingChange.InvalidName => "ReplayNameRequired",
+            _ => "ReplayNotChanged",
+        };
+        return result == RecordingChange.Done;
+    }
+}

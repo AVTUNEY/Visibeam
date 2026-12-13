@@ -13,7 +13,8 @@ namespace Visibeam.Storage.Tests.Moving;
 
 public sealed class SiteMoveTests(TestDatabase database)
 {
-    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts"];
+    private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts",
+        "recordings", "recording_chunks", "page_interactions", "page_snapshots"];
     private static readonly MoveLimits _small = new(3, 2);
 
     private readonly FakeTimeProvider _clock = new(EventBuilder.Start) { AutoAdvanceAmount = TimeSpan.Zero };
@@ -34,7 +35,7 @@ public sealed class SiteMoveTests(TestDatabase database)
         Assert.Equal(MoveProblem.None, await Move.RequestAsync(site.Tenant.Access, site.Tenant.SiteId, destination.WorkspaceId, Token));
         Assert.Null(await database.Sites.FindAsync(site.Tenant.Access, site.Tenant.SiteId, Token));
         Assert.NotNull((await database.Sites.FindAsync(destination, site.Tenant.SiteId, Token))!.MovedFrom);
-        foreach (var table in new[] { "audiences", "annotations", "saved_reports", "alert_rules", "report_schedules" })
+        foreach (var table in new[] { "audiences", "annotations", "saved_reports", "alert_rules", "report_schedules", "site_recorders" })
         {
             Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from {table} where workspace_id = '{destination.WorkspaceId}' and site_id = '{site.Tenant.SiteId}'"));
         }
@@ -182,6 +183,7 @@ public sealed class SiteMoveTests(TestDatabase database)
                 site.Events.View(visitor, session),
                 site.Events.Custom(visitor + 1, "buy", session) with { Properties = [new("a", PropertyKind.Text, "b")], Revenue = new(1, "EUR") },
                 site.Events.Identify(visitor + 2, $"person-{visitor}", session, new EventProperty("plan", PropertyKind.Text, "pro")));
+            await new RecordingBuilder(database, site.Tenant).FillAsync(site.Events.View(visitor, session, $"/{visitor}"));
         }
 
         var other = await database.CreateTenantAsync("Destination");

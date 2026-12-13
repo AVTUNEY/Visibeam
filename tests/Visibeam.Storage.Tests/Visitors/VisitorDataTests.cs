@@ -13,7 +13,8 @@ public sealed class VisitorDataTests(TestDatabase database)
     private const string Ada = "ada@example.test";
 
     private static readonly string[] _tables =
-        ["sessions", "visits", "events", "event_properties", "revenue", "session_properties", "vitals", "error_occurrences"];
+        ["sessions", "visits", "events", "event_properties", "revenue", "session_properties", "vitals", "error_occurrences",
+         "recordings", "recording_chunks", "page_interactions", "page_snapshots"];
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
@@ -69,6 +70,7 @@ public sealed class VisitorDataTests(TestDatabase database)
                 $"select count(*) from {table} where site_id = '{tenant.SiteId}' and session_id not in (select id from sessions where distinct_id = 'bob')"));
         }
 
+        Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from recording_chunks where site_id = '{tenant.SiteId}'"));
         Assert.Equal(1L, await database.ScalarAsync<long>($"select count(*) from sessions where site_id = '{tenant.SiteId}'"));
         Assert.Equal("only bob", await database.ScalarAsync<string>($"select string_agg(message, ',') from error_issues where site_id = '{tenant.SiteId}'"));
         Assert.Equal(VisitorProblem.NotFound, (await Visitors.EraseAsync(tenant.Access, tenant.SiteId, Ada, Token)).Problem);
@@ -122,7 +124,25 @@ public sealed class VisitorDataTests(TestDatabase database)
             events.Error(1, "only bob", bob),
         ];
         await new PostgresEventStore(database.Collector).WriteAsync([.. stored.Select(item => item.Error?.Message == "both" ? item with { Error = null, Kind = EventKind.Vitals, Vitals = new(2, 2, 2, 2, 2) } : item)], Token);
+        await RecordAsync(tenant, phone, "/ada");
+        await RecordAsync(tenant, bob, "/bob");
         return tenant;
+    }
+
+    private async Task RecordAsync(TestTenant tenant, Guid session, string path)
+    {
+        var (owner, page) = ($"'{tenant.SiteId}', '{tenant.Access.WorkspaceId}'", Guid.NewGuid());
+        var visit = await database.ScalarAsync<Guid>($"select id from visits where site_id = '{tenant.SiteId}' and session_id = '{session}'");
+        foreach (var sql in new[]
+        {
+            $"insert into recordings (site_id, workspace_id, visit_id, session_id, started_at, ended_at, chunks, moments, bytes) values ({owner}, '{visit}', '{session}', now(), now(), 1, 1, 1)",
+            $"insert into recording_chunks (site_id, workspace_id, visit_id, page_id, number, started_at, content) values ({owner}, '{visit}', '{page}', 0, now(), '\\x01')",
+            $"insert into page_interactions (site_id, workspace_id, visit_id, session_id, page_id, number, occurred_at, kind, path, width_class, page_width, page_height) values ({owner}, '{visit}', '{session}', '{page}', 0, now(), 1, '{path}', 1, 1, 1)",
+            $"insert into page_snapshots (site_id, workspace_id, session_id, path, width_class, taken_at, page_width, page_height, content) values ({owner}, '{session}', '{path}', 1, now(), 1, 1, '\\x01')",
+        })
+        {
+            await database.ExecuteAsync(sql);
+        }
     }
 
     private async Task<Dictionary<string, long>> CountAsync(TestTenant tenant)

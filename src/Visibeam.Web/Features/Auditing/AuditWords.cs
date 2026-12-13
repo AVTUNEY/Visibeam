@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Localization;
 using Visibeam.Domain.Accounts;
+using Visibeam.Domain.Recording;
 using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Auditing;
 using Visibeam.Web.Features.Plans;
@@ -24,6 +25,20 @@ public sealed class AuditWords(IStringLocalizer<Text> text, PlanWords plans)
         };
     }
 
+    private string Recorder(RecorderSettings settings)
+    {
+        var state = text[
+            "AuditRecorderState",
+            Share(settings.Replay, settings.ReplayRate),
+            Share(settings.Heatmap, settings.HeatmapRate),
+            text[$"Masking{settings.Masking}"],
+            settings.LongestSeconds,
+            settings.KeepDays].Value;
+        return settings.LeftOut.Length == 0 ? state : $"{state}, {text["RecorderLeftOut"]}: {settings.LeftOut}";
+    }
+
+    private string Share(bool isOn, int rate) => isOn ? $"{rate}%" : text["RecorderOffWord"].Value;
+
     private string? Value(AuditFact fact, string? value) => fact.Action switch
     {
         AuditAction.MemberJoined or AuditAction.MemberLeft or AuditAction.MemberRemoved or AuditAction.MemberRoleChanged or AuditAction.InvitationCreated
@@ -32,6 +47,7 @@ public sealed class AuditWords(IStringLocalizer<Text> text, PlanWords plans)
         AuditAction.PlanChanged when value is not null => plans.Name(value),
         AuditAction.SiteKeepingChanged when value is not null => value.Length == 0 ? text["NoLimit"] : text["DaysKept", value],
         AuditAction.VisitorErased when value is not null => text["RowsErased", value],
+        AuditAction.RecorderChanged when RecorderSettings.Parse(value) is { } settings => Recorder(settings),
         _ => value,
     };
 }

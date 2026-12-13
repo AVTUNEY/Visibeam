@@ -1,0 +1,65 @@
+@using Visibeam.Analytics.Recording
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Context.Site.Kind != SiteKind.Website || (Data is { Recorder.Replay: false, List.Total: 0 } && !_choices.HasSearch && !Address.HasAudience && !_choices.IsSaved))
+{
+    <RecorderNotice Context="Context" Title="@Text["ReplaysOff"]" />
+}
+else
+{
+    <div class="parts"><VbChoice Label="@Text["Replays"]" Items="Views" /></div>
+    <Question Id="replays" Title="@Text[_choices.IsSaved ? "QuestionSavedReplays" : "QuestionReplays"]" IsWide="true">
+        <div class="tools">
+            <VbSearch Id="find-replay" Label="@Text["ReplayFind"]" SubmitText="@Text["SessionFindAction"]" Value="@_choices.Find" OnSearch="text => Navigation.NavigateTo(_choices.OfSearch(text).Url)" />
+            <VbSelect Id="least-length" Label="@Text["ReplayLeastLength"]" Options="Lengths" Value="@_choices.LeastSeconds.ToString(CultureInfo.InvariantCulture)" ValueChanged="seconds => Navigation.NavigateTo(_choices.OfLength(seconds).Url)" />
+        </div>
+        @if (Data.List is not { } list)
+        {
+            <PartFailed />
+        }
+        else if (list.Rows.Count == 0)
+        {
+            <p class="none">@Text[EmptyKey]</p>
+        }
+        else
+        {
+            <RecordingTable Rows="list.Rows" Address="Address" Context="Context" />
+            <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="ReplayChoices.RowsPerPage" Total="list.Total" Format="Context.Format" />
+        }
+        @if (Data.Recorder is { Replay: true } recorder)
+        {
+            <p class="quiet small">@Text["ReplaysKept", recorder.ReplayRate, recorder.KeepDays]</p>
+        }
+        else if (Data.Recorder is { Replay: false })
+        {
+            <p class="quiet small">@Text["ReplaysStopped"]</p>
+        }
+    </Question>
+}
+
+@code {
+    private ReplayChoices _choices = null!;
+
+    [Parameter, EditorRequired]
+    public required ReplaysData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<MenuItem> Views =>
+        [new(Text["ReplaysAll"], _choices.OfView(false).Url, !_choices.IsSaved), new(Text["ReplaysSaved"], _choices.OfView(true).Url, _choices.IsSaved)];
+
+    private IReadOnlyList<SelectOption> Lengths =>
+    [
+        .. ReplayChoices.Lengths.Select(seconds => new SelectOption(
+            seconds.ToString(CultureInfo.InvariantCulture), seconds == 0 ? Text["ReplayAnyLength"] : Text["ReplayAtLeast", Context.Format.Duration(seconds)])),
+    ];
+
+    private string EmptyKey => _choices.HasSearch || Address.HasAudience ? "NoMatch" : _choices.IsSaved ? "NoSavedReplays" : "NoReplays";
+
+    protected override void OnParametersSet() => _choices = new(Address);
+}

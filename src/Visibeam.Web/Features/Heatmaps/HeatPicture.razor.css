@@ -1,0 +1,5 @@
+.widths { display: grid; justify-items: start; }
+
+.widths ::deep .choice { max-width: 100%; }
+
+.none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); max-width: 70ch; }

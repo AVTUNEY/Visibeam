@@ -1,7 +1,13 @@
+using Visibeam.Collector.Recording;
+
 namespace Visibeam.Collector.Collecting;
 
 internal sealed record CollectResponse(string Status, string? Code = null, string? Message = null)
 {
+    public RecorderInvitation? Recorder { get; init; }
+
+    public bool? WantsPage { get; init; }
+
     public static CollectResponse Stored { get; } = new("stored");
 
     public static CollectResponse Ignored { get; } = new("ignored");

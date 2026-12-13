@@ -25,6 +25,8 @@ public enum IconName
     Event,
     Minus,
     Pixel,
+    Play,
+    Pause,
     Grip,
     Undo,
 }

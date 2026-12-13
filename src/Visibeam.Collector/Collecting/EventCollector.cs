@@ -1,3 +1,4 @@
+using Visibeam.Collector.Recording;
 using Visibeam.Ingestion.Monitoring;
 using Visibeam.Ingestion.Payloads;
 using Visibeam.Ingestion.Queueing;
@@ -5,7 +6,7 @@ using Visibeam.Ingestion.Sites;
 
 namespace Visibeam.Collector.Collecting;
 
-internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics, ErrorAllowance errors, TimeProvider clock)
+internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, EventIntake intake, CollectorMetrics metrics, ErrorAllowance errors, RecorderInvitations recorders, TimeProvider clock)
 {
     public async Task<CollectResult> CollectAsync(EventPayload payload, RequestOrigin origin, CancellationToken cancellationToken)
     {
@@ -49,7 +50,10 @@ internal sealed class EventCollector(SiteDirectory sites, EventFactory factory, 
             return new(StatusCodes.Status200OK, CollectResponse.Ignored);
         }
 
-        return Answer(await intake.EnqueueAsync(outcome.Event));
+        var written = await intake.EnqueueAsync(outcome.Event);
+        return written == WriteResult.Stored && !payload.HasServerSideFields && recorders.For(site, outcome.Event) is { } invitation
+            ? new(StatusCodes.Status200OK, CollectResponse.Stored with { Recorder = invitation })
+            : Answer(written);
     }
 
     private CollectResult Answer(WriteResult result)

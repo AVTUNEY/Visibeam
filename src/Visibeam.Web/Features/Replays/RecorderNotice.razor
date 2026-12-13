@@ -1,0 +1,28 @@
+@inject IStringLocalizer<Text> Text
+
+@if (Context.Site.Kind != SiteKind.Website)
+{
+    <VbNotice Title="@Text["NothingToRecord"]"><p>@Text["NothingToRecordHelp"]</p></VbNotice>
+}
+else
+{
+    <VbNotice Title="@Title">
+        <p>@Text["RecorderOffHelp"]</p>
+        @if (Context.Access.CanManageSites)
+        {
+            <p><VbButton Tone="ButtonTone.Strong" Href="@($"{SiteSection.Settings.Path(Context)}#recorder")">@Text["RecorderOpenSettings"]</VbButton></p>
+        }
+        else
+        {
+            <p>@Text["RecorderAskMember"]</p>
+        }
+    </VbNotice>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+}

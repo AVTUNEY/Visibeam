@@ -26,6 +26,10 @@ public sealed record SiteSection(string TextKey, string Segment)
 
     public static SiteSection Retention { get; } = new("Retention", "retention");
 
+    public static SiteSection Replays { get; } = new("Replays", "replays");
+
+    public static SiteSection Heatmaps { get; } = new("Heatmaps", "heatmaps");
+
     public static SiteSection Campaigns { get; } = new("Campaigns", "campaigns");
 
     public static SiteSection Revenue { get; } = new("Revenue", "revenue");

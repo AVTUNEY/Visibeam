@@ -27,6 +27,7 @@
 | `AttributionQuery` | Visitors who reached a goal, and the first or last click credited for it |
 | `Vitals/*` | Percentiles and ratings of the web vitals: in total, over time, by one field |
 | `Errors/*` | Totals, series and values of errors; issues; occurrences of one issue and one occurrence whole |
+| `Recording/*` | The list of recordings, one recording with its content and moments; pages, clicks, elements, scroll depth and widths of heatmaps |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from

@@ -34,6 +34,11 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
         }
 
         response.EnsureSuccessStatusCode();
+        if (item.Recorded is { } recording)
+        {
+            await VisibeamRecording.SendAsync(new(database, tenant), tenant, EventId(item), item, recording);
+        }
+
         var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken);
         return answer.GetProperty("status").GetString() switch
         {
@@ -76,6 +81,7 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 ? await new VisibeamGrowth(session, scope, compared, request.Unit, labels, cancellationToken).ReadAsync(growth)
                 : null,
             Vitals = request.WantsVitals ? await new VisibeamVitals(session, scope, request.Unit, labels, cancellationToken).ReadAsync() : null,
+            Recording = request.WantsRecording ? await new VisibeamRecording(session, scope, cancellationToken).ReadAsync(request.Find) : null,
         };
     }
 

@@ -34,6 +34,8 @@ public sealed class CaseEvent
 
     public Dictionary<string, double>? Vitals { get; set; }
 
+    public CaseRecording? Recorded { get; set; }
+
     public bool NewPage { get; set; }
 
     public int Sends { get; set; } = 1;

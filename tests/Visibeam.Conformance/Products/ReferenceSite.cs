@@ -11,9 +11,9 @@ namespace Visibeam.Conformance.Products;
 
 internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToken, ReferenceReports reports) : ISite
 {
-
     private static readonly JsonSerializerOptions _json = new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
+    private readonly ReferenceRecording _recording = new(http, id);
     private readonly Dictionary<string, string> _tokens = new(StringComparer.Ordinal);
 
     public async Task<Delivery> SendAsync(TrafficEvent item, CancellationToken cancellationToken)
@@ -43,6 +43,11 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
         }
 
         _tokens[item.VisitorKey] = cache.GetString()!;
+        if (item.Recorded is { } recording)
+        {
+            await _recording.SendAsync(item, recording, cache.GetString()!, cancellationToken);
+        }
+
         return Delivery.Accepted;
     }
 
@@ -80,7 +85,16 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
                 : null,
             Growth = request.Growth is { } growth ? await reports.Growth(path => GetAsync(path, cancellationToken), query, request).ReadAsync(growth) : null,
             Vitals = request.WantsVitals ? await reports.Vitals(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync() : null,
+            Recording = request.WantsRecording ? await ReadRecordingAsync(request, query, cancellationToken) : null,
         };
+    }
+
+    private async Task<Comparing.EventFacts> ReadRecordingAsync(ReportRequest request, string query, CancellationToken cancellationToken)
+    {
+        var facts = await ReferenceRecording.ReadAsync(path => GetAsync(path, cancellationToken), query);
+        var untilNow = reports.Query(request with { Range = new(request.Range.From, TimeProvider.System.GetUtcNow().AddDays(1)) });
+        await ReferenceRecording.AddReplaysAsync(facts, path => GetAsync(path, cancellationToken), untilNow, request.Find);
+        return facts;
     }
 
     private async Task<Dictionary<ListKind, IReadOnlyList<BreakdownRow>>> ReadFullListsAsync(

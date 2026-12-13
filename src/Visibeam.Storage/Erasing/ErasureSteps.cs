@@ -2,7 +2,7 @@ namespace Visibeam.Storage.Erasing;
 
 internal static class ErasureSteps
 {
-    public static IReadOnlyList<string> EventTables { get; } = ["event_properties", "revenue", "events", "vitals", "error_occurrences"];
+    public static IReadOnlyList<string> EventTables { get; } = ["event_properties", "revenue", "events", "vitals", "error_occurrences", "page_interactions"];
 
     private const string LockSessions =
         """
@@ -67,6 +67,25 @@ internal static class ErasureSteps
         where site_id = $1 and first_seen_at < $2 and id = any($3)
         """;
 
+    private const string DeleteRecordings =
+        """
+        delete from recordings where site_id = $1 and visit_id in (
+            select visit_id from recordings where site_id = $1 and started_at < $2 limit $3)
+        """;
+
+    private const string DeletePages =
+        """
+        delete from page_snapshots where site_id = $1 and (path, width_class) in (
+            select path, width_class from page_snapshots where site_id = $1 and taken_at < $2 limit $3)
+        """;
+
+    public static async Task<bool> EraseRecordingsAsync(ErasurePiece piece, int recordings)
+    {
+        var deleted = await piece.ExecuteAsync(DeleteRecordings, recordings);
+        deleted += await piece.ExecuteAsync(DeletePages, recordings);
+        return deleted > 0;
+    }
+
     public static async Task<bool> EraseRowsAsync(ErasurePiece piece, string table, int rows)
     {
         var last = await piece.MomentAsync(
@@ -90,6 +109,9 @@ internal static class ErasureSteps
         await piece.ExecuteAsync("delete from events where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
         await piece.ExecuteAsync("delete from vitals where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
         await piece.ExecuteAsync("delete from error_occurrences where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
+        await piece.ExecuteAsync("delete from page_interactions where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
+        await piece.ExecuteAsync("delete from recordings where site_id = $1 and started_at < $2 and session_id = any($3)", ids);
+        await piece.ExecuteAsync("delete from page_snapshots where site_id = $1 and taken_at < $2 and session_id = any($3)", ids);
         await piece.ExecuteAsync("delete from visits where site_id = $1 and session_id = any($3) and ended_at < $2", ids);
         await piece.ExecuteAsync("delete from session_properties where site_id = $1 and session_id = any($3) and updated_at < $2", ids);
         await piece.ExecuteAsync("delete from sessions where site_id = $1 and id = any($3) and last_seen_at < $2", ids);

@@ -1,0 +1,70 @@
+@using Visibeam.Analytics.Recording
+@using Visibeam.Domain.Recording
+@using Visibeam.Web.Features.Replays
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Context.Site.Kind != SiteKind.Website || (Data is { Recorder.Heatmap: false, Pages.Total: 0 } && _choices.Find.Length == 0 && !Address.HasAudience))
+{
+    <RecorderNotice Context="Context" Title="@Text["HeatmapsOff"]" />
+}
+else
+{
+    <div class="parts"><VbChoice Label="@Text["Heatmaps"]" Items="Kinds" /></div>
+    <Question Id="pages" Title="@Text["QuestionHeatPages"]" IsWide="true">
+        <VbSearch Id="find-page" Label="@Text["HeatFind"]" SubmitText="@Text["SessionFindAction"]" Value="@_choices.Find" OnSearch="text => Navigation.NavigateTo(_choices.OfSearch(text))" />
+        @if (Data.Pages is { } pages)
+        {
+            <VbDataTable Columns="PageColumns" Rows="@pages.Rows.Select(PageRow).ToArray()" Caption="@Text["QuestionHeatPages"]" EmptyText="@Text[IsNarrowed ? "NoMatch" : "NoHeat"]" />
+            <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="HeatmapChoices.RowsPerPage" Total="pages.Total" Format="Context.Format" />
+        }
+        else
+        {
+            <PartFailed />
+        }
+    </Question>
+    @if (Data.Path is { } path)
+    {
+        <HeatPicture Data="Data" Path="@path" Choices="_choices" Context="Context" />
+    }
+    @if (Data.Recorder is { Heatmap: true } recorder)
+    {
+        <p class="quiet small note">@Text["HeatmapsKept", recorder.HeatmapRate, recorder.KeepDays]</p>
+    }
+    else if (Data.Recorder is { Heatmap: false })
+    {
+        <p class="quiet small note">@Text["HeatmapsStopped"]</p>
+    }
+}
+
+@code {
+    private HeatmapChoices _choices = null!;
+
+    [Parameter, EditorRequired]
+    public required HeatmapsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private bool IsNarrowed => _choices.Find.Length > 0 || Address.HasAudience;
+
+    private IReadOnlyList<MenuItem> Kinds =>
+        [.. new[] { InteractionKind.Click, InteractionKind.Scroll }.Select(kind => new MenuItem(Text[$"Heat{kind}"], _choices.Of(kind), kind == _choices.Kind))];
+
+    private IReadOnlyList<TableColumn> PageColumns => _choices.Kind == InteractionKind.Click
+        ? [new(Text["FieldPath"]), new(Text["HeatClicks"], true), new(Text["Visits"], true)]
+        : [new(Text["FieldPath"]), new(Text["Visits"], true)];
+
+    protected override void OnParametersSet() => _choices = new(Address);
+
+    private TableRow PageRow(HeatPage page)
+    {
+        var most = Math.Max(1, Data.Pages!.Rows.Max(static row => row.Visits));
+        var first = new TableCell(page.Path, _choices.Of(page.Path), Icon: page.Path == Data.Path ? IconName.Check : null);
+        var visits = new TableCell(Context.Format.Number(page.Visits));
+        return new(_choices.Kind == InteractionKind.Click ? [first, new(Context.Format.Number(page.Count)), visits] : [first, visits], (double)page.Visits / most);
+    }
+}

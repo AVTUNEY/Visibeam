@@ -13,6 +13,6 @@ What is slow and what is broken.
 | M7 | Group errors into issues by fingerprint or stack | `lib/errors/normalize.ts` | M5 | done |
 | M8 | Issue list with occurrences, affected visits, first and last seen, filters and search | `errors/query.ts` | M5 | done |
 | M9 | Issue status: unresolved, resolved, ignored. The reference leaves a resolved issue resolved when it returns; ours reopens it | `lib/errors/contracts.ts`, `api/websites/[websiteId]/errors/[issueId]` | M5 | done |
-| M10 | Issue detail: occurrences over time, stack frames, tags, environment, linked replay. Ours links the session; the replay follows when replays exist | `errors/query.ts` (`getErrorEvent`) | M5 | partial |
+| M10 | Issue detail: occurrences over time, stack frames, tags, environment, linked replay. Ours links the session, and the replay a few seconds before the error | `errors/query.ts` (`getErrorEvent`) | M5 | done |
 | M11 | Error totals for a range | `errors/query.ts` (`getErrorStats`) | M5 | done |
 | M12 | Values for error filters: release, environment, browser, page | `errors/query.ts` (`getErrorValues`) | M5 | done |

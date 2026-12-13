@@ -250,6 +250,23 @@ Values above 60 seconds, or 100 for CLS, are left out.
 | First and last seen | Over all time, whatever the range |
 | Returned | Resolved, and then happened again after that moment |
 
+## Replays and heatmaps
+
+Both count only the visits that were in the sample, never all visits. Filters, segments and cohorts choose visits with a matching event in the
+range. In heatmaps a page filter names the page itself instead.
+
+| Metric | Definition |
+|---|---|
+| Replays of a period | Recordings that began in it. Saved ones are listed whatever the period |
+| Length | First to last recorded moment of the visit, with the pauses between, in whole seconds |
+| Pages of a replay | Views of the visit from the first recorded one to the end of the recording |
+| Clicks | Clicks with the main button, up to 500 per view, outside elements that are left out |
+| Visits of a page | Distinct visits with a click, or with a measured scroll depth, on it |
+| Scroll depth | Lowest edge of the window divided by the height of the page, at its deepest in a view. A visit counts with its deepest view of the page. The first screen counts, so a page that fits the window is seen to 100% |
+| Reached | Visits at or beyond that depth. The median is `percentile_cont` |
+| Width | Wide from 1024 pixels, medium from 600, narrow below |
+| Spot | A hundredth of the page's width by a thousandth of its height, so clicks on windows of other widths are scaled |
+
 ## Boards and the dashboard
 
 A part shows the numbers of the report it belongs to, with the definitions above: key figures and charts as in the overview, campaigns as in the

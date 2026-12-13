@@ -27,8 +27,15 @@ public sealed class DataTrimTests(TestDatabase database)
         var (mine, theirs) = (await FilledAsync(), await FilledAsync());
         await Keeping.ChangeAsync(mine.Access, mine.SiteId, 30, Token);
 
+        foreach (var (visit, day) in new[] { (Guid.NewGuid(), "2004-05-20"), (Guid.NewGuid(), "2004-05-22") })
+        {
+            await database.ExecuteAsync(
+                $"insert into recordings (site_id, workspace_id, visit_id, session_id, started_at, ended_at, chunks, moments, bytes, saved_at) values ('{mine.SiteId}', '{mine.Access.WorkspaceId}', '{visit}', '{visit}', '{day}', '{day}', 1, 1, 1, '{day}')");
+        }
+
         await TrimAsync();
 
+        Assert.Equal(1L, await CountAsync(mine, "recordings"));
         Assert.Equal("2004-05-21", await BeginsAsync(mine));
         foreach (var table in new[] { "events", "event_properties", "revenue", "vitals", "error_occurrences" })
         {

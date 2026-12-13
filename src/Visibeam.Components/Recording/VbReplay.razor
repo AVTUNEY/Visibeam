@@ -1,0 +1,71 @@
+@using Visibeam.Components.Charts
+@implements IAsyncDisposable
+@inject IJSRuntime Script
+
+<div class="replay" data-state="loading" @ref="_element">
+    <div class="screen">
+        <iframe data-source="@StageHref" title="@Words.Frame" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe>
+        <p data-message role="status">@Words.Loading</p>
+    </div>
+    <div class="bar">
+        <button type="button" data-play disabled aria-label="@Words.Play">
+            <span class="when-paused"><VbIcon Name="IconName.Play" Size="18" /></span>
+            <span class="when-playing"><VbIcon Name="IconName.Pause" Size="18" /></span>
+        </button>
+        <div class="line">
+            <input type="range" data-line min="0" max="1" step="100" value="0" disabled aria-label="@Words.Position" />
+            <div data-marks aria-hidden="true"></div>
+        </div>
+        <span data-time class="time">0:00</span>
+        <label class="speed">
+            <span>@Words.Speed</span>
+            <select data-speed disabled>
+                @foreach (var speed in _speeds)
+                {
+                    <option value="@speed" selected="@(speed == 1)">@speed×</option>
+                }
+            </select>
+        </label>
+        <label class="idle"><input type="checkbox" data-skip checked disabled /> <span>@Words.SkipIdle</span></label>
+    </div>
+    <section class="happenings" aria-label="@Words.Happenings">
+        <h3>@Words.Happenings</h3>
+        <ol data-list></ol>
+    </section>
+</div>
+
+@code {
+    private static readonly int[] _speeds = [1, 2, 4, 8];
+
+    private ElementReference _element;
+    private ChartScript _player = null!;
+
+    [Parameter, EditorRequired]
+    public required string StageHref { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Source { get; set; }
+
+    [Parameter]
+    public double StartAt { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Happening> Happenings { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReplayWords Words { get; set; }
+
+    public ValueTask DisposeAsync() => _player.DisposeAsync();
+
+    protected override void OnInitialized() => _player = new(Script, "openPlayer", ChartScript.Replay);
+
+    protected override bool ShouldRender() => false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await _player.DrawAsync(_element, new { Source, StartAt, Happenings, Words });
+        }
+    }
+}

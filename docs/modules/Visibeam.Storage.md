@@ -18,6 +18,7 @@
 | `Events` | `PostgresEventStore`: receipts, sessions, visits, events, properties, revenue, web vitals and errors in one transaction (ADR-0002, 0003) |
 | `Boards` | Boards and personal dashboards (ADR-0015). Checks parts, roles, and that every site and goal belongs to the workspace |
 | `Monitoring` | Status of an issue |
+| `Recording` | Settings of the recorder, recordings, clicks, pictures of pages, and their expiry (ADR-0014). `RecordingService` saves and deletes a recording |
 | `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
 | `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008), and data older than a site keeps (`DataTrim`, ADR-0017) |
 | `Plans` | Plans, usage, limits (`PlanLimits`, asked by the services that add something), billing state, notices (ADR-0017) |
@@ -33,4 +34,4 @@ A person's `WorkspaceAccess` is checked by the database whenever a session opens
 
 Shares read through the role `visibeam_share`: a new table is closed to them until a script grants it and adds the policy `share_boundary`.
 
-**Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts, 2201 to 2299 erasing, 2301 to 2399 moving.
+**Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts, 2201 to 2299 erasing, 2301 to 2399 moving, 2401 to 2499 recordings.

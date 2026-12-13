@@ -79,6 +79,9 @@ Everything hangs on the sessions with a distinct id. The tables are found in the
 after 14 days. The log says that a visitor was exported or erased and how many rows, never who. The page sends the id in the body of
 a form and not in the address, against the usual rule, because addresses end up in logs and histories.
 
+Recordings, clicks and page pictures are covered the same way. Recordings that somebody saved follow the plan and the site as well: nothing is
+kept longer than the promise. A workspace above its limit is not recorded either.
+
 Events that wait on the disk of a collector at that moment are stored afterwards; the person is then found again.
 
 ## Operations

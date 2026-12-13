@@ -14,6 +14,7 @@
 | `Figures` | `VbReadout` (headline figure), `VbRankList` (list with shares as beam lines), `VbTable` (fixed columns, some hidden on small screens), `VbWideTable` (any number of columns, scrolls sideways), `VbDataTable` (typed rows with sorting and shares), `VbTintTable` (cells tinted by their share) |
 | `Marks` | Flags and product marks: `Mark` finds one for a value, `VbMark` draws it |
 | `Feedback` | Notice, placeholder |
+| `Recording` | `VbReplay` (player with time line, speed, idle time and what happened) and `VbPageHeat` (clicks or depth over the picture of a page). Both show recorded content only inside `/replay-stage` (ADR-0014); `Assets/src/replay/safety.ts` holds the list of what may be rebuilt |
 | `Formatting` | `ReportFormat` for one culture and time zone; `NiceScale` for axes |
 | `Assets` | TypeScript for charts and overlays. `npm run build` writes `wwwroot/js`, which is committed |
 

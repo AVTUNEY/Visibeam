@@ -1,7 +1,7 @@
 @inject IStringLocalizer<Text> Text
 
 <th scope="row">
-    <a href="@Href" class="visitor">@_names.Visitor(Id, Visitor.Identity)</a>
+    <a href="@Href" class="visitor">@(Name ?? _names.Visitor(Id, Visitor.Identity))</a>
     @if (_names.Place(Visitor) is { } place)
     {
         <span class="detail">
@@ -32,6 +32,9 @@
 
     [Parameter, EditorRequired]
     public required string Href { get; set; }
+
+    [Parameter]
+    public string? Name { get; set; }
 
     protected override void OnInitialized() => _names = new(Text);
 }

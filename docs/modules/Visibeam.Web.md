@@ -57,6 +57,9 @@ first and offers the most frequent events and pages.
 **Monitoring.** `Features/Vitals` and `Features/Errors`. Filters of errors (status, release, environment, search) are page choices in the address, because they
 belong to errors only. `SeriesCharts.ValueText` gives a chart values with a unit.
 
+**Replays and heatmaps.** `Features/Replays` has the list, the player, saving, the endpoints for content and the stage document with its own policy; `Features/Heatmaps` the
+pages, clicks and depth. Settings are in `Features/Sites/RecorderOptions`. Recorded content is never written into a page of ours.
+
 **Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
 range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
 through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.
