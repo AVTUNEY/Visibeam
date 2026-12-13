@@ -11,6 +11,8 @@ internal static class PropertyReader
 {
     private const int MaxDepth = 32;
     private const int MaxProperties = 200;
+    private const int MaxMembers = 1_000;
+    private const int LongestKey = FieldLengths.PropertyKey + 1;
     private const decimal NumberLimit = 1_000_000_000_000_000m;
     private const int NumberScale = 4;
 
@@ -23,10 +25,11 @@ internal static class PropertyReader
             return PayloadProblem.PropertiesNotAnObject;
         }
 
-        return ReadObject(source, prefix: null, depth: 1, target);
+        var members = 0;
+        return ReadObject(source, prefix: null, depth: 1, target, ref members);
     }
 
-    private static PayloadProblem? ReadObject(JsonElement source, string? prefix, int depth, List<EventProperty> target)
+    private static PayloadProblem? ReadObject(JsonElement source, string? prefix, int depth, List<EventProperty> target, ref int members)
     {
         if (depth > MaxDepth)
         {
@@ -35,9 +38,14 @@ internal static class PropertyReader
 
         foreach (var member in source.EnumerateObject())
         {
-            var key = prefix is null ? member.Name : $"{prefix}.{member.Name}";
+            if (++members > MaxMembers)
+            {
+                return PayloadProblem.TooManyProperties;
+            }
+
+            var key = KeyOf(prefix, member.Name);
             var problem = member.Value.ValueKind == JsonValueKind.Object
-                ? ReadObject(member.Value, key, depth + 1, target)
+                ? ReadObject(member.Value, key, depth + 1, target, ref members)
                 : ReadValue(member.Value, key, target);
             if (problem is not null)
             {
@@ -46,6 +54,12 @@ internal static class PropertyReader
         }
 
         return null;
+    }
+
+    private static string KeyOf(string? prefix, string name)
+    {
+        var key = prefix is null ? name : $"{prefix}.{name}";
+        return key.Length > LongestKey ? key[..LongestKey] : key;
     }
 
     private static PayloadProblem? ReadValue(JsonElement value, string key, List<EventProperty> target)

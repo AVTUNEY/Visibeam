@@ -37,6 +37,25 @@ public sealed class PropertyReaderTests
         Assert.Equal(PayloadProblem.PropertiesTooDeep, Problem(string.Concat(Enumerable.Repeat("{\"a\":", 40)) + "1" + new string('}', 40)));
     }
 
+    [Fact]
+    public void Read_CountsEmptyObjectsAndDoesNotCopyALongKeyForEachMember()
+    {
+        var members = string.Join(',', Enumerable.Repeat("\"\":{}", 50_000));
+        var before = GC.GetAllocatedBytesForCurrentThread();
+
+        Assert.Equal(PayloadProblem.TooManyProperties, Problem($"{{\"{new string('k', 250_000)}\":{{{members}}}}}"));
+
+        Assert.InRange(GC.GetAllocatedBytesForCurrentThread() - before, 0, 20_000_000);
+    }
+
+    [Fact]
+    public void Read_CutsALongKeyOnce()
+    {
+        var key = new string('k', FieldLengths.PropertyKey - 2);
+
+        Assert.Equal($"{key}.a", Read($"{{\"{key}\":{{\"abc\":1}}}}")[0].Key);
+    }
+
     private static PayloadProblem? Problem(string json) => PropertyReader.Read(TestEvents.Json(json), []);
 
     private static List<EventProperty> Read(string json)
