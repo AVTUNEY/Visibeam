@@ -6,4 +6,12 @@
 
 .no { color: var(--ink-3); }
 
+.which { display: none; color: var(--ink-3); font-size: var(--size-1); }
+
+@media (width < 720px) {
+  .role { width: auto; }
+
+  .which { display: block; }
+}
+
 .own { padding-top: var(--s4); color: var(--ink-3); font-size: var(--size-2); }
