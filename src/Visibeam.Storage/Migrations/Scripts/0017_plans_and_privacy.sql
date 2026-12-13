@@ -50,6 +50,14 @@ create table event_usage (
     primary key (workspace_id, day, slot)
 );
 
+create table usage_notices (
+    workspace_id uuid not null references workspaces (id) on delete cascade,
+    month date not null,
+    level smallint not null,
+    sent_at timestamptz not null,
+    primary key (workspace_id, month, level)
+);
+
 create table collector_reports (
     id uuid primary key,
     name text not null,
@@ -81,7 +89,7 @@ do $$
 declare
     tenant_table text;
 begin
-    foreach tenant_table in array array['workspace_billing', 'workspace_brands', 'event_usage'] loop
+    foreach tenant_table in array array['workspace_billing', 'workspace_brands', 'event_usage', 'usage_notices'] loop
         execute format('alter table %I enable row level security', tenant_table);
         execute format('alter table %I force row level security', tenant_table);
         execute format(
@@ -100,6 +108,7 @@ create policy collector_writes on event_usage to visibeam_collector using (true)
 grant select, insert, update on plans to visibeam_web;
 grant select, insert, update, delete on workspace_billing, workspace_brands to visibeam_web;
 grant select, delete on event_usage to visibeam_web;
+grant select, insert on usage_notices to visibeam_web;
 grant select, insert, update on event_usage to visibeam_collector;
 grant select, insert, update, delete on collector_reports to visibeam_collector;
 grant select on collector_reports to visibeam_web;
@@ -126,6 +135,31 @@ as $$
     group by event_usage.workspace_id
     having sum(event_usage.events) >= (
         select plan.monthly_events + plan.grace_events from plan_of(event_usage.workspace_id) as plan)
+$$;
+
+create function usage_to_notify(moment timestamptz) returns table (workspace_id uuid, level smallint)
+language sql stable
+security definer
+set search_path = public, pg_temp
+as $$
+    with month as (
+        select date_trunc('month', moment at time zone 'UTC')::date as first_day
+    ), used as (
+        select event_usage.workspace_id as id, sum(event_usage.events) as events from event_usage cross join month
+        where event_usage.day >= month.first_day and event_usage.day < (month.first_day + interval '1 month')::date
+            and exists (select from plans where plans.monthly_events is not null)
+        group by event_usage.workspace_id
+    ), reached as (
+        select used.id, (case when used.events >= plan.monthly_events then 2 else 1 end)::smallint as level
+        from used cross join lateral plan_of(used.id) as plan
+        where used.events >= plan.monthly_events * 0.8
+    )
+    select reached.id, reached.level from reached cross join month
+    where not exists (
+        select from usage_notices
+        where usage_notices.workspace_id = reached.id and usage_notices.month = month.first_day and usage_notices.level >= reached.level)
+        and exists (select from workspaces where workspaces.id = reached.id and workspaces.deleted_at is null)
+    order by reached.id
 $$;
 
 create function data_kept_from(workspace uuid, own_days integer, moment timestamptz) returns timestamptz
@@ -223,8 +257,8 @@ as $$
 $$;
 
 revoke all on function
-    workspaces_over_quota(timestamptz), sites_to_trim(timestamptz), drop_expired_month(timestamptz), find_brand(uuid), find_domain(text) from public;
+    workspaces_over_quota(timestamptz), usage_to_notify(timestamptz), sites_to_trim(timestamptz), drop_expired_month(timestamptz), find_brand(uuid), find_domain(text) from public;
 
 grant execute on function
-    sites_to_trim(timestamptz), drop_expired_month(timestamptz), find_brand(uuid), find_domain(text) to visibeam_web;
+    usage_to_notify(timestamptz), sites_to_trim(timestamptz), drop_expired_month(timestamptz), find_brand(uuid), find_domain(text) to visibeam_web;
 grant execute on function workspaces_over_quota(timestamptz) to visibeam_collector;

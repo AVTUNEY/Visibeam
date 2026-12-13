@@ -1,0 +1,42 @@
+@page "/admin/operations"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits AdministrationPage
+@inject OperationsService Service
+@inject ViewerMoments Moments
+
+@if (IsAllowed && _overview is { } overview)
+{
+    <AdministrationFrame>
+        <section class="now readouts" aria-label="@Text["Operations"]">
+            <VbReadout Label="@Text["EventsPerMinute"]" Value="@_format.Number(overview.StoredLastMinute)" ChangeDescription="@Text["LastMinute"]" ShowsBefore="true" />
+            <VbReadout Label="@Text["WaitingInQueues"]" Value="@_format.Number(overview.Collectors.Sum(static item => item.QueueDepth))" ChangeDescription="@Text["NotYetStored"]" ShowsBefore="true" />
+            <VbReadout Label="@Text["DatabaseSize"]" Value="@_format.Bytes(overview.DatabaseBytes)" ChangeDescription="@Text["EventsTake", _format.Bytes(overview.EventBytes)]" ShowsBefore="true" />
+            <VbReadout Label="@Text["NextPartition"]" Value="@Month(overview.NextMonth)" ChangeDescription="@Text[overview.IsNextMonthReady ? "PartitionReady" : "PartitionLater"]" ShowsBefore="true" />
+        </section>
+        <Question Id="collectors" Title="@Text["Collectors"]">
+            @if (overview.Collectors.Count == 0)
+            {
+                <div class="wide"><p>@Text["NoCollectors"]</p></div>
+            }
+            @foreach (var collector in overview.Collectors)
+            {
+                <CollectorCard @key="collector.Id" Collector="collector" At="overview.At" Format="_format" />
+            }
+        </Question>
+        <p class="stand">@Text["OperationsAsOf", Moments.Show(overview.At)] @(overview.OldestMonth is { } oldest ? Text["OldestPartition", Month(oldest)].Value : null) <a href="@Paths.Operations">@Text["Refresh"]</a></p>
+    </AdministrationFrame>
+}
+
+@code {
+    private OperationsOverview? _overview;
+    private ReportFormat _format = null!;
+
+    protected override async Task LoadAsync()
+    {
+        _format = ReportFormats.In(Moments.Zone, Text);
+        _overview = await Service.ReadAsync(PersonId, Aborted);
+    }
+
+    private static string Month(DateOnly month) => month.ToString("MMM yyyy", CultureInfo.CurrentCulture);
+}

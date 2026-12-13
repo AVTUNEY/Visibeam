@@ -1,0 +1,13 @@
+.wide { grid-column: 1 / -1; min-width: 0; }
+
+.address { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+
+.address ::deep .field { flex: 0 1 460px; }
+
+.address ::deep .button { min-height: 44px; }
+
+.records { display: grid; gap: var(--s3); }
+
+.records div { display: grid; gap: var(--s1); min-width: 0; font-size: var(--size-2); }
+
+.verified { display: flex; align-items: center; gap: var(--s2); }

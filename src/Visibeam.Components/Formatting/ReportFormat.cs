@@ -11,8 +11,11 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     private const int CompactFrom = 100_000;
     private const string Fraction = "#,##0.##";
     private const string LongFraction = "#,##0.####";
+    private const int BytesPerUnit = 1024;
     private const int SecondsPerMinute = 60;
     private const int SecondsPerHour = 3600;
+
+    private static readonly string[] _byteUnits = ["B", "KB", "MB", "GB", "TB"];
 
     public string Number(long value) => value.ToString("N0", culture);
 
@@ -40,6 +43,17 @@ public sealed class ReportFormat(CultureInfo culture, TimeZoneInfo zone, Duratio
     public string CompactMoney(decimal? amount, string currency) => amount is { } value && Math.Abs(value) >= CompactFrom
         ? Priced(Compact((long)value), currency)
         : Money(amount, currency);
+
+    public string Bytes(long bytes)
+    {
+        var (value, unit) = ((double)bytes, 0);
+        for (; value >= BytesPerUnit && unit < _byteUnits.Length - 1; unit++)
+        {
+            value /= BytesPerUnit;
+        }
+
+        return $"{value.ToString(unit == 0 || value >= 100 ? "0" : "0.#", culture)}{NoBreak}{_byteUnits[unit]}";
+    }
 
     public string Percent(double? value, int decimals = 0) =>
         value is { } share ? (share * 100).ToString($"N{decimals}", culture) + "%" : NoValue;

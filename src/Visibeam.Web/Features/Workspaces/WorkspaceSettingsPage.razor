@@ -12,7 +12,11 @@
         <PageHead Title="@access.Name">
             @if (access.Allows(WorkspaceRight.ViewAuditLog))
             {
-                <VbButton Href="@Paths.WorkspaceLog(access.Slug)">@Text["AuditLog"]</VbButton>
+                <div class="more">
+                    <VbButton Href="@Paths.Plan(access.Slug)">@Text["PlanAndUsage"]</VbButton>
+                    <VbButton Href="@Paths.Branding(access.Slug)">@Text["OwnLook"]</VbButton>
+                    <VbButton Href="@Paths.WorkspaceLog(access.Slug)">@Text["AuditLog"]</VbButton>
+                </div>
             }
         </PageHead>
         <Outcome Done="@DoneText" />

@@ -59,6 +59,7 @@ public static class WebStorageRegistration
         services.AddSingleton<PlanRegistry>();
         services.AddSingleton<PlanService>();
         services.AddSingleton<PlanAdministration>();
+        services.AddSingleton<UsageNotices>();
         services.AddSingleton<DataTrim>();
         services.AddHostedService<DataTrimService>();
         services.AddSingleton<SiteKeepingService>();

@@ -68,7 +68,7 @@ public sealed class SiteErasureTests(TestDatabase database)
         await StoreAsync(events.View(61), events.View(0));
 
         Assert.Empty(await database.Sites.ListAsync(tenant.Access, Token));
-        Assert.DoesNotContain(await new PostgresSiteSource(database.Collector).LoadAsync(Token), site => site.Id == tenant.SiteId);
+        Assert.DoesNotContain(await new PostgresSiteSource(database.Collector, TimeProvider.System).LoadAsync(Token), site => site.Id == tenant.SiteId);
         await EraseAsync();
         Assert.All(await CountAsync(tenant), static row => Assert.Equal(0, row.Value));
         Assert.Equal(1, await ScalarAsync(tenant, "select count(*) from sites", "id"));

@@ -12,6 +12,7 @@
     <InternalsVisibleTo Include="Visibeam.Web.Tests" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="DnsClient" />
     <PackageReference Include="Npgsql.OpenTelemetry" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />

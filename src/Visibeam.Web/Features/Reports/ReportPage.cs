@@ -131,7 +131,7 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
             await ReloadContextAsync();
             if (Context is null)
             {
-                Navigation.NotFound();
+                await LeaveAsync();
                 return;
             }
         }
@@ -140,6 +140,17 @@ public abstract class ReportPage<TData> : ComponentBase, IDisposable
         {
             await RefreshAsync();
         }
+    }
+
+    private async Task LeaveAsync()
+    {
+        if (await Contexts.IsClosedAsync(Slug, Closing))
+        {
+            Navigation.NavigateTo(Paths.Workspace(Slug));
+            return;
+        }
+
+        Navigation.NotFound();
     }
 
     private async Task<bool> IsStillOpenAsync()

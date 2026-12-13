@@ -1,0 +1,25 @@
+@inject PlanWords Words
+@inject PlanCatalogue Catalogue
+@inject IStringLocalizer<Text> Text
+
+<PostForm Name="@($"plan-{Workspace.Id}")" Class="change" OnSubmit="OnAssign">
+    <VbSelect Id="@($"plan-of-{Workspace.Id}")" Name="Form.Plan" Label="@Text["PlanOf", Workspace.Name]" HidesLabel="true" Value="@Current" Options="Options" />
+    <button type="submit" class="text-button" aria-label="@Text["ChangePlanOf", Workspace.Name]">@Text["ChangePlan"]</button>
+</PostForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public required WorkspaceRow Workspace { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Current { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnAssign { get; set; }
+
+    private IReadOnlyList<SelectOption> Options =>
+    [
+        .. Catalogue.Offered.Select(plan => new SelectOption(plan.Code, Words.Name(plan.Code))),
+        .. Catalogue.Find(Current) is null ? [new SelectOption(Current, Words.Name(Current))] : Array.Empty<SelectOption>(),
+    ];
+}

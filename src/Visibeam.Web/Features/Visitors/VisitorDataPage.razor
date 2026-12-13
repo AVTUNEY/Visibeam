@@ -1,0 +1,94 @@
+@page "/w/{Slug}/{SiteId:guid}/settings/visitors"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PersonPage
+@inject CurrentWorkspace Workspaces
+@inject SiteService Sites
+@inject VisitorDataService Service
+@inject ViewerMoments Moments
+
+<PageTitle>@Text["VisitorData"]</PageTitle>
+@if (_access is { } access && _site is { } site)
+{
+    <Frame Access="access" Kind="site.Kind">
+        <PageHead Title="@Text["VisitorData"]"><VbButton Href="@Paths.Settings(Slug, SiteId)">@Text["SettingsOf", site.Name]</VbButton></PageHead>
+        <Outcome Problem="@Problem" Done="@Erased" />
+        <Question Id="find" Title="@Text["FindVisitor"]">
+            <div class="wide">
+                <PostForm Name="find" Class="find" OnSubmit="FindAsync">
+                    <VbField Id="visitor" Name="Form.Visitor" Label="@Text["VisitorId"]" Hint="@Text["VisitorIdHint"]" Value="@(_erasure is null ? Form?.Visitor : null)" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+                    <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Find"]</VbButton>
+                </PostForm>
+                <p class="quiet small">@Text["VisitorIdPrivate"]</p>
+            </div>
+        </Question>
+        @if (_found is { Sessions: > 0 } found && Form?.Visitor is { } visitor)
+        {
+            <Question Id="found" Title="@Text["WhatIsStored"]">
+                <div class="wide">
+                    <dl>
+                        <div><dt>@Text["Sessions"]</dt><dd>@Number(found.Sessions)</dd></div>
+                        <div><dt>@Text["Visits"]</dt><dd>@Number(found.Visits)</dd></div>
+                        <div><dt>@Text["Events"]</dt><dd>@Number(found.Events)</dd></div>
+                        <div><dt>@Text["FirstSeen"]</dt><dd>@(found.FirstSeenAt is { } first ? Moments.Show(first) : "–")</dd></div>
+                        <div><dt>@Text["LastSeen"]</dt><dd>@(found.LastSeenAt is { } last ? Moments.Show(last) : "–")</dd></div>
+                    </dl>
+                    <div class="acts">
+                        <form method="post" action="@Paths.ExportVisitor(Slug, SiteId)">
+                            <AntiforgeryToken />
+                            <input type="hidden" name="visitor" value="@visitor" />
+                            <VbButton Type="submit"><VbIcon Name="IconName.Download" /> @Text["DownloadJson"]</VbButton>
+                        </form>
+                        <ConfirmDialog Id="erase-visitor" Title="@Text["EraseVisitorTitle"]" Action="@Text["EraseVisitor"]" Help="@Text["EraseVisitorHelp"]" OnConfirm="EraseAsync">
+                            <input type="hidden" name="Form.Visitor" value="@visitor" />
+                        </ConfirmDialog>
+                    </div>
+                    <p class="quiet small">@Text["VisitorCoverage"]</p>
+                </div>
+            </Question>
+        }
+        else if (_found is not null)
+        {
+            <p role="status" class="nothing">@Text["VisitorNotFound"]</p>
+        }
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private Storage.Configuration.Site? _site;
+    private VisitorSummary? _found;
+    private VisitorErasure? _erasure;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    [Parameter]
+    public Guid SiteId { get; set; }
+
+    [SupplyParameterFromForm]
+    private VisitorForm? Form { get; set; }
+
+    private string? Problem => _erasure is { Problem: not VisitorProblem.None } ? Text[$"Visitor{_erasure.Problem}"].Value : null;
+
+    private string? Erased => _erasure is { Problem: VisitorProblem.None } ? Text["VisitorErased", Number(_erasure.Sessions), Number(_erasure.Rows)].Value : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _access = await Workspaces.FindAsync(Slug, Aborted);
+        _site = _access is { CanManageSites: true } access ? await Sites.FindAsync(access, SiteId, Aborted) : null;
+        if (_site is not { Kind: SiteKind.Website })
+        {
+            _site = null;
+            Navigation.NotFound();
+        }
+    }
+
+    private static string Number(long value) => value.ToString("N0", CultureInfo.CurrentCulture);
+
+    private async Task FindAsync() =>
+        _found = Form?.Visitor is { Length: > 0 } visitor ? await Service.FindAsync(_access!, SiteId, visitor, Aborted) : null;
+
+    private async Task EraseAsync() =>
+        _erasure = Form?.Visitor is { Length: > 0 } visitor ? await Service.EraseAsync(_access!, SiteId, visitor, Aborted) : null;
+}

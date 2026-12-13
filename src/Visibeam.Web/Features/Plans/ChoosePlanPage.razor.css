@@ -1,0 +1,3 @@
+.card ::deep .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+
+.card ::deep .notice { background: light-dark(var(--ground), var(--sunk)); }

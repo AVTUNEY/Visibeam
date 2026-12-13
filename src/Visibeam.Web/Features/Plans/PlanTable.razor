@@ -1,0 +1,33 @@
+@inject PlanWords Words
+@inject PlanCatalogue Catalogue
+@inject IStringLocalizer<Text> Text
+
+<div class="plans">
+    @foreach (var plan in Catalogue.Offered)
+    {
+        <section aria-labelledby="@($"plan-{plan.Code}")" aria-current="@(plan.Code == Current ? "true" : null)">
+            <h3 id="@($"plan-{plan.Code}")">@Words.Name(plan.Code)</h3>
+            <p class="price">@Words.Price(plan.Code)</p>
+            <PlanLimitList Plan="plan" Format="Format" />
+            @if (plan.Code == Current)
+            {
+                <p class="current"><VbIcon Name="IconName.Check" /> @Text["CurrentPlan"]</p>
+            }
+            else if (ChoiceFor is not null)
+            {
+                <div><VbButton Href="@Paths.ChoosePlan(ChoiceFor, plan.Code)" aria-label="@Text["ChoosePlanNamed", Words.Name(plan.Code)]">@Text["ChoosePlan"]</VbButton></div>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Current { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    [Parameter]
+    public string? ChoiceFor { get; set; }
+}

@@ -39,6 +39,10 @@
     {
         <p role="status" class="moving">@Text["MoveRunning"]</p>
     }
+    @if (HasPeriod)
+    {
+        <DataBegins Context="Context" Range="Range" />
+    }
     @if (Activity is { FirstEventAt: null } && Context.Site.Kind != SiteKind.Website)
     {
         <TrackedWaiting Site="Context.Site" />

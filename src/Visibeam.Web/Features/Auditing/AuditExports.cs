@@ -4,6 +4,7 @@ using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Administration;
 using Visibeam.Storage.Auditing;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Features.Plans;
 using Visibeam.Web.Features.Export;
 using Visibeam.Web.Resources;
 
@@ -45,7 +46,7 @@ internal static class AuditExports
         http.Response.ContentType = "text/csv; charset=utf-8";
         http.Response.Headers.CacheControl = "no-store";
         http.Response.Headers.ContentDisposition = "attachment; filename=audit-log.csv";
-        var words = new AuditWords(text);
+        var words = new AuditWords(text, http.RequestServices.GetRequiredService<PlanWords>());
         await using var output = new CsvWriter(http.Response.Body);
         await output.WriteAsync(_columns.Select(column => CsvText.Words(text[column])), http.RequestAborted);
         while (rows.Count > 0)

@@ -4,6 +4,8 @@
 @inherits AdministrationPage
 @inject WorkspaceAdministration Service
 @inject ViewerMoments Moments
+@inject PlanAdministration Plans
+@inject PlanCatalogue Catalogue
 
 @if (IsAllowed)
 {
@@ -19,6 +21,10 @@
                         <th scope="col" class="later">@Text["Owners"]</th>
                         <th scope="col" class="number">@Text["Members"]</th>
                         <th scope="col" class="number">@Text["Sites"]</th>
+                        @if (Catalogue.HasChoice)
+                        {
+                            <th scope="col">@Text["Plan"]</th>
+                        }
                         <th scope="col" class="late">@Text["CreatedAt"]</th>
                         <th scope="col"><span class="hidden-text">@Text["Delete"]</span></th>
                     </Head>
@@ -30,6 +36,10 @@
                                 <td class="later">@string.Join(", ", workspace.Owners)</td>
                                 <td class="number">@workspace.Members.ToString("N0", CultureInfo.CurrentCulture)</td>
                                 <td class="number">@workspace.Sites.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                @if (Catalogue.HasChoice)
+                                {
+                                    <td><PlanAssignment Workspace="workspace" Current="@(_plans.GetValueOrDefault(workspace.Id)?.Plan.Code ?? Catalogue.Standard.Code)" OnAssign="() => AssignAsync(workspace.Id)" /></td>
+                                }
                                 <td class="late">@Moments.Show(workspace.CreatedAt)</td>
                                 <td class="number">
                                     <ConfirmDialog Id="@($"delete-{workspace.Id}")" Title="@Text["DeleteNamed", workspace.Name]" Action="@Text["Delete"]" Label="@Text["DeleteNamed", workspace.Name]" Help="@Text["DeleteWorkspaceHelp"]" OnConfirm="() => DeleteAsync(workspace.Id)">
@@ -47,6 +57,7 @@
 
 @code {
     private IReadOnlyList<WorkspaceRow> _workspaces = [];
+    private IReadOnlyDictionary<Guid, PlanStanding> _plans = new Dictionary<Guid, PlanStanding>();
     private AdministrationProblem _problem;
 
     [SupplyParameterFromQuery(Name = "q")]
@@ -58,7 +69,20 @@
     private IEnumerable<WorkspaceRow> Found =>
         _workspaces.Where(item => FindForm.Matches(Search, [item.Name, .. item.Owners])).OrderBy(static item => item.Name, StringComparer.CurrentCultureIgnoreCase);
 
-    protected override async Task LoadAsync() => _workspaces = await Service.ListAsync(PersonId, Aborted);
+    protected override async Task LoadAsync()
+    {
+        _workspaces = await Service.ListAsync(PersonId, Aborted);
+        _plans = Catalogue.HasChoice ? await Plans.ListAsync(PersonId, Aborted) : _plans;
+    }
+
+    private async Task AssignAsync(Guid workspaceId)
+    {
+        _problem = Catalogue.Find(Form?.Plan) is { } plan ? await Plans.AssignAsync(PersonId, workspaceId, plan, Aborted) : AdministrationProblem.NotFound;
+        if (_problem == AdministrationProblem.None)
+        {
+            Finish(Paths.AdministeredWorkspaces);
+        }
+    }
 
     private async Task DeleteAsync(Guid workspaceId)
     {

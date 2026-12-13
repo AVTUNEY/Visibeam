@@ -1,0 +1,52 @@
+@inject BrandingService Service
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <p>@Text["OwnAddressHelp"]</p>
+    <form @onsubmit="() => RunAsync(Service.ChangeDomainAsync(Access, _domain, CancellationToken.None))" class="address">
+        <VbField Id="own-address" Name="domain" Label="@Text["OwnAddress"]" Hint="@Text["OwnAddressHint"]" Value="@_domain" Error="@BrandWords.Of(_problem, Text)" @oninput="Type" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" />
+        <VbButton Type="submit">@Text["Save"]</VbButton>
+    </form>
+    @if (Settings is { Domain: { } domain, DomainToken: { } token })
+    {
+        @if (Settings.DomainVerifiedAt is null)
+        {
+            <p>@Text["DomainRecordHelp"]</p>
+            <div class="records">
+                <div><span>@Text["DomainRecordName"]</span><VbCopy Id="record-name" Value="@BrandDomain.RecordName(domain)" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" /></div>
+                <div><span>@Text["DomainRecordValue"]</span><VbCopy Id="record-value" Value="@BrandDomain.RecordValue(token)" CopyText="@Text["Copy"]" CopiedText="@Text["Copied"]" /></div>
+            </div>
+            <div><VbButton @onclick="() => RunAsync(Service.VerifyDomainAsync(Access, CancellationToken.None))">@Text["CheckRecord"]</VbButton></div>
+        }
+        else
+        {
+            <p role="status" class="verified"><VbIcon Name="IconName.Check" /> @Text["DomainVerified", domain]</p>
+            <VbCheck Id="uses-domain" Label="@Text["UseDomainInLinks"]" Value="Settings.UsesDomain" ValueChanged="value => RunAsync(Service.UseDomainAsync(Access, value, CancellationToken.None))" />
+            <p class="quiet small">@Text["UseDomainHelp"]</p>
+        }
+    }
+</div>
+
+@code {
+    private string _domain = "";
+    private BrandProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BrandSettings Settings { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnInitialized() => _domain = Settings.Domain ?? "";
+
+    private void Type(ChangeEventArgs change) => (_domain, _problem) = (change.Value?.ToString() ?? "", BrandProblem.None);
+
+    private async Task RunAsync(Task<BrandProblem> change)
+    {
+        _problem = await change;
+        await OnChanged.InvokeAsync();
+    }
+}

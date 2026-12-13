@@ -109,7 +109,7 @@ public sealed class VisitorDataService(TenantSessions sessions, TimeProvider clo
                 }
 
                 var erased = await ErasePieceAsync(rows, ids);
-                session.Record(clock.GetUtcNow(), new(AuditAction.VisitorErased, site.Name, null, $"{ids.Length} / {erased}"));
+                session.Record(clock.GetUtcNow(), new(AuditAction.VisitorErased, site.Name, null, $"{erased + ids.Length}"));
                 await session.CommitAsync(cancellationToken);
                 (sessionsErased, rowsErased) = (sessionsErased + ids.Length, rowsErased + erased);
                 if (ids.Length < SessionsPerPiece)

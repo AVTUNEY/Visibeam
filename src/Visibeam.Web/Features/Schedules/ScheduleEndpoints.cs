@@ -5,6 +5,7 @@ using Visibeam.Storage.Accounts;
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Sites;
 using Visibeam.Web.Accounts;
+using Visibeam.Web.Brands;
 using Visibeam.Web.Features.Signals;
 using Visibeam.Web.Mail;
 using Visibeam.Web.Resources;
@@ -35,6 +36,7 @@ internal static class ScheduleEndpoints
         SummaryLoader loader,
         SummaryComposer composer,
         MailRenderer renderer,
+        BrandedMail branded,
         IStringLocalizer<Text> text,
         TimeProvider clock)
     {
@@ -50,7 +52,7 @@ internal static class ScheduleEndpoints
         var data = await loader.LoadAsync(access, site, schedule, clock.GetUtcNow(), cancellationToken);
         return await CultureScope.RunAsync(language ?? CultureInfo.CurrentUICulture.Name, async () =>
         {
-            var document = composer.Compose(access, site, schedule.Rhythm, data, new(text["Unsubscribe"], "#"));
+            var document = await branded.ApplyAsync(access, composer.Compose(access, site, schedule.Rhythm, data, new(text["Unsubscribe"], "#")), cancellationToken);
             return format == TextFormat
                 ? Results.Text(MailRenderer.Text(document), "text/plain", Encoding.UTF8)
                 : Results.Text(await renderer.HtmlAsync(document), "text/html", Encoding.UTF8);

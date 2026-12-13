@@ -34,6 +34,18 @@
                 <SiteMoving Context="context" />
             </Question>
         }
+        <Question Id="keeping" Title="@Text["KeepingTitle"]">
+            <SiteKeepingForm @key="context.Site.Id" Context="context" />
+        </Question>
+        @if (context.Site.Kind == SiteKind.Website)
+        {
+            <Question Id="visitors" Title="@Text["VisitorData"]">
+                <div class="stack wide">
+                    <p>@Text["VisitorDataIntro"]</p>
+                    <div><VbButton Href="@Paths.VisitorData(Slug, SiteId)">@Text["FindVisitor"]</VbButton></div>
+                </div>
+            </Question>
+        }
         <Question Id="reset" Title="@Text["ResetData"]">
             <SiteErasing Context="context" IsDeletion="false" OnDone="ReloadAsync" />
         </Question>

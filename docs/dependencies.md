@@ -11,6 +11,7 @@ One line per direct dependency. Licences are those of the exact version. Nothing
 | Microsoft.EntityFrameworkCore.Relational | 10.0.16 | MIT | Accounts and configuration storage | yes |
 | Microsoft.Extensions.Identity.Core | 10.0.16 | MIT | Password hashing | yes |
 | Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | Background services in libraries | yes |
+| DnsClient | 1.8.0 | Apache-2.0 | Looks up the TXT record that proves a custom domain; .NET resolves addresses only | yes |
 | MaxMind.Db | 5.3.0 | Apache-2.0 | Reading a local geolocation database | yes |
 | OpenTelemetry.Extensions.Hosting | 1.21.0 | Apache-2.0 | Metrics and traces | yes |
 | OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.21.0 | Apache-2.0 | Export to a collector | yes |

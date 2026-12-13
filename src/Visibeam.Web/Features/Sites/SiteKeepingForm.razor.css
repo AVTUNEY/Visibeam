@@ -1,0 +1,13 @@
+.wide { grid-column: 1 / -1; }
+
+.choose { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+
+.choose ::deep .field { flex: 0 1 260px; }
+
+.choose ::deep .button { min-height: 44px; }
+
+.choose span { align-self: center; color: var(--ink-2); font-size: var(--size-2); }
+
+.sure { display: grid; gap: var(--s3); padding: var(--s4); border-radius: var(--corner-control); background: light-dark(var(--ground), var(--sunk)); }
+
+.acts { display: flex; flex-wrap: wrap; gap: var(--s2); }

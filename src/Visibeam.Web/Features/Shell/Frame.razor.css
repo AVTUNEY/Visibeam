@@ -2,6 +2,10 @@
 
 .mark { display: grid; place-items: center; width: 36px; height: 36px; margin-left: -5px; }
 
+.mark:has(.logo) { width: auto; margin-left: 0; }
+
+.logo { display: block; box-sizing: border-box; height: 30px; max-width: 140px; padding: 2px; object-fit: contain; border-radius: 6px; background: light-dark(transparent, var(--ink)); }
+
 .workspace { font-size: var(--size-2); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .places { display: flex; align-items: center; gap: var(--s1); margin-left: var(--s3); }
