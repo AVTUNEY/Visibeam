@@ -11433,7 +11433,7 @@
           "steps": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Step"
+              "$ref": "#/components/schemas/GoalStep"
             },
             "description": "The steps in order."
           },
@@ -11531,7 +11531,7 @@
           "steps": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Step"
+              "$ref": "#/components/schemas/GoalStep"
             },
             "description": "The steps in order."
           },
@@ -11734,7 +11734,7 @@
           },
           "step": {
             "description": "What counts as reaching the goal.",
-            "$ref": "#/components/schemas/Step"
+            "$ref": "#/components/schemas/GoalStep"
           },
           "createdAt": {
             "examples": [
@@ -11813,7 +11813,7 @@
           },
           "step": {
             "description": "What counts as reaching the goal.",
-            "$ref": "#/components/schemas/Step"
+            "$ref": "#/components/schemas/GoalStep"
           }
         },
         "description": "What a goal is to be."
@@ -11892,6 +11892,42 @@
           }
         },
         "description": "How often a goal was reached."
+      },
+      "GoalStep": {
+        "required": [
+          "kind",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Its kind.",
+            "$ref": "#/components/schemas/CohortActionKind"
+          },
+          "value": {
+            "examples": [
+              "/checkout*"
+            ],
+            "type": "string",
+            "description": "Path of the page, where * stands for anything, or name of the event."
+          },
+          "properties": {
+            "examples": [
+              [
+                "event:number:above:total:100"
+              ]
+            ],
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "For an event: conditions on its properties, written as in \"p\"."
+          }
+        },
+        "description": "A page that was viewed, or an event that was sent."
       },
       "GoalValue": {
         "required": [
@@ -15728,42 +15764,6 @@
           }
         },
         "description": "All of them."
-      },
-      "Step": {
-        "required": [
-          "kind",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "description": "Its kind.",
-            "$ref": "#/components/schemas/CohortActionKind"
-          },
-          "value": {
-            "examples": [
-              "/checkout*"
-            ],
-            "type": "string",
-            "description": "Path of the page, where * stands for anything, or name of the event."
-          },
-          "properties": {
-            "examples": [
-              [
-                "event:number:above:total:100"
-              ]
-            ],
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string"
-            },
-            "description": "For an event: conditions on its properties, written as in \"p\"."
-          }
-        },
-        "description": "A page that was viewed, or an event that was sent."
       },
       "SwitchState": {
         "required": [

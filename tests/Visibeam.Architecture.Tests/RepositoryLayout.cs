@@ -4,7 +4,7 @@ internal static class RepositoryLayout
 {
     private const string SolutionFile = "Visibeam.slnx";
 
-    private static readonly string[] _sourceFolders = ["src", "tests", "tools"];
+    private static readonly string[] _sourceFolders = ["src", "clients", "tests", "tools"];
 
     private static readonly string[] _generatedFolders = ["bin", "obj", "node_modules", "dist", "artifacts"];
 

@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/clients/">
+    <Project Path="clients/dotnet/Visibeam.Client/Visibeam.Client.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Visibeam.Analytics/Visibeam.Analytics.csproj" />
     <Project Path="src/Visibeam.Collector/Visibeam.Collector.csproj" />

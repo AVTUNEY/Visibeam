@@ -15,3 +15,4 @@ playwright-report/
 !tests/Visibeam.Conformance/fixtures/GeoIP2-City-Test.mmdb
 appsettings.Local.json
 test-results/
+clients/typescript/dist/

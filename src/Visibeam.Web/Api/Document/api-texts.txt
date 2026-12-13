@@ -410,7 +410,7 @@ type.SiteActivity|When a site collected something.
 type.SiteDraft|Name and domain of a website.
 type.SiteKind|Kind of a site.
 type.SiteVisitors|Visitors of one website in the last seven days.
-type.Step|A page that was viewed, or an event that was sent.
+type.GoalStep|A page that was viewed, or an event that was sent.
 type.SwitchState|Whether it is on.
 type.TrackedSite|A website, a short link or a pixel.
 type.TrafficPoint|Visitors and views in one step of time. Visitors of all points do not add up to the total.
@@ -451,7 +451,7 @@ prop.AlertTrialPeriod.value|The number in this period, null if it has none.|1840
 prop.FiredAlert.value|The number that raised the alert.|1840
 prop.AttributionCredit.value|Domain, platform or UTM value.|google.com
 prop.CohortAction.value|Path of the page or name of the event.|/pricing
-prop.Step.value|Path of the page, where * stands for anything, or name of the event.|/checkout*
+prop.GoalStep.value|Path of the page, where * stands for anything, or name of the event.|/checkout*
 prop.NamedValue.value|The value as it is collected, for filters.|GE
 prop.ErrorValue.value|The value.|2.4.1
 prop.PropertyValueRow.value|The value.|pro
@@ -537,7 +537,7 @@ prop.SessionActivityEvent.properties|All its properties.
 prop.SessionDetails.properties|What was sent with identify.
 prop.ShareLink.properties|Names of event properties that viewers may see.|["plan"]
 prop.ShareLinkDraft.properties|Names of event properties that viewers may see.|["plan"]
-prop.Step.properties|For an event: conditions on its properties, written as in "p".|["event:number:above:total:100"]
+prop.GoalStep.properties|For an event: conditions on its properties, written as in "p".|["event:number:above:total:100"]
 prop.matchAny|Whether one matching filter is enough.|false
 prop.at|The moment.|2026-03-10T00:00:00+01:00
 prop.entered|Visitors who entered.|900
