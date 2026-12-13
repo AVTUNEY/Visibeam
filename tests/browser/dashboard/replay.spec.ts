@@ -68,10 +68,10 @@ test.beforeAll(async ({ browser }) => {
   await recorder.getByLabel('Visits for heatmaps, percent').fill('100');
   await recorder.getByLabel('What is hidden').selectOption('moderate');
   await recorder.getByLabel('Elements to leave out').fill('.a[');
-  await recorder.getByRole('button', { name: 'Save' }).click();
+  await recorder.getByRole('button', { name: 'Save recorder settings' }).click();
   await expect(recorder.getByText('Use tags, classes, ids')).toBeVisible();
   await recorder.getByLabel('Elements to leave out').fill('.account');
-  await recorder.getByRole('button', { name: 'Save' }).click();
+  await recorder.getByRole('button', { name: 'Save recorder settings' }).click();
   await expect(recorder.getByText('It applies within 15 seconds')).toBeVisible();
   await context.close();
 

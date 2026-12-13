@@ -788,6 +788,7 @@
   <data name="RecorderRateInvalid" xml:space="preserve"><value>Choose whole numbers from 1 to 100.</value></data>
   <data name="RecorderReplay" xml:space="preserve"><value>Record replays</value></data>
   <data name="RecorderReplayRate" xml:space="preserve"><value>Visits to record, percent</value></data>
+  <data name="RecorderSave" xml:space="preserve"><value>Save recorder settings</value></data>
   <data name="RecorderSaved" xml:space="preserve"><value>Saved. It applies within 15 seconds.</value></data>
   <data name="RecorderTitle" xml:space="preserve"><value>Replays and heatmaps</value></data>
   <data name="RecoveryHelp" xml:space="preserve"><value>Enter your email. If there is an account, we send a link that works once, for an hour.</value></data>

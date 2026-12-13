@@ -2,6 +2,8 @@ import { chromium } from '@playwright/test';
 import { Collector, Pages } from './tracker/server.ts';
 
 const seconds = 10;
+const slowdown = Number(process.argv[2] ?? 1);
+const rounds = Number(process.argv[3] ?? 3);
 const recorder = { replay: true, heatmap: true, strict: true, longest: 600, leftOut: '' };
 const rows = Array.from({ length: 1500 }, (_, index) => `<li class="row"><b>Row ${index}</b> <span>value ${index}</span></li>`).join('');
 const busyPage = `<style>.row { padding: 4px; border-bottom: 1px solid #ddd } .on { color: #07c }</style><h1>Busy page</h1><input id="typed"><ul>${rows}</ul>
@@ -18,6 +20,7 @@ const measure = async (name: string, tracks: boolean, invitation?: object) => {
   const page = await browser.newPage();
   const session = await page.context().newCDPSession(page);
   await session.send('Performance.enable');
+  await session.send('Emulation.setCPUThrottlingRate', { rate: slowdown });
   await page.addInitScript(() => {
     (window as any).longest = 0;
     new PerformanceObserver(list => list.getEntries().forEach(entry => ((window as any).longest = Math.max((window as any).longest, entry.duration)))).observe({ type: 'longtask', buffered: true });
@@ -41,7 +44,7 @@ const measure = async (name: string, tracks: boolean, invitation?: object) => {
   site.stop();
 };
 
-for (let round = 0; round < 3; round++) {
+for (let round = 0; round < rounds; round++) {
   await measure('no tracker', false);
   await measure('tracker', true);
   await measure('heatmap', true, { ...recorder, replay: false });

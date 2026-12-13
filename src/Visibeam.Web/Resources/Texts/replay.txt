@@ -109,6 +109,7 @@ RecorderLeftOut|Elements to leave out|გამოსატოვებელი
 RecorderLeftOutHint|One simple CSS selector per line, such as .account-number or #balance. Passwords and payment fields are always left out.|თითო სტრიქონზე ერთი მარტივი CSS სელექტორი, მაგალითად .account-number ან #balance. პაროლები და გადახდის ველები ყოველთვის გამოტოვებულია.
 RecorderLeftOutInvalid|Use tags, classes, ids and attributes only, one per line.|გამოიყენეთ მხოლოდ ტეგები, კლასები, იდენტიფიკატორები და ატრიბუტები, თითო სტრიქონზე ერთი.
 RecorderMarks|An element in your page can also be left out with the attribute|გვერდზე ელემენტის გამოტოვება ამ ატრიბუტითაც შეიძლება:
+RecorderSave|Save recorder settings|ჩამწერის პარამეტრების შენახვა
 RecorderSaved|Saved. It applies within 15 seconds.|შენახულია. ამოქმედდება 15 წამში.
 RecorderOffWord|off|გამორთული
 AuditRecorderChanged|Changed the recorder of a site|შეცვალა საიტის ჩამწერი

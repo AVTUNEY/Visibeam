@@ -788,6 +788,7 @@
   <data name="RecorderRateInvalid" xml:space="preserve"><value>აირჩიეთ მთელი რიცხვები 1-დან 100-მდე.</value></data>
   <data name="RecorderReplay" xml:space="preserve"><value>ჩანაწერების გაკეთება</value></data>
   <data name="RecorderReplayRate" xml:space="preserve"><value>ჩასაწერი ვიზიტები, პროცენტი</value></data>
+  <data name="RecorderSave" xml:space="preserve"><value>ჩამწერის პარამეტრების შენახვა</value></data>
   <data name="RecorderSaved" xml:space="preserve"><value>შენახულია. ამოქმედდება 15 წამში.</value></data>
   <data name="RecorderTitle" xml:space="preserve"><value>ჩანაწერები და სითბური რუკები</value></data>
   <data name="RecoveryHelp" xml:space="preserve"><value>შეიყვანეთ ელფოსტა. თუ ანგარიში არსებობს, გამოგიგზავნით ბმულს, რომელიც ერთხელ მუშაობს, ერთი საათის განმავლობაში.</value></data>
