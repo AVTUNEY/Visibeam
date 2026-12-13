@@ -25,7 +25,9 @@ public sealed class OverviewChoices(ReportAddress address, SiteKind site)
     public IReadOnlyList<ListKind> DeviceLists { get; } =
         site == SiteKind.Website ? [ListKind.Browsers, ListKind.OperatingSystems, ListKind.Screens] : [ListKind.Browsers, ListKind.OperatingSystems];
 
-    public string ViewsKey => site switch
+    public string ViewsKey => ViewsKeyOf(site);
+
+    public static string ViewsKeyOf(SiteKind site) => site switch
     {
         SiteKind.Link => "Clicks",
         SiteKind.Pixel => "Openings",

@@ -1,0 +1,23 @@
+.body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-width: 0; }
+
+.words { max-width: 72ch; white-space: pre-line; overflow-wrap: anywhere; }
+
+.body ::deep .readouts, .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr)); gap: var(--s3) var(--s4); padding: 0; border-radius: 0; background: none; }
+
+.body ::deep .readout { padding: 0; border-radius: 0; }
+
+.body ::deep .evidence { padding: 0; border-radius: 0 !important; background: none; }
+
+.body ::deep .key { position: static; }
+
+.body ::deep .plot { max-height: 280px; }
+
+.body ::deep .title { display: none; }
+
+@container (width < 420px) {
+  .body ::deep .share { display: none; }
+}
+
+@container (width < 300px) {
+  .body ::deep .number + .number { display: none; }
+}

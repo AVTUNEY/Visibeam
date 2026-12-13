@@ -1,5 +1,5 @@
-<div class="field">
-    <label for="@Id">@Label</label>
+<div class="field" data-compact="@(IsCompact ? "true" : null)">
+    <label for="@Id" class="@(IsCompact ? "hidden-text" : null)">@Label</label>
     <select id="@Id" name="@Name" value="@Value" @onchange="change => ValueChanged.InvokeAsync(change.Value?.ToString())">
         @foreach (var option in Options)
         {
@@ -23,6 +23,9 @@
 
     [Parameter, EditorRequired]
     public required IReadOnlyList<SelectOption> Options { get; set; }
+
+    [Parameter]
+    public bool IsCompact { get; set; }
 
     [Parameter]
     public EventCallback<string> ValueChanged { get; set; }

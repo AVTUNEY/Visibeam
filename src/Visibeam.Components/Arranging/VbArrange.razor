@@ -1,0 +1,184 @@
+@typeparam TValue
+@using System.Collections.Immutable
+@implements IAsyncDisposable
+@inject IJSRuntime Script
+
+<ol class="arrange" aria-label="@Label" data-fixed="@(IsFixed ? "true" : null)" @ref="_list">
+    @foreach (var item in _order)
+    {
+        <li @key="item.Id" data-item="@item.Id" data-held="@(item.Id == _held ? "true" : null)" data-level="@item.Level" style="--columns: @item.Columns">
+            @if (!IsFixed)
+            {
+                <div class="tools">
+                    <button type="button" class="grip" data-grip aria-label="@ArrangeWords.Say(Words.Grip, item.Name, 0, 0)" aria-pressed="@(item.Id == _held ? "true" : "false")" aria-describedby="@_helpId" @ref="_grips[item.Id]" @onclick="() => ToggleAsync(item.Id)" @onkeydown="key => PressAsync(item.Id, key.Key)"><VbIcon Name="IconName.Grip" Size="18" /></button>
+                    @Tools?.Invoke(item)
+                </div>
+            }
+            <div class="content">@Content(item)</div>
+        </li>
+    }
+</ol>
+@if (!IsFixed)
+{
+    <p id="@_helpId" hidden>@Words.Help</p>
+    <p role="status" class="hidden-text">@_said</p>
+}
+
+@code {
+    private const string ModulePath = "./_content/Visibeam.Components/js/arrange.js";
+
+    private readonly Dictionary<Guid, ElementReference> _grips = [];
+    private readonly string _helpId = $"arrange-{Guid.NewGuid():N}";
+    private ElementReference _list;
+    private ImmutableArray<ArrangeItem<TValue>> _order = [];
+    private Guid? _held;
+    private Guid? _focused;
+    private string _said = "";
+    private DotNetObjectReference<VbArrange<TValue>>? _self;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _drag;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<ArrangeItem<TValue>> Items { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment<ArrangeItem<TValue>> Content { get; set; }
+
+    [Parameter]
+    public RenderFragment<ArrangeItem<TValue>>? Tools { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter]
+    public ArrangeWords Words { get; set; } = ArrangeWords.None;
+
+    [Parameter]
+    public bool IsFixed { get; set; }
+
+    [Parameter]
+    public EventCallback<ArrangeMove> OnMoved { get; set; }
+
+    [JSInvokable]
+    public async Task DropAsync(Guid id, int to)
+    {
+        if (Position(id) is var from and >= 0 && from != to)
+        {
+            _order = ArrangeOrder.Move(_order, item => item.Id == id, to);
+            await PlaceAsync(id);
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_drag is not null)
+            {
+                await _drag.InvokeVoidAsync("dispose");
+                await _drag.DisposeAsync();
+            }
+
+            if (_module is not null)
+            {
+                await _module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            _drag = null;
+        }
+
+        _self?.Dispose();
+    }
+
+    protected override void OnParametersSet()
+    {
+        var order = _held is null ? [] : _order.Select(static item => item.Id).ToList();
+        _order = [.. Items.OrderBy(item => order.IndexOf(item.Id))];
+        _held = _held is { } held && Position(held) >= 0 ? held : null;
+        foreach (var gone in _grips.Keys.Except(Items.Select(static item => item.Id)).ToArray())
+        {
+            _grips.Remove(gone);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !IsFixed)
+        {
+            _self = DotNetObjectReference.Create(this);
+            _module = await Script.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            _drag = await _module.InvokeAsync<IJSObjectReference>("arrange", _list, _self);
+        }
+
+        if (_focused is { } focused && _grips.TryGetValue(focused, out var grip))
+        {
+            _focused = null;
+            await grip.FocusAsync();
+        }
+    }
+
+    private int Position(Guid id) => _order.ToList().FindIndex(item => item.Id == id);
+
+    private void Say(string words, Guid id) => _said = ArrangeWords.Say(words, _order[Position(id)].Name, Position(id) + 1, _order.Length);
+
+    private async Task ToggleAsync(Guid id)
+    {
+        if (_held == id)
+        {
+            await PlaceAsync(id);
+            return;
+        }
+
+        _held = id;
+        Say(Words.Taken, id);
+    }
+
+    private async Task PlaceAsync(Guid id)
+    {
+        _held = null;
+        _focused = id;
+        Say(Words.Placed, id);
+        await OnMoved.InvokeAsync(new(id, Position(id)));
+    }
+
+    private async Task PressAsync(Guid id, string key)
+    {
+        if (_held != id)
+        {
+            return;
+        }
+
+        if (key == "Tab")
+        {
+            await PlaceAsync(id);
+            _focused = null;
+        }
+        else if (key == "Escape")
+        {
+            _held = null;
+            _focused = id;
+            _order = [.. Items];
+            Say(Words.Returned, id);
+        }
+        else if (StepOf(key) is { } step)
+        {
+            _order = ArrangeOrder.Move(_order, item => item.Id == id, ArrangeOrder.Target([.. _order.Select(static item => item.Columns)], Position(id), step));
+            _focused = id;
+            Say(Words.Moved, id);
+        }
+    }
+
+    private static ArrangeStep? StepOf(string key) => key switch
+    {
+        "ArrowLeft" => ArrangeStep.Earlier,
+        "ArrowRight" => ArrangeStep.Later,
+        "ArrowUp" => ArrangeStep.RowAbove,
+        "ArrowDown" => ArrangeStep.RowBelow,
+        "Home" => ArrangeStep.First,
+        "End" => ArrangeStep.Last,
+        _ => null,
+    };
+}

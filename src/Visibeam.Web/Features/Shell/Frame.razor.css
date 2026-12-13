@@ -25,9 +25,9 @@
 @media (width < 720px) {
   .bar { flex-wrap: wrap; row-gap: 0; padding-block: var(--s1); }
 
-  .places { order: 1; flex-basis: 100%; margin: 0 calc(var(--s2) * -1) var(--s1); }
+  .places { order: 1; flex-basis: 100%; margin: 0 calc(var(--s2) * -1) var(--s1); overflow-x: auto; scrollbar-width: none; }
 
-  .places a { min-height: 36px; }
+  .places a { flex: none; min-height: 36px; }
 
   .find span, .find kbd { display: none; }
 

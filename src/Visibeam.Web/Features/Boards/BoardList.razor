@@ -1,0 +1,67 @@
+@inject IStringLocalizer<Text> Text
+
+<table>
+    <caption class="hidden-text">@Text["Boards"]</caption>
+    <thead>
+        <tr>
+            <th scope="col">@Text["Board"]</th>
+            <th scope="col" class="number">@Text["BoardPartCount"]</th>
+            <th scope="col" class="changed">@Text["BoardChangedOn"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var board in Boards)
+        {
+            <tr @key="board.Id">
+                <th scope="row">
+                    <a href="@Paths.Board(Slug, board.Id)" class="name">@board.Name</a>
+                    @if (board.Description.Length > 0)
+                    {
+                        <p class="description">@board.Description</p>
+                    }
+                    @if (CanChange)
+                    {
+                        <div class="actions">
+                            <a href="@Paths.Edited(Paths.Board(Slug, board.Id))" class="text-button" aria-label="@Text["EditNamed", board.Name]">@Text["Edit"]</a>
+                            <button type="button" class="text-button" aria-label="@Text["CloneNamed", board.Name]" @onclick="() => OnClone.InvokeAsync(board)">@Text["Clone"]</button>
+                            <button type="button" class="text-button" data-opens="delete-board" aria-label="@Text["DeleteNamed", board.Name]" @onclick="() => _leaving = board">@Text["Delete"]</button>
+                        </div>
+                    }
+                </th>
+                <td class="number">@board.Layout.Parts.Count.ToString("N0", CultureInfo.CurrentCulture)</td>
+                <td class="changed">@board.UpdatedAt.ToString("d", CultureInfo.CurrentCulture)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<dialog id="delete-board" aria-labelledby="delete-board-title">
+    <div class="confirm">
+        <h2 id="delete-board-title">@Text["DeleteNamed", _leaving?.Name ?? string.Empty]</h2>
+        <p class="quiet">@Text["DeleteBoardHelp"]</p>
+        <div class="buttons">
+            <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+        </div>
+    </div>
+</dialog>
+
+@code {
+    private Storage.Configuration.Board? _leaving;
+
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Board> Boards { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool CanChange { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<Storage.Configuration.Board> OnClone { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<Storage.Configuration.Board> OnDelete { get; set; }
+
+    private Task DeleteAsync() => _leaving is { } board ? OnDelete.InvokeAsync(board) : Task.CompletedTask;
+}

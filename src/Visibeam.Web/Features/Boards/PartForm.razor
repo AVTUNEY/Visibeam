@@ -1,0 +1,171 @@
+@inject PartOptionsLoader Loader
+@inject IStringLocalizer<Text> Text
+
+<form class="part" @onsubmit="SubmitAsync">
+    <h2 id="part-form-title">@Text[IsNew ? "PartAdd" : "PartSetUp"]</h2>
+    <VbSelect Id="part-kind" Label="@Text["PartShows"]" Value="@_part.Kind.ToString()" Options="@Kinds" ValueChanged="@(value => ChangeAsync(PartDefaults.Of(Enum.Parse<BoardPartKind>(value), SiteFor(Enum.Parse<BoardPartKind>(value)), _part.Id)))" />
+    <p class="quiet small">@_names.Help(_part.Kind)</p>
+    @if (BoardPartRules.NeedsSite(_part.Kind))
+    {
+        <VbSelect Id="part-site" Label="@Text["PartPlace"]" Value="@_part.SiteId?.ToString()" Options="@Sites" ValueChanged="ChangeSiteAsync" />
+    }
+    @switch (_part.Kind)
+    {
+        case BoardPartKind.Words:
+            <VbField Id="part-words" Name="words" Lines="6" Label="@Text["PartWordsText"]" Value="@_part.Words" maxlength="@BoardPart.LongestWords" @oninput="change => _part = _part with { Words = change.Value?.ToString() }" required />
+            break;
+        case BoardPartKind.Chart:
+            <VbSelect Id="part-figure" Label="@Text["PartFigure"]" Value="@_part.Figure.ToString()" Options="@Figures" ValueChanged="@(value => _part = _part with { Figure = Enum.Parse<BoardFigure>(value), Event = null })" />
+            @if (_part.Figure == BoardFigure.Events)
+            {
+                <VbSelect Id="part-event" Label="@Text["EventColumn"]" Value="@(_part.Event ?? string.Empty)" Options="@([new("", Text["AllEvents"]), .. Events])" ValueChanged="@(value => _part = _part with { Event = value.Length == 0 ? null : value })" />
+            }
+            break;
+        case BoardPartKind.List or BoardPartKind.Campaigns:
+            <VbSelect Id="part-field" Label="@Text["PartListOf"]" Value="@_part.Field?.ToString()" Options="@Fields" ValueChanged="@(value => _part = _part with { Field = Enum.Parse<FilterField>(value) })" />
+            break;
+        case BoardPartKind.Goal or BoardPartKind.Funnel when _options.Reports.Count > 0:
+            <VbSelect Id="part-report" Label="@_names.Kind(_part.Kind)" Value="@_part.ReportId?.ToString()" Options="@([.. _options.Reports.Select(static report => new SelectOption(report.Id.ToString(), report.Name))])" ValueChanged="@(value => _part = _part with { ReportId = Guid.Parse(value) })" />
+            break;
+        case BoardPartKind.Revenue:
+            <VbSelect Id="part-currency" Label="@Text["Currency"]" Value="@(_part.Currency ?? string.Empty)" Options="@Currencies" ValueChanged="@(value => _part = _part with { Currency = value.Length == 0 ? null : value })" />
+            <VbSelect Id="part-field" Label="@Text["PartRevenueShow"]" Value="@(_part.Field?.ToString() ?? string.Empty)" Options="@([new("", Text["PartRevenueTotals"]), .. Fields])" ValueChanged="@(value => _part = _part with { Field = value.Length == 0 ? null : Enum.Parse<FilterField>(value) })" />
+            break;
+        case BoardPartKind.Property when _options.Events.Count > 0 || _part.Event is not null:
+            <VbSelect Id="part-event" Label="@Text["EventColumn"]" Value="@_part.Event" Options="@Events" ValueChanged="@(value => ChangeAsync(_part with { Event = value, Property = null, PropertyKind = null }))" />
+            @if (Properties is { Count: > 0 } properties)
+            {
+                <VbSelect Id="part-property" Label="@Text["PropertyName"]" Value="@CodeOf(_part.PropertyKind, _part.Property)" Options="@properties" ValueChanged="ChooseProperty" />
+            }
+            break;
+        case BoardPartKind.Vital:
+            <VbSelect Id="part-vital" Label="@Text["VitalColumn"]" Value="@_part.Vital?.ToString()" Options="@([.. Enum.GetValues<WebVital>().Select(vital => new SelectOption(vital.ToString(), Text[$"Vital{vital}"]))])" ValueChanged="@(value => _part = _part with { Vital = Enum.Parse<WebVital>(value) })" />
+            break;
+    }
+    @if (Missing is { } missing)
+    {
+        <p class="missing" role="status"><VbIcon Name="IconName.Warning" /> @Text[missing]</p>
+    }
+    <VbField Id="part-title" Name="title" Label="@Text["PartTitle"]" Hint="@Text["PartTitleHint"]" Value="@_part.Title" maxlength="@BoardPart.LongestTitle" autocomplete="off" @oninput="@(change => _part = _part with { Title = change.Value?.ToString() ?? string.Empty })" />
+    <div class="actions">
+        <VbButton Type="submit" Tone="ButtonTone.Strong" data-closes disabled="@(_isLoading || Missing is not null)">@Text[IsNew ? "PartAddIt" : "PartApply"]</VbButton>
+        <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+    </div>
+</form>
+
+@code {
+    private BoardPart _part = null!;
+    private PartNames _names = null!;
+    private PartOptions _options = PartOptions.None;
+    private bool _isLoading;
+
+    [Parameter, EditorRequired]
+    public required BoardPart Part { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool IsNew { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<Storage.Configuration.Site> Places { get; set; }
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<BoardPart> OnDone { get; set; }
+
+    private SiteKind Kind => Places.FirstOrDefault(place => place.Id == _part.SiteId)?.Kind ?? SiteKind.Website;
+
+    private IReadOnlyList<SelectOption> Kinds =>
+        [.. Enum.GetValues<BoardPartKind>().Where(kind => !BoardPartRules.NeedsSite(kind) || SiteFor(kind) is not null).Select(kind => new SelectOption(kind.ToString(), _names.Kind(kind)))];
+
+    private IReadOnlyList<SelectOption> Sites =>
+        [.. Places.Where(place => BoardPartRules.Fits(_part.Kind, place.Kind)).Select(place => new SelectOption(place.Id.ToString(), place.Kind == SiteKind.Website ? place.Name : $"{place.Name} ({_names.Place(place.Kind)})"))];
+
+    private IReadOnlyList<SelectOption> Figures =>
+        [.. Enum.GetValues<BoardFigure>().Where(figure => BoardPartRules.IsSuited(_part with { Figure = figure }, Kind)).Select(figure => new SelectOption(figure.ToString(), Text[PartNames.FigureKey(figure, Kind)]))];
+
+    private IReadOnlyList<SelectOption> Fields => [.. BoardPartRules.Fields(_part.Kind, Kind).Select(item => new SelectOption(item.ToString(), _names.FieldName(_part.Kind, item)))];
+
+    private IReadOnlyList<SelectOption> Events =>
+        [.. _options.Events.Select(static item => item.Name).Union(_part.Event is { } name ? [name] : []).Select(static name => new SelectOption(name, name))];
+
+    private IReadOnlyList<SelectOption> Currencies =>
+        [new("", Text["PartCurrencyMost"]), .. _options.Currencies.Select(static item => item.Code).Union(_part.Currency is { } code ? [code] : []).Select(static code => new SelectOption(code, code))];
+
+    private IReadOnlyList<SelectOption> Properties =>
+    [
+        .. _options.Properties.Select(static item => (item.Kind, Name: item.Key)).Union(_part is { Property: { } name, PropertyKind: { } kind } ? [(kind, name)] : [])
+            .Select(item => new SelectOption(CodeOf(item.Kind, item.Name), $"{item.Name} ({Text[$"Kind{item.Kind}"]})")),
+    ];
+
+    private string? Missing => _isLoading || _part.Kind == BoardPartKind.Words || BoardPartRules.IsComplete(_part) ? null : _part switch
+    {
+        { SiteId: null } => "PartNoPlace",
+        { Kind: BoardPartKind.Goal } => "PartNoGoals",
+        { Kind: BoardPartKind.Funnel } => "PartNoFunnels",
+        { Kind: BoardPartKind.Property, Event: null } => "PartNoEvents",
+        _ => "PartNoProperties",
+    };
+
+    protected override Task OnInitializedAsync()
+    {
+        _names = new(Text);
+        return ChangeAsync(Places.Any(place => place.Id == Part.SiteId) || Part.SiteId is null ? Part : Part with { SiteId = SiteFor(Part.Kind)?.Id, ReportId = null });
+    }
+
+    private static string CodeOf(PropertyKind? kind, string? name) => $"{kind}.{name}";
+
+    private Storage.Configuration.Site? SiteFor(BoardPartKind kind)
+    {
+        var fitting = Places.Where(place => BoardPartRules.Fits(kind, place.Kind)).ToArray();
+        return fitting.FirstOrDefault(place => place.Id == _part?.SiteId) ?? fitting.FirstOrDefault();
+    }
+
+    private Task ChangeSiteAsync(string value)
+    {
+        var next = PartDefaults.Of(_part.Kind, Places.First(place => place.Id == Guid.Parse(value)), _part.Id);
+        var kept = _part with { SiteId = next.SiteId, ReportId = null, Event = null, Property = null, PropertyKind = null, Currency = null };
+        return ChangeAsync(BoardPartRules.IsSuited(kept, Places.First(place => place.Id == next.SiteId).Kind) ? kept : next with { Title = _part.Title });
+    }
+
+    private void ChooseProperty(string code)
+    {
+        var chosen = _options.Properties.FirstOrDefault(item => CodeOf(item.Kind, item.Key) == code);
+        _part = chosen is null ? _part : _part with { Property = chosen.Key, PropertyKind = chosen.Kind };
+    }
+
+    private async Task ChangeAsync(BoardPart part)
+    {
+        (_part, _isLoading, _options) = (part, true, PartOptions.None);
+        var options = await Loader.LoadAsync(Access, part, ZoneId, CancellationToken.None);
+        if (_part.Id == part.Id && _part.Kind == part.Kind && _part.SiteId == part.SiteId && _part.Event == part.Event)
+        {
+            (_options, _isLoading) = (options, false);
+            await ChooseFirstAsync();
+        }
+    }
+
+    private async Task ChooseFirstAsync()
+    {
+        if (_part is { Kind: BoardPartKind.Goal or BoardPartKind.Funnel, ReportId: null } && _options.Reports is [var report, ..])
+        {
+            _part = _part with { ReportId = report.Id };
+        }
+        else if (_part is { Kind: BoardPartKind.Property, Event: null } && _options.Events is [var name, ..])
+        {
+            await ChangeAsync(_part with { Event = name.Name });
+        }
+        else if (_part is { Kind: BoardPartKind.Property, Property: null } && _options.Properties is [var property, ..])
+        {
+            _part = _part with { Property = property.Key, PropertyKind = property.Kind };
+        }
+    }
+
+    private Task SubmitAsync() => BoardPartRules.IsComplete(_part with { Words = _part.Words?.Trim() })
+        ? OnDone.InvokeAsync(_part with { Title = _part.Title.Trim(), Words = _part.Words?.Trim() })
+        : Task.CompletedTask;
+}

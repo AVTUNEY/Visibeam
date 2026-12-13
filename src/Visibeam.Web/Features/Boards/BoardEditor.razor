@@ -1,0 +1,199 @@
+@implements IDisposable
+@inject BoardReadings Readings
+@inject PartOptionsLoader Options
+@inject BoardSuggestion Suggestion
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<NavigationLock ConfirmExternalNavigation="HasChanges" OnBeforeInternalNavigation="Hold" />
+<div class="bar">
+    <h1 data-page-title tabindex="-1">@Title</h1>
+    <div class="actions">
+        <VbButton data-opens="part-form" disabled="@(_board.IsFull || !_isReady)" @onclick="Add"><VbIcon Name="IconName.Plus" /> @Text["PartAdd"]</VbButton>
+        <VbButton disabled="@(!_board.CanUndo)" @onclick="Undo"><VbIcon Name="IconName.Undo" /> @Text["Undo"]</VbButton>
+        <VbButton Tone="ButtonTone.Strong" disabled="@_isSaving" @onclick="SaveAsync">@Text["Save"]</VbButton>
+        <VbButton Tone="ButtonTone.Quiet" @onclick="() => Leave(ViewUrl)">@Text["LeaveWithoutSaving"]</VbButton>
+    </div>
+    @if (_wanted is { } wanted)
+    {
+        <div class="question" role="alert">
+            <p><strong>@Text["ChangesNotSaved"]</strong></p>
+            <VbButton @onclick="() => Leave(wanted)">@Text["LeaveWithoutSaving"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" @onclick="() => _wanted = null">@Text["KeepEditing"]</VbButton>
+        </div>
+    }
+    @if (_problem is not BoardProblem.None and not BoardProblem.NameRequired and not BoardProblem.DescriptionTooLong)
+    {
+        <p class="problem" role="alert"><VbIcon Name="IconName.Warning" /> @Text[$"Board{_problem}"]</p>
+    }
+</div>
+@if (Board is not null)
+{
+    <div class="card words">
+        <VbField Id="board-name" Name="name" Label="@Text["BoardName"]" Value="@_name" Error="@Error(BoardProblem.NameRequired)" maxlength="100" autocomplete="off" @oninput="change => _name = change.Value?.ToString() ?? string.Empty" required />
+        <VbField Id="board-description" Name="description" Label="@Text["BoardDescription"]" Value="@_description" Error="@Error(BoardProblem.DescriptionTooLong)" maxlength="500" autocomplete="off" @oninput="change => _description = change.Value?.ToString() ?? string.Empty" />
+    </div>
+}
+@if (_board.Parts.Length == 0)
+{
+    <VbNotice Title="@Text["BoardEmpty"]">
+        <p>@Text["BoardFirstPart"]</p>
+        @if (_places.Count > 0)
+        {
+            <p><VbButton @onclick="SuggestAsync">@Text["UseSuggestion"]</VbButton></p>
+        }
+    </VbNotice>
+}
+else
+{
+    <VbArrange TValue="BoardPart" Items="_items" Label="@Text["BoardParts"]" Words="_words" OnMoved="@(move => Change(() => _board.Move(move)))">
+        <Tools Context="item">
+            <VbSelect Id="@($"width-{item.Id}")" Label="@Text["PartWidthOf", item.Name]" IsCompact="true" Value="@item.Value.Width.ToString()" Options="_widths" ValueChanged="@(value => Change(() => _board.Put(item.Value with { Width = Enum.Parse<BoardWidth>(value) })))" />
+            <VbSelect Id="@($"height-{item.Id}")" Label="@Text["PartHeightOf", item.Name]" IsCompact="true" Value="@item.Value.Height.ToString()" Options="_heights" ValueChanged="@(value => Change(() => _board.Put(item.Value with { Height = Enum.Parse<BoardHeight>(value) })))" />
+            <button type="button" class="text-button" data-opens="part-form" aria-label="@Text["PartSetUpNamed", item.Name]" @onclick="() => Open(item.Value, isNew: false)">@Text["PartSetUpShort"]</button>
+            <button type="button" class="text-button" aria-label="@Text["PartRemoveNamed", item.Name]" @onclick="() => Remove(item)">@Text["PartRemove"]</button>
+        </Tools>
+        <Content Context="item"><BoardPartView Part="item.Value" Reading="_reading" LinksToReports="false" /></Content>
+    </VbArrange>
+}
+<p role="status" class="hidden-text">@_said</p>
+<dialog id="part-form" aria-labelledby="part-form-title">
+    @if (_opened is { } opened)
+    {
+        <PartForm @key="_opening" Part="opened" IsNew="_isNew" Places="_places" Access="Access" ZoneId="@ZoneId" OnDone="part => Change(() => _board.Put(part))" />
+    }
+</dialog>
+
+@code {
+    private readonly CancellationTokenSource _closing = new();
+    private EditedBoard _board = null!;
+    private BoardReading _reading = null!;
+    private IReadOnlyList<ArrangeItem<BoardPart>> _items = [];
+    private IReadOnlyList<Storage.Configuration.Site> _places = [];
+    private IReadOnlyList<SelectOption> _widths = [];
+    private IReadOnlyList<SelectOption> _heights = [];
+    private ArrangeWords _words = ArrangeWords.None;
+    private BoardPart? _opened;
+    private int _opening;
+    private bool _isNew;
+    private bool _isReady;
+    private bool _isSaving;
+    private bool _isLeaving;
+    private string? _wanted;
+    private string _name = "";
+    private string _description = "";
+    private string _said = "";
+    private BoardProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ViewUrl { get; set; }
+
+    [Parameter]
+    public Storage.Configuration.Board? Board { get; set; }
+
+    [Parameter]
+    public BoardLayout Layout { get; set; } = BoardLayout.Empty;
+
+    [Parameter, EditorRequired]
+    public required Func<BoardDraft, Task<BoardProblem>> Save { get; set; }
+
+    private bool HasChanges => !_isLeaving && (_board.IsChanged || _name != (Board?.Name ?? "") || _description != (Board?.Description ?? ""));
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _board = new(Board?.Layout ?? Layout);
+        (_name, _description) = (Board?.Name ?? "", Board?.Description ?? "");
+        _widths = [.. Enum.GetValues<BoardWidth>().Select(width => new SelectOption(width.ToString(), Text[$"Width{width}"]))];
+        _heights = [.. Enum.GetValues<BoardHeight>().Select(height => new SelectOption(height.ToString(), Text[$"Height{height}"]))];
+        _words = new(Text["PartMove"], Text["PartMoveHelp"], Text["PartTaken"], Text["PartMoved"], Text["PartPlaced"], Text["PartReturned"]);
+        ShowParts();
+        _places = await Options.PlacesAsync(Access, _closing.Token);
+        _isReady = true;
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_reading?.Address.Url != Address.Url)
+        {
+            _reading = Readings.Open(Access, Address, ZoneId, _closing.Token);
+        }
+    }
+
+    private string? Error(BoardProblem problem) => _problem == problem ? Text[$"Board{problem}"].Value : null;
+
+    private void ShowParts() => _items = PartItems.Of(_board.Parts, new(Text));
+
+    private void Change(Action change)
+    {
+        change();
+        _wanted = null;
+        ShowParts();
+    }
+
+    private void Add() => Open(PartDefaults.Of(_places.Count > 0 ? BoardPartKind.Chart : BoardPartKind.Words, _places.Count > 0 ? _places[0] : null), isNew: true);
+
+    private void Open(BoardPart part, bool isNew) => (_opened, _isNew, _opening) = (part, isNew, _opening + 1);
+
+    private void Remove(ArrangeItem<BoardPart> item)
+    {
+        Change(() => _board.Remove(item.Id));
+        _said = Text["PartRemoved", item.Name];
+    }
+
+    private void Undo()
+    {
+        Change(_board.Undo);
+        _said = Text["Undone"];
+    }
+
+    private async Task SuggestAsync()
+    {
+        var layout = await Suggestion.MakeAsync(Access, ZoneId, _closing.Token);
+        Change(() => _board.Fill(layout));
+    }
+
+    private async Task SaveAsync()
+    {
+        _isSaving = true;
+        _problem = await Save(new(_name, _description, _board.Layout));
+        _isSaving = false;
+        if (_problem == BoardProblem.None)
+        {
+            Leave(ViewUrl);
+        }
+    }
+
+    private void Leave(string url)
+    {
+        _isLeaving = true;
+        Navigation.NavigateTo(url);
+    }
+
+    private void Hold(LocationChangingContext change)
+    {
+        if (HasChanges && Navigation.ToAbsoluteUri(change.TargetLocation).AbsolutePath != Address.Path)
+        {
+            change.PreventNavigation();
+            _wanted = change.TargetLocation;
+            StateHasChanged();
+        }
+    }
+}
