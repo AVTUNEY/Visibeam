@@ -1,3 +1,4 @@
+using Visibeam.Analytics.Attribution;
 using Visibeam.Analytics.Lists;
 using Visibeam.Analytics.Properties;
 using Visibeam.Domain.Events;
@@ -18,9 +19,12 @@ public sealed class ScenarioBuilder
     private const string EventReports = "events";
     private const string Behaviour = "behaviour";
     private const string Retention = "retention";
+    private const string Campaigns = "campaigns";
+    private const string Revenue = "revenue";
+    private const string Attribution = "attribution";
     private const string FullPrefix = "full.";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports, Behaviour, Retention];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports, Behaviour, Retention, Campaigns, Revenue, Attribution];
     private static readonly ListKind[] _allLists = [.. Enum.GetValues<ListKind>().Where(static kind => kind != ListKind.ReferrerBrands)];
     private static readonly string[] _fullLists = [.. Enum.GetValues<ListKind>().Select(FullName)];
 
@@ -109,7 +113,17 @@ public sealed class ScenarioBuilder
             Behaviour = report.Show.Contains(Behaviour) || report.Show.Contains(Retention)
                 ? new(report.Goal?.ToStep(), report.Funnel?.ToDefinition(), report.By, report.Journey?.ToRequest(), report.Show.Contains(Retention))
                 : null,
+            Growth = Growth(report),
         };
+    }
+
+    private static GrowthRequest? Growth(CaseReport report)
+    {
+        Conversion? conversion = report.Show.Contains(Attribution)
+            ? report.Page is { } page ? new(ConversionKind.Page, page) : new(ConversionKind.Event, report.Event!)
+            : null;
+        var request = new GrowthRequest(report.Show.Contains(Campaigns), report.Show.Contains(Revenue) ? report.Currency : null, conversion);
+        return request.IsEmpty ? null : request;
     }
 
     private static PropertyKey Property(string code)

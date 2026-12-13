@@ -78,6 +78,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Behaviour = request.Behaviour is { } behaviour
                 ? await reports.Behaviour(path => GetAsync(path, cancellationToken), (kind, item) => SaveAsync(kind, item, cancellationToken), query, request.Unit).ReadAsync(behaviour)
                 : null,
+            Growth = request.Growth is { } growth ? await reports.Growth(path => GetAsync(path, cancellationToken), query, request).ReadAsync(growth) : null,
         };
     }
 

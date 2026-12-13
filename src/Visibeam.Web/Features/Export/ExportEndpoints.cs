@@ -2,9 +2,9 @@ using System.IO.Compression;
 using Microsoft.Extensions.Localization;
 using Visibeam.Analytics.Breakdown;
 using Visibeam.Analytics.Lists;
-using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Features.Breakdown;
+using Visibeam.Web.Features.Campaigns;
 using Visibeam.Web.Features.Compare;
 using Visibeam.Web.Features.Reports;
 using Visibeam.Web.Resources;
@@ -19,6 +19,7 @@ internal static class ExportEndpoints
         exports.MapGet("/lists.zip", ListsAsync);
         exports.MapGet("/lists/{kind}.csv", ListAsync);
         exports.MapGet("/breakdown.csv", BreakdownAsync);
+        exports.MapGet("/campaigns.csv", CampaignsAsync);
         exports.MapGet("/comparison.csv", ComparisonAsync);
     }
 
@@ -51,15 +52,19 @@ internal static class ExportEndpoints
         ListKind[] known = [.. Enum.GetValues<ListKind>().Where(item => Paths.Code(item) == kind)];
         return known.Length == 0
             ? Task.FromResult(Results.NotFound())
-            : TableAsync(http, slug, siteId, kind, _ => [ListFields.Of(known[0])], keepsEmpty: false, access, sessions, tables, text);
+            : TableAsync(http, slug, siteId, kind, address => new(address, [ListFields.Of(known[0])], keepsEmpty: false), access, sessions, tables, text);
     }
 
     private static Task<IResult> BreakdownAsync(
         HttpContext http, string slug, Guid siteId, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text) =>
-        TableAsync(http, slug, siteId, "breakdown", BreakdownFields.Of, keepsEmpty: true, access, sessions, tables, text);
+        TableAsync(http, slug, siteId, "breakdown", address => new(address, BreakdownFields.Of(address), keepsEmpty: true), access, sessions, tables, text);
+
+    private static Task<IResult> CampaignsAsync(
+        HttpContext http, string slug, Guid siteId, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text) =>
+        TableAsync(http, slug, siteId, "campaigns", CampaignViews.Choices, access, sessions, tables, text);
 
     private static async Task<IResult> TableAsync(
-        HttpContext http, string slug, Guid siteId, string name, Func<ReportAddress, IReadOnlyList<FilterField>> fields, bool keepsEmpty, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text)
+        HttpContext http, string slug, Guid siteId, string name, Func<ReportAddress, BreakdownChoices> choices, ExportAccess access, TenantSessions sessions, ExportTables tables, IStringLocalizer<Text> text)
     {
         if (await access.OpenAsync(http, slug, siteId) is not { } request)
         {
@@ -68,7 +73,7 @@ internal static class ExportEndpoints
 
         await using var session = await sessions.OpenAsync(request.Context.Access, http.RequestAborted);
         ExportFile.Describe(http.Response, request, name, ExportFile.Csv);
-        var rows = new BreakdownChoices(request.Address, fields(request.Address), keepsEmpty).Request(new(text));
+        var rows = choices(request.Address).Request(new(text));
         await tables.WriteAsync(http.Response.Body, session, request.Scope, rows, http.RequestAborted);
         return Results.Empty;
     }

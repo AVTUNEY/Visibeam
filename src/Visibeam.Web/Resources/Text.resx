@@ -12,6 +12,14 @@
   <data name="ActionPageValue" xml:space="preserve"><value>Page</value></data>
   <data name="ActionPageWords" xml:space="preserve"><value>Opened {0}</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>{0} here now</value></data>
+  <data name="AdPlatformGoogle" xml:space="preserve"><value>Google Ads</value></data>
+  <data name="AdPlatformLinkedIn" xml:space="preserve"><value>LinkedIn Ads</value></data>
+  <data name="AdPlatformMeta" xml:space="preserve"><value>Meta</value></data>
+  <data name="AdPlatformMicrosoft" xml:space="preserve"><value>Microsoft Ads</value></data>
+  <data name="AdPlatformTikTok" xml:space="preserve"><value>TikTok Ads</value></data>
+  <data name="AdPlatformX" xml:space="preserve"><value>X Ads</value></data>
+  <data name="AdPlatforms" xml:space="preserve"><value>Ad platforms</value></data>
+  <data name="AdPlatformsExplained" xml:space="preserve"><value>Recognised by the click ID in the address. Meta adds its own to unpaid links too.</value></data>
   <data name="AddFilter" xml:space="preserve"><value>Add filter</value></data>
   <data name="AddLink" xml:space="preserve"><value>Add a link</value></data>
   <data name="AddNote" xml:space="preserve"><value>Add note</value></data>
@@ -26,6 +34,16 @@
   <data name="AnotherList" xml:space="preserve"><value>Another list</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>Apply</value></data>
+  <data name="Attribution" xml:space="preserve"><value>Attribution</value></data>
+  <data name="AttributionConversions" xml:space="preserve"><value>Times</value></data>
+  <data name="AttributionCredited" xml:space="preserve"><value>From a known source</value></data>
+  <data name="AttributionExplained" xml:space="preserve"><value>Every visitor counts once. One click can have a referrer and a campaign, so the lists overlap. Filters apply to the goal.</value></data>
+  <data name="AttributionModel" xml:space="preserve"><value>Model</value></data>
+  <data name="AttributionModelFirst" xml:space="preserve"><value>First click</value></data>
+  <data name="AttributionModelFirstExplained" xml:space="preserve"><value>Credits the first link that brought the visitor in this period.</value></data>
+  <data name="AttributionModelLast" xml:space="preserve"><value>Last click</value></data>
+  <data name="AttributionModelLastExplained" xml:space="preserve"><value>Credits the last link the visitor came through before the goal.</value></data>
+  <data name="AttributionVisitors" xml:space="preserve"><value>Visitors who did it</value></data>
   <data name="AudienceActionRequired" xml:space="preserve"><value>Enter the page or the event.</value></data>
   <data name="AudienceFiltersRequired" xml:space="preserve"><value>Add at least one filter.</value></data>
   <data name="AudienceName" xml:space="preserve"><value>Name</value></data>
@@ -45,6 +63,17 @@
   <data name="BreakdownRemove" xml:space="preserve"><value>Remove this field</value></data>
   <data name="BreakdownThen" xml:space="preserve"><value>then by</value></data>
   <data name="Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="CampaignDetails" xml:space="preserve"><value>Campaign details</value></data>
+  <data name="Campaigns" xml:space="preserve"><value>Campaigns</value></data>
+  <data name="CampaignsBy" xml:space="preserve"><value>Campaigns by</value></data>
+  <data name="CampaignsContent" xml:space="preserve"><value>Content</value></data>
+  <data name="CampaignsHelp" xml:space="preserve"><value>Add these parameters to the links you share, for example:</value></data>
+  <data name="CampaignsMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="CampaignsName" xml:space="preserve"><value>Campaign</value></data>
+  <data name="CampaignsNameSource" xml:space="preserve"><value>Campaign and source</value></data>
+  <data name="CampaignsSource" xml:space="preserve"><value>Source</value></data>
+  <data name="CampaignsSourceMedium" xml:space="preserve"><value>Source and medium</value></data>
+  <data name="CampaignsTerm" xml:space="preserve"><value>Term</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="CannotBeUndone" xml:space="preserve"><value>This cannot be undone.</value></data>
   <data name="ChangeFrom" xml:space="preserve"><value>was {0}</value></data>
@@ -98,7 +127,13 @@
   <data name="ConditionWrong" xml:space="preserve"><value>Complete this condition or remove it.</value></data>
   <data name="ConnectionLost" xml:space="preserve"><value>The connection was lost. The numbers on this page may be out of date.</value></data>
   <data name="Contains" xml:space="preserve"><value>contains</value></data>
+  <data name="ConversionEvent" xml:space="preserve"><value>Event name</value></data>
+  <data name="ConversionKind" xml:space="preserve"><value>Goal</value></data>
+  <data name="ConversionKindEvent" xml:space="preserve"><value>An event</value></data>
+  <data name="ConversionKindPage" xml:space="preserve"><value>A page view</value></data>
+  <data name="ConversionPage" xml:space="preserve"><value>Page address, such as /thank-you</value></data>
   <data name="ConversionRate" xml:space="preserve"><value>Conversion rate</value></data>
+  <data name="ConversionShow" xml:space="preserve"><value>Show</value></data>
   <data name="Converted" xml:space="preserve"><value>Converted</value></data>
   <data name="Copied" xml:space="preserve"><value>Copied</value></data>
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>
@@ -107,6 +142,10 @@
   <data name="CreateLink" xml:space="preserve"><value>Create link</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>Create pixel</value></data>
   <data name="CreateSite" xml:space="preserve"><value>Create site</value></data>
+  <data name="Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="CurrencyExplained" xml:space="preserve"><value>Only orders in {0}. Currencies are never added up.</value></data>
+  <data name="CurrencyOnly" xml:space="preserve"><value>All amounts in {0}.</value></data>
+  <data name="CurrencyOrders" xml:space="preserve"><value>Orders: {0}</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>Between two dates</value></data>
   <data name="DateHint" xml:space="preserve"><value>For example 2026-03-10.</value></data>
   <data name="DatesBetween" xml:space="preserve"><value>From {0} to {1}</value></data>
@@ -236,6 +275,7 @@
   <data name="Language" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageName" xml:space="preserve"><value>English</value></data>
   <data name="Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="LargestRows" xml:space="preserve"><value>The {0} largest.</value></data>
   <data name="LastDay" xml:space="preserve"><value>Last day</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>Later period</value></data>
   <data name="Link" xml:space="preserve"><value>Link</value></data>
@@ -278,6 +318,7 @@
   <data name="NoPixelFound" xml:space="preserve"><value>No pixel matches {0}.</value></data>
   <data name="NoPixels" xml:space="preserve"><value>No pixels yet</value></data>
   <data name="NoPixelsHelp" xml:space="preserve"><value>A pixel is an invisible image that counts every time it is shown. Use it where no script can run, such as a newsletter.</value></data>
+  <data name="NoReferrer" xml:space="preserve"><value>No referrer</value></data>
   <data name="NoSavedReportsHelp" xml:space="preserve"><value>Somebody with the right to change this site can add the first one.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>No segments yet.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>No site matches {0}.</value></data>
@@ -339,8 +380,13 @@
   <data name="PropertyMatches" xml:space="preserve"><value>matches pattern</value></data>
   <data name="PropertyName" xml:space="preserve"><value>Property name</value></data>
   <data name="Queries" xml:space="preserve"><value>Query strings</value></data>
+  <data name="QuestionAttribution" xml:space="preserve"><value>What led to it?</value></data>
   <data name="QuestionBreakdown" xml:space="preserve"><value>Which combinations bring visitors?</value></data>
+  <data name="QuestionBuyerOrigins" xml:space="preserve"><value>Where do buyers come from?</value></data>
+  <data name="QuestionBuyers" xml:space="preserve"><value>Who bought?</value></data>
+  <data name="QuestionCampaigns" xml:space="preserve"><value>Which campaigns bring visitors?</value></data>
   <data name="QuestionChanges" xml:space="preserve"><value>What changed? {0}</value></data>
+  <data name="QuestionConversion" xml:space="preserve"><value>What do you want to explain?</value></data>
   <data name="QuestionConverts" xml:space="preserve"><value>Who converts?</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>What do they use?</value></data>
   <data name="QuestionEventRows" xml:space="preserve"><value>What came with each event?</value></data>
@@ -352,6 +398,7 @@
   <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
   <data name="QuestionRetention" xml:space="preserve"><value>Do visitors come back?</value></data>
+  <data name="QuestionRevenue" xml:space="preserve"><value>What earns the money?</value></data>
   <data name="QuestionSessionActivity" xml:space="preserve"><value>What did they do?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>What is known?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>Other sessions of this identity</value></data>
@@ -403,6 +450,20 @@
   <data name="RetentionShare" xml:space="preserve"><value>Share</value></data>
   <data name="RetentionShow" xml:space="preserve"><value>Show</value></data>
   <data name="RetentionVisitors" xml:space="preserve"><value>Visitors</value></data>
+  <data name="Revenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="RevenueAverage" xml:space="preserve"><value>Average order</value></data>
+  <data name="RevenueBuyers" xml:space="preserve"><value>Buyers</value></data>
+  <data name="RevenueCredit" xml:space="preserve"><value>An order counts for the source and place of the buyer's first activity in this period.</value></data>
+  <data name="RevenueEmpty" xml:space="preserve"><value>No revenue in this period</value></data>
+  <data name="RevenueEmptyHelp" xml:space="preserve"><value>Send an event with an amount and a currency when somebody buys:</value></data>
+  <data name="RevenueIn" xml:space="preserve"><value>Revenue, {0}</value></data>
+  <data name="RevenueLastOrder" xml:space="preserve"><value>Last order</value></data>
+  <data name="RevenueOrders" xml:space="preserve"><value>Orders</value></data>
+  <data name="RevenuePace" xml:space="preserve"><value>How to add up</value></data>
+  <data name="RevenuePaceCumulative" xml:space="preserve"><value>Running total</value></data>
+  <data name="RevenuePacePeriod" xml:space="preserve"><value>Each period</value></data>
+  <data name="RevenuePerVisitor" xml:space="preserve"><value>Revenue per visitor</value></data>
+  <data name="RevenueSoFar" xml:space="preserve"><value>{0}, running total</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>Each row shows the overview as it looks when filtered by that row.</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>

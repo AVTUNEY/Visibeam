@@ -1,0 +1,61 @@
+Campaigns|Campaigns|კამპანიები
+Revenue|Revenue|შემოსავალი
+Attribution|Attribution|ატრიბუცია
+QuestionCampaigns|Which campaigns bring visitors?|რომელ კამპანიებს მოჰყავს ვიზიტორები?
+CampaignsBy|Campaigns by|კამპანიების დაჯგუფება
+CampaignsSource|Source|წყარო
+CampaignsMedium|Medium|არხი
+CampaignsName|Campaign|კამპანია
+CampaignsContent|Content|შიგთავსი
+CampaignsTerm|Term|ტერმინი
+CampaignsSourceMedium|Source and medium|წყარო და არხი
+CampaignsNameSource|Campaign and source|კამპანია და წყარო
+CampaignsHelp|Add these parameters to the links you share, for example:|დაამატეთ ეს პარამეტრები ბმულებს, რომლებსაც აზიარებთ, მაგალითად:
+Currency|Currency|ვალუტა
+CurrencyExplained|Only orders in {0}. Currencies are never added up.|მხოლოდ შეკვეთები ვალუტაში {0}. ვალუტები ერთმანეთს არასდროს ემატება.
+CurrencyOnly|All amounts in {0}.|ყველა თანხა ვალუტაში {0}.
+CurrencyOrders|Orders: {0}|შეკვეთები: {0}
+RevenueIn|Revenue, {0}|შემოსავალი, {0}
+RevenueSoFar|{0}, running total|{0}, ჯამურად
+RevenueOrders|Orders|შეკვეთები
+RevenueAverage|Average order|საშუალო შეკვეთა
+RevenueBuyers|Buyers|მყიდველები
+RevenuePerVisitor|Revenue per visitor|შემოსავალი ერთ ვიზიტორზე
+RevenueLastOrder|Last order|ბოლო შეკვეთა
+RevenuePace|How to add up|დაჯამება
+RevenuePacePeriod|Each period|თითო პერიოდი
+RevenuePaceCumulative|Running total|ჯამურად
+RevenueEmpty|No revenue in this period|ამ პერიოდში შემოსავალი არ არის
+RevenueEmptyHelp|Send an event with an amount and a currency when somebody buys:|როცა ვინმე ყიდულობს, გადმოსცით ღონისძიება თანხით და ვალუტით:
+RevenueCredit|An order counts for the source and place of the buyer's first activity in this period.|შეკვეთა ეთვლება იმ წყაროს და ადგილს, საიდანაც მყიდველი ამ პერიოდში პირველად მოვიდა.
+NoReferrer|No referrer|წყაროს გარეშე
+LargestRows|The {0} largest.|{0} უდიდესი.
+QuestionRevenue|What earns the money?|რას მოაქვს შემოსავალი?
+QuestionBuyerOrigins|Where do buyers come from?|საიდან მოდიან მყიდველები?
+QuestionBuyers|Who bought?|ვინ იყიდა?
+ConversionKind|Goal|მიზანი
+ConversionKindEvent|An event|ღონისძიება
+ConversionKindPage|A page view|გვერდის ნახვა
+ConversionEvent|Event name|ღონისძიების სახელი
+ConversionPage|Page address, such as /thank-you|გვერდის მისამართი, მაგალითად /thank-you
+ConversionShow|Show|ჩვენება
+QuestionConversion|What do you want to explain?|რის ახსნა გსურთ?
+AttributionModel|Model|მოდელი
+AttributionModelFirst|First click|პირველი კლიკი
+AttributionModelLast|Last click|ბოლო კლიკი
+AttributionModelFirstExplained|Credits the first link that brought the visitor in this period.|ითვლება პირველი ბმული, რომელმაც ვიზიტორი ამ პერიოდში მოიყვანა.
+AttributionModelLastExplained|Credits the last link the visitor came through before the goal.|ითვლება ბოლო ბმული, რომლითაც ვიზიტორი მიზნამდე მოვიდა.
+AttributionVisitors|Visitors who did it|ვიზიტორები, ვინც შეასრულა
+AttributionConversions|Times|რამდენჯერ
+AttributionCredited|From a known source|ცნობილი წყაროდან
+QuestionAttribution|What led to it?|რამ მოიყვანა?
+AdPlatforms|Ad platforms|სარეკლამო პლატფორმები
+AdPlatformsExplained|Recognised by the click ID in the address. Meta adds its own to unpaid links too.|ამოცნობილია მისამართში კლიკის ID-ით. Meta მას უფასო ბმულებსაც ამატებს.
+AdPlatformGoogle|Google Ads|Google Ads
+AdPlatformMeta|Meta|Meta
+AdPlatformMicrosoft|Microsoft Ads|Microsoft Ads
+AdPlatformTikTok|TikTok Ads|TikTok Ads
+AdPlatformLinkedIn|LinkedIn Ads|LinkedIn Ads
+AdPlatformX|X Ads|X Ads
+CampaignDetails|Campaign details|კამპანიის დეტალები
+AttributionExplained|Every visitor counts once. One click can have a referrer and a campaign, so the lists overlap. Filters apply to the goal.|თითოეული ვიზიტორი ერთხელ ითვლება. ერთ კლიკს შეიძლება ჰქონდეს წყარო საიტიც და კამპანიაც, ამიტომ სიები იკვეთება. ფილტრები მიზანს ეხება.

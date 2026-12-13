@@ -1,0 +1,85 @@
+@inject IStringLocalizer<Text> Text
+
+<ConversionForm Choices="_choices" Address="Address" Context="Context" />
+@if (_choices.Conversion is null)
+{
+    <Question Id="offers" Title="@Text["QuestionConversion"]">
+        <RankPanel Label="@Text["Events"]" ListName="@Text["Events"]" ValueHeader="@Text["Occurrences"]" Rows="@Events" />
+        <RankPanel Label="@Text["Pages"]" ListName="@Text["Pages"]" Rows="@Pages" />
+    </Question>
+}
+else if (Data.Result is { } result)
+{
+    <div class="results">
+        <div class="readouts">
+            <VbReadout Label="@Text["AttributionVisitors"]" Value="@Format.Compact(result.Visitors)" />
+            <VbReadout Label="@Text["AttributionConversions"]" Value="@Format.Compact(result.Conversions)" />
+            <VbReadout Label="@Text["Visits"]" Value="@Format.Compact(result.Visits)" />
+            <VbReadout Label="@Text["AttributionCredited"]" Value="@Format.Percent(result.Visitors == 0 ? null : (double)result.Credited / result.Visitors)" />
+        </div>
+    </div>
+    <Question Id="credit" Title="@Text["QuestionAttribution"]">
+        <RankPanel Label="@Text["Referrers"]" ListName="@Text["Referrers"]" Rows="@Rows(AttributionSource.Referrer)" Note="@Largest(AttributionSource.Referrer)" />
+        <RankPanel Label="@Text["AdPlatforms"]" ListName="@Text["AdPlatforms"]" Rows="@Rows(AttributionSource.AdPlatform)" Note="@Text["AdPlatformsExplained"]" />
+        @Panel("Campaigns", AttributionChoices.CampaignKey, AttributionChoices.CampaignLists)
+        @Panel("CampaignDetails", AttributionChoices.DetailKey, AttributionChoices.DetailLists)
+    </Question>
+    <p class="quiet small explained">@Text["AttributionExplained"]</p>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+
+@code {
+    private AttributionChoices _choices = null!;
+
+    [Parameter, EditorRequired]
+    public required AttributionData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<RankItem>? Events => Offer(
+        Data.Events?.Select(static name => (name.Name, name.Events)).ToArray(), Data.EventTotals?.Events, ConversionKind.Event);
+
+    private IReadOnlyList<RankItem>? Pages => Offer(
+        Data.Pages?.Select(static page => (page.Value, page.Visitors)).ToArray(), Data.Headline?.Visitors, ConversionKind.Page);
+
+    protected override void OnParametersSet() => _choices = new(Address);
+
+    private RankItem[]? Offer(IReadOnlyList<(string Value, long Count)>? offers, long? total, ConversionKind kind) => offers?.Select(offer =>
+        {
+            var share = total is null or 0 ? 0 : (double)offer.Count / total.Value;
+            return new RankItem(offer.Value, Format.Number(offer.Count), Format.Percent(share), share, Href: _choices.Choose(kind, offer.Value).Url);
+        }).ToArray();
+
+    private RankItem[] Rows(AttributionSource source) =>
+    [
+        .. Data.Result!.Of(source).Select(row =>
+        {
+            var share = (double)row.Visitors / Data.Result.Visitors;
+            return new RankItem(
+                source == AttributionSource.AdPlatform ? Text[$"AdPlatform{row.Value}"] : row.Value,
+                Format.Number(row.Visitors),
+                Format.Percent(share),
+                share,
+                Mark: source == AttributionSource.Referrer ? Mark.Referrer(row.Value) : null);
+        }),
+    ];
+
+    private string? Largest(AttributionSource source) =>
+        Data.Result!.Of(source).Count() == AttributionLoader.RowsPerList ? Text["LargestRows", AttributionLoader.RowsPerList].Value : null;
+
+    private RenderFragment Panel(string label, string key, IReadOnlyList<AttributionSource> sources)
+    {
+        var current = Address.Choice(key, sources);
+        var items = sources.Select(source => new MenuItem(Text[CampaignViews.ShortName($"{source}")], Address.Choose(key, source, sources).Url, source == current)).ToArray();
+        return @<RankPanel Label="@Text[label]" ListName="@Text[$"Field{current}"]" Rows="@Rows(current)" Choices="items" Note="@Largest(current)" />;
+    }
+}

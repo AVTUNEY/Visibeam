@@ -54,13 +54,14 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
             lists[kind] = Named(kind, await ListQuery.RunAsync(session, scope, kind, MostRows, cancellationToken));
         }
 
+        var compared = Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone));
         return new()
         {
             FullLists = await ReadFullListsAsync(session, scope, request, cancellationToken),
             Breakdown = request.Breakdown.Count == 0 ? [] : await BreakdownAsync(session, scope, request.Breakdown, keepsEmpty: true, cancellationToken),
             Headline = request.WantsHeadline ? await HeadlineQuery.RunAsync(session, scope, cancellationToken) : null,
-            Comparison = request.WantsHeadline && Comparison.For(request.Compare, request.Range, now, TimeZoneInfo.FindSystemTimeZoneById(request.Zone)) is { } compared
-                ? await HeadlineQuery.RunAsync(session, scope with { Range = compared }, cancellationToken)
+            Comparison = request.WantsHeadline && compared is { } earlier
+                ? await HeadlineQuery.RunAsync(session, scope with { Range = earlier }, cancellationToken)
                 : null,
             Series = request.WantsSeries ? await ReadSeriesAsync(session, scope, request.Unit, cancellationToken) : [],
             Lists = lists,
@@ -76,6 +77,9 @@ internal sealed class VisibeamSite(HttpClient collector, TestDatabase database, 
                 : null,
             Behaviour = request.Behaviour is { } behaviour
                 ? await new VisibeamBehaviour(session, scope, request.Unit, labels, cancellationToken).ReadAsync(behaviour)
+                : null,
+            Growth = request.Growth is { } growth
+                ? await new VisibeamGrowth(session, scope, compared, request.Unit, labels, cancellationToken).ReadAsync(growth)
                 : null,
         };
     }

@@ -9,6 +9,8 @@ public sealed record ValueSelection(IReadOnlyList<FilterField> Fields)
 
     public bool KeepsEmpty { get; init; }
 
+    public bool NeedsAnyValue { get; init; }
+
     public string Search { get; init; } = "";
 
     public int Offset { get; init; }

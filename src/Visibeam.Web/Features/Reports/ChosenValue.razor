@@ -1,0 +1,15 @@
+<p class="chosen"><span class="quiet">@Label</span> <strong title="@Value">@Value</strong> <a href="@AllHref">@AllText</a></p>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Value { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string AllText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string AllHref { get; set; }
+}

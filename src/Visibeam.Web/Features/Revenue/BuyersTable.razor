@@ -1,0 +1,68 @@
+@using Visibeam.Web.Features.Sessions
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+@if (Buyers is { } buyers)
+{
+    <div class="tools">
+        <VbSearch Id="table-search" Label="@Text["SearchRows"]" Value="@Choices.Table.Search" SubmitText="@Text["Search"]" OnSearch="Search" />
+        <ReportPager Label="@Text["Paging"]" Address="Address" PageKey="@TableChoices.PageKey" Size="TableChoices.RowsPerPage" Total="buyers.Total" Format="Context.Format" />
+    </div>
+    <VbDataTable Columns="@Columns" Rows="@Rows(buyers)" Caption="@Text["QuestionBuyers"]" EmptyText="@Text[Choices.Table.Search.Length > 0 ? "NoMatch" : "NothingInPeriod"]" />
+}
+else
+{
+    <PartFailed />
+}
+
+@code {
+    private SessionNames _names = null!;
+
+    [Parameter, EditorRequired]
+    public RevenueBuyers? Buyers { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RevenueChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Func<decimal?, string> Money { get; set; }
+
+    private IReadOnlyList<TableColumn> Columns =>
+    [
+        new(Text["Visitor"]),
+        Sorted("Revenue", "amount"),
+        Sorted("RevenueOrders", "orders"),
+        Sorted("RevenueLastOrder", RevenueChoices.StandardSort),
+        new(Text["Place"]),
+        new(Text["FieldDevice"]),
+    ];
+
+    protected override void OnInitialized() => _names = new(Text);
+
+    private TableColumn Sorted(string name, string code) => Choices.Table.Column(Text[name], true, code, Choices.Sort, RevenueChoices.StandardSort);
+
+    private IReadOnlyList<TableRow> Rows(RevenueBuyers buyers) =>
+    [
+        .. buyers.Rows.Select(row => new TableRow(
+        [
+            new(
+                _names.Visitor(row.SessionId, row.Visitor.Identity),
+                Address.On(Paths.Session(Context.Access.Slug, Context.Site.Id, row.SessionId)).Url),
+            new(Money(row.Sum)),
+            new(Context.Format.Number(row.Orders)),
+            new(Context.Format.Timestamp(row.LastOrderAt)),
+            _names.Place(row.Visitor) is { } place ? new(place, Mark: SessionNames.Flag(row.Visitor)) : new(Text["SessionUnknown"], IsQuiet: true),
+            row.Visitor.Device is { } device
+                ? new(_names.Device(row.Visitor)!, Mark: Mark.Device(device), Detail: _names.Software(row.Visitor))
+                : new(Text["SessionUnknown"], IsQuiet: true),
+        ])),
+    ];
+
+    private void Search(string text) => Navigation.NavigateTo(Choices.Table.SearchFor(text).Url);
+}
