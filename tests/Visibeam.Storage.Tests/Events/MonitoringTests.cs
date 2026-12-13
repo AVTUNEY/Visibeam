@@ -5,6 +5,7 @@ using Visibeam.Ingestion.Events;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Events;
 using Visibeam.Storage.Monitoring;
+using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Testing;
 
@@ -85,7 +86,7 @@ public sealed class MonitoringTests(TestDatabase database)
         var events = new EventBuilder(tenant);
         await StoreAsync(events.Error(0, "broken"), events.Error(1, "old"), events.Vitals(2, new(1, 1, 1, 1, 1)));
         _clock.SetUtcNow(EventBuilder.Start.AddMinutes(10));
-        await new Sites.SiteService(database.Sessions, new(), _clock).ResetAsync(tenant.Access, tenant.SiteId, "Shop", Token);
+        await new SiteService(database.Sessions, new(), _clock).ResetAsync(tenant.Access, tenant.SiteId, "Shop", Token);
         await StoreAsync(events.Error(12, "broken"), events.Vitals(13, new(1, 1, 1, 1, 1)));
 
         await new SiteErasure(database.Web, database.Sessions, new FakeTimeProvider(EventBuilder.Start.AddMinutes(20)) { AutoAdvanceAmount = TimeSpan.Zero }).RunAsync(Token);
