@@ -1,7 +1,7 @@
 # Visibeam.DataSeeder
 
 **Purpose.** Made-up data. `demo` fills a workspace with three believable sites, about 13 months and 900,000 events, through the real event
-writer. `bulk` writes tens of millions of events straight into the tables for performance work.
+writer, with web vitals for half of the views and a few kinds of errors (`DemoMonitoring`). `bulk` writes tens of millions of events straight into the tables for performance work.
 
 ```bash
 export Database__OwnerConnection="Host=localhost;Port=5433;Database=visibeam;Username=postgres;Password=local-owner"

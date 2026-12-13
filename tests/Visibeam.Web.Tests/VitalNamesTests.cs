@@ -15,6 +15,8 @@ public sealed class VitalNamesTests
         new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider().GetRequiredService<IStringLocalizer<Text>>(),
         new ReportFormat(CultureInfo.GetCultureInfo("en"), TimeZoneInfo.Utc, new("h", "m", "s", "k", "M", "B", "pts")));
 
+    public VitalNamesTests() => CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+
     [Theory]
     [InlineData(WebVital.Lcp, 2534.4, "2.53 s")]
     [InlineData(WebVital.Inp, 199.6, "200 ms")]

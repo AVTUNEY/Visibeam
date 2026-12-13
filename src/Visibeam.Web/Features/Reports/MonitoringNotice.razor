@@ -2,7 +2,7 @@
 
 <VbNotice Title="@Title">
     <p>@Help</p>
-    <p><code>@Attribute</code></p>
+    <p><code>@($"{Attribute}=\"true\"")</code></p>
     @if (Address.HasAudience)
     {
         <p><VbButton Href="@Address.WithoutAudience().Url">@Text["ClearFilters"]</VbButton></p>

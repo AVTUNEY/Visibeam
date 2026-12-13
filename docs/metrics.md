@@ -148,6 +148,32 @@ Computed over all events that are in the range and match the filters, custom eve
 The current minute and the 29 before it. The numbers are those of "Sessions" over this window, the lists those of "Lists", the chart is the series
 by minute. "Here now" is the same as visitors, over the last five minutes; unlike "active visitors" it follows the filters.
 
+## Web vitals
+
+Measured in the browser, one measurement per page view, only where the site owner switched it on. Computed over the measurements whose view lies in
+the range and that match the filters. A measure that a browser does not report is missing, not zero.
+
+| Metric | Definition |
+|---|---|
+| LCP, FCP, TTFB | Milliseconds from the start of the navigation, or from activation after prerendering. Only for page loads, not for navigation inside an app, and paint only if the page was visible until then |
+| INP | Longest interaction of the view, leaving out one for every 50 |
+| CLS | Largest window of layout shifts: gaps under 1 s, at most 5 s long |
+| Median, 75th and 95th percentile | `percentile_cont`, which interpolates between neighbours |
+| Rating | Of the 75th percentile. Good up to, poor above: LCP 2.5 s and 4 s, INP 200 and 500 ms, CLS 0.1 and 0.25, FCP 1.8 s and 3 s, TTFB 800 ms and 1.8 s. Between them: needs work |
+| Page views | Measurements that have this measure |
+
+Values above 60 seconds, or 100 for CLS, are left out.
+
+## Errors
+
+| Metric | Definition |
+|---|---|
+| Errors | Occurrences in the range that match the filters |
+| Affected visits | Distinct visits with such an occurrence |
+| Issues | Distinct issues of those occurrences. How errors become issues is in ADR-0010 |
+| First and last seen | Over all time, whatever the range |
+| Returned | Resolved, and then happened again after that moment |
+
 ## Comparison
 
 The previous period covers as many calendar days in the viewer's time zone and ends right before the range. While the range is still running,

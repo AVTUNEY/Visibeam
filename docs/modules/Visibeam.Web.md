@@ -44,6 +44,9 @@ is too large for it; the page then loads it again.
 **Tables.** `TableChoices` keeps search, sorting and page in the address; `BreakdownTable` shows any `BreakdownResult`. Full lists live at
 `lists/{kind}` and are reached from the overview and the command palette.
 
+**Monitoring.** `Features/Vitals` and `Features/Errors`. Filters of errors (status, release, environment, search) are page choices in the address, because they
+belong to errors only. `SeriesCharts.ValueText` gives a chart values with a unit.
+
 **Exports.** `Features/Export` streams CSV and ZIP under `/w/{slug}/{siteId}/export/`. `ExportAccess` looks up the membership on every request and reads
 range, filters, segment and cohort from the address like a page. `CsvText` quotes every text and disarms formulas. The archive is written
 through `ResponseStream`, because the runtime ends an entry with a synchronous write, which the host refuses.

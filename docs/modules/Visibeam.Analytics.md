@@ -18,6 +18,8 @@
 | `SessionProfileQuery`, `SessionEventsQuery`, `SessionPropertiesQuery`, `LinkedSessionsQuery` | One session: facts, activity with properties, its own properties, other sessions of its identity. They take ids instead of a scope, because a profile has no range |
 | `WeeklyQuery` | Visitors by weekday and hour |
 | `RecentEventsQuery` | The latest events of a range; `RealtimeWindow` is the range of the realtime page |
+| `Vitals/*` | Percentiles and ratings of the web vitals: in total, over time, by one field |
+| `Errors/*` | Totals, series and values of errors; issues; occurrences of one issue and one occurrence whole |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |
 
 **Invariants.** Every query takes a `TenantSession` and a `ReportScope`. `ReportSql` numbers the parameters; only closed sets of names from
@@ -31,6 +33,8 @@ viewer's names for codes into the query, so that searching and sorting follow wh
 
 A query that reads `event_properties` or `revenue` names `events` first. Creating a month of partitions locks the tables in that order, and the
 opposite order can end in a deadlock.
+
+**Other tables.** `vitals` and `error_occurrences` have the context columns of `events`. A query reads them `as events` and uses `ReportSql.Matching`.
 
 **Properties.** `PropertySource` gives events and visitors the same columns, so every query works for both. A value of an event belongs to the moment
 of the event; a value of a visitor belongs to the visitor's first matching event in the range. `PropertyTableQuery` returns a page of rows with all

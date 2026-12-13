@@ -3,7 +3,7 @@
 
 @if (Data.Totals is { Occurrences: 0 } && Data.TotalsBefore is null or { Occurrences: 0 } && !_choices.IsNarrowed)
 {
-    <MonitoringNotice Title="@Text["NoErrors"]" Help="@Text["NoErrorsHelp"]" Attribute="data-errors=\"true\"" Address="Address" Context="Context" />
+    <MonitoringNotice Title="@Text["NoErrors"]" Help="@Text["NoErrorsHelp"]" Attribute="data-errors" Address="Address" Context="Context" />
 }
 else
 {
