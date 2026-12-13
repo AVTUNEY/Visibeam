@@ -23,5 +23,6 @@ export default defineConfig({
     { name: 'links', testMatch: 'links.spec.ts', dependencies: ['first-run'] },
     { name: 'people', testMatch: 'people.spec.ts', dependencies: ['first-run'] },
     { name: 'signals', testMatch: 'signals.spec.ts', dependencies: ['first-run'] },
+    { name: 'boards', testMatch: 'boards.spec.ts', dependencies: ['first-run'] },
   ],
 });

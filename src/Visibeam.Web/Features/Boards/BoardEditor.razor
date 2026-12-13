@@ -57,7 +57,7 @@ else
     </VbArrange>
 }
 <p role="status" class="hidden-text">@_said</p>
-<dialog id="part-form" aria-labelledby="part-form-title">
+<dialog id="part-form" aria-label="@Text["PartSetUp"]" @onclose="() => _opened = null">
     @if (_opened is { } opened)
     {
         <PartForm @key="_opening" Part="opened" IsNew="_isNew" Places="_places" Access="Access" ZoneId="@ZoneId" OnDone="part => Change(() => _board.Put(part))" />
