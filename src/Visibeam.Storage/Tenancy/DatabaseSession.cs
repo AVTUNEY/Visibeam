@@ -1,5 +1,7 @@
 using Npgsql;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Migrations;
+using Visibeam.Storage.Shares;
 
 namespace Visibeam.Storage.Tenancy;
 
@@ -43,6 +45,11 @@ internal sealed class DatabaseSession : IAsyncDisposable
 
     public async Task<bool> EnterAsync(WorkspaceAccess access, CancellationToken cancellationToken)
     {
+        if (access.Share is { } share)
+        {
+            return await EnterSharedAsync(access.WorkspaceId, share, cancellationToken);
+        }
+
         if (access.PersonId is not { } personId)
         {
             await SetScopeAsync(DatabaseScopes.Workspace, access.WorkspaceId, cancellationToken);
@@ -66,6 +73,34 @@ internal sealed class DatabaseSession : IAsyncDisposable
         await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
         await reader.NextResultAsync(cancellationToken);
         return await reader.ReadAsync(cancellationToken) && reader.GetInt16(0) >= (short)access.Role;
+    }
+
+    private async Task<bool> EnterSharedAsync(Guid workspaceId, SharedView share, CancellationToken cancellationToken)
+    {
+        await using var batch = new NpgsqlBatch(Connection, Transaction)
+        {
+            BatchCommands =
+            {
+                new("select set_config($1, $2::text, true), set_config($3, $4::uuid[]::text, true), set_config($5, $6::text[]::text, true), set_config($7, $8::boolean::text, true)")
+                {
+                    Parameters =
+                    {
+                        new() { Value = DatabaseScopes.Workspace }, new() { Value = workspaceId.ToString() },
+                        new() { Value = DatabaseScopes.SharedSites }, new() { Value = share.Sites.ToArray() },
+                        new() { Value = DatabaseScopes.SharedProperties }, new() { Value = share.Properties.ToArray() },
+                        new() { Value = DatabaseScopes.SharesNotes }, new() { Value = share.ShowsNotes },
+                    },
+                },
+                new("select exists (select from shares where id = $1 and revision = $2 and share_is_open(shares))")
+                {
+                    Parameters = { new() { Value = share.Id }, new() { Value = share.Revision } },
+                },
+                new($"set local role {DatabaseRoles.Share}"),
+            },
+        };
+        await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
+        await reader.NextResultAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken) && reader.GetBoolean(0);
     }
 
     public async Task CommitAsync(CancellationToken cancellationToken)

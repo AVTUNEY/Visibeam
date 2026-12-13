@@ -16,6 +16,7 @@ public static class SessionPropertiesQuery
     public static async Task<IReadOnlyList<EventProperty>> RunAsync(
         TenantSession session, Guid siteId, Guid sessionId, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = session.Command(_text);
         command.Parameters.Add(new() { Value = siteId });
         command.Parameters.Add(new() { Value = sessionId });

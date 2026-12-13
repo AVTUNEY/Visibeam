@@ -9,6 +9,7 @@ public static class IssueListQuery
     public static async Task<IssueList> RunAsync(
         TenantSession session, ReportScope scope, ErrorFilter filter, IssueOrder order, bool isAscending, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         await using var command = sql.Command(
             session,

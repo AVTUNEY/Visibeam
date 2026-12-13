@@ -17,6 +17,14 @@ public sealed class TenantSession : IAsyncDisposable
 
     public ConfigurationContext Configuration => _session.Context;
 
+    public void RefuseShares()
+    {
+        if (Access.Share is not null)
+        {
+            throw new NotSharedException();
+        }
+    }
+
     public NpgsqlCommand Command(string sql) => new(sql, _session.Connection, _session.Transaction);
 
     public Task CommitAsync(CancellationToken cancellationToken) => _session.CommitAsync(cancellationToken);

@@ -12,6 +12,7 @@ public static class RevenueBuyersQuery
     public static async Task<RevenueBuyers> RunAsync(
         TenantSession session, ReportScope scope, RevenueBuyersRequest request, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         var revenue = new RevenueSql(sql, scope);
         var order = $"{Column(request.Order)} {(request.IsAscending ? "asc" : "desc")}, last_at desc, session_id";
