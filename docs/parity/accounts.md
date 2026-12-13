@@ -4,8 +4,8 @@ Who can do what.
 
 | # | Capability | Reference | Milestone | Status |
 |---|---|---|---|---|
-| U1 | Sign in and sign out; changing a password ends other sessions | `api/auth/login`, `api/auth/logout`, `lib/auth.ts` | M1 | planned |
-| U2 | First owner. The reference ships a default admin password; ours creates the owner on first run | `hasDefaultPassword` | M1 | planned |
+| U1 | Sign in and sign out; changing a password ends other sessions | `api/auth/login`, `api/auth/logout`, `lib/auth.ts` | M1 | partial |
+| U2 | First owner. The reference ships a default admin password; ours creates the owner on first run | `hasDefaultPassword` | M1 | done |
 | U3 | Global roles: administrator, user, view only | `lib/constants.ts` (`ROLES`) | M6 | planned |
 | U4 | Teams: create, rename, delete | `api/teams` | M6 | planned |
 | U5 | Team roles: owner, manager, member, view only, and what each may do | `ROLE_PERMISSIONS`, `permissions/*` | M6 | planned |
@@ -20,7 +20,7 @@ Who can do what.
 | U14 | Switch the sign-in form off | `DISABLE_LOGIN` | M6 | planned |
 | U15 | Profile: name, role, picture | `(main)/settings/profile` | M6 | planned |
 | U16 | Change password | `api/me/password` | M6 | planned |
-| U17 | Preferences: theme, language, time zone, time format, default range, currency | `(main)/settings/preferences` | M1 (theme), M6 (all) | planned |
+| U17 | Preferences: theme, language, time zone, time format, default range, currency | `(main)/settings/preferences` | M1 (theme), M6 (all) | partial |
 | U18 | Admin: people, with create, edit, delete and their sites and teams | `(main)/admin/users`, `api/users` | M6 | planned |
 | U19 | Admin: teams | `(main)/admin/teams` | M6 | planned |
 | U20 | Admin: sites | `(main)/admin/websites` | M6 | planned |

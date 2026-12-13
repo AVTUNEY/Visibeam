@@ -23,4 +23,4 @@ Boards, sharing and the life of a site.
 | W17 | CSV export in one archive, protected against spreadsheet formulas | `api/websites/[websiteId]/export` | M2 | done |
 | W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | partial |
 | W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | planned |
-| W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | planned |
+| W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | partial |
