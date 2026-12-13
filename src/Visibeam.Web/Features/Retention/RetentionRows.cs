@@ -29,7 +29,7 @@ internal sealed class RetentionRows(IReadOnlyList<RetentionDay> days, DateOnly l
         var share = (double)returned / day.Visitors;
         return new(
             figure == RetentionFigure.Share ? format.Percent(share) : format.Number(returned),
-            share,
+            Math.Sqrt(share),
             text["RetentionOf", format.Number(returned), format.Number(day.Visitors)]);
     }
 }

@@ -190,6 +190,9 @@
   <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
   <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Hostnames" xml:space="preserve"><value>Hostnames</value></data>
+  <data name="InDays" xml:space="preserve"><value>{0} d</value></data>
+  <data name="InHours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="InMinutes" xml:space="preserve"><value>{0} min</value></data>
   <data name="Install" xml:space="preserve"><value>Tracking code</value></data>
   <data name="InstallIntro" xml:space="preserve"><value>Place this line in the head of every page of {0}.</value></data>
   <data name="Is" xml:space="preserve"><value>is</value></data>
@@ -212,7 +215,6 @@
   <data name="JourneyViewPicture" xml:space="preserve"><value>Picture</value></data>
   <data name="JourneyViewTable" xml:space="preserve"><value>Table</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} visits</value></data>
-  <data name="JourneyVisits" xml:space="preserve"><value>Visits followed</value></data>
   <data name="Journeys" xml:space="preserve"><value>Journeys</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>Yes or no</value></data>
   <data name="KindDate" xml:space="preserve"><value>Date</value></data>

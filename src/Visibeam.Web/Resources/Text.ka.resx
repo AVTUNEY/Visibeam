@@ -190,6 +190,9 @@
   <data name="GroupTraffic" xml:space="preserve"><value>ტრაფიკი</value></data>
   <data name="HideBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Hostnames" xml:space="preserve"><value>ჰოსტები</value></data>
+  <data name="InDays" xml:space="preserve"><value>{0} დღე</value></data>
+  <data name="InHours" xml:space="preserve"><value>{0} სთ</value></data>
+  <data name="InMinutes" xml:space="preserve"><value>{0} წთ</value></data>
   <data name="Install" xml:space="preserve"><value>თვალთვალის კოდი</value></data>
   <data name="InstallIntro" xml:space="preserve"><value>ჩასვით ეს ხაზი {0}-ის ყველა გვერდის head ნაწილში.</value></data>
   <data name="Is" xml:space="preserve"><value>არის</value></data>
@@ -212,7 +215,6 @@
   <data name="JourneyViewPicture" xml:space="preserve"><value>სურათი</value></data>
   <data name="JourneyViewTable" xml:space="preserve"><value>ცხრილი</value></data>
   <data name="JourneyVisitCount" xml:space="preserve"><value>{0} ვიზიტი</value></data>
-  <data name="JourneyVisits" xml:space="preserve"><value>განხილული ვიზიტები</value></data>
   <data name="Journeys" xml:space="preserve"><value>გზები</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>დიახ ან არა</value></data>
   <data name="KindDate" xml:space="preserve"><value>თარიღი</value></data>

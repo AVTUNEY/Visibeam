@@ -28,10 +28,10 @@ public sealed class BehaviourTests : BunitContext
                 new("Step 1", "3", null, [new("/", "3", 1, "/follow") { IsCurrent = true, Description = "Follow /" }]),
                 new("Step 2", "2", "1 ended", [new("/a", "1", 0.5, "/a"), new("Other", "1", 0.5)]),
             ])
-            .Add(item => item.Threads, [new(0, 0, 0, 0.5), new(0, 0, 1, 0)]));
+            .Add(item => item.Threads, [new(0, 0, 0, 0.5), new(0, 0, 1, 0.25), new(0, 0, 1, 0.01)]));
 
         Assert.Equal(("true", "Follow /"), (journey.Find("a.entry").GetAttribute("aria-current"), journey.Find("a.entry").GetAttribute("aria-label")));
-        Assert.Equal(["11", "1"], journey.FindAll("path[stroke-width]").Select(static path => path.GetAttribute("stroke-width")));
+        Assert.Equal(["18", "9"], journey.FindAll("path[stroke-width]").Select(static path => path.GetAttribute("stroke-width")));
         Assert.Equal("M0,22C20,22,20,74,40,74", journey.FindAll("path[stroke-width]")[1].GetAttribute("d"));
         Assert.Equal("Other", journey.Find("span.other .name").TextContent);
         Assert.Equal("0", journey.Find("[role=region]").GetAttribute("tabindex"));

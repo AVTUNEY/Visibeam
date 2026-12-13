@@ -24,7 +24,7 @@
                     @if (index < Columns.Count - 1)
                     {
                         <svg class="threads" width="@Gap" height="@Height" viewBox="0 0 @Gap @Height" aria-hidden="true" focusable="false">
-                            @foreach (var thread in Threads.Where(thread => thread.Column == index))
+                            @foreach (var thread in Threads.Where(thread => thread.Column == index && thread.Fraction >= _strongest * Faintest))
                             {
                                 <path d="@Curve(thread)" stroke-width="@Width(thread)" />
                             }
@@ -40,7 +40,10 @@
     private const int Gap = 40;
     private const int RowHeight = 52;
     private const int BlockHeight = 44;
-    private const double Thickest = 22;
+    private const double Thickest = 18;
+    private const double Faintest = 0.08;
+
+    private double _strongest;
 
     [Parameter, EditorRequired]
     public required IReadOnlyList<JourneyColumn> Columns { get; set; }
@@ -53,9 +56,14 @@
 
     private int Height => Columns.Max(static column => column.Blocks.Count) * RowHeight;
 
+    protected override void OnParametersSet() => _strongest = Threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
+
     private static RenderFragment Content(JourneyBlock block) =>
         @<text>
-            <VbIcon Name="@(block.IsEvent ? IconName.Event : IconName.Page)" Size="14" />
+            @if (block.Href is not null)
+            {
+                <VbIcon Name="@(block.IsEvent ? IconName.Event : IconName.Page)" Size="14" />
+            }
             <span class="name">@block.Name</span>
             <span class="value">@block.Value</span>
         </text>;
@@ -64,5 +72,5 @@
 
     private static string Curve(JourneyThread thread) => $"M0,{Middle(thread.From)}C{Gap / 2},{Middle(thread.From)},{Gap / 2},{Middle(thread.To)},{Gap},{Middle(thread.To)}";
 
-    private static string Width(JourneyThread thread) => Math.Max(1, thread.Fraction * Thickest).ToString("0.#", CultureInfo.InvariantCulture);
+    private string Width(JourneyThread thread) => Math.Max(1, thread.Fraction / _strongest * Thickest).ToString("0.#", CultureInfo.InvariantCulture);
 }

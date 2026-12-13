@@ -63,7 +63,6 @@ StepLoss|{0} left ({1})|{0} წავიდა ({1})
 StepNoLoss|Nobody left|არავინ წასულა
 StepWait|Median {0} to this step|მედიანური დრო ამ ნაბიჯამდე: {0}
 SplitBy|Split by|დაყოფა
-JourneyVisits|Visits followed|განხილული ვიზიტები
 QuestionJourneys|Which ways do visitors take?|რომელ გზებს ირჩევენ ვიზიტორები?
 JourneySteps|Number of steps|ნაბიჯების რაოდენობა
 JourneyStart|Starts with|იწყება
@@ -91,3 +90,6 @@ RetentionShow|Show|ჩვენება
 RetentionShare|Share|წილი
 RetentionVisitors|Visitors|ვიზიტორები
 JourneyStepCount|{0} steps|{0} ნაბიჯი
+InMinutes|{0} min|{0} წთ
+InHours|{0} h|{0} სთ
+InDays|{0} d|{0} დღე

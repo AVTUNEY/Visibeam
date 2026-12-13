@@ -1,6 +1,6 @@
 .scroll { overflow-x: auto; }
 
-.journey { display: grid; grid-template-columns: repeat(var(--columns), minmax(152px, 1fr)); gap: 40px; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
+.journey { display: grid; grid-template-columns: repeat(var(--columns), minmax(212px, 1fr)); gap: 40px; font-size: var(--size-2); font-variant-numeric: tabular-nums; }
 
 .column { min-width: 0; }
 
@@ -39,6 +39,10 @@ a.entry:hover .name { color: var(--link); text-decoration: underline; text-under
 .threads { position: absolute; left: 100%; top: 0; overflow: visible; pointer-events: none; }
 
 .threads path { fill: none; stroke: color-mix(in srgb, var(--beam) 34%, transparent); }
+
+@media (width >= 720px) {
+  .journey { grid-template-columns: repeat(var(--columns), minmax(152px, 1fr)); }
+}
 
 @media (forced-colors: active) {
   .threads path { stroke: CanvasText; }

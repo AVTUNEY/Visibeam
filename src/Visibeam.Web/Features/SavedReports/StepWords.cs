@@ -31,10 +31,8 @@ public sealed class StepWords(IStringLocalizer<Text> text)
 
     private string Duration(int minutes) => minutes switch
     {
-        _ when minutes % MinutesPerDay == 0 => Words(minutes / MinutesPerDay, "WindowDays"),
-        _ when minutes % MinutesPerHour == 0 => Words(minutes / MinutesPerHour, "WindowHours"),
-        _ => Words(minutes, "WindowMinutes"),
+        _ when minutes % MinutesPerDay == 0 => text["InDays", minutes / MinutesPerDay],
+        _ when minutes % MinutesPerHour == 0 => text["InHours", minutes / MinutesPerHour],
+        _ => text["InMinutes", minutes],
     };
-
-    private string Words(int amount, string unit) => $"{amount} {text[unit].Value.ToLowerInvariant()}";
 }
