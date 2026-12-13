@@ -7,7 +7,15 @@ public sealed class TenantSessions(WebDataSource database)
         var session = await DatabaseSession.OpenAsync(database, cancellationToken);
         try
         {
-            await session.SetScopeAsync(DatabaseScopes.Workspace, access.WorkspaceId, cancellationToken);
+            if (access.PersonId is { } personId)
+            {
+                await session.OpenWorkspaceAsync(access.WorkspaceId, personId, access.Role, cancellationToken);
+            }
+            else
+            {
+                await session.SetScopeAsync(DatabaseScopes.Workspace, access.WorkspaceId, cancellationToken);
+            }
+
             return new(session, access);
         }
         catch

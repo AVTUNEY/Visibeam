@@ -1,10 +1,11 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Npgsql;
+using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Erasing;
 
-internal sealed partial class SiteErasureService(SiteErasure erasure, ErasureSignal signal, ILogger<SiteErasureService> logger) : BackgroundService
+internal sealed partial class SiteErasureService(SiteErasure erasure, WorkSignal<SiteErasure> signal, ILogger<SiteErasureService> logger) : BackgroundService
 {
     private static readonly TimeSpan _interval = TimeSpan.FromSeconds(20);
 

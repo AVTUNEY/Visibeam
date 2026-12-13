@@ -24,6 +24,12 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
 
+    public DbSet<PasswordLink> PasswordLinks => Set<PasswordLink>();
+
+    public DbSet<Invitation> Invitations => Set<Invitation>();
+
+    public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Installation>().ToTable("installation");
@@ -33,6 +39,9 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
+        modelBuilder.Entity<PasswordLink>().ToTable("password_links");
+        modelBuilder.Entity<Invitation>().ToTable("invitations");
+        modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
         audience.Property(static item => item.Definition).HasColumnType("jsonb").HasConversion(
             static definition => JsonSerializer.Serialize(definition, JsonSerializerOptions.Web),

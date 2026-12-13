@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Visibeam.Domain.Accounts;
 using Visibeam.Domain.Workspaces;
+using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
@@ -25,7 +27,7 @@ public sealed partial class SetupService(WebDataSource database, TimeProvider cl
             return null;
         }
 
-        var code = AccessTokens.CreateSetupCode();
+        var code = AccessTokens.CreateCode();
         installation.SetupCodeHash = AccessTokens.Hash(code);
         await session.CommitAsync(cancellationToken);
         SetupCodeIssued(code);
@@ -68,7 +70,8 @@ public sealed partial class SetupService(WebDataSource database, TimeProvider cl
         var person = new Person
         {
             Id = Guid.CreateVersion7(now),
-            Email = request.Email.Trim().ToLowerInvariant(),
+            Email = EmailAddress.Normalize(request.Email)!,
+            Role = InstallationRole.Administrator,
             DisplayName = request.DisplayName.Trim(),
             PasswordHash = _passwords.Hash(request.Password),
             CreatedAt = now,
@@ -80,23 +83,17 @@ public sealed partial class SetupService(WebDataSource database, TimeProvider cl
         session.Context.Add(workspace);
         await session.Context.SaveChangesAsync(cancellationToken);
         session.Context.Add(new Membership { WorkspaceId = workspace.Id, PersonId = person.Id, Role = WorkspaceRole.Owner, CreatedAt = now });
+        session.Context.Add(AuditWriter.Entry(workspace.Id, now, new(person.Id, person.DisplayName), new(AuditAction.WorkspaceCreated, name)));
     }
 
     private static SetupProblem Validate(SetupRequest request) => request switch
     {
-        { Email: var email } when !IsEmail(email) => SetupProblem.InvalidEmail,
+        { Email: var email } when EmailAddress.Normalize(email) is null => SetupProblem.InvalidEmail,
         { DisplayName: var name } when string.IsNullOrWhiteSpace(name) => SetupProblem.NameRequired,
         { WorkspaceName: var name } when string.IsNullOrWhiteSpace(name) => SetupProblem.WorkspaceRequired,
-        { Password.Length: < Passwords.ShortestPassword or > Passwords.LongestPassword } => SetupProblem.PasswordTooShort,
+        { Password: var password } when !Passwords.IsAcceptable(password) => SetupProblem.PasswordTooShort,
         _ => SetupProblem.None,
     };
-
-    private static bool IsEmail(string value)
-    {
-        var text = value.Trim();
-        var at = text.IndexOf('@', StringComparison.Ordinal);
-        return at > 0 && at == text.LastIndexOf('@') && at < text.Length - 1 && !text.Any(char.IsWhiteSpace);
-    }
 
     [LoggerMessage(2101, LogLevel.Warning, "This installation has no owner yet. Open the set-up page and enter this one-time code: {Code}")]
     private partial void SetupCodeIssued(string code);

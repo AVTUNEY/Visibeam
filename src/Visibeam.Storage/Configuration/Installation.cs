@@ -1,3 +1,5 @@
+using Visibeam.Domain.Accounts;
+
 namespace Visibeam.Storage.Configuration;
 
 public sealed class Installation
@@ -7,4 +9,8 @@ public sealed class Installation
     public byte[]? SetupCodeHash { get; set; }
 
     public DateTimeOffset? CompletedAt { get; set; }
+
+    public bool PasswordSignIn { get; set; } = true;
+
+    public WorkspaceCreation WorkspaceCreation { get; set; } = WorkspaceCreation.Everyone;
 }
