@@ -372,7 +372,7 @@
   <data name="ResetData" xml:space="preserve"><value>Reset data</value></data>
   <data name="ResetDataButton" xml:space="preserve"><value>Reset all data</value></data>
   <data name="ResetDone" xml:space="preserve"><value>Data was last reset on {0}.</value></data>
-  <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties and revenue collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
+  <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties, revenue, web vitals and errors collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>Removing the data. This can take a few minutes, and numbers fall until it is done.</value></data>
   <data name="ResolveIssue" xml:space="preserve"><value>Resolve</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>Each row shows the overview as it looks when filtered by that row.</value></data>

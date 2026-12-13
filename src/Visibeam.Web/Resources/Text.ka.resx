@@ -18,7 +18,7 @@
   <data name="AddFilter" xml:space="preserve"><value>ფილტრის დამატება</value></data>
   <data name="AddNote" xml:space="preserve"><value>შენიშვნის დამატება</value></data>
   <data name="AddSite" xml:space="preserve"><value>საიტის დამატება</value></data>
-  <data name="AffectedVisits" xml:space="preserve"><value>დაზიანებული ვიზიტები</value></data>
+  <data name="AffectedVisits" xml:space="preserve"><value>შეცდომიანი ვიზიტები</value></data>
   <data name="AllEnvironments" xml:space="preserve"><value>ყველა გარემო</value></data>
   <data name="AllEvents" xml:space="preserve"><value>ყველა ღონისძიება</value></data>
   <data name="AllIssues" xml:space="preserve"><value>ყველა პრობლემა</value></data>
@@ -204,7 +204,7 @@
   <data name="IssueReopened" xml:space="preserve"><value>გადაჭრის შემდეგ დაბრუნდა {0}</value></data>
   <data name="IssueSeen" xml:space="preserve"><value>პირველად {0}, ბოლოს {1}</value></data>
   <data name="IssueStatus" xml:space="preserve"><value>სტატუსი</value></data>
-  <data name="IssueVisits" xml:space="preserve"><value>დაზიანებული ვიზიტები</value></data>
+  <data name="IssueVisits" xml:space="preserve"><value>შეცდომიანი ვიზიტები</value></data>
   <data name="Issues" xml:space="preserve"><value>პრობლემები</value></data>
   <data name="IssuesExplained" xml:space="preserve"><value>კოდის ერთი და იმავე ადგილის შეცდომები ერთი პრობლემაა. პირველი და ბოლო შემთხვევა მთელ დროს მოიცავს, რაოდენობები კი მხოლოდ ამ პერიოდს.</value></data>
   <data name="KindBoolean" xml:space="preserve"><value>დიახ ან არა</value></data>
@@ -372,7 +372,7 @@
   <data name="ResetData" xml:space="preserve"><value>მონაცემების განულება</value></data>
   <data name="ResetDataButton" xml:space="preserve"><value>ყველა მონაცემის წაშლა</value></data>
   <data name="ResetDone" xml:space="preserve"><value>მონაცემები ბოლოს წაიშალა: {0}.</value></data>
-  <data name="ResetHelp" xml:space="preserve"><value>შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებასა და შემოსავალს. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.</value></data>
+  <data name="ResetHelp" xml:space="preserve"><value>შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელსა და შეცდომას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>მონაცემები იშლება. ამას შეიძლება რამდენიმე წუთი დასჭირდეს, მანამდე რიცხვები მცირდება.</value></data>
   <data name="ResolveIssue" xml:space="preserve"><value>გადაჭრილია</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.</value></data>

@@ -10,7 +10,8 @@ let home = '';
 let site = '';
 
 test.beforeAll(async ({ browser }) => {
-  const page = await browser.newPage({ storageState: owner.state });
+  const context = await browser.newContext({ storageState: owner.state });
+  const page = await context.newPage();
   await page.goto('/');
   await page.getByRole('link', { name: 'Add a site' }).first().click();
   await page.getByLabel('Site name').fill('Watched shop');
@@ -40,7 +41,7 @@ test.beforeAll(async ({ browser }) => {
     await send({ kind: 'error', url: '/pay', error: { name: 'TypeError', message: 'No total', stack: stack('pay'), release, environment: 'production', tags: { area: 'cart', [hostile]: hostile } } });
   }
   await send({ kind: 'error', error: { name: 'Error', message: hostile, stack: stack(hostile), handled: true } });
-  await page.close();
+  await context.close();
 });
 
 test.afterEach(({ problems }) => expect(problems).toEqual([]));
@@ -88,7 +89,7 @@ test('issues are found by status, release and words', async ({ page }) => {
   await expect(page).toHaveURL(/q=onerror/);
   await expect(issues.getByRole('link', { name: `Error: ${hostile}` })).toBeVisible();
   await page.goto(`${home}/errors?status=resolved&q=total`);
-  await expect(page.getByText('Nothing matches.')).toBeVisible();
+  await expect(page.locator('#content').getByText('Nothing matches.')).toBeVisible();
   await page.goto(`${home}/errors`);
   await issues.getByRole('link', { name: 'Times' }).click();
   await expect(page).toHaveURL(/sort=times/);
@@ -125,17 +126,20 @@ test('an issue shows where it happened, is resolved, and opens again when it ret
   await expect(page.getByRole('link', { name: 'All sessions' })).toBeVisible();
 });
 
-test('a real page reports its vitals and errors', async ({ page, browser }) => {
+test('a real page reports its vitals and errors', async ({ page, playwright }) => {
   const shop = new Pages();
   shop.render = () =>
     `<!doctype html><title>Real</title><script defer src="${collector}/beam.js" data-site="${site}" data-vitals="true" data-errors="true" data-release="3.0"></script><h1 style="font-size:90px">Real page</h1>`;
   await shop.start();
-  const visitor = await browser.newPage({ userAgent: agent });
+  const browser = await playwright.chromium.launch({ args: [`--user-agent=${agent}`] });
+  const visitor = await browser.newPage();
   await visitor.goto(`${shop.address}/real`);
   await visitor.waitForTimeout(700);
   await visitor.evaluate(() => void setTimeout(() => { throw new Error('Really broken for ada@mail.example'); }));
   await visitor.waitForTimeout(500);
-  await visitor.close({ runBeforeUnload: true });
+  await visitor.goto(`${shop.address}/next`);
+  await visitor.waitForTimeout(300);
+  await browser.close();
   await expect(async () => {
     await page.goto(`${home}/errors?release=3.0`);
     await expect(page.getByRole('link', { name: 'Error: Really broken for [email]' })).toBeVisible({ timeout: 1000 });
