@@ -2,7 +2,7 @@
 
 **Purpose.** The browser script. TypeScript, bundled to `src/Visibeam.Collector/Assets/tracker.js`, which the collector serves with the
 global name and collection path from its configuration. `npm run build` fails above 3 KB gzipped. `tracker.vitals.js` and `tracker.errors.js` are
-loaded by it from beside its own address (`beam.vitals.js`), only when asked for; their limits are 2 and 2.5 KB. `tracker.recorder.js` (32 KB, rrweb inside) is loaded when the collector invites it, after the page has loaded and is idle.
+loaded by it from beside its own address (`beam.vitals.js`), only when asked for; their limits are 2 and 2.5 KB. `tracker.recorder.js` (32 KB, rrweb inside) is fetched when the collector's answer to a view invites it, and starts once the page has loaded and is idle.
 
 ```html
 <script defer src="https://collect.example/beam.js" data-site="SITE-ID"></script>
