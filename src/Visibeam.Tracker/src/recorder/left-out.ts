@@ -3,6 +3,8 @@ export const maskMark = 'data-mask';
 
 const secretNames = ['passw', 'pwd', 'cardn', 'card-n', 'card_n', 'ccnum', 'cc-n', 'cc_n', 'cvc', 'cvv', 'csc', 'iban', 'security', 'expir', 'pin-', 'otp', 'token', 'secret'];
 
+export const frames = ['iframe', 'object', 'embed'];
+
 const always = [
   `[${mark}]`,
   '[type="password" i]',
@@ -11,8 +13,7 @@ const always = [
   '[autocomplete*="cc-" i]',
   '[autocomplete="one-time-code" i]',
   ...secretNames.flatMap(name => ['name', 'id'].map(attribute => `input[${attribute}*="${name}" i]`)),
-  'object',
-  'embed',
+  ...frames,
 ];
 
 export const typedText = ['textarea', '[contenteditable]:not([contenteditable="false" i])', '[role="textbox" i]', '[role="combobox" i]', `[${maskMark}]`].join();

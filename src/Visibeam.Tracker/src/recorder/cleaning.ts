@@ -1,3 +1,4 @@
+import { frames } from './left-out';
 import type { Attributes, Moment, Node as Recorded } from './types';
 
 const elementNode = 2;
@@ -21,7 +22,7 @@ const words = new Set('placeholder title alt label aria-label'.split(' '));
 const states = /^(|true|false|open|closed|on|off|dark|light|active|inactive|visible|hidden|horizontal|vertical|top|bottom|left|right|small|medium|large)$/;
 const choices = /check|select|value|press/;
 const address = /url\((?!['"]?(data:image|#))[^)]*\)/gi;
-const boxes = 'img video audio canvas iframe picture embed object'.split(' ');
+const boxes = 'img video audio canvas picture'.split(' ');
 const buttons = /^(submit|button|reset)$/;
 
 export const hide = (text: string) => text.replace(/\S/g, '*');
@@ -78,7 +79,7 @@ export const createCleaner = (isStrict: boolean, leftOut: string, elementOf: (id
     if (node.type === elementNode) {
       const all = node.attributes ?? {};
       if (all.rr_width !== undefined) {
-        node.attributes = { 'data-left-out': '', ...(tag === 'input' ? boxOf(node.id, tag) : {}) };
+        node.attributes = { 'data-left-out': '', ...(tag === 'input' || frames.includes(tag) ? boxOf(node.id, tag) : {}) };
         node.childNodes = [];
         return;
       }

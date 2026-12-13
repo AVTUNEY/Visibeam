@@ -21,9 +21,9 @@ const secrets = {
   image: 'avatar-of-ada',
   late: 'Late-marked-words',
   nested: 'Nested-in-marked',
-  framed: 'Framed-balance-77',
+  framed: 'Framed-paragraph',
 };
-const words = { heading: 'Welcome back Ada', hint: 'Placeholder-words', tip: 'Tooltip-words', added: 'Added-later-words', shadow: 'Encapsulated-phrase', framed: 'Framed-paragraph', label: 'Button-label-words' };
+const words = { heading: 'Welcome back Ada', hint: 'Placeholder-words', tip: 'Tooltip-words', added: 'Added-later-words', shadow: 'Encapsulated-phrase', label: 'Button-label-words' };
 
 const body = `
   <h1 title="${words.tip}" class="greeting">${words.heading}</h1>
@@ -47,7 +47,7 @@ const body = `
   <img src="/${secrets.image}.png" width="40" height="30" alt="">
   <p id="late">early</p>
   <div id="host"></div>
-  <iframe srcdoc='<p>${words.framed}</p><input type=password value=${secrets.password}><div data-no-record>${secrets.framed}</div>'></iframe>
+  <iframe srcdoc='<p>${secrets.framed}</p><input type=password value=${secrets.password}>'></iframe>
   <div style="height:3000px"></div>`;
 
 const everySecret = (site: Site) => {
@@ -129,7 +129,7 @@ test('moderate recordings keep the words of the page and still no input', async 
   await expect.poll(() => site.collector.recorded.filter(item => item.path === 'replay').length).toBeGreaterThan(1);
   const { bytes, found } = everySecret(site);
   expect(found).toEqual([]);
-  for (const text of [words.heading, words.hint, words.tip, words.added, words.shadow, words.framed, words.label]) {
+  for (const text of [words.heading, words.hint, words.tip, words.added, words.shadow, words.label]) {
     expect(bytes).toContain(text);
   }
 });
