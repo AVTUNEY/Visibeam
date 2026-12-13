@@ -24,10 +24,13 @@ public sealed class BreakdownRows(ReportAddress address, IReadOnlyList<FilterFie
         return
         [
             .. data.Result!.Rows.Select(row => new TableRow(
-                [.. fields.Select((field, position) => Value(field, row.Key.Values[position], row.Key.Country)), .. Numbers(row)],
+                [.. fields.Select((field, position) => Value(field, row.Key.Values[position], CountryOf(row))), .. Numbers(row)],
                 total == 0 ? 0 : Math.Min(1, (double)row.Numbers.Visitors / total))),
         ];
     }
+
+    private string? CountryOf(BreakdownRow row) =>
+        fields.Zip(row.Key.Values).Where(static pair => pair.First == FilterField.Country).Select(static pair => pair.Second).FirstOrDefault() ?? row.Key.Country;
 
     private TableCell Value(FilterField field, string value, string? country)
     {

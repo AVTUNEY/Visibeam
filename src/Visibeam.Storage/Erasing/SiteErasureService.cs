@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Npgsql;
 
 namespace Visibeam.Storage.Erasing;
 
@@ -16,7 +15,7 @@ internal sealed partial class SiteErasureService(SiteErasure erasure, ErasureSig
             {
                 await erasure.RunAsync(stoppingToken);
             }
-            catch (NpgsqlException exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 ErasureInterrupted(exception);
             }

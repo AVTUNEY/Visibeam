@@ -41,6 +41,33 @@ internal sealed class DatabaseSession : IAsyncDisposable
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
+    public async Task<bool> EnterAsync(WorkspaceAccess access, CancellationToken cancellationToken)
+    {
+        if (access.PersonId is not { } personId)
+        {
+            await SetScopeAsync(DatabaseScopes.Workspace, access.WorkspaceId, cancellationToken);
+            return true;
+        }
+
+        await using var batch = new NpgsqlBatch(Connection, Transaction)
+        {
+            BatchCommands =
+            {
+                new("select set_config($1, $2, true)")
+                {
+                    Parameters = { new() { Value = DatabaseScopes.Workspace }, new() { Value = access.WorkspaceId.ToString() } },
+                },
+                new("select role from memberships where workspace_id = $1 and person_id = $2")
+                {
+                    Parameters = { new() { Value = access.WorkspaceId }, new() { Value = personId } },
+                },
+            },
+        };
+        await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
+        await reader.NextResultAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken) && reader.GetInt16(0) >= (short)access.Role;
+    }
+
     public async Task CommitAsync(CancellationToken cancellationToken)
     {
         await Context.SaveChangesAsync(cancellationToken);

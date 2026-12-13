@@ -33,4 +33,8 @@ public sealed record ReportAnswer
     public RealtimeAnswer? Realtime { get; init; }
 
     public EventFacts? Events { get; init; }
+
+    public BehaviourFacts? Behaviour { get; init; }
+
+    public EventFacts? Growth { get; init; }
 }

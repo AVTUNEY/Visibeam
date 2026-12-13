@@ -6,9 +6,11 @@ thead th { padding: 0 0 var(--s2); color: var(--ink-3); font-size: var(--size-1)
 
 .title { display: flex; align-items: center; min-height: 46px; padding-bottom: var(--s2); color: var(--ink); font-size: var(--size-3); font-weight: 600; }
 
-.number { width: 6em; text-align: right; }
+.number { width: 6.6em; padding-left: var(--s2); text-align: right; overflow-wrap: break-word; }
 
 .share { width: 5.6em; color: var(--ink-2); }
+
+[data-long] .number:nth-child(2) { width: 8.6em; }
 
 tbody .number:last-child { padding-right: var(--s3); }
 
@@ -35,6 +37,10 @@ tr[data-current] .name { color: var(--link); font-weight: 600; }
 .detail { flex: none; color: var(--ink-2); }
 
 .none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); }
+
+@media (width < 720px) {
+  [data-long] .number:not(.share, :nth-child(2)) { display: none; }
+}
 
 @media (pointer: coarse) {
   tbody th, tbody td { padding-block: 12px; }

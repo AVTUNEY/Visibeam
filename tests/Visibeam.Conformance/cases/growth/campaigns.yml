@@ -1,0 +1,23 @@
+description: Page views per campaign value. A custom event does not add a view, an empty value has no row, and a filter keeps its views only.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: "/?utm_source=News&utm_medium=email&utm_campaign=Spring+sale&utm_content=hero&utm_term=tea" }
+  - { after: 10s, visitor: ada, url: "/b?utm_source=News&utm_medium=email&utm_campaign=Spring+sale&utm_content=footer" }
+  - { after: 10s, visitor: ada, url: "/b?utm_source=News&utm_medium=email", name: click }
+  - { after: 10s, visitor: ada, url: /c }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: "/?utm_source=news&utm_medium=social&utm_campaign=" }
+reports:
+  - { name: day, days: 2026-03-10..2026-03-10, show: [campaigns] }
+  - { name: social, days: 2026-03-10..2026-03-10, show: [campaigns], filters: [{ field: CampaignMedium, values: [social] }] }
+expected:
+  day/campaigns.CampaignSource[News]: "2"
+  day/campaigns.CampaignSource[news]: "1"
+  day/campaigns.CampaignMedium[email]: "2"
+  day/campaigns.CampaignMedium[social]: "1"
+  day/campaigns.CampaignName[Spring sale]: "2"
+  day/campaigns.CampaignContent[hero]: "1"
+  day/campaigns.CampaignContent[footer]: "1"
+  day/campaigns.CampaignTerm[tea]: "1"
+  social/campaigns.CampaignSource[news]: "1"

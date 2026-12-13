@@ -1,0 +1,15 @@
+.fields, .condition { display: grid; gap: var(--s4); align-items: start; }
+
+.condition { padding-left: var(--s4); border-left: 2px solid var(--rule); }
+
+.text-button { justify-self: start; }
+
+.fields ::deep .field, .condition ::deep .field { align-content: start; }
+
+@media (width >= 720px) {
+  .fields { grid-template-columns: 220px minmax(0, 1fr); }
+
+  .condition { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .condition .text-button { grid-column: 1 / -1; }
+}

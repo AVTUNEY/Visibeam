@@ -29,6 +29,14 @@ public sealed class ValueNames(IStringLocalizer<Text> text)
         _ => value,
     };
 
+    public string CodeOf(FilterField field, string typed) => Has(field)
+        ? Codes(field).FirstOrDefault(code => string.Equals(Of(field, code), typed, StringComparison.OrdinalIgnoreCase)) ?? typed
+        : typed;
+
+    public IReadOnlyList<string>? Matching(FilterField field, string typed) => Has(field)
+        ? [.. Codes(field).Where(code => Of(field, code).Contains(typed, StringComparison.CurrentCultureIgnoreCase) || (field != FilterField.Channel && string.Equals(code, typed, StringComparison.OrdinalIgnoreCase)))]
+        : null;
+
     public static string Country(string code) => LocalNames.Current.Regions.GetValueOrDefault(code, code);
 
     private static IEnumerable<string> Codes(FilterField field) => field switch

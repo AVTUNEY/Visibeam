@@ -11,7 +11,7 @@ namespace Visibeam.Storage.Tests.Signals;
 
 public sealed class SignalServicesTests(TestDatabase database)
 {
-    private static readonly AlertCondition _busy = new(AlertMetric.Visitors, null, AlertTest.Above, 10, WindowUnit.Day);
+    private static readonly AlertCondition _busy = new(AlertMetric.Visitors, null, AlertTest.Above, 10, AlertPeriod.Day);
     private static readonly TimeZoneInfo _berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
 
     private readonly FakeTimeProvider _clock = new(new(2026, 3, 10, 12, 0, 0, TimeSpan.Zero));

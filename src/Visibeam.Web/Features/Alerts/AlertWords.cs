@@ -32,7 +32,7 @@ public sealed class AlertWords(IStringLocalizer<Text> text, ReportFormat format,
         ? text["AlertNormal", Value(condition.Metric, Math.Ceiling(Scaled(condition.Metric, range.Low)) / Scale(condition.Metric)), Value(condition.Metric, Math.Floor(Scaled(condition.Metric, range.High)) / Scale(condition.Metric))]
         : text["AlertLimit", Value(condition.Metric, condition.Threshold)];
 
-    public string Window(DateRange window, WindowUnit unit) => unit == WindowUnit.Day
+    public string Window(DateRange window, AlertPeriod unit) => unit == AlertPeriod.Day
         ? format.Moment(window.From, BucketUnit.Day)
         : $"{format.Moment(window.From, BucketUnit.Hour)} – {format.Time(window.Until)}";
 

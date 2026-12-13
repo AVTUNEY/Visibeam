@@ -38,7 +38,7 @@ public sealed class NormalRangeTests
     [InlineData(AlertTest.Unusual, null, 131, true)]
     [InlineData(AlertTest.Unusual, null, 69, true)]
     public void Condition_FiresOnlyBeyondItsLimits(AlertTest test, double? threshold, double value, bool fires) =>
-        Assert.Equal(fires, new AlertCondition(AlertMetric.Visitors, null, test, threshold, WindowUnit.Day).Fires(value, new(100, 70, 130)));
+        Assert.Equal(fires, new AlertCondition(AlertMetric.Visitors, null, test, threshold, AlertPeriod.Day).Fires(value, new(100, 70, 130)));
 
     [Theory]
     [InlineData(AlertMetric.BounceRate, 1.01, false)]
@@ -47,5 +47,5 @@ public sealed class NormalRangeTests
     [InlineData(AlertMetric.Views, double.NaN, false)]
     [InlineData(AlertMetric.Views, null, false)]
     public void Condition_AcceptsSensibleNumbers(AlertMetric metric, double? threshold, bool isValid) =>
-        Assert.Equal(isValid, new AlertCondition(metric, null, AlertTest.Above, threshold, WindowUnit.Day).HasThreshold);
+        Assert.Equal(isValid, new AlertCondition(metric, null, AlertTest.Above, threshold, AlertPeriod.Day).HasThreshold);
 }

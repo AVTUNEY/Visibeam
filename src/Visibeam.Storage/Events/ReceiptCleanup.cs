@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Npgsql;
 
 namespace Visibeam.Storage.Events;
 
@@ -25,7 +24,7 @@ internal sealed partial class ReceiptCleanup(CollectorDataSource database, TimeP
             {
                 await RunAsync(stoppingToken);
             }
-            catch (NpgsqlException exception)
+            catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 CleanupFailed(exception);
             }

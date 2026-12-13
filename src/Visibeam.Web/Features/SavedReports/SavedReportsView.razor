@@ -1,0 +1,53 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+
+<SiteFrame Context="Context" Address="Address" Section="Section" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="!_choices.IsEditing" HasFilters="!_choices.IsEditing" HasComparison="@(_choices.Shown is not null)" OnAudiencesChanged="OnAudiencesChanged">
+    @if (State!.Data is { } data)
+    {
+        @if (_choices.IsNew || SavedReportChoices.Find(data, _choices.Edited) is not null)
+        {
+            <SavedReportEditor @key="@(_choices.Edited ?? Guid.Empty)" Context="Context" Address="Address" Choices="_choices" Report="SavedReportChoices.Find(data, _choices.Edited)" OnDone="@(url => Navigation.NavigateTo(url))" />
+        }
+        else if (data.Shown is { } shown && SavedReportChoices.Find(data, _choices.Shown) is { } report)
+        {
+            <ConversionView Report="report" Data="shown" State="State" Address="Address" Context="Context" Choices="_choices" />
+        }
+        else
+        {
+            @if (data.Reports is not null && State.Url == Address.Url && (_choices.Shown ?? _choices.Edited) is not null)
+            {
+                <VbNotice Title="@Text["SavedReportNotFound"]"><p><a href="@_choices.ListUrl">@Text[$"All{Kind}s"]</a></p></VbNotice>
+            }
+            else
+            {
+                <SavedReportList Data="data" Choices="_choices" Format="Context.Format" />
+            }
+        }
+    }
+</SiteFrame>
+
+@code {
+    private SavedReportChoices _choices = null!;
+
+    [Parameter, EditorRequired]
+    public SavedReportKind Kind { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public ReportState<SavedReportsData>? State { get; set; }
+
+    [Parameter]
+    public bool IsLoading { get; set; }
+
+    [Parameter]
+    public EventCallback OnAudiencesChanged { get; set; }
+
+    private SiteSection Section => Kind == SavedReportKind.Goal ? SiteSection.Goals : SiteSection.Funnels;
+
+    protected override void OnParametersSet() => _choices = new(Address, Context, Kind);
+}

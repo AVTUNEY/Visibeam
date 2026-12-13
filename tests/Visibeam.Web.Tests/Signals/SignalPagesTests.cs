@@ -58,7 +58,7 @@ public sealed class SignalPagesTests(TestDatabase database)
         var tenant = site.Tenant;
         await site.StoreAsync(site.Events.View(0));
         await new AlertService(database.Sessions, TimeProvider.System).SaveAsync(
-            tenant.Access, tenant.SiteId, null, new(new(AlertMetric.Views, null, AlertTest.Above, 7, WindowUnit.Day), [tenant.PersonId]), TimeZoneInfo.Utc, Token);
+            tenant.Access, tenant.SiteId, null, new(new(AlertMetric.Views, null, AlertTest.Above, 7, AlertPeriod.Day), [tenant.PersonId]), TimeZoneInfo.Utc, Token);
         var client = host.CreateVisitor(await TestPeople.SignInAsync(database, tenant));
         var page = Paths.Alerts(tenant.Access.Slug, tenant.SiteId);
 

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Server;
-using Npgsql;
+using Visibeam.Storage;
 using Visibeam.Storage.Accounts;
 
 namespace Visibeam.Web.Accounts;
@@ -15,7 +15,7 @@ internal sealed class SessionStateProvider(ILoggerFactory logger, SignInService 
         {
             return authenticationState.User.SessionId() is { } sessionId && await signIn.IsActiveAsync(sessionId, cancellationToken);
         }
-        catch (NpgsqlException)
+        catch (Exception exception) when (StorageFaults.IsFault(exception))
         {
             return true;
         }

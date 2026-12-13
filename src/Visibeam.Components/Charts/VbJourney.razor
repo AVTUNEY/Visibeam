@@ -1,0 +1,80 @@
+<div class="scroll" role="region" tabindex="0" aria-label="@Description">
+    <ol class="journey" style="--columns: @Columns.Count">
+        @foreach (var (index, column) in Columns.Index())
+        {
+            <li class="column">
+                <p class="title"><strong>@column.Title</strong> <span>@column.Total</span></p>
+                <p class="note">@column.Note</p>
+                <div class="body">
+                    <ul>
+                        @foreach (var block in column.Blocks)
+                        {
+                            <li class="block" data-current="@(block.IsCurrent ? "true" : null)" style="--fraction: @block.Fraction.ToString("0.####", CultureInfo.InvariantCulture)">
+                                @if (block.Href is null)
+                                {
+                                    <span class="entry other">@Content(block)</span>
+                                }
+                                else
+                                {
+                                    <a class="entry" href="@block.Href" title="@block.Name" aria-current="@(block.IsCurrent ? "true" : null)" aria-label="@block.Description">@Content(block)</a>
+                                }
+                            </li>
+                        }
+                    </ul>
+                    @if (index < Columns.Count - 1)
+                    {
+                        <svg class="threads" width="@Gap" height="@Height" viewBox="0 0 @Gap @Height" aria-hidden="true" focusable="false">
+                            @foreach (var (thread, strength) in Drawn(index))
+                            {
+                                <path d="@Curve(thread)" stroke-width="@Width(strength)" />
+                            }
+                        </svg>
+                    }
+                </div>
+            </li>
+        }
+    </ol>
+</div>
+
+@code {
+    private const int Gap = 40;
+    private const int RowHeight = 52;
+    private const int BlockHeight = 44;
+    private const double Thickest = 18;
+    private const double Faintest = 0.25;
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<JourneyColumn> Columns { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<JourneyThread> Threads { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Description { get; set; }
+
+    private int Height => Columns.Max(static column => column.Blocks.Count) * RowHeight;
+
+    private IEnumerable<(JourneyThread Thread, double Strength)> Drawn(int column)
+    {
+        var strongest = Threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max();
+        JourneyThread[] threads = [.. Threads.Where(thread => thread.Column == column)];
+        var faintest = threads.Select(static thread => thread.Fraction).DefaultIfEmpty(1).Max() * Faintest;
+        return threads.Where(thread => thread.Fraction >= faintest).Select(thread => (thread, thread.Fraction / strongest));
+    }
+
+    private static RenderFragment Content(JourneyBlock block) =>
+        @<text>
+            @if (block.Href is not null)
+            {
+                <VbIcon Name="@(block.IsEvent ? IconName.Event : IconName.Page)" Size="14" />
+            }
+            <span class="name">@block.Name</span>
+            <span class="value">@block.Value</span>
+        </text>;
+
+    private static int Middle(int row) => (row * RowHeight) + (BlockHeight / 2);
+
+    private static string Curve(JourneyThread thread) => $"M0,{Middle(thread.From)}C{Gap / 2},{Middle(thread.From)},{Gap / 2},{Middle(thread.To)},{Gap},{Middle(thread.To)}";
+
+    private static string Width(double strength) => Math.Max(1, strength * Thickest).ToString("0.#", CultureInfo.InvariantCulture);
+}

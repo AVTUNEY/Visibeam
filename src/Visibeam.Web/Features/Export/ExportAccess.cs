@@ -16,6 +16,7 @@ public sealed class ExportAccess(WorkspaceDirectory workspaces, SiteContexts con
         }
 
         var context = await contexts.OpenAsync(access, siteId, ViewerPreferences.Read(http).TimeZoneId, cancellationToken);
-        return context is null ? null : await runner.PrepareAsync(context, ReportAddress.Parse(new(http.Request.GetEncodedUrl())), cancellationToken);
+        var address = ReportAddress.Parse(new(http.Request.GetEncodedUrl()));
+        return context is null || context.Misses(address) ? null : await runner.PrepareAsync(context, address, cancellationToken);
     }
 }

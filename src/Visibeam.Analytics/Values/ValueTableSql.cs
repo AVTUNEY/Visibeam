@@ -21,6 +21,7 @@ internal sealed class ValueTableSql(ReportSql sql, ValueSelection selection)
         var dimensions = selection.Fields.Select((field, position) => DimensionSql.For(field, part, position)).ToArray();
         var values = string.Join(", ", dimensions.Select(static (dimension, position) => $"{dimension.Value} as value{position}"));
         var empties = selection.KeepsEmpty ? "" : string.Concat(dimensions.Select(static dimension => $" and {dimension.Value} <> ''"));
+        var blank = selection.NeedsAnyValue ? $" and ({string.Join(" or ", dimensions.Select(static dimension => $"{dimension.Value} <> ''"))})" : "";
         return $"""
             select {Keys}, {HeadlineSql.Totals(filters)}
             from (
@@ -28,7 +29,7 @@ internal sealed class ValueTableSql(ReportSql sql, ValueSelection selection)
                     events.session_id, events.visit_id,
                     {HeadlineSql.OfVisit}
                 from events {string.Join('\n', dimensions.Select(static dimension => dimension.Join))}
-                where {part.Matching}{empties}
+                where {part.Matching}{empties}{blank}
                 group by {string.Join(", ", Enumerable.Range(1, dimensions.Length + 1))}, events.session_id, events.visit_id
             ) as visit
             where {HeadlineSql.VisitCounts}

@@ -51,3 +51,10 @@ channels:
   paidShopping: PaidShopping
   organicVideo: OrganicVideo
   paidVideo: PaidVideo
+adPlatforms:
+  Google Ads: Google
+  Facebook / Meta: Meta
+  Microsoft Ads: Microsoft
+  TikTok Ads: TikTok
+  LinkedIn Ads: LinkedIn
+  Twitter Ads (X): X

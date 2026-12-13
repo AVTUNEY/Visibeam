@@ -1,3 +1,7 @@
-.lost { display: none; position: fixed; inset: auto 0 24px; z-index: 20; align-items: center; justify-content: center; gap: var(--s4); width: fit-content; max-width: calc(100vw - 32px); margin-inline: auto; padding: var(--s3) var(--s5); border-radius: 16px; background: var(--raised); box-shadow: var(--shade); font-size: var(--size-2); }
+.lost, #blazor-error-ui { display: none; position: fixed; inset: auto 0 24px; z-index: 20; align-items: center; justify-content: center; gap: var(--s4); width: fit-content; max-width: calc(100vw - 32px); margin-inline: auto; padding: var(--s3) var(--s5); border-radius: 16px; background: var(--raised); box-shadow: var(--shade); font-size: var(--size-2); }
 
 .lost.components-reconnect-show, .lost.components-reconnect-failed, .lost.components-reconnect-rejected { display: flex; }
+
+#blazor-error-ui { text-align: center; }
+
+#blazor-error-ui a { margin-left: var(--s3); color: var(--link); }

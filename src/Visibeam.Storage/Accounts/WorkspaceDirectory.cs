@@ -18,7 +18,7 @@ public sealed class WorkspaceDirectory(WebDataSource database)
                 static (membership, workspace) => new { workspace.Id, workspace.Name, workspace.Slug, membership.Role })
             .OrderBy(static row => row.Name)
             .ToListAsync(cancellationToken);
-        return [.. rows.Select(static row => new WorkspaceAccess(row.Id, row.Name, row.Slug, row.Role))];
+        return [.. rows.Select(row => new WorkspaceAccess(row.Id, row.Name, row.Slug, row.Role, personId))];
     }
 
     public async Task<WorkspaceAccess?> FindAsync(Guid personId, string slug, CancellationToken cancellationToken) =>

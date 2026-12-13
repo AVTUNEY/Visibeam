@@ -23,7 +23,7 @@
                     }
                 </datalist>
             }
-            <VbSelect Id="alert-unit" Label="@Text["AlertUnit"]" Value="@_form.Unit.ToString()" Options="Options<WindowUnit>(UnitName)" ValueChanged="@(value => ChangeAsync(() => _form.Unit = Enum.Parse<WindowUnit>(value)))" />
+            <VbSelect Id="alert-unit" Label="@Text["AlertUnit"]" Value="@_form.Unit.ToString()" Options="Options<AlertPeriod>(UnitName)" ValueChanged="@(value => ChangeAsync(() => _form.Unit = Enum.Parse<AlertPeriod>(value)))" />
             <VbSelect Id="alert-test" Label="@Text["AlertTest"]" Value="@_form.Test.ToString()" Options="Options<AlertTest>(TestName)" ValueChanged="@(value => ChangeAsync(() => _form.Test = Enum.Parse<AlertTest>(value)))" />
             @if (_form.Test == AlertTest.Unusual)
             {
@@ -114,7 +114,7 @@
 
     private string MetricName(AlertMetric metric) => metric == AlertMetric.Event ? Text["AlertMetricEvent"] : _words.Metric(metric, null);
 
-    private string UnitName(WindowUnit unit) => Text[$"AlertUnit{unit}"];
+    private string UnitName(AlertPeriod unit) => Text[$"AlertUnit{unit}"];
 
     private string TestName(AlertTest test) => Text[$"AlertTest{test}"];
 

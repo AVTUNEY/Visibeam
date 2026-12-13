@@ -90,7 +90,7 @@ public sealed class AlertReadingsTests(TestDatabase database)
         site.QueryAsync(session => AlertReadings.RunAsync(
             session,
             site.Tenant.SiteId,
-            new(AlertMetric.Visitors, null, test, threshold, WindowUnit.Hour),
+            new(AlertMetric.Visitors, null, test, threshold, AlertPeriod.Hour),
             [_hour],
             TimeZoneInfo.Utc,
             firstEventAt,

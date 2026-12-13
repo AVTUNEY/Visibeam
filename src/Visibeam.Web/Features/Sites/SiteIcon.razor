@@ -3,7 +3,7 @@
 
 @if (_hasIcon)
 {
-    <img src="@Paths.Icon(Slug, Site.Id)" alt="" width="20" height="20" class="icon" />
+    <img src="@($"{Paths.Icon(Slug, Site.Id)}?of={Uri.EscapeDataString(Site.Domain)}")" alt="" width="20" height="20" class="icon" />
 }
 else
 {

@@ -13,25 +13,25 @@ public sealed class AlertWindowsTests
     [InlineData("Australia/Lord_Howe", "2026-04-04T15:10:00Z", "2026-04-04T14:00:00Z", "2026-04-04T15:30:00Z")]
     [InlineData("Australia/Lord_Howe", "2026-04-04T14:10:00Z", "2026-04-04T14:00:00Z", "2026-04-04T15:30:00Z")]
     public void Hour_StartsAndEndsWhenTheLocalClockIsFull(string zone, string moment, string from, string until) =>
-        Assert.Equal(Range(from, until), AlertWindows.Containing(Moment(moment), WindowUnit.Hour, Zone(zone)));
+        Assert.Equal(Range(from, until), AlertWindows.Containing(Moment(moment), AlertPeriod.Hour, Zone(zone)));
 
     [Theory]
     [InlineData("2026-03-29T12:00:00Z", "2026-03-28T23:00:00Z", "2026-03-29T22:00:00Z")]
     [InlineData("2026-10-25T12:00:00Z", "2026-10-24T22:00:00Z", "2026-10-25T23:00:00Z")]
     public void Day_HasTwentyThreeOrTwentyFiveHoursWhenTheClockChanges(string moment, string from, string until) =>
-        Assert.Equal(Range(from, until), AlertWindows.Containing(Moment(moment), WindowUnit.Day, Zone("Europe/Berlin")));
+        Assert.Equal(Range(from, until), AlertWindows.Containing(Moment(moment), AlertPeriod.Day, Zone("Europe/Berlin")));
 
     [Fact]
     public void Finished_ReturnsEveryRealHourOfTheLongDayOnce()
     {
         var day = Range("2026-10-24T22:00:00Z", "2026-10-25T23:00:00Z");
 
-        var windows = AlertWindows.Finished(day.From, day.Until + AlertWindows.Grace, WindowUnit.Hour, Zone("Europe/Berlin"));
+        var windows = AlertWindows.Finished(day.From, day.Until + AlertWindows.Grace, AlertPeriod.Hour, Zone("Europe/Berlin"));
 
         Assert.Equal(25, windows.Count);
         Assert.Equal(day, new DateRange(windows[0].From, windows[^1].Until));
         Assert.All(windows.Zip(windows.Skip(1)), static pair => Assert.Equal(pair.First.Until, pair.Second.From));
-        Assert.Equal(24, AlertWindows.Finished(day.From, day.Until + AlertWindows.Grace - TimeSpan.FromTicks(1), WindowUnit.Hour, Zone("Europe/Berlin")).Count);
+        Assert.Equal(24, AlertWindows.Finished(day.From, day.Until + AlertWindows.Grace - TimeSpan.FromTicks(1), AlertPeriod.Hour, Zone("Europe/Berlin")).Count);
     }
 
     [Fact]
@@ -39,11 +39,11 @@ public sealed class AlertWindowsTests
     {
         var now = Moment("2026-06-30T10:05:00Z");
 
-        var hours = AlertWindows.Missed(now.AddDays(-30), now, WindowUnit.Hour, TimeZoneInfo.Utc);
+        var hours = AlertWindows.Missed(now.AddDays(-30), now, AlertPeriod.Hour, TimeZoneInfo.Utc);
 
         Assert.Equal(48, hours.Count);
         Assert.Equal(Range("2026-06-30T09:00:00Z", "2026-06-30T10:00:00Z"), hours[^1]);
-        Assert.Equal(7, AlertWindows.Missed(now.AddDays(-30), now, WindowUnit.Day, TimeZoneInfo.Utc).Count);
+        Assert.Equal(7, AlertWindows.Missed(now.AddDays(-30), now, AlertPeriod.Day, TimeZoneInfo.Utc).Count);
     }
 
     [Fact]
@@ -51,8 +51,8 @@ public sealed class AlertWindowsTests
     {
         var berlin = Zone("Europe/Berlin");
 
-        var morning = AlertWindows.SameInEarlierWeeks(Range("2026-03-31T08:00:00Z", "2026-03-31T09:00:00Z"), WindowUnit.Hour, berlin);
-        var night = AlertWindows.SameInEarlierWeeks(Range("2026-04-05T00:00:00Z", "2026-04-05T01:00:00Z"), WindowUnit.Hour, berlin);
+        var morning = AlertWindows.SameInEarlierWeeks(Range("2026-03-31T08:00:00Z", "2026-03-31T09:00:00Z"), AlertPeriod.Hour, berlin);
+        var night = AlertWindows.SameInEarlierWeeks(Range("2026-04-05T00:00:00Z", "2026-04-05T01:00:00Z"), AlertPeriod.Hour, berlin);
 
         Assert.Equal(8, morning.Count);
         Assert.Equal(Range("2026-03-24T09:00:00Z", "2026-03-24T10:00:00Z"), morning[0]);

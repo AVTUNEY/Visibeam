@@ -85,7 +85,7 @@ RecipientsHelp|Members of this workspace. Each gets it in their own language.|�
 Preview|Preview|ნახვა
 PreviewNamed|Preview {0}|ნახვა: {0}
 SendNow|Send now|ახლა გაგზავნა
-SendNowNamed|Send {0} now|ახლა გაგზავნა: {0}
+SendNowNamed|Send now: {0}|ახლა გაგზავნა: {0}
 SendSent|Sent.|გაგზავნილია.
 SendNotAllowed|Your role in this workspace cannot send reports.|თქვენი როლი ამ სივრცეში ანგარიშის გაგზავნას არ ითვალისწინებს.
 SendNotFound|This email report no longer exists.|ეს ანგარიში აღარ არსებობს.

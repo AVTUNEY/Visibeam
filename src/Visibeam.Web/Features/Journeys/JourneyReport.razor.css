@@ -1,0 +1,25 @@
+.explained { max-width: 70ch; color: var(--ink-2); font-size: var(--size-2); }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); min-width: 0; }
+
+.followed { display: flex; align-items: center; gap: var(--s2); width: fit-content; max-width: 100%; min-height: 34px; padding: 0 14px !important; border-radius: var(--pill) !important; background: light-dark(#dcebfd, var(--beam-wash)) !important; font-size: var(--size-2); }
+
+.followed .quiet { flex: none; color: var(--ink-2); }
+
+.followed strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+
+.followed a { flex: none; margin-left: var(--s3); color: light-dark(#0059b3, #5cb0ff); text-decoration: none; }
+
+.path { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
+
+.path li { overflow-wrap: anywhere; }
+
+.path li + li::before { content: '→ ' / ''; color: var(--ink-3); }
+
+.path ::deep svg { vertical-align: -1px; color: var(--ink-3); }
+
+.more { padding-top: var(--s3); }
+
+@media (pointer: coarse) {
+  .followed a { display: inline-flex; align-items: center; min-height: 44px; }
+}

@@ -83,6 +83,23 @@ public sealed record RangeSelection
         };
     }
 
+    public static RangeSelection? Step(DateRange range, TimeZoneInfo zone, int direction)
+    {
+        var first = LocalDay(range.From, zone);
+        var next = LocalDay(range.Until, zone);
+        if (LocalTime.StartOfDay(first, zone) != range.From || LocalTime.StartOfDay(next, zone) != range.Until)
+        {
+            return null;
+        }
+
+        var months = ((next.Year - first.Year) * MonthsPerYear) + next.Month - first.Month;
+        var isWholeMonths = first.Day == 1 && next.Day == 1;
+        var days = next.DayNumber - first.DayNumber;
+        var moved = isWholeMonths ? first.AddMonths(direction * months) : first.AddDays(direction * days);
+        var end = isWholeMonths ? next.AddMonths(direction * months) : next.AddDays(direction * days);
+        return moved.Year < EarliestYear || end.Year > LatestYear ? null : Between(moved, end.AddDays(-1));
+    }
+
     private static DateRange Days(DateOnly first, DateOnly last, TimeZoneInfo zone) => new(LocalTime.StartOfDay(first, zone), LocalTime.StartOfDay(last.AddDays(1), zone));
 
     private static DateRange Week(DateOnly today, DayOfWeek firstDayOfWeek, TimeZoneInfo zone)

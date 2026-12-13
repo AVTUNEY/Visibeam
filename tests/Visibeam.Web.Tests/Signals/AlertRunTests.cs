@@ -15,7 +15,7 @@ public sealed class AlertRunTests(TestDatabase database)
     {
         await using var signals = await SignalCase.CreateAsync(database, "2026-03-08 06:20");
         await signals.Site.StoreAsync(signals.View("2026-03-07 12:00"), signals.View("2026-03-08 06:40"), signals.View("2026-03-08 07:10"));
-        await signals.AddRuleAsync(AlertTest.Above, 0, WindowUnit.Hour, NewYork);
+        await signals.AddRuleAsync(AlertTest.Above, 0, AlertPeriod.Hour, NewYork);
 
         await signals.RunAtAsync("2026-03-08 07:04:59");
         Assert.Empty(await signals.FiredAsync());
@@ -34,7 +34,7 @@ public sealed class AlertRunTests(TestDatabase database)
     {
         await using var signals = await SignalCase.CreateAsync(database, "2026-11-01 05:01");
         await signals.Site.StoreAsync(signals.View("2026-10-30 12:00"), signals.View("2026-11-01 05:30"), signals.View("2026-11-01 06:30"));
-        await signals.AddRuleAsync(AlertTest.Above, 0, WindowUnit.Hour, NewYork);
+        await signals.AddRuleAsync(AlertTest.Above, 0, AlertPeriod.Hour, NewYork);
 
         await signals.RunAtAsync("2026-11-01 12:00");
 
@@ -48,7 +48,7 @@ public sealed class AlertRunTests(TestDatabase database)
         await using var signals = await SignalCase.CreateAsync(database, "2026-10-25 08:00");
         await signals.Site.StoreAsync(
             signals.View("2026-10-20 12:00"), signals.View("2026-10-24 22:30"), signals.View("2026-10-25 10:00"), signals.View("2026-10-25 22:30"), signals.View("2026-10-25 23:00"));
-        await signals.AddRuleAsync(AlertTest.Above, 2, WindowUnit.Day, "Europe/Berlin");
+        await signals.AddRuleAsync(AlertTest.Above, 2, AlertPeriod.Day, "Europe/Berlin");
 
         await signals.RunAtAsync("2026-10-25 23:04");
         Assert.Empty(await signals.FiredAsync());
@@ -63,7 +63,7 @@ public sealed class AlertRunTests(TestDatabase database)
         await using var signals = await SignalCase.CreateAsync(database, "2026-05-04 08:00");
         await signals.Site.StoreAsync(signals.View("2026-05-01 12:00"));
         var tenant = signals.Site.Tenant;
-        var rule = await signals.AddRuleAsync(AlertTest.Below, 5, WindowUnit.Day, "UTC");
+        var rule = await signals.AddRuleAsync(AlertTest.Below, 5, AlertPeriod.Day, "UTC");
         var alerts = signals.Host.Get<AlertService>();
 
         await alerts.PauseAsync(tenant.Access, tenant.SiteId, rule.Id, true, CancellationToken.None);
@@ -83,7 +83,7 @@ public sealed class AlertRunTests(TestDatabase database)
     {
         await using var signals = await SignalCase.CreateAsync(database, "2026-06-01 08:00", "ka");
         await signals.Site.StoreAsync(signals.View("2026-05-20 12:00"), signals.View("2026-06-01 12:00"));
-        await signals.AddRuleAsync(AlertTest.Above, 0, WindowUnit.Day, "UTC");
+        await signals.AddRuleAsync(AlertTest.Above, 0, AlertPeriod.Day, "UTC");
 
         signals.Mail.IsBroken = true;
         await signals.RunAtAsync("2026-06-02 00:06");

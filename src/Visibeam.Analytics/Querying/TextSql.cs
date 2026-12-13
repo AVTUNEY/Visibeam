@@ -4,6 +4,8 @@ namespace Visibeam.Analytics.Querying;
 
 internal static class TextSql
 {
+    private const char AnyText = '*';
+
     public static string Condition(string expression, FilterOperator filterOperator, IReadOnlyList<string> values, ReportSql sql)
     {
         var safe = $"coalesce({expression}, '')";
@@ -31,6 +33,10 @@ internal static class TextSql
     };
 
     public static string[] Patterns(IReadOnlyList<string> values) => [.. values.Select(static value => $"%{Escape(value)}%")];
+
+    public static string Wildcard(string expression, string value, ReportSql sql) => value.Contains(AnyText, StringComparison.Ordinal)
+        ? $"{expression} like {sql.Add(Escape(value).Replace(AnyText, '%'))}"
+        : $"{expression} = {sql.Add(value)}";
 
     private static string Escape(string value) => value
         .Replace("\\", "\\\\", StringComparison.Ordinal)

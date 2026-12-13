@@ -114,7 +114,7 @@ test('a report is planned, previewed, sent and ended by its link', async ({ page
   expect(await violations(preview)).toEqual([]);
   await preview.close();
 
-  await page.getByRole('button', { name: 'Send Weekly summary now' }).click();
+  await page.getByRole('button', { name: 'Send now: Weekly summary' }).click();
   await expect(page.getByText('Sent.', { exact: true })).toBeVisible();
   await expect(page.getByRole('row', { name: /By hand 1/ })).toBeVisible();
   const letter = letters().find(text => part(text, 'text/plain').startsWith('Signal shop: your week'))!;
@@ -128,7 +128,7 @@ test('a report is planned, previewed, sent and ended by its link', async ({ page
   await expect(stranger.getByRole('heading', { name: 'You are unsubscribed' })).toBeVisible();
   expect(await violations(stranger)).toEqual([]);
   await elsewhere.close();
-  await page.getByRole('button', { name: 'Send Weekly summary now' }).click();
+  await page.getByRole('button', { name: 'Send now: Weekly summary' }).click();
   await expect(page.getByText('Nobody is left to send it to. Edit the report to add recipients.')).toBeVisible();
 });
 

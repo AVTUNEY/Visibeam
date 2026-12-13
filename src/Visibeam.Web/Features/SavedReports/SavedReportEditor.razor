@@ -1,0 +1,130 @@
+@inject IStringLocalizer<Text> Text
+@inject SavedReportService Reports
+
+<Question Id="editor" Title="@Text[$"{(Report is null ? "New" : "Edit")}{Kind}"]" IsWide="true">
+    <form class="stack" @onsubmit="SaveAsync">
+        @if (_problem is SavedReportProblem.NotAllowed or SavedReportProblem.NotFound or SavedReportProblem.TooMany or SavedReportProblem.StepCount)
+        {
+            <p class="error" role="alert"><VbIcon Name="IconName.Warning" /> @Text[$"SavedReport{_problem}"]</p>
+        }
+        <div class="name"><VbField Id="report-name" Name="name" Label="@Text["AudienceName"]" Value="@_draft.Name" Error="@Error(SavedReportProblem.NameRequired)" @oninput="change => _draft.Name = change.Value?.ToString() ?? string.Empty" maxlength="100" autocomplete="off" required /></div>
+        @if (Kind == SavedReportKind.Goal)
+        {
+            <StepFields Id="step-1" Step="_draft.Steps[0]" Context="Context" Address="Address" ShowsErrors="ShowsErrors" />
+        }
+        else
+        {
+            <ol class="steps">
+                @foreach (var (index, step) in _draft.Steps.Index())
+                {
+                    <li @key="step">
+                        <fieldset class="stack">
+                            <legend>@Text["StepNumber", index + 1]</legend>
+                            <StepFields Id="@($"step-{index + 1}")" Step="step" Context="Context" Address="Address" HasConditions="true" ShowsErrors="ShowsErrors" />
+                        </fieldset>
+                        <div class="moves">
+                            @if (index > 0)
+                            {
+                                <button type="button" class="text-button" aria-label="@Text["StepEarlier", index + 1]" @onclick="() => _draft.Move(index, -1)"><VbIcon Name="IconName.Up" /></button>
+                            }
+                            @if (index < _draft.Steps.Count - 1)
+                            {
+                                <button type="button" class="text-button" aria-label="@Text["StepLater", index + 1]" @onclick="() => _draft.Move(index, 1)"><VbIcon Name="IconName.Down" /></button>
+                            }
+                            @if (_draft.Steps.Count > SavedReportDefinition.FewestSteps)
+                            {
+                                <button type="button" class="text-button" aria-label="@Text["StepRemove", index + 1]" @onclick="() => _draft.Steps.Remove(step)"><VbIcon Name="IconName.Close" /></button>
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+            @if (_draft.Steps.Count < SavedReportDefinition.MostSteps)
+            {
+                <div><VbButton @onclick="() => _draft.Steps.Add(new())"><VbIcon Name="IconName.Plus" /> @Text["StepAdd"]</VbButton></div>
+            }
+            <div class="window">
+                <VbField Id="report-window" Name="window" Label="@Text["Window"]" Value="@_draft.Window" Error="@Error(SavedReportProblem.WindowInvalid)" @oninput="change => _draft.Window = change.Value?.ToString() ?? string.Empty" inputmode="numeric" autocomplete="off" required />
+                <VbSelect Id="report-unit" Label="@Text["WindowUnit"]" Value="@_draft.Unit.ToString()" Options="@Units" ValueChanged="@(value => _draft.Unit = Enum.Parse<WindowUnit>(value))" />
+            </div>
+            <VbCheck Id="report-strict" Label="@Text["Strict"]" Value="_draft.IsStrict" ValueChanged="@(value => _draft.IsStrict = value)" />
+        }
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" Href="@(Report is { } edited ? Choices.ShowUrl(edited.Id) : Choices.ListUrl)">@Text["Cancel"]</VbButton>
+            @if (Report is not null)
+            {
+                <VbButton Tone="ButtonTone.Quiet" data-opens="delete-report">@Text["Delete"]</VbButton>
+            }
+        </div>
+    </form>
+    @if (Report is { } existing)
+    {
+        <dialog id="delete-report" aria-labelledby="delete-report-title">
+            <div class="confirm">
+                <h2 id="delete-report-title">@Text["DeleteNamed", existing.Name]</h2>
+                <p class="quiet">@Text[$"Delete{Kind}Help"]</p>
+                <div class="actions">
+                    <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+                    <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                </div>
+            </div>
+        </dialog>
+    }
+</Question>
+
+@code {
+    private SavedReportDraft _draft = null!;
+    private SavedReportProblem _problem;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SavedReportChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public Storage.Configuration.SavedReport? Report { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<string> OnDone { get; set; }
+
+    private SavedReportKind Kind => Choices.Kind;
+
+    private bool ShowsErrors => _problem == SavedReportProblem.StepIncomplete;
+
+    private IReadOnlyList<SelectOption> Units => [.. Enum.GetValues<WindowUnit>().Select(unit => new SelectOption(unit.ToString(), Text[$"Window{unit}"]))];
+
+    protected override void OnInitialized() => _draft = Report is { } report ? SavedReportDraft.From(report) : SavedReportDraft.New(Kind);
+
+    private string? Error(SavedReportProblem problem) => _problem == problem ? Text[$"SavedReport{problem}"].Value : null;
+
+    private async Task SaveAsync()
+    {
+        if (!_draft.Steps.All(static step => step.IsComplete))
+        {
+            _problem = SavedReportProblem.StepIncomplete;
+            return;
+        }
+
+        var change = await Reports.SaveAsync(
+            Context.Access, Context.Site.Id, Report?.Id, Kind, _draft.Name, _draft.ToDefinition(Kind), CancellationToken.None);
+        _problem = change.Problem;
+        if (change.Report is { } saved)
+        {
+            await OnDone.InvokeAsync(Choices.ShowUrl(saved.Id));
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        _problem = await Reports.DeleteAsync(Context.Access, Context.Site.Id, Report!.Id, CancellationToken.None);
+        if (_problem == SavedReportProblem.None)
+        {
+            await OnDone.InvokeAsync(Choices.ListUrl);
+        }
+    }
+}

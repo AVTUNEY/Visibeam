@@ -18,7 +18,7 @@ public sealed class AlertRule
 
     public double? Threshold { get; set; }
 
-    public WindowUnit Unit { get; set; }
+    public AlertPeriod Unit { get; set; }
 
     public required string TimeZone { get; set; }
 

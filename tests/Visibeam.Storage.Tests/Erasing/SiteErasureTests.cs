@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Sites;
@@ -114,6 +115,27 @@ public sealed class SiteErasureTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Failure_OfOneSiteDoesNotHoldBackTheNext()
+    {
+        var (first, second) = (await FilledTenantAsync(), await FilledTenantAsync());
+        await database.ExecuteAsync(
+            $"""
+            create function refuse_erasing() returns trigger language plpgsql as 'begin raise exception ''refused''; end';
+            create trigger refuse_erasing before delete on sessions for each row when (old.site_id = '{first.SiteId}') execute function refuse_erasing();
+            """);
+        await At(60).ResetAsync(first.Access, first.SiteId, "Shop", Token);
+        await At(61).ResetAsync(second.Access, second.SiteId, "Shop", Token);
+
+        await EraseAsync();
+        Assert.All(await CountAsync(second), static row => Assert.Equal(0, row.Value));
+        Assert.Contains(await CountAsync(first), static row => row.Value > 0);
+
+        await database.ExecuteAsync("drop trigger refuse_erasing on sessions; drop function refuse_erasing()");
+        await EraseAsync();
+        Assert.All(await CountAsync(first), static row => Assert.Equal(0, row.Value));
+    }
+
+    [Fact]
     public async Task Requests_NeedTheNameTheRoleAndTheWorkspace()
     {
         var mine = await database.CreateTenantAsync();
@@ -149,7 +171,7 @@ public sealed class SiteErasureTests(TestDatabase database)
         return new(database.Sessions, new(), _clock);
     }
 
-    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock).RunAsync(_small, Token);
+    private Task EraseAsync() => new SiteErasure(database.Web, database.Sessions, _clock, NullLogger<SiteErasure>.Instance).RunAsync(_small, Token);
 
     private Task StoreAsync(params CollectedEvent[] events) => new PostgresEventStore(database.Collector).WriteAsync(events, Token);
 

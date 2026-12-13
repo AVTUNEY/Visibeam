@@ -34,6 +34,25 @@ public sealed class OverviewTests(TestDatabase database)
         Assert.Contains("f=city:is:Paris&f=country:is:US", page, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("segment")]
+    [InlineData("cohort")]
+    public async Task UnknownAudience_ShowsNoNumbers(string kind)
+    {
+        var site = await TestSite.CreateAsync(database);
+        await site.StoreAsync(site.Events.View(0, path: "/only-page"));
+        var query = $"?range=2026-03-10..2026-03-10&{kind}={Guid.NewGuid()}";
+
+        var page = await PageAsync(site, query);
+
+        Assert.Contains("no longer exists", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("/only-page", page, StringComparison.Ordinal);
+        await using var host = new WebHost(database);
+        using var export = await host.CreateVisitor(await TestPeople.SignInAsync(database, site.Tenant))
+            .GetAsync(Paths.ExportAll(site.Tenant.Access.Slug, site.Tenant.SiteId) + query, Token);
+        Assert.Equal(HttpStatusCode.NotFound, export.StatusCode);
+    }
+
     private static CollectedEvent FromParis(TestSite site, string country)
     {
         var view = site.Events.View(0, Guid.NewGuid());

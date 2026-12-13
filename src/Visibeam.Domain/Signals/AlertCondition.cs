@@ -2,7 +2,7 @@ using Visibeam.Domain.Events;
 
 namespace Visibeam.Domain.Signals;
 
-public sealed record AlertCondition(AlertMetric Metric, string? EventName, AlertTest Test, double? Threshold, WindowUnit Unit)
+public sealed record AlertCondition(AlertMetric Metric, string? EventName, AlertTest Test, double? Threshold, AlertPeriod Unit)
 {
     public bool HasEvent => Metric != AlertMetric.Event || EventName is { Length: > 0 and <= FieldLengths.EventName };
 

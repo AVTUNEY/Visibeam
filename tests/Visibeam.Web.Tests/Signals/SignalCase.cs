@@ -46,7 +46,7 @@ internal sealed class SignalCase : IAsyncDisposable
 
     public CollectedEvent View(string moment, string path = "/") => Site.Events.View(0, Guid.NewGuid(), path) with { OccurredAt = Moment(moment) };
 
-    public async Task<AlertRule> AddRuleAsync(AlertTest test, double? threshold, WindowUnit unit, string zone)
+    public async Task<AlertRule> AddRuleAsync(AlertTest test, double? threshold, AlertPeriod unit, string zone)
     {
         AlertCondition condition = new(AlertMetric.Visitors, null, test, threshold, unit);
         var problem = await Alerts.SaveAsync(Site.Tenant.Access, Site.Tenant.SiteId, null, new(condition, [Site.Tenant.PersonId]), TimeZoneInfo.FindSystemTimeZoneById(zone), CancellationToken.None);

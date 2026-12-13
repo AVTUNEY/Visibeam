@@ -4,18 +4,18 @@ What visitors do, whether they convert and whether they return.
 
 | # | Capability | Reference | Milestone | Status |
 |---|---|---|---|---|
-| B1 | Goal on a page or an event, with wildcards: converted visitors out of all visitors | `goals/getGoal.ts` | M3 | planned |
-| B2 | Goal over time, by first activity | `goals/getGoal.ts` (`getGoalChart`) | M3 | planned |
-| B3 | Goal summary: completions and median time to convert | `getGoalSummary` | M3 | planned |
-| B4 | Goal breakdown by device, browser, OS or country | `getGoalBreakdown` | M3 | planned |
-| B5 | Funnel of pages and events in order within a window, with property conditions per event step | `funnels/getFunnel.ts` | M3 | planned |
-| B6 | Strict funnel: each step must be the very next action | `getFunnel.ts` (`strict`) | M3 | planned |
-| B7 | Funnel over time, by entry | `getFunnelChart` | M3 | planned |
-| B8 | Median time between steps and for the whole funnel | `getFunnelTimes` | M3 | planned |
-| B9 | Funnel breakdown by session attribute | `getFunnelBreakdown` | M3 | planned |
-| B10 | Saved goals and funnels: create, rename, edit, delete, list with headline results | `queries/prisma/report.ts`, `api/websites/[websiteId]/{goals,funnels}` | M3 | planned |
-| B11 | Journeys of 2 to 7 steps with optional start and end | `journeys/getJourney.ts` | M3 | planned |
-| B12 | Retention by day of first visit, up to 31 days | `retention/getRetention.ts` | M3 | planned |
+| B1 | Goal on a page or an event, with wildcards: converted visitors out of all visitors | `goals/getGoal.ts` | M3 | done |
+| B2 | Goal over time, by first activity | `goals/getGoal.ts` (`getGoalChart`) | M3 | done |
+| B3 | Goal summary: completions and median time to convert | `getGoalSummary` | M3 | done |
+| B4 | Goal breakdown by device, browser, OS or country | `getGoalBreakdown` | M3 | done |
+| B5 | Funnel of pages and events in order within a window, with property conditions per event step | `funnels/getFunnel.ts` | M3 | done |
+| B6 | Strict funnel: each step must be the very next action | `getFunnel.ts` (`strict`) | M3 | done |
+| B7 | Funnel over time, by entry | `getFunnelChart` | M3 | done |
+| B8 | Median time between steps and for the whole funnel | `getFunnelTimes` | M3 | done |
+| B9 | Funnel breakdown by session attribute | `getFunnelBreakdown` | M3 | done |
+| B10 | Saved goals and funnels: create, rename, edit, delete, list with headline results | `queries/prisma/report.ts`, `api/websites/[websiteId]/{goals,funnels}` | M3 | done |
+| B11 | Journeys of 2 to 7 steps with optional start and end | `journeys/getJourney.ts` | M3 | done |
+| B12 | Retention by day of first visit, up to 31 days | `retention/getRetention.ts` | M3 | done |
 | B13 | Recorder switched on per site: replay, heatmap, sample rates, masking level, maximum length, blocked elements | `lib/recorder.ts`, `api/websites/[websiteId]/recorder` | M5 | planned |
 | B14 | Record replays in compressed chunks with size limits and a signed session token | `api/record/route.ts`, `recorder/index.js` | M5 | planned |
 | B15 | Replay list with search, filters and minimum length | `replays/getSessionReplays.ts` | M5 | planned |

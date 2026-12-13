@@ -13,9 +13,10 @@ public sealed class ValueSuggestions(ReportRunner runner, IStringLocalizer<Text>
         SiteContext context, ReportAddress address, FilterField field, string typed, CancellationToken cancellationToken)
     {
         var request = await runner.PrepareAsync(context, address.WithoutAudience(), cancellationToken);
-        var values = await runner.TryAsync(
-            context, session => ValueQuery.RunAsync(session, request.Scope, field, typed, MostSuggestions, cancellationToken), cancellationToken);
         var names = new ValueNames(text);
+        var codes = names.Matching(field, typed.Trim());
+        var values = await runner.TryAsync(
+            context, session => ValueQuery.RunAsync(session, request.Scope, field, typed, codes, MostSuggestions, cancellationToken), cancellationToken);
         return [.. (values ?? []).Select(value => new ValueSuggestion(value, names.Of(field, value)))];
     }
 }

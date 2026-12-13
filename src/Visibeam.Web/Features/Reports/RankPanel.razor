@@ -3,7 +3,7 @@
 <div class="panel">
     @if (Rows is { } rows)
     {
-        <VbRankList Items="rows" Caption="@ListName" ValueHeader="@(ValueHeader ?? Text["Visitors"])" SecondHeader="@SecondHeader" ShareHeader="@Text["ShareHeader"]" EmptyText="@Text["NothingInPeriod"]">
+        <VbRankList Items="rows" Caption="@ListName" ValueHeader="@(ValueHeader ?? Text["Visitors"])" SecondHeader="@SecondHeader" HasLongValues="HasLongValues" ShareHeader="@Text["ShareHeader"]" EmptyText="@Text["NothingInPeriod"]">
             <Header>
                 @if (Choices.Count > 1)
                 {
@@ -15,6 +15,10 @@
                 }
             </Header>
         </VbRankList>
+        @if (Note is not null)
+        {
+            <p class="quiet small">@Note</p>
+        }
         @if (AllHref is not null && rows.Count > 0)
         {
             <a class="all" href="@AllHref" aria-label="@Text["ShowAllOf", ListName]">@Text["ShowWholeList"]</a>
@@ -42,6 +46,12 @@
 
     [Parameter]
     public IReadOnlyList<MenuItem> Choices { get; set; } = [];
+
+    [Parameter]
+    public bool HasLongValues { get; set; }
+
+    [Parameter]
+    public string? Note { get; set; }
 
     [Parameter]
     public string? AllHref { get; set; }

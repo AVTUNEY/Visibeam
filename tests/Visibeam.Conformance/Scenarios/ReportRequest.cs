@@ -33,4 +33,8 @@ public sealed record ReportRequest(
     public bool WantsWeekly { get; init; }
 
     public bool WantsRealtime { get; init; }
+
+    public BehaviourRequest? Behaviour { get; init; }
+
+    public GrowthRequest? Growth { get; init; }
 }

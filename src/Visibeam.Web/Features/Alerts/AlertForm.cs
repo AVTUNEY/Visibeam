@@ -17,7 +17,7 @@ public sealed class AlertForm
 
     public string Threshold { get; set; } = "";
 
-    public WindowUnit Unit { get; set; } = WindowUnit.Day;
+    public AlertPeriod Unit { get; set; } = AlertPeriod.Day;
 
     public HashSet<Guid> Recipients { get; init; } = [];
 

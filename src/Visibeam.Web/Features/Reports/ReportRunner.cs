@@ -1,8 +1,8 @@
 using System.Globalization;
-using Npgsql;
 using Visibeam.Analytics.Activity;
 using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Reporting;
+using Visibeam.Storage;
 using Visibeam.Storage.Configuration;
 using Visibeam.Storage.Tenancy;
 
@@ -37,7 +37,7 @@ public sealed partial class ReportRunner(TenantSessions sessions, TimeProvider c
         {
             return await load();
         }
-        catch (NpgsqlException exception)
+        catch (Exception exception) when (StorageFaults.IsFault(exception))
         {
             QueryFailed(exception);
             return null;

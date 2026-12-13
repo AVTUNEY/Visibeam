@@ -54,6 +54,8 @@ public static class Paths
 
     public static string ExportBreakdown(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/breakdown.csv";
 
+    public static string ExportCampaigns(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/campaigns.csv";
+
     public static string ExportComparison(string slug, Guid siteId) => $"/w/{slug}/{siteId}/export/comparison.csv";
 
     public static string Code(ListKind kind) => kind.ToString().ToLowerInvariant();
