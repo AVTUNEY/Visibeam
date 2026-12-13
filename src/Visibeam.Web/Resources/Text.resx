@@ -193,8 +193,9 @@
   <data name="Events" xml:space="preserve"><value>Events</value></data>
   <data name="EventsWithProperties" xml:space="preserve"><value>Events with their properties</value></data>
   <data name="ExitPages" xml:space="preserve"><value>Exit pages</value></data>
+  <data name="ExplainAgainst" xml:space="preserve"><value>{0} “{1}” moved the other way: {2}. The rest is spread over many values.</value></data>
   <data name="ExplainFell" xml:space="preserve"><value>{0} fell by {1} ({2}), from {3} to {4}.</value></data>
-  <data name="ExplainLargest" xml:space="preserve"><value>The largest movement is {0} “{1}”: {2}, or {3} of the difference.</value></data>
+  <data name="ExplainLargest" xml:space="preserve"><value>The largest part is {0} “{1}”: {2}, or {3} of the difference.</value></data>
   <data name="ExplainNothing" xml:space="preserve"><value>Nothing stands out.</value></data>
   <data name="ExplainNothingBefore" xml:space="preserve"><value>{0}: {1}. The period before has no data to compare with.</value></data>
   <data name="ExplainRose" xml:space="preserve"><value>{0} rose by {1} ({2}), from {3} to {4}.</value></data>
@@ -619,7 +620,7 @@
   <data name="WeeklyOf" xml:space="preserve"><value>Visitors by weekday and hour, {0}</value></data>
   <data name="WhyList" xml:space="preserve"><value>Largest movements</value></data>
   <data name="WhyMethod" xml:space="preserve"><value>Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.</value></data>
-  <data name="WhyShare" xml:space="preserve"><value>Of the difference</value></data>
+  <data name="WhyShare" xml:space="preserve"><value>Share</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>Without bounces</value></data>
   <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>

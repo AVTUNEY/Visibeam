@@ -13,10 +13,10 @@ public static class ExplanationQuery
         TenantSession session, ReportScope scope, DateRange before, HeadlineMetric metric, SiteKind site, CancellationToken cancellationToken)
     {
         var total = await MovementQuery.TotalAsync(session, scope, before, cancellationToken);
-        var values = new Dictionary<FilterField, IReadOnlyList<Movement>>();
+        var values = new List<(FilterField, IReadOnlyList<Movement>)>();
         foreach (var field in _fields.Where(field => total.Before.Visitors > 0 && (site == SiteKind.Website || field != FilterField.Path)))
         {
-            values[field] = await MovementQuery.RunAsync(session, scope, before, field, metric, cancellationToken);
+            values.Add((field, await MovementQuery.RunAsync(session, scope, before, field, metric, cancellationToken)));
         }
 
         return Explainer.Explain(metric, total, values);

@@ -193,6 +193,7 @@
   <data name="Events" xml:space="preserve"><value>ღონისძიებები</value></data>
   <data name="EventsWithProperties" xml:space="preserve"><value>ღონისძიებები თვისებებით</value></data>
   <data name="ExitPages" xml:space="preserve"><value>გასვლის გვერდები</value></data>
+  <data name="ExplainAgainst" xml:space="preserve"><value>{0} „{1}“ საპირისპიროდ შეიცვალა: {2}. დანარჩენი ბევრ მნიშვნელობაზე ნაწილდება.</value></data>
   <data name="ExplainFell" xml:space="preserve"><value>{0}: კლება {1} ({2}), იყო {3}, გახდა {4}.</value></data>
   <data name="ExplainLargest" xml:space="preserve"><value>ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.</value></data>
   <data name="ExplainNothing" xml:space="preserve"><value>გამორჩეული არაფერია.</value></data>
@@ -619,7 +620,7 @@
   <data name="WeeklyOf" xml:space="preserve"><value>ვიზიტორები კვირის დღეებისა და საათების მიხედვით, {0}</value></data>
   <data name="WhyList" xml:space="preserve"><value>ყველაზე დიდი ცვლილებები</value></data>
   <data name="WhyMethod" xml:space="preserve"><value>მხოლოდ ცვლილებები, რომლებსაც შემთხვევითობა ვერ ხსნის და რომლებიც დანარჩენი ტრაფიკისგან განსხვავდება. სტრიქონები შეიძლება იკვეთებოდეს.</value></data>
-  <data name="WhyShare" xml:space="preserve"><value>სხვაობაში</value></data>
+  <data name="WhyShare" xml:space="preserve"><value>წილი</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>ერთგვერდიანი ვიზიტების გარეშე</value></data>
   <data name="Workspace" xml:space="preserve"><value>სამუშაო სივრცე</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>ჩვეულებრივ, თქვენი კომპანია ან გუნდი.</value></data>

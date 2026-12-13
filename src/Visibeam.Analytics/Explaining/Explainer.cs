@@ -10,7 +10,7 @@ public static class Explainer
     private const int MostCauses = 6;
     private const int MostOfOneField = 2;
 
-    public static Explanation Explain(HeadlineMetric metric, Movement total, IReadOnlyDictionary<FilterField, IReadOnlyList<Movement>> values)
+    public static Explanation Explain(HeadlineMetric metric, Movement total, IReadOnlyList<(FilterField Field, IReadOnlyList<Movement> Values)> fields)
     {
         var (now, before) = (total.Now.Of(metric), total.Before.Of(metric));
         var explanation = new Explanation(metric, now, before, Variation(metric, total), []);
@@ -19,14 +19,13 @@ public static class Explainer
             return explanation;
         }
 
-        var causes = values
-            .SelectMany(field => field.Value
+        var causes = fields
+            .SelectMany(field => field.Values
                 .Where(value => StandsOut(metric, value, total))
-                .Select(value => ToCause(field.Key, value, explanation))
+                .Select(value => ToCause(field.Field, value, explanation))
                 .OrderByDescending(static cause => Math.Abs(cause.Difference)).ThenBy(static cause => cause.Value, StringComparer.Ordinal)
                 .Take(MostOfOneField))
             .OrderByDescending(static cause => Math.Abs(cause.Difference))
-            .ThenBy(static cause => cause.Field).ThenBy(static cause => cause.Value, StringComparer.Ordinal)
             .Take(MostCauses);
         return explanation with { Causes = [.. causes] };
     }

@@ -26,13 +26,17 @@ public sealed class ExplanationWords(IStringLocalizer<Text> text, ReportFormat f
 
         var size = format.Change((double)explanation.Difference / explanation.Before);
         var moved = text[explanation.Difference > 0 ? "ExplainRose" : "ExplainFell", metric, format.Number(Math.Abs(explanation.Difference)), size, before, now].Value;
-        return [moved, explanation.Causes.Count == 0 ? text["ExplainSpread"] : Largest(explanation.Causes[0])];
+        return [moved, explanation.Causes.Count == 0 ? text["ExplainSpread"] : Largest(explanation)];
     }
 
-    private string Largest(Cause cause)
+    private string Largest(Explanation explanation)
     {
-        var name = new ValueNames(text).Of(cause.Field, cause.Value);
-        return text["ExplainLargest", text[$"Field{cause.Field}"], name, format.Difference(cause.Difference), Share(cause)];
+        var along = explanation.Causes.FirstOrDefault(static cause => cause.Share > 0);
+        var cause = along ?? explanation.Causes[0];
+        var (field, name) = (text[$"Field{cause.Field}"], new ValueNames(text).Of(cause.Field, cause.Value));
+        return along is null
+            ? text["ExplainAgainst", field, name, format.Difference(cause.Difference)]
+            : text["ExplainLargest", field, name, format.Difference(cause.Difference), Share(cause)];
     }
 
     public string Share(Cause cause) => cause.Share is { } share ? (share < 0 ? "−" : "") + format.Percent(Math.Abs(share)) : "–";

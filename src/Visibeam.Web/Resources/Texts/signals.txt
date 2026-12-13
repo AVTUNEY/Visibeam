@@ -1,11 +1,12 @@
 GroupSignals|Notifications|შეტყობინებები
 QuestionWhy|What changed?|რა შეიცვალა?
 WhyList|Largest movements|ყველაზე დიდი ცვლილებები
-WhyShare|Of the difference|სხვაობაში
+WhyShare|Share|წილი
 WhyMethod|Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.|მხოლოდ ცვლილებები, რომლებსაც შემთხვევითობა ვერ ხსნის და რომლებიც დანარჩენი ტრაფიკისგან განსხვავდება. სტრიქონები შეიძლება იკვეთებოდეს.
 ExplainRose|{0} rose by {1} ({2}), from {3} to {4}.|{0}: ზრდა {1} ({2}), იყო {3}, გახდა {4}.
 ExplainFell|{0} fell by {1} ({2}), from {3} to {4}.|{0}: კლება {1} ({2}), იყო {3}, გახდა {4}.
-ExplainLargest|The largest movement is {0} “{1}”: {2}, or {3} of the difference.|ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.
+ExplainLargest|The largest part is {0} “{1}”: {2}, or {3} of the difference.|ყველაზე დიდი ცვლილება: {0} „{1}“, {2}, ანუ სხვაობის {3}.
+ExplainAgainst|{0} “{1}” moved the other way: {2}. The rest is spread over many values.|{0} „{1}“ საპირისპიროდ შეიცვალა: {2}. დანარჩენი ბევრ მნიშვნელობაზე ნაწილდება.
 ExplainSpread|No single value stands out: the movement is spread over all of them.|ცალკე არცერთი მნიშვნელობა არ გამოირჩევა: ცვლილება ყველაზე ნაწილდება.
 ExplainSteady|{0} went from {1} to {2}. A difference of up to {3} is normal here.|{0}: იყო {1}, გახდა {2}. აქ {3}-მდე სხვაობა ჩვეულებრივია.
 ExplainNothing|Nothing stands out.|გამორჩეული არაფერია.
