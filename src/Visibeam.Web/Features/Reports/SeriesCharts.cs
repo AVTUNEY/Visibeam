@@ -59,9 +59,9 @@ public sealed class SeriesCharts(ReportFormat format, ReportAddress address, ISt
             format.Bucket(point.At, unit),
             format.Moment(point.At, unit),
             hasStarted ? point.Value : null,
-            hasStarted ? Show(point.Value) : NoValue,
+            hasStarted ? point.Words ?? Show(point.Value) : NoValue,
             before?.Value,
-            before is null ? null : Show(before.Value),
+            before is null ? null : before.Words ?? Show(before.Value),
             before is null ? null : format.Moment(before.At, unit),
             hasStarted ? Zoom(point.At, unit) : null);
     }

@@ -2,7 +2,7 @@
 
 @if (_choices.Event is { } name)
 {
-    <p class="chosen"><span class="quiet">@Text["EventColumn"]</span> <strong title="@name">@name</strong> <a href="@_choices.Of((string?)null).Url">@Text["AllEvents"]</a></p>
+    <ChosenValue Label="@Text["EventColumn"]" Value="@name" AllText="@Text["AllEvents"]" AllHref="@_choices.Of((string?)null).Url" />
 }
 @if (Data.Totals is { } totals)
 {

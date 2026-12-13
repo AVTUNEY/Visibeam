@@ -1,0 +1,78 @@
+@inject IStringLocalizer<Text> Text
+@inject NavigationManager Navigation
+@inject ValueSuggestions Suggestions
+
+<div class="card">
+    <form class="goal" @onsubmit="Apply">
+        <div class="kind">
+            <span class="label" aria-hidden="true">@Text["ConversionKind"]</span>
+            <VbChoice Label="@Text["ConversionKind"]" Items="@Kinds" />
+        </div>
+        <VbField Id="conversion" Name="conversion" Label="@Text[$"Conversion{Choices.Kind}"]" Value="@_typed" @oninput="TypeAsync" list="conversion-values" autocomplete="off" maxlength="500" required />
+        <datalist id="conversion-values">
+            @foreach (var suggestion in _suggestions)
+            {
+                <option value="@suggestion.Value"></option>
+            }
+        </datalist>
+        <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["ConversionShow"]</VbButton>
+    </form>
+    <div class="model">
+        <VbChoice Label="@Text["AttributionModel"]" Items="@Models" />
+        <p class="quiet small">@Text[$"AttributionModel{Choices.Model}Explained"]</p>
+    </div>
+</div>
+
+@code {
+    private static readonly TimeSpan _typingPause = TimeSpan.FromMilliseconds(150);
+
+    private IReadOnlyList<ValueSuggestion> _suggestions = [];
+    private Conversion? _shown;
+    private string _typed = "";
+    private int _typing;
+
+    [Parameter, EditorRequired]
+    public required AttributionChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<MenuItem> Kinds =>
+        [.. AttributionChoices.Kinds.Select(kind => new MenuItem(Text[$"ConversionKind{kind}"], Choices.Of(kind).Url, kind == Choices.Kind))];
+
+    private IReadOnlyList<MenuItem> Models =>
+        [.. AttributionChoices.Models.Select(model => new MenuItem(Text[$"AttributionModel{model}"], Choices.Of(model).Url, model == Choices.Model))];
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != Choices.Conversion)
+        {
+            _shown = Choices.Conversion;
+            _typed = _shown?.Value ?? "";
+            _suggestions = [];
+        }
+    }
+
+    private async Task TypeAsync(ChangeEventArgs change)
+    {
+        _typed = change.Value?.ToString() ?? "";
+        var current = ++_typing;
+        await Task.Delay(_typingPause);
+        if (current == _typing)
+        {
+            var field = Choices.Kind == ConversionKind.Page ? FilterField.Path : FilterField.Event;
+            _suggestions = await Suggestions.FindAsync(Context, Address, field, _typed, CancellationToken.None);
+        }
+    }
+
+    private void Apply()
+    {
+        if (_typed.Trim().Length > 0)
+        {
+            Navigation.NavigateTo(Choices.Choose(Choices.Kind, _typed).Url);
+        }
+    }
+}

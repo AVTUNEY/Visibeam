@@ -8,7 +8,7 @@
 else
 {
     <div class="title">@Header</div>
-    <table class="ranks">
+    <table class="ranks" data-long="@(HasLongValues ? "true" : null)">
         <caption class="hidden-text">@Caption</caption>
         <thead>
             <tr>
@@ -69,6 +69,9 @@ else
 
     [Parameter, EditorRequired]
     public required string ValueHeader { get; set; }
+
+    [Parameter]
+    public bool HasLongValues { get; set; }
 
     [Parameter]
     public string? SecondHeader { get; set; }

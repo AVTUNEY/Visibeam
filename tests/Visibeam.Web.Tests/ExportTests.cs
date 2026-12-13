@@ -147,6 +147,7 @@ public sealed class ExportTests(TestDatabase database)
         Paths.ExportAll(slug, id),
         Paths.ExportList(slug, id, ListKind.Pages),
         Paths.ExportBreakdown(slug, id),
+        Paths.ExportCampaigns(slug, id),
         Paths.ExportComparison(slug, id),
         Paths.List(slug, id, ListKind.Pages),
         $"{Paths.Overview(slug, id)}/breakdown",

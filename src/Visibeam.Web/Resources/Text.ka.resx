@@ -15,6 +15,14 @@
   <data name="ActionPageValue" xml:space="preserve"><value>გვერდი</value></data>
   <data name="ActionPageWords" xml:space="preserve"><value>გახსნეს {0}</value></data>
   <data name="ActiveNow" xml:space="preserve"><value>ახლა აქ არის {0}</value></data>
+  <data name="AdPlatformGoogle" xml:space="preserve"><value>Google Ads</value></data>
+  <data name="AdPlatformLinkedIn" xml:space="preserve"><value>LinkedIn Ads</value></data>
+  <data name="AdPlatformMeta" xml:space="preserve"><value>Meta</value></data>
+  <data name="AdPlatformMicrosoft" xml:space="preserve"><value>Microsoft Ads</value></data>
+  <data name="AdPlatformTikTok" xml:space="preserve"><value>TikTok Ads</value></data>
+  <data name="AdPlatformX" xml:space="preserve"><value>X Ads</value></data>
+  <data name="AdPlatforms" xml:space="preserve"><value>სარეკლამო პლატფორმები</value></data>
+  <data name="AdPlatformsExplained" xml:space="preserve"><value>ამოცნობილია მისამართში კლიკის ID-ით. Meta მას უფასო ბმულებსაც ამატებს.</value></data>
   <data name="AddFilter" xml:space="preserve"><value>ფილტრის დამატება</value></data>
   <data name="AddLink" xml:space="preserve"><value>ბმულის დამატება</value></data>
   <data name="AddNote" xml:space="preserve"><value>შენიშვნის დამატება</value></data>
@@ -32,6 +40,16 @@
   <data name="AnotherList" xml:space="preserve"><value>სხვა სია</value></data>
   <data name="Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
   <data name="ApplyFilter" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="Attribution" xml:space="preserve"><value>ატრიბუცია</value></data>
+  <data name="AttributionConversions" xml:space="preserve"><value>რამდენჯერ</value></data>
+  <data name="AttributionCredited" xml:space="preserve"><value>ცნობილი წყაროდან</value></data>
+  <data name="AttributionExplained" xml:space="preserve"><value>თითოეული ვიზიტორი ერთხელ ითვლება. ერთ კლიკს შეიძლება ჰქონდეს წყარო საიტიც და კამპანიაც, ამიტომ სიები იკვეთება. ფილტრები მიზანს ეხება.</value></data>
+  <data name="AttributionModel" xml:space="preserve"><value>მოდელი</value></data>
+  <data name="AttributionModelFirst" xml:space="preserve"><value>პირველი კლიკი</value></data>
+  <data name="AttributionModelFirstExplained" xml:space="preserve"><value>ითვლება პირველი ბმული, რომელმაც ვიზიტორი ამ პერიოდში მოიყვანა.</value></data>
+  <data name="AttributionModelLast" xml:space="preserve"><value>ბოლო კლიკი</value></data>
+  <data name="AttributionModelLastExplained" xml:space="preserve"><value>ითვლება ბოლო ბმული, რომლითაც ვიზიტორი მიზნამდე მოვიდა.</value></data>
+  <data name="AttributionVisitors" xml:space="preserve"><value>ვიზიტორები, ვინც შეასრულა</value></data>
   <data name="AudienceActionRequired" xml:space="preserve"><value>შეიყვანეთ გვერდი ან ღონისძიება.</value></data>
   <data name="AudienceFiltersRequired" xml:space="preserve"><value>დაამატეთ მინიმუმ ერთი ფილტრი.</value></data>
   <data name="AudienceName" xml:space="preserve"><value>სახელი</value></data>
@@ -51,6 +69,17 @@
   <data name="BreakdownRemove" xml:space="preserve"><value>ამ ველის მოხსნა</value></data>
   <data name="BreakdownThen" xml:space="preserve"><value>შემდეგ</value></data>
   <data name="Browsers" xml:space="preserve"><value>ბრაუზერები</value></data>
+  <data name="CampaignDetails" xml:space="preserve"><value>კამპანიის დეტალები</value></data>
+  <data name="Campaigns" xml:space="preserve"><value>კამპანიები</value></data>
+  <data name="CampaignsBy" xml:space="preserve"><value>კამპანიების დაჯგუფება</value></data>
+  <data name="CampaignsContent" xml:space="preserve"><value>შიგთავსი</value></data>
+  <data name="CampaignsHelp" xml:space="preserve"><value>დაამატეთ ეს პარამეტრები ბმულებს, რომლებსაც აზიარებთ, მაგალითად:</value></data>
+  <data name="CampaignsMedium" xml:space="preserve"><value>არხი</value></data>
+  <data name="CampaignsName" xml:space="preserve"><value>კამპანია</value></data>
+  <data name="CampaignsNameSource" xml:space="preserve"><value>კამპანია და წყარო</value></data>
+  <data name="CampaignsSource" xml:space="preserve"><value>წყარო</value></data>
+  <data name="CampaignsSourceMedium" xml:space="preserve"><value>წყარო და არხი</value></data>
+  <data name="CampaignsTerm" xml:space="preserve"><value>ტერმინი</value></data>
   <data name="Cancel" xml:space="preserve"><value>გაუქმება</value></data>
   <data name="CannotBeUndone" xml:space="preserve"><value>ამის გაუქმება შეუძლებელია.</value></data>
   <data name="Caught" xml:space="preserve"><value>დაიჭირა თქვენმა კოდმა</value></data>
@@ -102,6 +131,12 @@
   <data name="ComparedTo" xml:space="preserve"><value>შედარებულია: {0}</value></data>
   <data name="ConnectionLost" xml:space="preserve"><value>კავშირი გაწყდა. გვერდზე მონაცემები შეიძლება მოძველებული იყოს.</value></data>
   <data name="Contains" xml:space="preserve"><value>შეიცავს</value></data>
+  <data name="ConversionEvent" xml:space="preserve"><value>ღონისძიების სახელი</value></data>
+  <data name="ConversionKind" xml:space="preserve"><value>მიზანი</value></data>
+  <data name="ConversionKindEvent" xml:space="preserve"><value>ღონისძიება</value></data>
+  <data name="ConversionKindPage" xml:space="preserve"><value>გვერდის ნახვა</value></data>
+  <data name="ConversionPage" xml:space="preserve"><value>გვერდის მისამართი, მაგალითად /thank-you</value></data>
+  <data name="ConversionShow" xml:space="preserve"><value>ჩვენება</value></data>
   <data name="Copied" xml:space="preserve"><value>დაკოპირდა</value></data>
   <data name="Copy" xml:space="preserve"><value>კოპირება</value></data>
   <data name="CopyAddressOf" xml:space="preserve"><value>მისამართის კოპირება: {0}</value></data>
@@ -109,6 +144,10 @@
   <data name="CreateLink" xml:space="preserve"><value>ბმულის შექმნა</value></data>
   <data name="CreatePixel" xml:space="preserve"><value>პიქსელის შექმნა</value></data>
   <data name="CreateSite" xml:space="preserve"><value>საიტის შექმნა</value></data>
+  <data name="Currency" xml:space="preserve"><value>ვალუტა</value></data>
+  <data name="CurrencyExplained" xml:space="preserve"><value>მხოლოდ შეკვეთები ვალუტაში {0}. ვალუტები ერთმანეთს არასდროს ემატება.</value></data>
+  <data name="CurrencyOnly" xml:space="preserve"><value>ყველა თანხა ვალუტაში {0}.</value></data>
+  <data name="CurrencyOrders" xml:space="preserve"><value>შეკვეთები: {0}</value></data>
   <data name="CustomPeriod" xml:space="preserve"><value>ორ თარიღს შორის</value></data>
   <data name="DateHint" xml:space="preserve"><value>მაგალითად, 2026-03-10.</value></data>
   <data name="DatesBetween" xml:space="preserve"><value>{0} – {1}</value></data>
@@ -227,6 +266,7 @@
   <data name="Language" xml:space="preserve"><value>ენა</value></data>
   <data name="LanguageName" xml:space="preserve"><value>ქართული</value></data>
   <data name="Languages" xml:space="preserve"><value>ენები</value></data>
+  <data name="LargestRows" xml:space="preserve"><value>{0} უდიდესი.</value></data>
   <data name="LastDay" xml:space="preserve"><value>ბოლო დღე</value></data>
   <data name="LaterPeriod" xml:space="preserve"><value>შემდეგი პერიოდი</value></data>
   <data name="Link" xml:space="preserve"><value>ბმული</value></data>
@@ -265,6 +305,7 @@
   <data name="NoPixelFound" xml:space="preserve"><value>{0}: ასეთი პიქსელი არ არის.</value></data>
   <data name="NoPixels" xml:space="preserve"><value>პიქსელები ჯერ არ არის</value></data>
   <data name="NoPixelsHelp" xml:space="preserve"><value>პიქსელი უხილავი სურათია, რომელიც ყოველ ჩვენებას ითვლის. გამოიყენეთ იქ, სადაც კოდი ვერ მუშაობს, მაგალითად, საინფორმაციო წერილში.</value></data>
+  <data name="NoReferrer" xml:space="preserve"><value>წყაროს გარეშე</value></data>
   <data name="NoSegments" xml:space="preserve"><value>სეგმენტები ჯერ არ არის.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>{0}: ასეთი საიტი არ არის.</value></data>
   <data name="NoSites" xml:space="preserve"><value>საიტები ჯერ არ არის</value></data>
@@ -338,8 +379,13 @@
   <data name="PropertyMatches" xml:space="preserve"><value>ემთხვევა შაბლონს</value></data>
   <data name="PropertyName" xml:space="preserve"><value>თვისების სახელი</value></data>
   <data name="Queries" xml:space="preserve"><value>მისამართის პარამეტრები</value></data>
+  <data name="QuestionAttribution" xml:space="preserve"><value>რამ მოიყვანა?</value></data>
   <data name="QuestionBreakdown" xml:space="preserve"><value>რომელ კომბინაციებს მოჰყავს ვიზიტორები?</value></data>
+  <data name="QuestionBuyerOrigins" xml:space="preserve"><value>საიდან მოდიან მყიდველები?</value></data>
+  <data name="QuestionBuyers" xml:space="preserve"><value>ვინ იყიდა?</value></data>
+  <data name="QuestionCampaigns" xml:space="preserve"><value>რომელ კამპანიებს მოჰყავს ვიზიტორები?</value></data>
   <data name="QuestionChanges" xml:space="preserve"><value>რა შეიცვალა? {0}</value></data>
+  <data name="QuestionConversion" xml:space="preserve"><value>რის ახსნა გსურთ?</value></data>
   <data name="QuestionDevices" xml:space="preserve"><value>რას იყენებენ?</value></data>
   <data name="QuestionEventRows" xml:space="preserve"><value>რა ახლდა თითოეულს?</value></data>
   <data name="QuestionEvents" xml:space="preserve"><value>რას აკეთებენ ვიზიტორები?</value></data>
@@ -352,6 +398,7 @@
   <data name="QuestionOccurrences" xml:space="preserve"><value>ყველა შემთხვევა</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>რას ნახულობენ?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>სად არიან?</value></data>
+  <data name="QuestionRevenue" xml:space="preserve"><value>რას მოაქვს შემოსავალი?</value></data>
   <data name="QuestionSessionActivity" xml:space="preserve"><value>რა გააკეთეს?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>რა არის ცნობილი?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>ამ იდენტობის სხვა სესიები</value></data>
@@ -400,6 +447,20 @@
   <data name="ResetHelp" xml:space="preserve"><value>შლის აქამდე შეგროვებულ ყველა ვიზიტს, ღონისძიებას, თვისებას, შემოსავალს, ვებ მაჩვენებელსა და შეცდომას. საიტი, სეგმენტები, კოჰორტები და შენიშვნები რჩება. რაც ამ წამიდან მოხდება, შეინახება.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>მონაცემები იშლება. ამას შეიძლება რამდენიმე წუთი დასჭირდეს, მანამდე რიცხვები მცირდება.</value></data>
   <data name="ResolveIssue" xml:space="preserve"><value>გადაჭრილია</value></data>
+  <data name="Revenue" xml:space="preserve"><value>შემოსავალი</value></data>
+  <data name="RevenueAverage" xml:space="preserve"><value>საშუალო შეკვეთა</value></data>
+  <data name="RevenueBuyers" xml:space="preserve"><value>მყიდველები</value></data>
+  <data name="RevenueCredit" xml:space="preserve"><value>შეკვეთა ეთვლება იმ წყაროს და ადგილს, საიდანაც მყიდველი ამ პერიოდში პირველად მოვიდა.</value></data>
+  <data name="RevenueEmpty" xml:space="preserve"><value>ამ პერიოდში შემოსავალი არ არის</value></data>
+  <data name="RevenueEmptyHelp" xml:space="preserve"><value>როცა ვინმე ყიდულობს, გადმოსცით ღონისძიება თანხით და ვალუტით:</value></data>
+  <data name="RevenueIn" xml:space="preserve"><value>შემოსავალი, {0}</value></data>
+  <data name="RevenueLastOrder" xml:space="preserve"><value>ბოლო შეკვეთა</value></data>
+  <data name="RevenueOrders" xml:space="preserve"><value>შეკვეთები</value></data>
+  <data name="RevenuePace" xml:space="preserve"><value>დაჯამება</value></data>
+  <data name="RevenuePaceCumulative" xml:space="preserve"><value>ჯამურად</value></data>
+  <data name="RevenuePacePeriod" xml:space="preserve"><value>თითო პერიოდი</value></data>
+  <data name="RevenuePerVisitor" xml:space="preserve"><value>შემოსავალი ერთ ვიზიტორზე</value></data>
+  <data name="RevenueSoFar" xml:space="preserve"><value>{0}, ჯამურად</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>თითოეული სტრიქონი აჩვენებს მიმოხილვას ამ სტრიქონით გაფილტრულს.</value></data>
   <data name="Save" xml:space="preserve"><value>შენახვა</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>ფილტრების სეგმენტად შენახვა</value></data>

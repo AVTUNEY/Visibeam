@@ -12,6 +12,8 @@ public sealed class FactSet
     private const string Instant = "yyyy-MM-dd'T'HH:mm:ss.fff'Z'";
     private const string None = "none";
 
+    private static readonly Dictionary<string, string> _nothing = [];
+
     private readonly Dictionary<string, string> _facts = new(StringComparer.Ordinal);
 
     public IReadOnlyDictionary<string, string> Values => _facts;
@@ -46,7 +48,7 @@ public sealed class FactSet
 
         AddNumbers($"{report}/breakdown", answer.Breakdown);
         AddSite(report, answer);
-        foreach (var (name, value) in new[] { answer.Events, answer.Vitals }.OfType<EventFacts>().SelectMany(static facts => facts.Values))
+        foreach (var (name, value) in (answer.Events?.Values ?? _nothing).Concat(answer.Growth?.Values ?? _nothing).Concat(answer.Vitals?.Values ?? _nothing))
         {
             _facts.Add($"{report}/{name}", value);
         }

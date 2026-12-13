@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/revenue"
+@attribute [Authorize]
+@inherits ReportPage<RevenueData>
+@inject RevenueLoader Loader
+
+<PageTitle>@Text["Revenue"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Revenue" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+        <RevenueView Data="State!.Data!" State="State!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<RevenueData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

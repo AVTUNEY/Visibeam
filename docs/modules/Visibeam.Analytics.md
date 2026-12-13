@@ -18,6 +18,8 @@
 | `SessionProfileQuery`, `SessionEventsQuery`, `SessionPropertiesQuery`, `LinkedSessionsQuery` | One session: facts, activity with properties, its own properties, other sessions of its identity. They take ids instead of a scope, because a profile has no range |
 | `WeeklyQuery` | Visitors by weekday and hour |
 | `RecentEventsQuery` | The latest events of a range; `RealtimeWindow` is the range of the realtime page |
+| `Revenue/*` | Totals, currencies, events, series, lists and buyers of one currency. `RevenueSql` selects the orders of matching visitors |
+| `AttributionQuery` | Visitors who reached a goal, and the first or last click credited for it |
 | `Vitals/*` | Percentiles and ratings of the web vitals: in total, over time, by one field |
 | `Errors/*` | Totals, series and values of errors; issues; occurrences of one issue and one occurrence whole |
 | `SiteActivityQuery` | First and last event, visitors of the last five minutes |

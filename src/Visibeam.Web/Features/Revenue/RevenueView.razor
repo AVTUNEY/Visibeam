@@ -1,0 +1,108 @@
+@inject IStringLocalizer<Text> Text
+@inject BrandingOptions Branding
+
+@if (Data.Currency is not { } currency)
+{
+    @if (Data.Currencies is null)
+    {
+        <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+    }
+    else
+    {
+        <VbNotice Title="@Text["RevenueEmpty"]">
+            <p>@Text["RevenueEmptyHelp"]</p>
+            <p><code>@($"{Branding.TrackerGlobal}.track('purchase', {{ revenue: 49.90, currency: 'EUR' }})")</code></p>
+        </VbNotice>
+    }
+
+    return;
+}
+<div class="choices">
+    <CurrencyChoice Currency="@currency" Currencies="Data.Currencies" Choices="_choices" Format="Format" />
+    <VbChoice Label="@Text["RevenuePace"]" Items="@Paces" />
+</div>
+@if (_choices.Event is { } name)
+{
+    <ChosenValue Label="@Text["EventColumn"]" Value="@name" AllText="@Text["AllEvents"]" AllHref="@_choices.Of((string?)null).Url" />
+}
+@if (Data.Totals is { } totals)
+{
+    <div class="readouts">
+        @foreach (var figure in _presenter.Figures(totals))
+        {
+            <VbReadout @key="figure.Label" Label="@figure.Label" Value="@figure.Value" Change="@Format.Change(figure.Change)" Rose="@(figure.Change >= 0)" ChangeDescription="@figure.Before" Href="@(figure.Shows is { } shows ? _choices.Of(shows).Url : null)" IsCurrent="@(figure.Shows == _choices.Figure)" />
+        }
+    </div>
+}
+else
+{
+    <VbNotice IsProblem="true" Title="@Text["NumbersFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+@if (_chart is { } chart)
+{
+    <SeriesEvidence Chart="chart" Range="State.Range" ComparedRange="State.ComparedRange" Format="Format" />
+}
+else if (Data.Series is null)
+{
+    <VbNotice IsProblem="true" Title="@Text["ChartFailed"]"><p>@Text["TryAgainHelp"]</p><p><VbButton Href="@Address.Url" data-enhance-nav="false">@Text["TryAgain"]</VbButton></p></VbNotice>
+}
+<Question Id="earners" Title="@Text["QuestionRevenue"]">
+    <RankPanel HasLongValues="true" Label="@Text["Events"]" ListName="@Text["Events"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Events()" Note="@Largest(Data.Events?.Count)" />
+    @Panel("QuestionRevenue", RevenueChoices.CampaignsKey, RevenueChoices.CampaignLists)
+</Question>
+<Question Id="origins" Title="@Text["QuestionBuyerOrigins"]">
+    @Panel("QuestionBuyerOrigins", RevenueChoices.SourcesKey, RevenueChoices.SourceLists)
+    @Panel("QuestionPeople", RevenueChoices.PlacesKey, RevenueChoices.PlaceLists)
+</Question>
+<p class="quiet small credit">@Text["RevenueCredit"]</p>
+<Question Id="devices" Title="@Text["QuestionDevices"]">
+    @Panel("QuestionDevices", "", [FilterField.Device])
+    @Panel("QuestionDevices", RevenueChoices.SoftwareKey, RevenueChoices.SoftwareLists)
+</Question>
+<Question Id="buyers" Title="@Text["QuestionBuyers"]" IsWide="true">
+    <BuyersTable Buyers="Data.Buyers" Choices="_choices" Address="Address" Context="Context" Money="_presenter.Money" />
+</Question>
+
+@code {
+    private RevenueChoices _choices = null!;
+    private RevenuePresenter _presenter = null!;
+    private SeriesChartModel? _chart;
+    private RevenueData? _shown;
+
+    [Parameter, EditorRequired]
+    public required RevenueData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<RevenueData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private ReportFormat Format => Context.Format;
+
+    private IReadOnlyList<MenuItem> Paces =>
+        [.. RevenueChoices.Paces.Select(pace => new MenuItem(Text[$"RevenuePace{pace}"], _choices.Of(pace).Url, pace == _choices.Pace))];
+
+    protected override void OnParametersSet()
+    {
+        _choices = new(Address);
+        _presenter = new(Data, State, Address, Format, Text, Context.Zone);
+        if (!ReferenceEquals(_shown, Data))
+        {
+            _chart = Data.Currency is null ? null : _presenter.Chart();
+            _shown = Data;
+        }
+    }
+
+    private string? Largest(int? rows) => rows == RevenueLoader.RowsPerList ? Text["LargestRows", RevenueLoader.RowsPerList].Value : null;
+
+    private RenderFragment Panel(string label, string key, IReadOnlyList<FilterField> lists)
+    {
+        var current = _choices.List(key, lists);
+        var items = lists.Select(field => new MenuItem(Text[CampaignViews.ShortName($"{field}")], Address.Choose(key, field, lists).Url, field == current)).ToArray();
+        return @<RankPanel HasLongValues="true" Label="@Text[label]" ListName="@Text[$"Field{current}"]" ValueHeader="@Text["Revenue"]" SecondHeader="@Text["RevenueOrders"]" Rows="_presenter.Rows(current)" Choices="items" Note="@Largest(Data.Lists.GetValueOrDefault(current)?.Count)" />;
+    }
+}

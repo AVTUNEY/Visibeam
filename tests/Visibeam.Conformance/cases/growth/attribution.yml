@@ -1,0 +1,47 @@
+description: Both models where every visitor converts right after the click that brought them.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+  bob: { ip: 216.160.83.56, agent: firefox-mac }
+  eve: { ip: 89.160.20.112, agent: safari-iphone }
+  kim: { ip: 81.2.69.160, agent: chrome-mac }
+  pat: { ip: 81.2.69.161, agent: chrome-linux }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: /, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T10:05:00Z, visitor: ada, url: /, name: signup }
+  - { at: 2026-03-10T11:00:00Z, visitor: bob, url: "/?utm_source=letter&utm_medium=email&utm_campaign=spring&utm_content=hero" }
+  - { at: 2026-03-11T11:00:00Z, visitor: bob, url: "/?utm_source=google&utm_medium=cpc&utm_campaign=brand&utm_term=tea&gclid=1" }
+  - { at: 2026-03-11T11:01:00Z, visitor: bob, url: /, name: signup }
+  - { at: 2026-03-10T12:00:00Z, visitor: eve, url: / }
+  - { at: 2026-03-10T12:01:00Z, visitor: eve, url: /, name: signup }
+  - { at: 2026-03-10T12:02:00Z, visitor: eve, url: /, name: signup }
+  - { at: 2026-03-10T13:00:00Z, visitor: kim, url: "/?fbclid=1", referrer: "https://www.facebook.com/" }
+  - { at: 2026-03-10T13:01:00Z, visitor: kim, url: /welcome }
+  - { at: 2026-03-10T14:00:00Z, visitor: pat, url: /, referrer: "https://www.google.com/" }
+  - { at: 2026-03-10T14:01:00Z, visitor: pat, url: /welcome }
+reports:
+  - { name: event, days: 2026-03-10..2026-03-11, event: signup, show: [attribution] }
+  - { name: page, days: 2026-03-10..2026-03-11, page: /welcome, show: [attribution] }
+  - { name: first-day, days: 2026-03-10..2026-03-10, event: signup, show: [attribution] }
+  - { name: american, days: 2026-03-10..2026-03-11, event: signup, show: [attribution], filters: [{ field: Country, values: [US] }] }
+expected:
+  event/First.conversions: "4"
+  event/First.visitors: "3"
+  event/First.visits: "3"
+  event/First.Referrer[google.com]: "1"
+  event/First.CampaignSource[letter]: "1"
+  event/First.CampaignMedium[email]: "1"
+  event/First.CampaignName[spring]: "1"
+  event/First.CampaignContent[hero]: "1"
+  event/Last.CampaignSource[google]: "1"
+  page/First.conversions: "2"
+  page/First.visitors: "2"
+  page/First.Referrer[google.com]: "1"
+  page/First.Referrer[facebook.com]: "1"
+  page/First.AdPlatform[Meta]: "1"
+  page/Last.Referrer[facebook.com]: "1"
+  first-day/First.visitors: "2"
+  american/First.visitors: "1"
+  event/Last.AdPlatform[Google]: "1"
+  event/Last.Referrer[google.com]: "1"
+  page/Last.Referrer[google.com]: "1"
+  american/Last.AdPlatform[Google]: "1"

@@ -75,6 +75,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Events = request.Events is { } events
                 ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
                 : null,
+            Growth = request.Growth is { } growth ? await reports.Growth(path => GetAsync(path, cancellationToken), query, request).ReadAsync(growth) : null,
             Vitals = request.WantsVitals ? await reports.Vitals(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync() : null,
         };
     }

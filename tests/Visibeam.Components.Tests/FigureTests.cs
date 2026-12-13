@@ -19,6 +19,7 @@ public sealed class FigureTests : BunitContext
             .Add(item => item.EmptyText, "Nothing"));
 
         var rows = list.FindAll("tbody tr");
+        Assert.Null(list.Find("table").GetAttribute("data-long"));
         Assert.Equal("--fraction: 0.5", rows[0].GetAttribute("style"));
         Assert.Equal("/x", rows[0].QuerySelector("a")!.GetAttribute("href"));
         Assert.Null(rows[1].QuerySelector("a"));
@@ -125,5 +126,22 @@ public sealed class FigureTests : BunitContext
 
         Assert.Equal("M0 26 L60 2 L120 14", spark.Find(".line").GetAttribute("d"));
         Assert.Equal("", empty.Find(".line").GetAttribute("d"));
+    }
+
+    [Fact]
+    public void RankList_MakesRoomForAmounts()
+    {
+        var list = Render<VbRankList>(parameters => parameters
+            .Add(item => item.Items, [new("purchase", "€40,804.40", "100%", 1) { Second = "165" }])
+            .Add(item => item.Header, "Events")
+            .Add(item => item.Caption, "Events")
+            .Add(item => item.ValueHeader, "Revenue")
+            .Add(item => item.SecondHeader, "Orders")
+            .Add(item => item.HasLongValues, true)
+            .Add(item => item.ShareHeader, "Share")
+            .Add(item => item.EmptyText, "Nothing"));
+
+        Assert.Equal("true", list.Find("table").GetAttribute("data-long"));
+        Assert.Equal(["€40,804.40", "165", "100%"], list.FindAll("td").Select(static cell => cell.TextContent));
     }
 }
