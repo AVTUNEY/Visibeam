@@ -21,11 +21,11 @@ Environment variables of the reference that a customer can set, and what becomes
 | `ERRORS_PER_MINUTE` | Error quota per site | keep: `Collection:ErrorsPerMinute`; per plan later | M5 |
 | `BASE_PATH` | Sub-path | keep | M8 |
 | `FORCE_SSL` | Transport security header | keep: always on in the dashboard outside `Development`, when served over HTTPS; nothing to set | M1 |
-| `ALLOWED_FRAME_URLS` | Who may embed shares | keep | M4 |
+| `ALLOWED_FRAME_URLS` | Who may embed shares | each share has its own list (ADR-0013) | M4 |
 | `LINKS_URL`, `PIXELS_URL` | Separate domain for links and pixels | keep: `Collector:LinksUrl`, `Collector:PixelsUrl` | M3 |
 | `DEFAULT_LOCALE`, `DEFAULT_CURRENCY` | Defaults for new people | keep, per workspace | M6 |
 | `DISABLE_LOGIN` | Hide the sign-in form | keep | M6 |
-| `TWO_FACTOR_ENCRYPTION_KEY` | Encrypts authenticator secrets | replace: the data-protection key ring | M6 |
+| `TWO_FACTOR_ENCRYPTION_KEY` | Encrypts authenticator secrets | replace: the data-protection key ring, `Protection:Secret` | M6 |
 | `DISABLE_UI` | API only | keep | M7 |
 | `MCP_ENABLED` | MCP endpoint | keep | M7 |
 | `FAVICON_URL` | Third-party site icons | replace: icons are fetched by the server and cached, so a vendor does not learn which sites are watched | M2 |

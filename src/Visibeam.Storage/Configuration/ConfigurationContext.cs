@@ -28,6 +28,8 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Annotation> Annotations => Set<Annotation>();
 
+    public DbSet<Share> Shares => Set<Share>();
+
     public DbSet<Board> Boards => Set<Board>();
 
     public DbSet<AlertRule> AlertRules => Set<AlertRule>();
@@ -42,22 +44,36 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
 
     public DbSet<Invitation> Invitations => Set<Invitation>();
 
+    public DbSet<RefusedInvitation> RefusedInvitations => Set<RefusedInvitation>();
+
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
+    public DbSet<SecondFactor> SecondFactors => Set<SecondFactor>();
+
+    public DbSet<BackupCode> BackupCodes => Set<BackupCode>();
+
+    public DbSet<SignInChallenge> SignInChallenges => Set<SignInChallenge>();
+
+    public DbSet<ProviderLink> ProviderLinks => Set<ProviderLink>();
+
+    public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
+
+    public DbSet<ApiKeyWorkspace> ApiKeyWorkspaces => Set<ApiKeyWorkspace>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        MapAccounts(modelBuilder);
         modelBuilder.Entity<Installation>().ToTable("installation");
-        modelBuilder.Entity<Person>().ToTable("people");
-        modelBuilder.Entity<SignInSession>().ToTable("sign_in_sessions");
         modelBuilder.Entity<Workspace>().ToTable("workspaces");
         modelBuilder.Entity<Membership>().ToTable("memberships").HasKey(static membership => new { membership.WorkspaceId, membership.PersonId });
         modelBuilder.Entity<Site>().ToTable("sites").HasQueryFilter(static site => site.DeletedAt == null);
         modelBuilder.Entity<Annotation>().ToTable("annotations");
+        modelBuilder.Entity<RefusedInvitation>().ToTable("refused_invitations").HasKey(static refused => new { refused.InvitationId, refused.PersonId });
+        modelBuilder.Entity<Share>().ToTable("shares").Property(static share => share.Theme).HasConversion<string>();
         modelBuilder.Entity<AlertRule>().ToTable("alert_rules").Ignore(static rule => rule.Condition);
         modelBuilder.Entity<Alert>().ToTable("alerts").Ignore(static alert => alert.Condition);
         modelBuilder.Entity<ReportSchedule>().ToTable("report_schedules");
         modelBuilder.Entity<ReportDelivery>().ToTable("report_deliveries");
-        modelBuilder.Entity<PasswordLink>().ToTable("password_links");
         modelBuilder.Entity<Invitation>().ToTable("invitations");
         modelBuilder.Entity<AuditEntry>().ToTable("audit_entries");
         var audience = modelBuilder.Entity<Audience>().ToTable("audiences");
@@ -78,6 +94,19 @@ public sealed class ConfigurationContext(DbContextOptions<ConfigurationContext> 
             property.SetColumnName(SnakeCase(property.Name));
             property.ValueGenerated = ValueGenerated.Never;
         }
+    }
+
+    private static void MapAccounts(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Person>().ToTable("people");
+        modelBuilder.Entity<SignInSession>().ToTable("sign_in_sessions");
+        modelBuilder.Entity<PasswordLink>().ToTable("password_links");
+        modelBuilder.Entity<SecondFactor>().ToTable("second_factors").HasKey(static factor => factor.PersonId);
+        modelBuilder.Entity<BackupCode>().ToTable("backup_codes").HasKey(static code => new { code.PersonId, code.CodeHash });
+        modelBuilder.Entity<SignInChallenge>().ToTable("sign_in_challenges");
+        modelBuilder.Entity<ProviderLink>().ToTable("provider_links").HasKey(static link => new { link.Issuer, link.Subject });
+        modelBuilder.Entity<ApiKey>().ToTable("api_keys");
+        modelBuilder.Entity<ApiKeyWorkspace>().ToTable("api_key_workspaces").HasKey(static item => new { item.KeyId, item.WorkspaceId });
     }
 
     private static string SnakeCase(string name)

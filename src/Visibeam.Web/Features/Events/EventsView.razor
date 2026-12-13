@@ -27,11 +27,11 @@ else if (Data.Series is null)
 }
 <Question Id="names" Title="@Text["QuestionEvents"]">
     <EventNameList Names="Data.Names" Choices="_choices" Format="Format" />
-    @if (Data.Properties is { } named)
+    @if (Data.Properties is { } named && (Context.Share is null || named.Names is not { Count: 0 }))
     {
         <PropertyNames Data="named" Address="Address" Format="Format" />
     }
-    else if (Data.Names is { Count: > 0 })
+    else if (Data.Names is { Count: > 0 } && Data.Properties is null && Context.Share is not { Properties.Count: 0 })
     {
         <p class="quiet small hint">@Text["ChooseEvent"]</p>
     }
@@ -45,15 +45,21 @@ else if (Data.Series is null)
     <Question Id="values" Title="@Text["QuestionValues"]" IsWide="true">
         <PropertyValues Data="properties" Address="Address" Context="Context" LoadedAt="State.LoadedAt" Range="State.Range" Unit="State.Unit" />
     </Question>
-    <Question Id="rows" Title="@Text["QuestionEventRows"]" IsWide="true">
-        <PropertyRows Caption="@Text["EventsWithProperties"]" Data="properties" Address="Address" Format="Format" SessionLink="SessionLink" />
-        <p><ExportLink Address="Address" Path="@Paths.ExportEventProperties(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventsWithProperties"]" /></p>
+}
+@if (Context.ShowsVisitors)
+{
+    @if (Data.Properties is { Selected: not null } rows)
+    {
+        <Question Id="rows" Title="@Text["QuestionEventRows"]" IsWide="true">
+            <PropertyRows Caption="@Text["EventsWithProperties"]" Data="rows" Address="Address" Format="Format" SessionLink="SessionLink" />
+            <p><ExportLink Address="Address" Path="@Paths.ExportEventProperties(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventsWithProperties"]" /></p>
+        </Question>
+    }
+    <Question Id="log" Title="@Text["QuestionLog"]" IsWide="true">
+        <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" SessionLink="SessionLink" />
+        <p><ExportLink Address="Address" Path="@Paths.ExportEvents(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventLog"]" /></p>
     </Question>
 }
-<Question Id="log" Title="@Text["QuestionLog"]" IsWide="true">
-    <EventLogTable Log="Data.Log" Choices="_choices" Address="Address" Format="Format" SessionLink="SessionLink" />
-    <p><ExportLink Address="Address" Path="@Paths.ExportEvents(Context.Access.Slug, Context.Site.Id)" Name="@Text["EventLog"]" /></p>
-</Question>
 
 @code {
     private EventChoices _choices = null!;

@@ -9,6 +9,7 @@
 | `Migrations` | Numbered SQL scripts, applied once in order under an advisory lock; creation of the two service roles |
 | `Tenancy` | `WorkspaceAccess`, `TenantSessions`, `TenantSession`: the only way to tenant data (ADR-0004) |
 | `Accounts` | First-run set-up, sign-in, profile, password, sessions, one-time password links, workspaces of a person |
+| `SecondFactors`, `Keys`, `Providers`, `Protection` | Codes and backup codes, API keys, single sign-on, and the key ring (ADR-0016) |
 | `Workspaces` | Creating, renaming and deleting workspaces, members, invitations (ADR-0012) |
 | `Administration` | What installation administrators do. Every method checks the administrator in the database |
 | `Auditing` | The audit log. `session.Record(...)` writes an entry in the transaction of the action |
@@ -18,6 +19,7 @@
 | `Boards` | Boards and personal dashboards (ADR-0015). Checks parts, roles, and that every site and goal belongs to the workspace |
 | `Monitoring` | Status of an issue |
 | `Signals` | Alert rules, alerts, scheduled reports, their recipients, and unsubscribe links. `SignalDirectory` finds work of all workspaces through functions that return ids only |
+| `Shares` | `ShareDirectory` finds a share and checks its password, `ShareService` manages shares, `SharedView` is what an access of a share may see (ADR-0013) |
 | `Erasing` | Removes the data of a reset or deleted site in small pieces (ADR-0008) |
 | `Configuration` | EF Core entities. The schema comes from the SQL scripts, never from the model |
 
@@ -25,5 +27,7 @@
 `IsolationTests` fails. Sessions are locked in id order before visits are assigned.
 
 A person's `WorkspaceAccess` is checked by the database whenever a session opens; one that no longer holds sees and changes nothing (ADR-0012).
+
+Shares read through the role `visibeam_share`: a new table is closed to them until a script grants it and adds the policy `share_boundary`.
 
 **Log events.** 2001 to 2099 migrations, 2101 to 2199 accounts, 2201 to 2299 erasing, 2301 to 2399 moving.

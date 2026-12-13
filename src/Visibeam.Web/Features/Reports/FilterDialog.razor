@@ -7,7 +7,7 @@
         <h2 id="filter-title">@Text[_draft.IsEdit ? "EditFilter" : "AddFilter"]</h2>
         <fieldset class="sources">
             <legend class="hidden-text">@Text["FilterBy"]</legend>
-            @foreach (var source in Enum.GetValues<FilterSource>())
+            @foreach (var source in Sources)
             {
                 <label><input type="radio" name="source" checked="@(_draft.Source == source)" @onchange="() => _draft.Source = source" /> @Text[$"Source{source}"]</label>
             }
@@ -63,7 +63,12 @@
 
     private ValueNames Names => new(Text);
 
-    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+    private IReadOnlyList<FilterSource> Sources =>
+        Context.Share is not { } shared ? Enum.GetValues<FilterSource>()
+        : shared.Properties.Count == 0 ? [FilterSource.Field]
+        : [FilterSource.Field, FilterSource.EventProperty];
+
+    private IReadOnlyList<SelectOption> FieldOptions => [.. Enum.GetValues<FilterField>().Where(Address.Shows).Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 
     private IReadOnlyList<SelectOption> OperatorOptions => [.. FilterDraft.OperatorsFor(_draft.Field).Select(value => new SelectOption(value.ToString(), Text[value.ToString()]))];
 

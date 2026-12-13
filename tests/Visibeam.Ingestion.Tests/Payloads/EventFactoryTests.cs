@@ -94,6 +94,8 @@ public sealed class EventFactoryTests
     [InlineData("0")]
     [InlineData("-4")]
     [InlineData("\"free\"")]
+    [InlineData("\"0.00001\"")]
+    [InlineData("0.00001")]
     [InlineData("true")]
     public void Create_IgnoresAmountsThatAreNotRevenue(string amount)
     {

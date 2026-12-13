@@ -6,17 +6,25 @@ public sealed class WorkspaceRightsTests
 {
     [Theory]
     [InlineData(WorkspaceRole.Viewer, WorkspaceRight.ViewReports)]
-    [InlineData(WorkspaceRole.Member, WorkspaceRight.ViewReports, WorkspaceRight.ManageSites)]
+    [InlineData(WorkspaceRole.Member, WorkspaceRight.ViewReports, WorkspaceRight.ManageSites, WorkspaceRight.ShareReports)]
     [InlineData(
-        WorkspaceRole.Manager, WorkspaceRight.ViewReports, WorkspaceRight.ManageSites, WorkspaceRight.MoveSites, WorkspaceRight.ManageMembers, WorkspaceRight.ViewAuditLog)]
+        WorkspaceRole.Manager,
+        WorkspaceRight.ViewReports,
+        WorkspaceRight.ManageSites,
+        WorkspaceRight.ShareReports,
+        WorkspaceRight.MoveSites,
+        WorkspaceRight.ManageMembers,
+        WorkspaceRight.ViewAuditLog)]
     [InlineData(
         WorkspaceRole.Owner,
         WorkspaceRight.ViewReports,
         WorkspaceRight.ManageSites,
+        WorkspaceRight.ShareReports,
         WorkspaceRight.MoveSites,
         WorkspaceRight.ManageMembers,
         WorkspaceRight.ViewAuditLog,
         WorkspaceRight.ManageOwners,
+        WorkspaceRight.RequireSecondFactor,
         WorkspaceRight.DeleteWorkspace)]
     public void Roles_AllowExactlyTheseThings(WorkspaceRole role, params WorkspaceRight[] expected) =>
         Assert.Equal(expected, Enum.GetValues<WorkspaceRight>().Where(right => role.Allows(right)));

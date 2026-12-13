@@ -19,7 +19,8 @@ boundary. Mail must be possible without choosing a provider yet.
 4. **Recipients are ids of members.** Addresses are looked up when a letter is written, so who leaves the workspace gets nothing more.
 5. **`IMailSender` writes files.** A provider is another implementation. Ids of letters are derived from what they report, so a repeated run
    replaces a letter instead of adding one. With a real provider a crash between sending and recording can repeat a letter; it never loses one.
-6. **Unsubscribe links are signed** with a key made by the migration and kept in `installation`, so that all hosts accept them and they survive new
+6. **A site that is moving or being reset waits**: its rules and reports stay due until its data is complete.
+7. **Unsubscribe links are signed** with a key made by the migration and kept in `installation`, so that all hosts accept them and they survive new
    data protection keys. They name one subscription of one person, do not expire, and change something only through POST.
 
 ## Consequences

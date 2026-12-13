@@ -84,7 +84,7 @@ internal sealed class ConversionPresenter(
 
     private TableCell Value(string value) => value.Length == 0
         ? new(text["NotSet"], IsQuiet: true)
-        : new(_names.Of(choices.Field, value), address.Narrow(choices.Field, value, null).Url, ValueMarks.Of(choices.Field, value));
+        : new(_names.Of(choices.Field, value), address.NarrowUrl(choices.Field, value, null), ValueMarks.Of(choices.Field, value));
 
     private ConversionReadout Readout(string label, double? now, double? before, Func<double?, string> show, bool isCompared, bool inPoints = false)
     {

@@ -28,6 +28,10 @@ listens on http://localhost:5181. To use your own PostgreSQL 17, set `Database__
 Once after cloning, switch on the push guard: `git config core.hooksPath .githooks`, and list words that must never be published in
 `.local/blocked-words`.
 
+To run it for others, set `Protection__Secret` to 32 or more random characters, the same on every web host, and keep it: it encrypts the keys of second
+factors. Single sign-on is set with `SingleSignOn__Issuer`, `__ClientId`, `__ClientSecret`, `__Name`, `__Domains__0` and `__CreatesPeople`
+(`docs/adr/0016-ways-to-sign-in.md`).
+
 ## Check it
 
 ```bash

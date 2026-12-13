@@ -34,6 +34,12 @@
         <Question Id="recorded" Title="@Text["RecordedData"]" IsWide="true">
             <SiteRecording Activity="_activity" Format="context.Format" />
         </Question>
+        @if (context.Access.Allows(WorkspaceRight.ShareReports))
+        {
+            <Question Id="shares" Title="@Text["Shares"]" IsWide="true">
+                <ShareSettings Subject="new(context.Access, SharedTarget.Site(context.Site.Id), context.Site.Name, context.Zone.Id, Paths.Settings(Slug, SiteId))" />
+            </Question>
+        }
         @if (context.Access.Allows(WorkspaceRight.MoveSites) || context.Site.MovedFrom is not null)
         {
             <Question Id="move" Title="@Text["MoveTitle"]">

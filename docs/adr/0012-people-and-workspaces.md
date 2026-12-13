@@ -9,7 +9,8 @@ A person has one role for the installation (view only, standard, administrator) 
 
 - View only for the installation wins over every workspace role. `WorkspaceDirectory` and the database apply it, so no service has to remember it.
 - An administrator manages people, workspaces and settings, and is not a member of anything by that. Reports need a membership.
-- The first owner is the first administrator. There is always one administrator who can sign in, and every workspace keeps an owner who can act.
+- The first owner is the first administrator. There is always one administrator who can sign in, and every workspace with other members keeps an owner
+  who can act: its only owner cannot be disabled, made view only or deleted before an administrator appoints another member.
   An owner whose account is disabled or view only does not count.
 
 ## An access is checked each time it is used
@@ -21,6 +22,10 @@ and reload.
 Services that change members lock the workspace row first and read the role again, so two owners cannot both leave.
 
 ## Invitations and one-time links
+
+When a membership ends, for whatever reason, that person is refused every invitation that existed at that moment, so an old link does not bring
+somebody back. A one-time link for a password lets an administrator into that person's account. It is therefore written into the log of the
+installation and into the log of every workspace of that person.
 
 Both are random secrets of which the database keeps the hash. They are shown once. An invitation names one workspace and one role below owner,
 never changes the role of a member, and dies with the rights of the person who made it. It needs an existing account: being able to invite does

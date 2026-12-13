@@ -2,8 +2,8 @@
 
 Status: accepted (M0).
 
-1. **Rendering.** Sign-in, first-run set-up and shares are static server-rendered pages that work without a circuit. The dashboard is
-   Interactive Server. The shell and the page's first data are prerendered, so the first paint already has numbers.
+1. **Rendering.** Sign-in and first-run set-up are static server-rendered pages that work without a circuit. The dashboard and shares
+   (ADR-0013) are Interactive Server. The shell and the page's first data are prerendered, so the first paint already has numbers.
 2. **No double loading.** Data loaded while prerendering is handed to the interactive render with `[PersistentState]`.
 3. **State in the URL.** Range, filters, comparison and view are read from the query string by one type, `ReportView`, and every change
    navigates. Reconnecting, reloading, sharing a link and the back button all restore the same view.

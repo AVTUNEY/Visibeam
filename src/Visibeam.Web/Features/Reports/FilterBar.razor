@@ -2,7 +2,7 @@
 
 <div class="filters">
     <button type="button" class="add" data-opens="filter-dialog" @onclick="() => _dialog.Start()"><VbIcon Name="IconName.Plus" Size="14" /> @Text["AddFilter"]</button>
-    @if (HasAudiences)
+    @if (HasAudiences && Context.Share is null)
     {
         <AudienceMenu Address="Address" Context="Context" OnChanged="OnAudiencesChanged" />
     }

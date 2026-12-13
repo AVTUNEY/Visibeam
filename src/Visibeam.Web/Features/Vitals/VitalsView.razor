@@ -108,7 +108,7 @@ else
         var field = _choices.Field;
         var first = row.Value.Length == 0
             ? new TableCell(Text["NotSet"], IsQuiet: true)
-            : new(_values.Of(field, row.Value), Address.Narrow(field, row.Value, row.Country).Url, ValueMarks.Of(field, row.Value, row.Country));
+            : new(_values.Of(field, row.Value), Address.NarrowUrl(field, row.Value, row.Country), ValueMarks.Of(field, row.Value, row.Country));
         return new([first, .. Cells(_choices.Vital, row.Spread)]);
     }
 

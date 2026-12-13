@@ -12,6 +12,7 @@ public static class EventLogQuery
 
     public static async Task<EventLog> RunAsync(TenantSession session, ReportScope scope, EventLogRequest request, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var counted = await CountAsync(session, scope, request, cancellationToken);
         var total = Math.Min(counted, MostRows);
         var rows = total == 0 ? [] : await RowsAsync(session, scope, request, request.Page.Within(total), cancellationToken);
@@ -53,6 +54,7 @@ public static class EventLogQuery
 
     private static NpgsqlCommand Command(TenantSession session, ReportScope scope, EventLogRequest request, PageRequest? page)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         var part = page is { } shown ? $"limit {sql.Add(shown.Size)} offset {sql.Add(shown.Skip)}" : "";
         return sql.Command(

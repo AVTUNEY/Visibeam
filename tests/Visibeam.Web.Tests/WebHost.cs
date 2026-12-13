@@ -1,11 +1,14 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Visibeam.Storage;
 using Visibeam.Testing;
 
 namespace Visibeam.Web.Tests;
 
-internal sealed class WebHost(TestDatabase database, Dictionary<string, string>? settings = null) : WebApplicationFactory<Resources.Text>
+internal sealed class WebHost(TestDatabase database, Dictionary<string, string>? settings = null, Action<IServiceCollection>? services = null)
+    : WebApplicationFactory<Resources.Text>
 {
     public HttpClient CreateVisitor(string? token = null)
     {
@@ -22,6 +25,7 @@ internal sealed class WebHost(TestDatabase database, Dictionary<string, string>?
     {
         builder.UseSetting("Icons:Enabled", "false");
         builder.UseSetting("Signals:Enabled", "false");
+        builder.ConfigureTestServices(services ?? (static _ => { }));
         foreach (var (key, value) in settings ?? [])
         {
             builder.UseSetting(key, value);

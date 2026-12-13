@@ -23,7 +23,7 @@ public static class AlertLedger
         var rule = await session.Configuration.AlertRules
             .FromSql($"select * from alert_rules where id = {ruleId} and not is_paused and due_at <= {now} for update skip locked")
             .SingleOrDefaultAsync(cancellationToken);
-        return rule is not null && await session.Configuration.Sites.AnyAsync(site => site.Id == rule.SiteId && site.ResetRequestedAt == null, cancellationToken)
+        return rule is not null && await session.Configuration.Sites.AnyAsync(site => site.Id == rule.SiteId && site.ResetRequestedAt == null && site.MovedFrom == null, cancellationToken)
             ? rule
             : null;
     }

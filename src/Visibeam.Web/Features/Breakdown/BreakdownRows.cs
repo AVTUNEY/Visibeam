@@ -42,7 +42,7 @@ public sealed class BreakdownRows(ReportAddress address, IReadOnlyList<FilterFie
         var itsCountry = field is FilterField.Region or FilterField.City ? country : null;
         return new(
             _names.Of(field, value),
-            address.Narrow(field, value, itsCountry).Url,
+            address.NarrowUrl(field, value, itsCountry),
             ValueMarks.Of(field, value, country),
             itsCountry is null ? null : ValueNames.Country(itsCountry));
     }

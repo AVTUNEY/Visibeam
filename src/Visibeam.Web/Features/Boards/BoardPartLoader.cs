@@ -118,7 +118,7 @@ public sealed class BoardPartLoader(ReportRunner runner, SavedReportService repo
     private async Task<PartData> LoadConversionAsync(BoardPart part, ReportRequest request, SavedReportKind kind, CancellationToken cancellationToken)
     {
         var all = await runner.TryAsync(() => reports.ListAsync(request.Context.Access, request.Context.Site.Id, kind, cancellationToken));
-        if (all?.FirstOrDefault(report => report.Id == part.ReportId) is not { } report)
+        if (all?.FirstOrDefault(report => report.Id == part.ReportId && SavedReportLoader.IsShown(request.Context, report.Definition)) is not { } report)
         {
             return new(all is null ? PartProblem.Failed : PartProblem.ReportGone, request);
         }

@@ -16,7 +16,7 @@ internal sealed partial class SiteErasureService(SiteErasure erasure, WorkSignal
             {
                 await erasure.RunAsync(stoppingToken);
             }
-            catch (Exception exception) when (exception is not OperationCanceledException)
+            catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
             {
                 ErasureInterrupted(exception);
             }

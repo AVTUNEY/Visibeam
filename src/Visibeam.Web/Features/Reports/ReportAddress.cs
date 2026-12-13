@@ -38,6 +38,10 @@ public sealed record ReportAddress
 
     public Guid? Cohort { get; init; }
 
+    public bool AllowsFilters { get; init; } = true;
+
+    public bool IsShared { get; init; }
+
     public SortedDictionary<string, string> Choices { get; init; } = new(StringComparer.Ordinal);
 
     public bool HasAudience => !Filters.IsEmpty || Segment is not null || Cohort is not null;
@@ -94,6 +98,12 @@ public sealed record ReportAddress
 
     public ReportAddress On(string path) => this with { Path = path, Choices = new(StringComparer.Ordinal) };
 
+    public bool Shows(FilterField field) => !IsShared || field != FilterField.DistinctId;
+
+    public string? UrlOf(ReportFilter filter) => AllowsFilters ? With(filter).Url : null;
+
+    public string? NarrowUrl(FilterField field, string value, string? country) => AllowsFilters ? Narrow(field, value, country).Url : null;
+
     public ReportAddress With(ReportFilter filter) => Filters.Fields.Any(existing => IsSame(existing, filter))
         ? this
         : this with { Filters = Filters with { Fields = [.. Filters.Fields, filter] } };
@@ -111,12 +121,6 @@ public sealed record ReportAddress
     {
         Filters = Filters with { Properties = [.. Filters.Properties.Select(filter => filter == earlier ? later : filter).Distinct()] },
     };
-
-    public ReportAddress Narrow(FilterField field, string value, string? country)
-    {
-        var narrowed = With(new ReportFilter(field, FilterOperator.Is, [value]));
-        return field == FilterField.City && country is not null ? narrowed.With(new ReportFilter(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
-    }
 
     public ReportAddress Without(ReportFilter filter) =>
         this with { Filters = Filters with { Fields = [.. Filters.Fields.Where(existing => !IsSame(existing, filter))] } };
@@ -145,6 +149,12 @@ public sealed record ReportAddress
     }
 
     private static bool IsSame(ReportFilter one, ReportFilter other) => FilterCode.Format(one) == FilterCode.Format(other);
+
+    private ReportAddress Narrow(FilterField field, string value, string? country)
+    {
+        var narrowed = With(new ReportFilter(field, FilterOperator.Is, [value]));
+        return field == FilterField.City && country is not null ? narrowed.With(new ReportFilter(FilterField.Country, FilterOperator.Is, [country])) : narrowed;
+    }
 
     private static void AddUnless(List<KeyValuePair<string, string?>> query, string key, string value, string standard)
     {

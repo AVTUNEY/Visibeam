@@ -90,7 +90,7 @@ Continue|Continue|გაგრძელება
 CreateWorkspace|Create workspace|სამუშაო სივრცის შექმნა
 CreateNotAllowed|On this installation only administrators create workspaces.|ამ ინსტალაციაში სამუშაო სივრცეებს მხოლოდ ადმინისტრატორები ქმნიან.
 MoveTitle|Move to another workspace|სხვა სივრცეში გადატანა
-MoveHelp|All its data, segments, cohorts and notes go with it. Collection does not stop.|მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა და შენიშვნა. შეგროვება არ ჩერდება.
+MoveHelp|All its data, segments, cohorts, notes and shared links go with it. Collection does not stop.|მასთან ერთად გადადის ყველა მონაცემი, სეგმენტი, კოჰორტა, შენიშვნა და გაზიარებული ბმული. შეგროვება არ ჩერდება.
 MoveRunning|The data is being moved from another workspace. Numbers are complete when this note disappears.|მონაცემები სხვა სივრციდან გადმოდის. რიცხვები სრული იქნება, როცა ეს შეტყობინება გაქრება.
 MoveNowhere|You have no other workspace where you may add sites.|სხვა სივრცე, სადაც საიტის დამატება შეგიძლიათ, არ გაქვთ.
 MoveSite|Move|გადატანა
@@ -191,3 +191,8 @@ AuditSiteDeleted|Deleted a site|წაშალა საიტი
 AuditSiteMovedAway|Moved a site to another workspace|გადაიტანა საიტი სხვა სივრცეში
 AuditSiteReceived|Moved a site here|გადმოიტანა საიტი აქ
 AuditDataExported|Exported data|გაიტანა მონაცემები
+AppointOwner|Appoint an owner|მფლობელის დანიშვნა
+AppointOwnerOf|Appoint an owner of {0}|მფლობელის დანიშვნა: {0}
+AppointOwnerHelp|Makes a member an owner, for example when the only owner is gone. The workspace sees it in its audit log.|წევრს მფლობელად აქცევს, მაგალითად, თუ ერთადერთი მფლობელი აღარ არის. ეს სივრცის ჟურნალში გამოჩნდება.
+MemberEmail|Email of a member|წევრის ელფოსტა
+AdministrationNotMember|Nobody in this workspace has this email address.|ამ სივრცეში ამ ელფოსტით არავინაა.

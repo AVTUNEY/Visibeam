@@ -41,7 +41,7 @@
                     <Body>
                         @foreach (var person in _people.Where(item => FindForm.Matches(Search, item.Name, item.Email)))
                         {
-                            <PersonEntry @key="person.Id" Person="person" IsSelf="person.Id == PersonId" LastSeen="@(person.LastSeenAt is { } seen ? Moments.Show(seen) : Text["Never"])" OnRole="() => ActAsync(Service.ChangeRoleAsync(PersonId, person.Id, Form?.ChosenRole ?? default, Aborted))" OnLink="() => LinkAsync(person)" OnDisable="() => ActAsync(Service.DisableAsync(PersonId, person.Id, Aborted))" OnEnable="() => ActAsync(Service.EnableAsync(PersonId, person.Id, Aborted))" OnDelete="@(() => ActAsync(Service.DeleteAsync(PersonId, person.Id, Form?.Email ?? "", Aborted)))" />
+                            <PersonEntry @key="person.Id" Person="person" IsSelf="person.Id == PersonId" LastSeen="@(person.LastSeenAt is { } seen ? Moments.Show(seen) : Text["Never"])" OnRole="() => ActAsync(Service.ChangeRoleAsync(PersonId, person.Id, Form?.ChosenRole ?? default, Aborted))" OnLink="() => LinkAsync(person)" OnDisable="() => ActAsync(Service.DisableAsync(PersonId, person.Id, Aborted))" OnEnable="() => ActAsync(Service.EnableAsync(PersonId, person.Id, Aborted))" OnRequire="() => ActAsync(Service.RequireSecondFactorAsync(PersonId, person.Id, !person.RequiresSecondFactor, Aborted))" OnReset="() => ActAsync(Service.ResetSecondFactorAsync(PersonId, person.Id, Aborted))" OnDelete="@(() => ActAsync(Service.DeleteAsync(PersonId, person.Id, Form?.Email ?? "", Aborted)))" />
                         }
                     </Body>
                 </VbTable>

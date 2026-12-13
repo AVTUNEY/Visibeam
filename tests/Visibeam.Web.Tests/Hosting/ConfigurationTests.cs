@@ -59,7 +59,7 @@ public sealed partial class ConfigurationTests
     {
         null or "" => None,
         bool isOn => isOn ? "true" : "false",
-        string[] items => items.Length == 0 ? None : string.Join(", ", items),
+        IList<string> items => items.Count == 0 ? None : string.Join(", ", items),
         _ => Convert.ToString(value, CultureInfo.InvariantCulture)!,
     };
 

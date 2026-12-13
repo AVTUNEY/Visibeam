@@ -57,6 +57,14 @@ Every setting of both hosts. In an environment variable, `:` becomes two undersc
 | `Mail:PublicUrl` | none | Address of the dashboard, which starts every link in a letter |
 | `Signals:Enabled` | `true` | Checks alerts and sends email reports in the background |
 | `Signals:IntervalSeconds` | `30` | Pause between two checks |
+| `Protection:Secret` | none | At least 32 characters. Encrypts the key ring in the database (ADR-0016). Production sets it, the same on every host. After a change second factors must be reset |
+| `SingleSignOn:Issuer` | none | Address of the OpenID Connect provider. Without it there is no single sign-on |
+| `SingleSignOn:ClientId` | none | Name of this installation at the provider |
+| `SingleSignOn:ClientSecret` | none | Secret of this installation at the provider |
+| `SingleSignOn:Name` | none | Name on the button. Without it the host name of the provider |
+| `SingleSignOn:Domains` | none | List of email domains that may sign in this way. At least one is needed |
+| `SingleSignOn:CreatesPeople` | `false` | Creates an account for somebody who has none |
+| `SingleSignOn:Role` | `Standard` | Role of accounts created this way: `ViewOnly` or `Standard` |
 
 ## Settings of .NET
 

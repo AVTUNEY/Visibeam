@@ -36,7 +36,7 @@ public sealed class RevenuePresenter(RevenueData data, ReportState<RevenueData> 
     public IReadOnlyList<RankItem>? Events() => data.Events?.Select(row =>
     {
         var isCurrent = row.Name == _choices.Event;
-        return Item(row.Name, row.Sum, row.Orders, data.Events.Sum(static item => item.Sum)) with
+        return Item(row.Name, row.Sum, row.Orders, data.Totals?.Sum ?? 0) with
         {
             Href = _choices.Of(isCurrent ? null : row.Name).Url,
             IsCurrent = isCurrent,
@@ -47,7 +47,7 @@ public sealed class RevenuePresenter(RevenueData data, ReportState<RevenueData> 
         Item(row.Value.Length == 0 ? text[field is FilterField.Referrer or FilterField.ReferrerBrand ? "NoReferrer" : "NotSet"] : _names.Of(field, row.Value), row.Sum, row.Orders, data.Totals?.Sum ?? 0) with
         {
             Detail = row.Country is { } country ? ValueNames.Country(country) : null,
-            Href = row.Value.Length == 0 ? null : address.Choose(TableChoices.PageKey, null).Narrow(field, row.Value, row.Country).Url,
+            Href = row.Value.Length == 0 ? null : address.Choose(TableChoices.PageKey, null).NarrowUrl(field, row.Value, row.Country),
             Mark = row.Value.Length == 0 ? null : ValueMarks.Of(field, row.Value, row.Country),
         }).ToArray();
 

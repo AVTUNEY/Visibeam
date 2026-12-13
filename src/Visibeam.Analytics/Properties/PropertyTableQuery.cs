@@ -12,6 +12,7 @@ public static class PropertyTableQuery
     public static async Task<PropertyTable> RunAsync(
         TenantSession session, ReportScope scope, PropertySubject subject, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         var total = await CountAsync(session, scope, subject, cancellationToken);
         return new(total == 0 ? [] : await RowsAsync(session, scope, subject, page.Within(total), cancellationToken), total);
     }
@@ -50,6 +51,7 @@ public static class PropertyTableQuery
 
     private static NpgsqlCommand Command(TenantSession session, ReportScope scope, PropertySubject subject, PageRequest? page)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         var source = PropertySource.For(subject, sql);
         var (paged, join) = page is not { } shown ? ("", "") : (

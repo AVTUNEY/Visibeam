@@ -48,10 +48,9 @@ public sealed partial class SiteMove(
             }
 
             session.Record(now, new(AuditAction.SiteMovedAway, site.Name));
+            var received = AuditWriter.Entry(destination.WorkspaceId, now, new(access.PersonId, access.PersonName), new(AuditAction.SiteReceived, site.Name));
+            await session.ElsewhereAsync(destination.WorkspaceId, context => context.Add(received), cancellationToken);
             await session.CommitAsync(cancellationToken);
-            await using var receiving = await sessions.OpenAsync(destination, cancellationToken);
-            receiving.Record(now, new(AuditAction.SiteReceived, site.Name));
-            await receiving.CommitAsync(cancellationToken);
         }
 
         moves.Wake();

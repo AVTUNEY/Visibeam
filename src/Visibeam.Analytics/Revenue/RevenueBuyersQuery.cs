@@ -14,6 +14,7 @@ public static class RevenueBuyersQuery
     public static async Task<RevenueBuyers> RunAsync(
         TenantSession session, ReportScope scope, RevenueBuyersRequest request, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = Command(session, scope, request, request.Page);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var rows = new List<RevenueBuyer>();
@@ -46,6 +47,7 @@ public static class RevenueBuyersQuery
 
     private static NpgsqlCommand Command(TenantSession session, ReportScope scope, RevenueBuyersRequest request, PageRequest? page)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         var revenue = new RevenueSql(sql, scope);
         var order = $"{Column(request.Order)} {(request.IsAscending ? "asc" : "desc")}, last_at desc, session_id";

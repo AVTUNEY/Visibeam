@@ -75,7 +75,7 @@ else
 
     private ReportFormat Format => Context.Format;
 
-    private IReadOnlyList<SelectOption> Fields => [.. Enum.GetValues<FilterField>().Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
+    private IReadOnlyList<SelectOption> Fields => [.. Enum.GetValues<FilterField>().Where(Address.Shows).Select(item => new SelectOption(item.ToString(), Text[$"Field{item}"]))];
 
     protected override void OnParametersSet()
     {

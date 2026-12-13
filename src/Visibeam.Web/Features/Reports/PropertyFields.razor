@@ -1,13 +1,20 @@
 @inject IStringLocalizer<Text> Text
 @inject PropertySuggestions Suggestions
 
-<VbField Id="@($"{Id}-key")" Name="@($"{Id}-key")" Label="@Text["PropertyName"]" Value="@Draft.Key" Error="@Error" @oninput="change => Draft.Name(TextOf(change), _names)" @onfocus="LoadNamesAsync" list="@($"{Id}-keys")" autocomplete="off" required />
-<datalist id="@($"{Id}-keys")">
-    @foreach (var name in _names.GroupBy(static name => name.Key))
-    {
-        <option value="@name.Key">@string.Join(", ", name.Select(item => Text[$"Kind{item.Kind}"]))</option>
-    }
-</datalist>
+@if (Context.Share is { } share)
+{
+    <VbSelect Id="@($"{Id}-key")" Label="@Text["PropertyName"]" Value="@Draft.Key" Options="@([new("", ""), .. share.Properties.Select(static key => new SelectOption(key, key))])" ValueChanged="ChooseAsync" />
+}
+else
+{
+    <VbField Id="@($"{Id}-key")" Name="@($"{Id}-key")" Label="@Text["PropertyName"]" Value="@Draft.Key" Error="@Error" @oninput="change => Draft.Name(TextOf(change), _names)" @onfocus="LoadNamesAsync" list="@($"{Id}-keys")" autocomplete="off" required />
+    <datalist id="@($"{Id}-keys")">
+        @foreach (var name in _names.GroupBy(static name => name.Key))
+        {
+            <option value="@name.Key">@string.Join(", ", name.Select(item => Text[$"Kind{item.Kind}"]))</option>
+        }
+    </datalist>
+}
 <VbSelect Id="@($"{Id}-kind")" Label="@Text["PropertyKind"]" Value="@Draft.Kind.ToString()" Options="@Kinds" ValueChanged="@ChangeKind" />
 <VbSelect Id="@($"{Id}-condition")" Label="@Text["FilterCondition"]" Value="@Draft.Operator.ToString()" Options="@Operators" ValueChanged="@(value => Draft.Operator = Enum.Parse<PropertyOperator>(value))" />
 <VbField Id="@($"{Id}-is")" Name="@($"{Id}-is")" Label="@Text["FilterValue"]" Value="@Draft.Value" Hint="@Hint" @oninput="TypeAsync" @onfocus="LoadValuesAsync" list="@($"{Id}-values")" autocomplete="off" required />
@@ -72,6 +79,12 @@
         _known = Subject;
         _names = await Suggestions.NamesAsync(Context, Address, Subject, CancellationToken.None);
         Draft.Name(Draft.Key, _names);
+    }
+
+    private async Task ChooseAsync(string key)
+    {
+        await LoadNamesAsync();
+        Draft.Name(key, _names);
     }
 
     private async Task TypeAsync(ChangeEventArgs change)

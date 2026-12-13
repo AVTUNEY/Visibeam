@@ -13,6 +13,7 @@ public static class SessionListQuery
     public static async Task<SessionPage> RunAsync(
         TenantSession session, ReportScope scope, SessionSearch? search, PageRequest page, CancellationToken cancellationToken)
     {
+        session.RefuseShares();
         await using var command = Command(session, scope, search, page);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var rows = new List<SessionRow>();
@@ -45,6 +46,7 @@ public static class SessionListQuery
 
     private static NpgsqlCommand Command(TenantSession session, ReportScope scope, SessionSearch? search, PageRequest? page)
     {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
         var part = page is { } shown ? $"offset {sql.Add(shown.Skip)} limit {sql.Add(shown.Size)}" : "";
         return sql.Command(

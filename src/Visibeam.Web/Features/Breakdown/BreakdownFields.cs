@@ -16,7 +16,7 @@ public static class BreakdownFields
     {
         FilterField[] chosen =
         [
-            .. (address.Choice(Key) ?? "").Split(Separator, StringSplitOptions.RemoveEmptyEntries).Select(Parse).OfType<FilterField>().Distinct().Take(Most),
+            .. (address.Choice(Key) ?? "").Split(Separator, StringSplitOptions.RemoveEmptyEntries).Select(Parse).OfType<FilterField>().Where(address.Shows).Distinct().Take(Most),
         ];
         return chosen.Length == 0 ? _standard : chosen;
     }
