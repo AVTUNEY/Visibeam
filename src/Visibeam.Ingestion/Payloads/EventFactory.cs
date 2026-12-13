@@ -46,11 +46,13 @@ public sealed class EventFactory(
             return EventOutcome.Rejected(PayloadProblem.InvalidTime);
         }
 
-        if (kind is EventKind.Vitals or EventKind.Error)
-        {
-            return CreateMonitored(payload, site, origin, new(kind, occurredAt.Value, address, userAgent));
-        }
+        var parts = new EventParts(kind, occurredAt.Value, address, userAgent);
+        return kind is EventKind.Vitals or EventKind.Error ? CreateMonitored(payload, site, origin, parts) : CreateActivity(payload, site, origin, parts);
+    }
 
+    private EventOutcome CreateActivity(EventPayload payload, CollectedSite site, RequestOrigin origin, EventParts parts)
+    {
+        var kind = parts.Kind;
         var properties = new List<EventProperty>();
         var problem = _pages.Read(payload, out var page) ?? Validate(payload, kind) ?? ReadProperties(payload, properties);
         if (problem is not null)
@@ -58,7 +60,7 @@ public sealed class EventFactory(
             return EventOutcome.Rejected(problem);
         }
 
-        return EventOutcome.Accepted(Build(payload, site, origin, new(kind, occurredAt.Value, address, userAgent), page) with
+        return EventOutcome.Accepted(Build(payload, site, origin, parts, page) with
         {
             Name = kind == EventKind.Custom ? SafeText.Clean(payload.Name, FieldLengths.EventName) : null,
             Properties = properties,

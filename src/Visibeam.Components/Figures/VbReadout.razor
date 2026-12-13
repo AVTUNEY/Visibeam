@@ -54,16 +54,7 @@ else
                     }
                 }
             </span>
-            @if (Note is not null)
-            {
-                <span class="note">
-                    @if (NoteIcon is { } icon)
-                    {
-                        <VbIcon Name="icon" Size="14" />
-                    }
-                    @Note
-                </span>
-            }
+            <VbReadoutNote Text="@Note" Icon="NoteIcon" />
             @if (Change.Length > 0 || ChangeDescription is not null)
             {
                 <span class="change">

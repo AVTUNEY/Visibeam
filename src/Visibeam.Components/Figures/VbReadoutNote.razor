@@ -1,0 +1,18 @@
+@if (Text is not null)
+{
+    <span class="note">
+        @if (Icon is { } icon)
+        {
+            <VbIcon Name="icon" Size="14" />
+        }
+        @Text
+    </span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string? Text { get; set; }
+
+    [Parameter]
+    public IconName? Icon { get; set; }
+}
