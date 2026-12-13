@@ -3,3 +3,9 @@
 .help { padding-bottom: var(--s4); color: var(--ink-3); }
 
 .wide ::deep th .text-button { text-align: left; }
+
+.wide ::deep .number.acts { white-space: normal; }
+
+div.acts { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--s2); }
+
+.wide ::deep div.acts .button { white-space: normal; }
