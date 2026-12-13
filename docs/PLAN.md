@@ -13,7 +13,7 @@ Read `CLAUDE.md` first. This file says where the work stands and what comes next
 | M4 | Boards, dashboard, share links, "what changed", alerts, scheduled reports | End-to-end tests pass, including share isolation | in progress |
 | M5 | Replay, heatmaps, web vitals, error tracking | Masking verified; recorder adds no visible slowdown to the test page | done |
 | M6 | Teams, roles, API keys, two-factor, SSO, admin, audit log, plans and metering, white label | Cross-tenant test suite passes | in progress |
-| M7 | REST API with OpenAPI, .NET and TypeScript clients, MCP server, integration interfaces | Both clients and the MCP server pass the cross-tenant tests | not started |
+| M7 | REST API with OpenAPI, .NET and TypeScript clients, MCP server, integration interfaces | Both clients and the MCP server pass the cross-tenant tests | API, clients and MCP server built |
 | M8 | Localisation, performance, security review, accessibility, documentation, production compose file | Every parity row is done or deferred with a reason; a fresh clone starts by following the README alone | not started |
 
 ### M1 progress

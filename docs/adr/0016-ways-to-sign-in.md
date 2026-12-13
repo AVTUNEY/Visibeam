@@ -40,7 +40,7 @@ keys of second factors cannot be read, codes are refused, and second factors mus
    of the person's role and the key's. A key never holds more than *member*, so it cannot manage people, settings of a workspace or its log.
 2. The web role cannot list keys without naming the person in `app.person_id`.
 3. `WorkspaceAccess` made from it is checked again by `open_workspace` (ADR-0012). `IsThroughKey` marks it; leaving a workspace refuses it.
-4. The scheme `ApiKey` is not the default. It runs only for endpoints mapped through `MapKeyApi()`, under `/api`. Its principal holds the id of the key and
+4. The scheme `ApiKey` is not the default. It runs only for endpoints mapped through `MapKeyApi()`, under `/api`, and for `/mcp` (ADR-0018). Its principal holds the id of the key and
    no person, so anything that asks for a person finds none. Everywhere else the header is ignored.
 5. The API reads no cookie, therefore it needs no anti-forgery token, and it sends no CORS headers.
 
