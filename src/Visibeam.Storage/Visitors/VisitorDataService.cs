@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
@@ -58,6 +57,7 @@ public sealed class VisitorDataService(TenantSessions sessions, TimeProvider clo
             }
 
             var rows = new VisitorRows(session, siteId, cancellationToken);
+            var tables = await rows.LockTablesAsync(VisitorRows.ForReading);
             var ids = await rows.IdsAsync(AllSessions, distinctId.Trim());
             if (ids.Length == 0)
             {
@@ -66,19 +66,7 @@ public sealed class VisitorDataService(TenantSessions sessions, TimeProvider clo
 
             var now = clock.GetUtcNow();
             session.Record(now, new(AuditAction.VisitorExported, site.Name));
-            await using var json = new Utf8JsonWriter(output, new JsonWriterOptions { Indented = true });
-            json.WriteStartObject();
-            json.WriteString("site", site.Name);
-            json.WriteString("visitor", distinctId.Trim());
-            json.WriteString("exported_at", now);
-            await WriteRowsAsync(session, json, "sessions", "site_id = $1 and id = any($2)", siteId, ids, cancellationToken);
-            foreach (var table in await rows.TablesAsync())
-            {
-                await WriteRowsAsync(session, json, table.Name, table.Owned, siteId, ids, cancellationToken);
-            }
-
-            json.WriteEndObject();
-            await json.FlushAsync(cancellationToken);
+            await new VisitorFile(session, siteId, ids, output, cancellationToken).WriteAsync(site.Name, distinctId.Trim(), now, tables);
             await session.CommitAsync(cancellationToken);
             return VisitorProblem.None;
         }
@@ -86,71 +74,63 @@ public sealed class VisitorDataService(TenantSessions sessions, TimeProvider clo
 
     public async Task<VisitorErasure> EraseAsync(WorkspaceAccess access, Guid siteId, string distinctId, CancellationToken cancellationToken)
     {
-        var (sessionsErased, rowsErased) = (0L, 0L);
+        var total = new VisitorErasure(0, 0, VisitorProblem.None);
         while (true)
         {
-            if (await OpenAsync(access, siteId, cancellationToken) is not ({ } session, { } site))
+            var piece = await EraseOnceAsync(access, siteId, distinctId.Trim(), cancellationToken);
+            if (piece.Problem != VisitorProblem.None)
             {
-                return new(0, 0, access.CanManageSites ? VisitorProblem.NotFound : VisitorProblem.NotAllowed);
+                return piece.Problem == VisitorProblem.NotFound && total.Sessions > 0 ? total : total with { Problem = piece.Problem };
             }
 
-            await using (session)
+            total = new(total.Sessions + piece.Sessions, total.Rows + piece.Rows, VisitorProblem.None);
+            if (piece.Sessions < SessionsPerPiece)
             {
-                if (site.MovedFrom is not null)
-                {
-                    return new(sessionsErased, rowsErased, VisitorProblem.Busy);
-                }
-
-                var rows = new VisitorRows(session, siteId, cancellationToken);
-                var ids = await rows.IdsAsync(SomeSessions, distinctId.Trim());
-                if (ids.Length == 0)
-                {
-                    return new(sessionsErased, rowsErased, sessionsErased == 0 ? VisitorProblem.NotFound : VisitorProblem.None);
-                }
-
-                var erased = await ErasePieceAsync(rows, ids);
-                session.Record(clock.GetUtcNow(), new(AuditAction.VisitorErased, site.Name, null, $"{erased + ids.Length}"));
-                await session.CommitAsync(cancellationToken);
-                (sessionsErased, rowsErased) = (sessionsErased + ids.Length, rowsErased + erased);
-                if (ids.Length < SessionsPerPiece)
-                {
-                    return new(sessionsErased, rowsErased, VisitorProblem.None);
-                }
+                return total;
             }
         }
     }
 
-    private static async Task<long> ErasePieceAsync(VisitorRows rows, Guid[] ids)
+    private async Task<VisitorErasure> EraseOnceAsync(WorkspaceAccess access, Guid siteId, string distinctId, CancellationToken cancellationToken)
+    {
+        if (await OpenAsync(access, siteId, cancellationToken) is not ({ } session, { } site))
+        {
+            return new(0, 0, access.CanManageSites ? VisitorProblem.NotFound : VisitorProblem.NotAllowed);
+        }
+
+        await using (session)
+        {
+            if (site.MovedFrom is not null)
+            {
+                return new(0, 0, VisitorProblem.Busy);
+            }
+
+            var rows = new VisitorRows(session, siteId, cancellationToken);
+            var tables = await rows.LockTablesAsync(VisitorRows.ForErasing);
+            var ids = await rows.IdsAsync(SomeSessions, distinctId);
+            if (ids.Length == 0)
+            {
+                return new(0, 0, VisitorProblem.NotFound);
+            }
+
+            var erased = await ErasePieceAsync(rows, tables, ids);
+            session.Record(clock.GetUtcNow(), new(AuditAction.VisitorErased, site.Name, null, $"{erased}"));
+            await session.CommitAsync(cancellationToken);
+            return new(ids.Length, erased, VisitorProblem.None);
+        }
+    }
+
+    private static async Task<long> ErasePieceAsync(VisitorRows rows, IReadOnlyList<VisitorTable> tables, Guid[] ids)
     {
         var issues = await rows.IdsAsync(Issues, ids);
         var erased = 0L;
-        foreach (var table in (await rows.TablesAsync()).OrderBy(static table => table.Name == "visits"))
+        foreach (var table in tables.OrderBy(static table => table.Name == "visits").ThenBy(static table => table.HasSession))
         {
             erased += await rows.ExecuteAsync($"delete from {table.Name} where {table.Owned}", ids);
         }
 
         await rows.ExecuteAsync(DeleteEmptyIssues, issues);
         return erased + await rows.ExecuteAsync("delete from sessions where site_id = $1 and id = any($2)", ids);
-    }
-
-    private static async Task WriteRowsAsync(
-        TenantSession session, Utf8JsonWriter json, string table, string owned, Guid siteId, Guid[] ids, CancellationToken cancellationToken)
-    {
-        json.WriteStartArray(table);
-        await using var command = session.Command($"select (to_jsonb({table}) - 'workspace_id' - 'site_id')::text from {table} where {owned}");
-        command.Parameters.Add(new() { Value = siteId });
-        command.Parameters.Add(new() { Value = ids });
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        while (await reader.ReadAsync(cancellationToken))
-        {
-            json.WriteRawValue(reader.GetString(0));
-            if (json.BytesPending > ushort.MaxValue)
-            {
-                await json.FlushAsync(cancellationToken);
-            }
-        }
-
-        json.WriteEndArray();
     }
 
     private static async Task<(DateTimeOffset? First, DateTimeOffset? Last)> SeenAsync(Npgsql.NpgsqlCommand command, CancellationToken cancellationToken)

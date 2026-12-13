@@ -22,7 +22,7 @@ internal sealed class PostgresEventStore(CollectorDataSource database) : IEventS
             {
                 await StoreAsync(connection, events, cancellationToken);
             }
-            catch (PostgresException exception) when (exception.SqlState == PostgresErrorCodes.CheckViolation && !_knownMonths.IsEmpty)
+            catch (PostgresException exception) when (exception.SqlState is PostgresErrorCodes.CheckViolation or PostgresErrorCodes.DeadlockDetected)
             {
                 _knownMonths.Clear();
                 await StoreAsync(connection, events, cancellationToken);

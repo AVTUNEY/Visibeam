@@ -217,6 +217,11 @@ as $$
 declare
     part record;
 begin
+    if not pg_try_advisory_xact_lock(hashtext('drop_expired_month')) or not exists (
+        select from sites where data_kept_from(sites.workspace_id, sites.kept_days, moment) is not null) then
+        return null;
+    end if;
+
     for part in
         select child.oid::regclass as name, parent.oid::regclass as parent,
             (to_date(right(child.relname, 7), 'YYYY_MM') + interval '1 month') at time zone 'UTC' as month_end

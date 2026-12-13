@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Time.Testing;
 using Visibeam.Ingestion.Events;
 using Visibeam.Ingestion.Queueing;
+using Visibeam.Ingestion.Reporting;
 using Visibeam.Ingestion.Sites;
 using Visibeam.Ingestion.Spooling;
 
@@ -29,11 +30,14 @@ internal sealed class Pipeline : IAsyncDisposable
             .AddSingleton<TimeProvider>(Clock)
             .AddSingleton<IEventStore>(store)
             .AddSingleton<ISiteSource, NoSites>()
+            .AddSingleton<ICollectorReportStore>(Reports)
             .AddIngestion(options)
             .BuildServiceProvider();
     }
 
     public FakeTimeProvider Clock { get; } = new(TestEvents.Now);
+
+    public KeptReports Reports { get; } = new();
 
     public string Directory { get; }
 
@@ -47,6 +51,12 @@ internal sealed class Pipeline : IAsyncDisposable
 
     public Task ReplayAsync() =>
         _services.GetServices<IHostedService>().OfType<SpoolReplayService>().Single().ReplayAsync(TestContext.Current.CancellationToken);
+
+    public async Task<CollectorReport> ReportAsync()
+    {
+        await _services.GetServices<IHostedService>().OfType<CollectorReporter>().Single().ReportAsync(TestContext.Current.CancellationToken);
+        return Reports.Reports[^1];
+    }
 
     public ValueTask DisposeAsync() => _services.DisposeAsync();
 

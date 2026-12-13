@@ -12,10 +12,21 @@ internal sealed class VisitorRows(TenantSession session, Guid siteId, Cancellati
             and has_table_privilege(pg_class.oid, 'select')
         group by pg_class.oid, pg_class.relname
         having bool_or(pg_attribute.attname = 'site_id') and bool_or(pg_attribute.attname in ('session_id', 'visit_id'))
-        order by bool_or(pg_attribute.attname = 'session_id'), pg_class.relname
+        order by pg_class.oid
         """;
 
-    public async Task<IReadOnlyList<VisitorTable>> TablesAsync()
+    public const string ForReading = "access share";
+    public const string ForErasing = "row exclusive";
+
+    public async Task<IReadOnlyList<VisitorTable>> LockTablesAsync(string mode)
+    {
+        var tables = await TablesAsync();
+        await using var command = session.Command($"lock table only {string.Join(", only ", tables.Select(static table => table.Name))} in {mode} mode");
+        await command.ExecuteNonQueryAsync(cancellationToken);
+        return tables;
+    }
+
+    private async Task<IReadOnlyList<VisitorTable>> TablesAsync()
     {
         await using var command = session.Command(Tables);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);

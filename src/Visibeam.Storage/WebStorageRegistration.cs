@@ -56,6 +56,11 @@ public static class WebStorageRegistration
         services.AddSingleton<AlertService>();
         services.AddSingleton<ReportScheduleService>();
         services.AddSingleton<SubscriptionService>();
+        return services.AddPlansAndPrivacy();
+    }
+
+    private static IServiceCollection AddPlansAndPrivacy(this IServiceCollection services)
+    {
         services.AddSingleton<PlanRegistry>();
         services.AddSingleton<PlanService>();
         services.AddSingleton<PlanAdministration>();

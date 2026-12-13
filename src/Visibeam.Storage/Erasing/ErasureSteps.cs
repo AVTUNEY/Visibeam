@@ -11,6 +11,8 @@ internal static class ErasureSteps
         for update
         """;
 
+    private const string LockTables = "lock table only events, only event_properties, only revenue, only vitals, only error_occurrences in row exclusive mode";
+
     private const string DeleteLateProperties =
         """
         delete from event_properties using events
@@ -82,6 +84,7 @@ internal static class ErasureSteps
             return null;
         }
 
+        await piece.LockTablesAsync(LockTables);
         await piece.ExecuteAsync(DeleteLateProperties, ids);
         await piece.ExecuteAsync(DeleteLateRevenue, ids);
         await piece.ExecuteAsync("delete from events where site_id = $1 and occurred_at < $2 and session_id = any($3)", ids);
