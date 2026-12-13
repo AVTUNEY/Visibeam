@@ -112,7 +112,7 @@ public sealed class SharedBoardTests(TestDatabase database)
         await _shares.Service.SwitchAsync(site.Tenant.Access, target, share.Id, false, Token);
 
         Assert.Equal(PartProblem.Failed, (await reading.LoadAsync(part)).Problem);
-        Assert.Null(await scope.ServiceProvider.GetRequiredService<SiteContexts>().OpenAsync(new ShareVisit(_shares.Directory) { Token = share.Slug }, Token));
+        Assert.Null(await scope.ServiceProvider.GetRequiredService<SiteContexts>().OpenAsync(new ShareVisit(_shares.Directory, new(database.Sessions, TimeProvider.System)) { Token = share.Slug }, Token));
     }
 
     [Fact]

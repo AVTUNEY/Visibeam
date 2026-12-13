@@ -5,6 +5,7 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Accounts;
 
+[Collection("Installation")]
 public sealed class SetupTests(TestDatabase database)
 {
     private const string Password = "a long enough password";
@@ -17,6 +18,7 @@ public sealed class SetupTests(TestDatabase database)
         var setup = new SetupService(database.Web, TimeProvider.System, NullLogger<SetupService>.Instance);
         var clock = new FakeTimeProvider(DateTimeOffset.Parse("2026-03-10T10:00:00Z", System.Globalization.CultureInfo.InvariantCulture));
         var signIn = new SignInService(database.Web, clock);
+        await database.ExecuteAsync("update installation set completed_at = null");
         var code = await setup.IssueCodeAsync(Token);
         var request = new SetupRequest(code!, "Nino@Example.com", "Nino", Password, "Café Tbilisi");
 

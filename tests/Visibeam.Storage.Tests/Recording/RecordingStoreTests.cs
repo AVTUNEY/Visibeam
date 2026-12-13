@@ -6,6 +6,7 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Recording;
 
+[Collection("Recording usage")]
 public sealed class RecordingStoreTests(TestDatabase database)
 {
     private static CancellationToken Token => TestContext.Current.CancellationToken;

@@ -6,7 +6,7 @@
 
 | Route | Answer |
 |---|---|
-| `POST /api/collect` (path configurable) | 200 stored or ignored, 400 invalid, 404 unknown site, 500 not storable, 503 send again with the same id, 429 too many errors of this site in this minute |
+| `POST /api/collect` (path configurable) | 200 stored or ignored, 400 invalid, 402 plan used up (ADR-0017), 404 unknown site, 500 not storable, 503 send again with the same id, 429 too many errors of this site in this minute |
 | `POST /api/collect/batch` | 200 with a list of problems by index; at most 500 events |
 | `POST /api/collect/replay`, `/interactions`, `/page` | A chunk of a replay, clicks and scroll depth, the picture of a page. 200 stored, 400 unreadable, 403 no valid pass or switched off, 404 the view is not stored, 409 the recording is over, 429 the site has recorded enough today, 503 again later (ADR-0014) |
 | `GET /beam.js`, `/beam.vitals.js`, `/beam.errors.js`, `/beam.recorder.js` | The tracker and its parts; the name comes from `Branding` |

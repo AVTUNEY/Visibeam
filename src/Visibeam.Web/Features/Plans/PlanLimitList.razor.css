@@ -1,0 +1,7 @@
+dl div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-size: var(--size-2); }
+
+dl div:last-child { border-bottom: 0; }
+
+dt { color: var(--ink-2); }
+
+dd { font-variant-numeric: tabular-nums; text-align: right; }

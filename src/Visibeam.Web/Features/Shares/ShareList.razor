@@ -1,6 +1,7 @@
 @inject NavigationManager Navigation
 @inject IStringLocalizer<Text> Text
 @inject TimeProvider Clock
+@inject WorkspaceBrands Brands
 
 <ul class="list">
     @foreach (var share in Shares)
@@ -41,6 +42,7 @@
 
 @code {
     private Storage.Configuration.Share? _doomed;
+    private string? _domain;
 
     [Parameter, EditorRequired]
     public required ShareSubject Subject { get; set; }
@@ -57,7 +59,9 @@
     [Parameter, EditorRequired]
     public EventCallback<Storage.Configuration.Share> OnDeleted { get; set; }
 
-    private string Address(Storage.Configuration.Share share) => Navigation.ToAbsoluteUri(Paths.Share(share.Slug)).ToString();
+    private string Address(Storage.Configuration.Share share) => _domain is { } domain ? $"https://{domain}{Paths.Share(share.Slug)}" : Navigation.ToAbsoluteUri(Paths.Share(share.Slug)).ToString();
+
+    protected override async Task OnInitializedAsync() => _domain = (await Brands.OfAsync(Subject.Access.WorkspaceId, CancellationToken.None))?.Domain;
 
     private bool HasEnded(Storage.Configuration.Share share) => share.LastDay is { } day
         && DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(Clock.GetUtcNow(), TimeZoneInfo.FindSystemTimeZoneById(share.TimeZone)).DateTime) > day;

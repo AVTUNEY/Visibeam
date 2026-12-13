@@ -1,0 +1,19 @@
+.wide { display: grid; gap: var(--s4); grid-column: 1 / -1; }
+
+.wide ::deep .find { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+
+.wide ::deep .find .field { flex: 0 1 460px; }
+
+.wide ::deep .find .button { min-height: 44px; }
+
+dl div { display: flex; justify-content: space-between; gap: var(--s4); max-width: 460px; padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-size: var(--size-2); }
+
+dl div:last-child { border-bottom: 0; }
+
+dt { color: var(--ink-2); }
+
+dd { font-variant-numeric: tabular-nums; }
+
+.acts { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+.nothing { padding-top: var(--s5); color: var(--ink-2); }

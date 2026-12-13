@@ -2,6 +2,7 @@ using Microsoft.Extensions.Localization;
 using Visibeam.Domain.Reporting;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Accounts;
@@ -10,7 +11,7 @@ using Visibeam.Web.Resources;
 
 namespace Visibeam.Web.Features.Reports;
 
-public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites, AudienceService audiences, IStringLocalizer<Text> text)
+public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites, AudienceService audiences, PlanService plans, IStringLocalizer<Text> text)
 {
     public async Task<SiteContext?> OpenAsync(string slug, Guid siteId, string zoneId, CancellationToken cancellationToken)
     {
@@ -20,6 +21,11 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
 
     public async Task<SiteContext?> OpenAsync(WorkspaceAccess access, Guid siteId, string zoneId, CancellationToken cancellationToken)
     {
+        if (await plans.IsClosedAsync(access, cancellationToken))
+        {
+            return null;
+        }
+
         if (access.Share is { } share)
         {
             return await sites.FindAsync(access, siteId, cancellationToken) is { } shared ? Create(access, shared, [], [], share.TimeZone) : null;
@@ -41,6 +47,9 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
         var zone = TimeZoneInfo.FindSystemTimeZoneById(zoneId);
         return new(access, site, all, audiences, zone, ReportFormats.In(zone, text));
     }
+
+    public async Task<bool> IsClosedAsync(string slug, CancellationToken cancellationToken) =>
+        await workspaces.FindAsync(slug, cancellationToken) is { } access && await plans.IsClosedAsync(access, cancellationToken);
 
     public Task<RangeSelection?> StandardRangeAsync() => workspaces.StandardRangeAsync();
 }

@@ -1,13 +1,14 @@
 using Visibeam.Storage.Signals;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Features.Alerts;
+using Visibeam.Web.Features.Plans;
 using Visibeam.Web.Features.Schedules;
 using Visibeam.Web.Mail;
 
 namespace Visibeam.Web.Features.Signals;
 
 public sealed partial class SignalRun(
-    SignalDirectory directory, AlertChecker alerts, AlertMailer notices, ReportSender reports, IMailSender mail, TimeProvider clock, ILogger<SignalRun> logger)
+    SignalDirectory directory, AlertChecker alerts, AlertMailer notices, ReportSender reports, UsageNotifier usage, IMailSender mail, TimeProvider clock, ILogger<SignalRun> logger)
 {
     public async Task RunAsync(CancellationToken cancellationToken)
     {
@@ -15,6 +16,7 @@ public sealed partial class SignalRun(
         if (mail.IsConfigured)
         {
             await EachAsync(await directory.RulesToNotifyAsync(clock.GetUtcNow(), cancellationToken), notices.SendAsync, cancellationToken);
+            await usage.RunAsync(cancellationToken);
         }
 
         await EachAsync(await directory.ReportsToSendAsync(clock.GetUtcNow(), cancellationToken), reports.SendDueAsync, cancellationToken);

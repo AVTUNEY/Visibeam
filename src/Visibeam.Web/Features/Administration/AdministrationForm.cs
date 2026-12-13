@@ -10,6 +10,8 @@ public sealed class AdministrationForm
 
     public string? Role { get; set; }
 
+    public string? Plan { get; set; }
+
     public bool PasswordSignIn { get; set; }
 
     public bool RequiresSecondFactor { get; set; }

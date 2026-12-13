@@ -1,0 +1,11 @@
+.warning { padding-top: var(--s5); }
+
+.usage { padding-top: var(--s5); }
+
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.wide { display: grid; gap: var(--s4); grid-column: 1 / -1; }
+
+@media (width >= 900px) {
+  .readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

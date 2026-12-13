@@ -1,0 +1,169 @@
+Plan|Plan|გეგმა
+PlanAndUsage|Plan and usage|გეგმა და მოხმარება
+YourPlan|Your plan: {0}|თქვენი გეგმა: {0}
+CurrentPlan|Current plan|მიმდინარე გეგმა
+PlanUnlimited|Unlimited|შეუზღუდავი
+PlanOf|Plan of {0}|გეგმა: {0}
+ChangePlan|Change|შეცვლა
+ChangePlanOf|Change the plan of {0}|გეგმის შეცვლა: {0}
+ChoosePlan|Choose|არჩევა
+ChoosePlanNamed|Choose {0}|აირჩიეთ {0}
+NoLimit|No limit|ულიმიტო
+OfLimit|of {0}|ლიმიტი: {0}
+DaysKept|{0} days|{0} დღე
+Included|Included|შედის
+NotIncluded|Not included|არ შედის
+EventsAMonth|Events a month|ღონისძიება თვეში
+EventsThisMonth|Events this month|ღონისძიებები ამ თვეში
+EventsPerDay|Events per day|ღონისძიებები დღეში
+DataIsKept|Data is kept|მონაცემები ინახება
+UsageForecast|Forecast for the month|თვის პროგნოზი
+ForecastHelp|At the pace of the last 7 days|ბოლო 7 დღის ტემპით
+ForecastTooEarly|Known after the first full day|ცნობილი იქნება პირველი სრული დღის შემდეგ
+UsageNear|{0} of this month's events are used. The count starts again on {1}.|ამ თვის ღონისძიებების {0} გამოყენებულია. თვლა თავიდან იწყება: {1}.
+UsageReached|The plan's events for this month are used up ({0}). The count starts again on {1}.|გეგმის ღონისძიებები ამ თვისთვის ამოიწურა ({0}). თვლა თავიდან იწყება: {1}.
+UsageRefused|New events are refused: the plan and its reserve are used up ({0}). Collection starts again on {1}.|ახალი ღონისძიებები აღარ მიიღება: გეგმა და რეზერვი ამოიწურა ({0}). შეგროვება განახლდება: {1}.
+PlanPastDue|The payment is overdue.|გადახდა დაგვიანებულია.
+PlanPastDueFrom|The payment is overdue. Limits apply from {0}.|გადახდა დაგვიანებულია. შეზღუდვა მოქმედებს {0}-დან.
+PastDueKeepWorking|Everything keeps working. Please settle the payment.|ყველაფერი მუშაობს. გთხოვთ, დაფაროთ გადასახდელი.
+PastDueNothingNew|From then on no sites, links or members can be added. Reports and collection continue.|ამის შემდეგ საიტის, ბმულის ან წევრის დამატება შეუძლებელია. ანგარიშები და შეგროვება გრძელდება.
+PastDueNoAccess|From then on reports are closed. Collection continues, so nothing is lost.|ამის შემდეგ ანგარიშები დაიკეტება. შეგროვება გრძელდება და არაფერი იკარგება.
+HowEventsCount|How events are counted|როგორ ითვლება ღონისძიებები
+EventsCountHelp|Every stored event counts once: page views, custom events, identified visitors, web vitals and errors, on every site, link and pixel. Months and days are in UTC and follow the moment an event was stored.|ყოველი შენახული ღონისძიება ერთხელ ითვლება: გვერდის ნახვა, საკუთარი ღონისძიება, ამოცნობილი ვიზიტორი, ვებმაჩვენებლები და შეცდომა, ყველა საიტზე, ბმულსა და პიქსელზე. თვეები და დღეები UTC-შია და შენახვის მომენტს მიჰყვება.
+GraceHelp|After the limit another {0} events are still stored. Then new events are refused until the next month. What was stored stays.|ლიმიტის შემდეგ კიდევ {0} ღონისძიება ინახება. შემდეგ ახალი ღონისძიებები მომდევნო თვემდე აღარ მიიღება. შენახული რჩება.
+SitesCountHelp|The limit on sites counts websites. Links and pixels are free, their events count.|საიტების ლიმიტი მხოლოდ ვებსაიტებს ითვლის. ბმულები და პიქსელები უფასოა, მათი ღონისძიებები კი ითვლება.
+PlanChangedByOwner|An owner of the workspace can change the plan.|გეგმის შეცვლა სივრცის მფლობელს შეუძლია.
+PlanChangedByAdministrator|An administrator of this installation assigns the plan.|გეგმას ამ ინსტალაციის ადმინისტრატორი ანიჭებს.
+PlanIsTheOnlyOne|This installation offers one plan.|ამ ინსტალაციაში ერთი გეგმაა.
+PlanKeepsLess|This plan keeps data for {0} days|ეს გეგმა მონაცემებს {0} დღე ინახავს
+PlanKeepsLessHelp|Older data is removed for good seven days after the change. Export what you need before.|უფრო ძველი მონაცემები ცვლილებიდან შვიდ დღეში სამუდამოდ წაიშლება. საჭირო მონაცემები მანამდე გაიტანეთ.
+ContinueToPayment|Continue to payment|გადახდაზე გადასვლა
+PretendPayment|Practice payment|სავარჯიშო გადახდა
+PretendPaymentHelp|This installation uses a stand-in for a payment provider. No money moves.|ეს ინსტალაცია გადახდის სისტემის შემცვლელს იყენებს. ფული არ იხარჯება.
+PretendToPay|Pretend to pay|ვითომ გადახდა
+PretendToFail|Pretend that the payment fails|ვითომ ჩავარდნილი გადახდა
+PlanNotAllowed|Your role does not allow this.|თქვენი როლი ამის უფლებას არ იძლევა.
+PlanNotFound|There is no paid plan yet that could become overdue.|ჯერ არ არის ფასიანი გეგმა, რომლის გადახდაც დაგვიანდებოდა.
+PlanLimitReached|The plan allows no more.|გეგმა მეტის საშუალებას არ იძლევა.
+PlanPaymentOverdue|The payment is overdue.|გადახდა დაგვიანებულია.
+WorkspaceClosed|Reports are closed|ანგარიშები დაკეტილია
+WorkspaceClosedHelp|The payment for this workspace is overdue. Events are still collected, and reports open again after the payment.|ამ სივრცის გადახდა დაგვიანებულია. ღონისძიებები კვლავ გროვდება, ანგარიშები კი გადახდის შემდეგ გაიხსნება.
+SitePlanLimitReached|The plan of this workspace allows no more sites.|ამ სივრცის გეგმა მეტი საიტის საშუალებას არ იძლევა.
+SitePaymentOverdue|The payment is overdue. New sites can be added after it.|გადახდა დაგვიანებულია. ახალი საიტის დამატება მის შემდეგ შეიძლება.
+TrackedPaymentOverdue|The payment is overdue. New addresses can be added after it.|გადახდა დაგვიანებულია. ახალი მისამართის დამატება მის შემდეგ შეიძლება.
+WorkspacePlanLimitReached|The plan of this workspace allows no more members.|ამ სივრცის გეგმა მეტი წევრის საშუალებას არ იძლევა.
+WorkspacePaymentOverdue|The payment for this workspace is overdue. New members can join after it.|ამ სივრცის გადახდა დაგვიანებულია. ახალი წევრები მის შემდეგ შემოვლენ.
+MovePlanLimitReached|The plan of the other workspace allows no more sites.|მეორე სივრცის გეგმა მეტი საიტის საშუალებას არ იძლევა.
+MovePaymentOverdue|The payment for the other workspace is overdue.|მეორე სივრცის გადახდა დაგვიანებულია.
+UsageMailNear|Most of this month's events are used|ამ თვის ღონისძიებების უმეტესობა გამოყენებულია
+UsageMailReached|This month's events are used up|ამ თვის ღონისძიებები ამოიწურა
+UsageMailNearIntro|Your workspace has used more than 80% of the events in the plan {0}. After the limit another {1} events are stored, then new ones are refused until the next month.|თქვენმა სივრცემ გეგმის „{0}“ ღონისძიებების 80%-ზე მეტი გამოიყენა. ლიმიტის შემდეგ კიდევ {1} ღონისძიება შეინახება, შემდეგ კი ახლები მომდევნო თვემდე აღარ მიიღება.
+UsageMailReachedIntro|Your workspace has used all events in the plan {0}. Another {1} events are still stored, then new ones are refused until the next month.|თქვენმა სივრცემ გეგმის „{0}“ ყველა ღონისძიება გამოიყენა. კიდევ {1} ღონისძიება შეინახება, შემდეგ კი ახლები მომდევნო თვემდე აღარ მიიღება.
+UsageMailReason|You get this message because you own {0}.|ამ წერილს იღებთ, რადგან {0} თქვენია.
+RightManageBranding|Change the logo, colour and address of the workspace|სივრცის ლოგოს, ფერისა და მისამართის შეცვლა
+RightManageBilling|Choose and pay for the plan|გეგმის არჩევა და გადახდა
+AuditSiteKeepingChanged|Changed how long data is kept|შეცვალა მონაცემების შენახვის ვადა
+AuditVisitorExported|Exported the data of a visitor|გაიტანა ვიზიტორის მონაცემები
+AuditVisitorErased|Erased a visitor|წაშალა ვიზიტორი
+AuditPlanChanged|Changed the plan|შეცვალა გეგმა
+AuditPaymentOverdue|Payment became overdue|გადახდა დაგვიანდა
+AuditPaymentReceived|Payment arrived|გადახდა შესრულდა
+AuditBrandingChanged|Changed the branding|შეცვალა იერსახე
+AuditDomainVerified|Proved a custom domain|დაადასტურა საკუთარი მისამართი
+RowsErased|{0} rows|{0} ჩანაწერი
+OwnLook|Branding|საკუთარი იერსახე
+OwnLookHelp|The logo, colour and address are used in the dashboard, in email and on shared pages of this workspace.|ლოგო, ფერი და მისამართი გამოიყენება ამ სივრცის პანელში, წერილებსა და გაზიარებულ გვერდებზე.
+OwnLookNotInPlan|Your plan does not include branding|თქვენს გეგმაში საკუთარი იერსახე არ შედის
+Logo|Logo|ლოგო
+LogoHelp|PNG, JPEG or WebP, at most 512 KB, 16 to 2048 pixels a side.|PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.
+LogoOnLight|Your logo in the light theme|თქვენი ლოგო ნათელ თემაში
+LogoOnDark|Your logo in the dark theme|თქვენი ლოგო მუქ თემაში
+ChooseLogo|Choose a file|აირჩიეთ ფაილი
+ReplaceLogo|Choose another file|აირჩიეთ სხვა ფაილი
+RemoveLogo|Remove the logo|ლოგოს მოშორება
+AccentColour|Accent colour|აქცენტის ფერი
+PickColour|Colour|ფერი
+ColourCode|Colour code|ფერის კოდი
+StandardColour|Use the standard colour|სტანდარტული ფერის დაბრუნება
+AccentHelp|It colours charts and the bars behind rows. It is made darker or lighter until text in it is readable on every ground.|ის აფერადებს დიაგრამებსა და სტრიქონების ფონს. მუქდება ან ნათდება, სანამ ამ ფერის ტექსტი ყველა ფონზე იკითხება.
+AccentSample|Example text in this colour|ტექსტის მაგალითი ამ ფერში
+AccentAdjusted|Adjusted to {0} so that it stays readable.|შეიცვალა, რომ იკითხებოდეს: {0}.
+AccentAsChosen|Used as chosen: {0}.|გამოიყენება არჩეული ფერი: {0}.
+OwnAddress|Custom domain|საკუთარი მისამართი
+OwnAddressHelp|People can open this workspace under your own domain. First prove that it is yours with a DNS record.|ეს სივრცე შეიძლება თქვენი დომენით გაიხსნას. ჯერ DNS ჩანაწერით დაადასტურეთ, რომ ის თქვენია.
+OwnAddressHint|For example stats.example.com|მაგალითად, stats.example.com
+DomainRecordHelp|Add this TXT record where the domain is managed, then check it. New records can take an hour to appear.|დაამატეთ ეს TXT ჩანაწერი დომენის სამართავ პანელში და შეამოწმეთ. ახალი ჩანაწერის გამოჩენას შეიძლება ერთი საათი დასჭირდეს.
+DomainRecordName|Name|სახელი
+DomainRecordValue|Value|მნიშვნელობა
+CheckRecord|Check the record|ჩანაწერის შემოწმება
+DomainVerified|{0} is yours.|{0} თქვენია.
+UseDomainInLinks|Use this address in email and shared links|ამ მისამართის გამოყენება წერილებსა და გაზიარებულ ბმულებში
+UseDomainHelp|Switch this on when the address opens this installation in a browser. Whoever runs the server has to accept the address and provide its certificate.|ჩართეთ, როცა ეს მისამართი ბრაუზერში ამ ინსტალაციას ხსნის. სერვერის მმართველმა მისამართი უნდა დაუშვას და სერტიფიკატით უზრუნველყოს.
+BrandNotAllowed|Your role does not allow this.|თქვენი როლი ამის უფლებას არ იძლევა.
+BrandNotInPlan|Your plan does not include branding.|თქვენს გეგმაში საკუთარი იერსახე არ შედის.
+BrandInvalidLogo|This file cannot be used. Choose a PNG, JPEG or WebP picture of at most 512 KB and 16 to 2048 pixels a side.|ეს ფაილი არ გამოდგება. აირჩიეთ PNG, JPEG ან WebP, არაუმეტეს 512 KB, გვერდი 16-დან 2048 პიქსელამდე.
+BrandInvalidAccent|Write the colour as # and six digits, for example #0071e3.|დაწერეთ ფერი # ნიშნითა და ექვსი სიმბოლოთი, მაგალითად #0071e3.
+BrandInvalidDomain|This is not a domain name.|ეს დომენის სახელი არ არის.
+BrandDomainTaken|Another workspace already uses this address.|ამ მისამართს უკვე სხვა სივრცე იყენებს.
+BrandRecordMissing|The record was not found yet. Check the name and value, or try again later.|ჩანაწერი ჯერ არ ჩანს. შეამოწმეთ სახელი და მნიშვნელობა ან სცადეთ მოგვიანებით.
+BrandLookupFailed|The domain could not be looked up. Try again in a moment.|დომენის შემოწმება ვერ მოხერხდა. სცადეთ ცოტა ხანში.
+KeepingTitle|How long data is kept|რამდენ ხანს ინახება მონაცემები
+KeepingHelp|Everything older that was collected is removed for good, once a day.|ყველაფერი, რაც უფრო ადრე შეგროვდა, დღეში ერთხელ სამუდამოდ იშლება.
+KeepingPlan|The plan keeps data for at most {0} days.|გეგმა მონაცემებს არაუმეტეს {0} დღეს ინახავს.
+KeepDataFor|Keep data for|შენახვის ვადა
+KeepForever|No limit|ულიმიტო
+KeepAsPlan|As long as the plan allows|გეგმის ვადით
+KeepingRemoves|Data from before {0} is removed for good. This cannot be undone.|{0}-მდე მონაცემები სამუდამოდ წაიშლება. ამის გაუქმება შეუძლებელია.
+ChangeAndRemove|Change and remove|შეცვლა და წაშლა
+DataBeginsOn|The data begins on {0}. Older data was removed.|მონაცემები იწყება: {0}. უფრო ძველი წაშლილია.
+VisitorData|Data of a visitor|ვიზიტორის მონაცემები
+VisitorDataIntro|Find, export or erase everything stored for one identified visitor.|იპოვეთ, გაიტანეთ ან წაშალეთ ყველაფერი, რაც ერთ ამოცნობილ ვიზიტორზე ინახება.
+FindVisitor|Find a visitor|ვიზიტორის ძებნა
+VisitorId|Visitor id|ვიზიტორის იდენტიფიკატორი
+VisitorIdHint|The id your site gives when it identifies somebody.|იდენტიფიკატორი, რომელსაც თქვენი საიტი ვიზიტორის ამოცნობისას აგზავნის.
+VisitorIdPrivate|The id is kept out of the address, the server log and the audit log.|იდენტიფიკატორი არ ხვდება მისამართში, სერვერის ჟურნალსა და მოქმედებების ჟურნალში.
+WhatIsStored|What is stored|რა ინახება
+FirstSeen|First seen|პირველად ნანახია
+DownloadJson|Download as JSON|ჩამოტვირთვა JSON-ად
+EraseVisitor|Erase|წაშლა
+EraseVisitorTitle|Erase everything of this visitor?|წაიშალოს ამ ვიზიტორის ყველა მონაცემი?
+EraseVisitorHelp|Sessions, visits, events, properties, revenue and errors go for good, and past numbers fall. A new visit with the same id is stored again.|სესიები, ვიზიტები, ღონისძიებები, თვისებები, შემოსავალი და შეცდომები სამუდამოდ წაიშლება და წარსული რიცხვები შემცირდება. ახალი ვიზიტი იმავე იდენტიფიკატორით ისევ შეინახება.
+VisitorCoverage|Only sessions that carry this id are found. What somebody did without it cannot be told apart.|ჩანს მხოლოდ ამ იდენტიფიკატორის მქონე სესიები. მის გარეშე შესრულებული მოქმედებები არ გამოირჩევა.
+VisitorErased|Erased: {0} sessions and {1} rows in all.|წაიშალა: {0} სესია, სულ {1} ჩანაწერი.
+VisitorNotFound|Nothing is stored for this id.|ამ იდენტიფიკატორზე არაფერი ინახება.
+VisitorNotAllowed|Your role does not allow this.|თქვენი როლი ამის უფლებას არ იძლევა.
+VisitorBusy|The data of this site is being moved. Try again when that is done.|ამ საიტის მონაცემები გადადის. სცადეთ, როცა დასრულდება.
+Operations|Operations|მუშაობა
+EventsPerMinute|Events a minute|ღონისძიება წუთში
+LastMinute|Stored in the last minute|შენახულია ბოლო წუთში
+WaitingInQueues|Waiting in queues|რიგში
+NotYetStored|Not stored yet|ჯერ არ შენახულა
+DatabaseSize|Database|მონაცემთა ბაზა
+EventsTake|{0} of it are events|აქედან ღონისძიებები: {0}
+NextPartition|Next month's partition|მომდევნო თვის დანაყოფი
+PartitionReady|Ready|მზადაა
+PartitionLater|Made ten days before the month begins|შეიქმნება თვის დაწყებამდე ათი დღით ადრე
+OldestPartition|The oldest month is {0}.|უძველესი თვე: {0}.
+Collectors|Collectors|შემგროვებლები
+NoCollectors|No collector has reported in the last seven days.|ბოლო შვიდ დღეში არცერთ შემგროვებელს არ მოუწერია.
+CollectorWorks|Works|მუშაობს
+CollectorSilent|Silent since {0}|დუმს: {0}-დან
+CollectorSetAside|Some events were set aside and need an operator|ზოგი ღონისძიება გვერდზეა გადადებული და ოპერატორს ელის
+CollectorSpools|Events wait on disk for the database|ღონისძიებები დისკზე ელის მონაცემთა ბაზას
+Queue|Queue|რიგი
+QueueState|{0} of {1}|{0}, ლიმიტი {1}
+Spool|Waiting on disk|დისკზე ელის
+SpoolState|{0} in {1} files|{0}, ფაილები: {1}
+LastReplay|Last replay from disk|ბოლო აღდგენა დისკიდან
+ReplayState|{0}, {1} events|{0}, ღონისძიებები: {1}
+LastFailure|Last failure|ბოლო შეფერხება
+SetAside|Files set aside|გვერდზე გადადებული ფაილები
+SinceStart|Since the start on {0}|გაშვებიდან: {0}
+StoredEvents|Stored|შენახულია
+SpooledEvents|Kept on disk first|ჯერ დისკზე შენახული
+TurnedAway|Turned away, to be sent again|უარყოფილი, ხელახლა გამოსაგზავნი
+UnstorableEvents|Could not be stored|ვერ შეინახა
+OverQuota|Refused over the plan|გეგმის ზევით უარყოფილი
+InvalidEvents|Refused as invalid|არასწორი, უარყოფილი
+OperationsAsOf|As of {0}.|მდგომარეობა: {0}.
+Refresh|Refresh|განახლება

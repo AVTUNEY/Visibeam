@@ -1,0 +1,44 @@
+@inject ViewerMoments Moments
+@inject IStringLocalizer<Text> Text
+
+<article aria-labelledby="@($"collector-{Collector.Id}")">
+    <h3 id="@($"collector-{Collector.Id}")">@Collector.Name</h3>
+    <p class="state" data-trouble="@(Trouble is null ? null : "true")">
+        <VbIcon Name="@(Trouble is null ? IconName.Check : IconName.Warning)" />
+        @(Trouble ?? Text["CollectorWorks"].Value)
+    </p>
+    <dl>
+        <div><dt>@Text["EventsPerMinute"]</dt><dd>@Format.Number(Collector.IsSilent(At) ? 0 : Collector.StoredLastMinute)</dd></div>
+        <div><dt>@Text["Queue"]</dt><dd>@Text["QueueState", Format.Number(Collector.QueueDepth), Format.Number(Collector.QueueCapacity)]</dd></div>
+        <div><dt>@Text["Spool"]</dt><dd>@Text["SpoolState", Format.Bytes(Collector.SpoolBytes), Format.Number(Collector.SpoolFiles)]</dd></div>
+        <div><dt>@Text["LastReplay"]</dt><dd>@(Collector.LastReplayAt is { } replay ? Text["ReplayState", Moments.Show(replay), Format.Number(Collector.LastReplayEvents)] : Text["Never"])</dd></div>
+        <div><dt>@Text["LastFailure"]</dt><dd>@(Collector.LastFailureAt is { } failure ? Moments.Show(failure) : Text["Never"])</dd></div>
+        <div><dt>@Text["SetAside"]</dt><dd>@Format.Number(Collector.SetAsideFiles)</dd></div>
+    </dl>
+    <h4>@Text["SinceStart", Moments.Show(Collector.StartedAt)]</h4>
+    <dl>
+        <div><dt>@Text["StoredEvents"]</dt><dd>@Format.Number(Collector.Stored)</dd></div>
+        <div><dt>@Text["SpooledEvents"]</dt><dd>@Format.Number(Collector.Spooled)</dd></div>
+        <div><dt>@Text["TurnedAway"]</dt><dd>@Format.Number(Collector.Unavailable)</dd></div>
+        <div><dt>@Text["UnstorableEvents"]</dt><dd>@Format.Number(Collector.Unstorable)</dd></div>
+        <div><dt>@Text["OverQuota"]</dt><dd>@Format.Number(Collector.OverQuota)</dd></div>
+        <div><dt>@Text["InvalidEvents"]</dt><dd>@Format.Number(Collector.Invalid)</dd></div>
+    </dl>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public required CollectorState Collector { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateTimeOffset At { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+
+    private string? Trouble =>
+        Collector.IsSilent(At) ? Text["CollectorSilent", Moments.Show(Collector.ReportedAt)].Value
+        : Collector.SetAsideFiles > 0 ? Text["CollectorSetAside"].Value
+        : Collector.SpoolFiles > 0 ? Text["CollectorSpools"].Value
+        : null;
+}

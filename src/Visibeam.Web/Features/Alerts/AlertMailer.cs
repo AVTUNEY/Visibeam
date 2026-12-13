@@ -30,7 +30,7 @@ public sealed class AlertMailer(TenantSessions sessions, MailPost post, TimeProv
             {
                 var unsubscribe = await post.UnsubscribeAsync(new(SubscriptionKind.Alert, access.WorkspaceId, rule.Id, member.PersonId), cancellationToken);
                 var document = Compose(access, site, alerts, unsubscribe);
-                return await post.SendAsync(member, $"alert-{alerts[0].Id}", $"{site.Name}: {document.Title}", document, cancellationToken);
+                return await post.SendAsync(access, member, $"alert-{alerts[0].Id}", $"{site.Name}: {document.Title}", document, cancellationToken);
             });
         }
 

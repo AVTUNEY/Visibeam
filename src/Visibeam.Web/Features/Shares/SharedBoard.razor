@@ -10,7 +10,7 @@
 @if (_board is { } board && _layout is { } layout && _address is { } address)
 {
     <PageTitle>@board.Name</PageTitle>
-    <ShareFrame Zone="TimeZoneInfo.FindSystemTimeZoneById(View.TimeZone)">
+    <ShareFrame Zone="TimeZoneInfo.FindSystemTimeZoneById(View.TimeZone)" WorkspaceId="Access.WorkspaceId">
         <BoardHead Name="@board.Name" Description="@board.Description" Address="address" ZoneId="@View.TimeZone" HasPeriod="@(View.Range is null)" />
         @if (layout.Parts.Count == 0)
         {

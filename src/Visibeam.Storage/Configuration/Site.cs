@@ -22,6 +22,10 @@ public sealed class Site
 
     public DateTimeOffset? DataFrom { get; set; }
 
+    public int? KeptDays { get; set; }
+
+    public DateTimeOffset? TrimmedUntil { get; init; }
+
     public DateTimeOffset? ResetRequestedAt { get; set; }
 
     public DateTimeOffset? DeletedAt { get; set; }

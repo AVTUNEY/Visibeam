@@ -1,0 +1,18 @@
+@inject PlanWords Words
+@inject IStringLocalizer<Text> Text
+
+<dl>
+    <div><dt>@Text["EventsAMonth"]</dt><dd>@Words.Limit(Plan.MonthlyEvents, Format)</dd></div>
+    <div><dt>@Text["Sites"]</dt><dd>@Words.Limit(Plan.Sites, Format)</dd></div>
+    <div><dt>@Text["Members"]</dt><dd>@Words.Limit(Plan.Members, Format)</dd></div>
+    <div><dt>@Text["DataIsKept"]</dt><dd>@Words.Kept(Plan.KeptDays, Format)</dd></div>
+    <div><dt>@Text["OwnLook"]</dt><dd>@Text[Plan.Features.Contains(PlanFeature.WhiteLabel) ? "Included" : "NotIncluded"]</dd></div>
+</dl>
+
+@code {
+    [Parameter, EditorRequired]
+    public required Plan Plan { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportFormat Format { get; set; }
+}

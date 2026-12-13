@@ -1,0 +1,50 @@
+@page "/w/{Slug}/brand"
+@attribute [Authorize]
+@inject CurrentWorkspace Workspaces
+@inject BrandingService Service
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Text> Text
+
+<PageTitle>@Text["OwnLook"]</PageTitle>
+@if (_access is { } access && _settings is { } settings)
+{
+    <Frame Access="access" IsWorkspaceSettings="true">
+        <PageHead Title="@Text["OwnLook"]" />
+        @if (settings.IsInPlan)
+        {
+            <p class="quiet intro">@Text["OwnLookHelp"]</p>
+            <Question Id="logo" Title="@Text["Logo"]"><BrandLogoForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>
+            <Question Id="accent" Title="@Text["AccentColour"]"><BrandAccentForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>
+            <Question Id="domain" Title="@Text["OwnAddress"]"><BrandDomainForm Access="access" Settings="settings" OnChanged="ReloadAsync" /></Question>
+        }
+        else
+        {
+            <VbNotice Title="@Text["OwnLookNotInPlan"]"><p><VbButton Href="@Paths.Plan(access.Slug)">@Text["PlanAndUsage"]</VbButton></p></VbNotice>
+        }
+    </Frame>
+}
+
+@code {
+    private WorkspaceAccess? _access;
+    private BrandSettings? _settings;
+
+    [Parameter]
+    public required string Slug { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_access?.Slug == Slug)
+        {
+            return;
+        }
+
+        _access = await Workspaces.FindAsync(Slug, CancellationToken.None);
+        await ReloadAsync();
+        if (_settings is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    private async Task ReloadAsync() => _settings = _access is { } access ? await Service.ReadAsync(access, CancellationToken.None) : null;
+}

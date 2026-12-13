@@ -1,0 +1,14 @@
+@inject IStringLocalizer<Text> Text
+
+<aside class="note" aria-label="@Text["PlanAndUsage"]">
+    <VbIcon Name="IconName.Warning" />
+    <p>@Notice <a href="@Paths.Plan(Slug)">@Text["PlanAndUsage"]</a></p>
+</aside>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Notice { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Slug { get; set; }
+}

@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Components;
 using Visibeam.Domain.Sharing;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Shares;
 using Visibeam.Web.Accounts;
 
 namespace Visibeam.Web.Features.Shares;
 
-public sealed class ShareVisit(ShareDirectory shares)
+public sealed class ShareVisit(ShareDirectory shares, PlanService plans)
 {
     [PersistentState]
     public string? Token { get; set; }
@@ -28,6 +29,11 @@ public sealed class ShareVisit(ShareDirectory shares)
         }
 
         var opening = await shares.OpenAsync(token, Proof, cancellationToken);
+        if (opening?.Access is { } access && await plans.IsClosedAsync(access, cancellationToken))
+        {
+            opening = null;
+        }
+
         Theme = (opening?.Theme ?? ShareTheme.System).ToString().ToLowerInvariant();
         IsOpen = opening is { NeedsPassword: false };
         return opening;

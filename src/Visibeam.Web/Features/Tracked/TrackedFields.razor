@@ -1,6 +1,6 @@
 @inject IStringLocalizer<Text> Text
 
-@if (Problem is TrackedAddressProblem.NotAllowed or TrackedAddressProblem.NotFound)
+@if (Problem is TrackedAddressProblem.NotAllowed or TrackedAddressProblem.NotFound or TrackedAddressProblem.PaymentOverdue)
 {
     <VbNotice IsProblem="true" Title="@Text[$"Tracked{Problem}"]" />
 }

@@ -1,0 +1,79 @@
+@inject SiteKeepingService Service
+@inject TimeProvider Clock
+@inject IStringLocalizer<Text> Text
+
+<div class="stack wide">
+    <p>@Text["KeepingHelp"]</p>
+    @if (_keeping is { } keeping)
+    {
+        @if (keeping.PlanDays is { } planDays)
+        {
+            <p class="quiet small">@Text["KeepingPlan", Context.Format.Number(planDays)]</p>
+        }
+        <form @onsubmit="AskAsync" class="choose">
+            <VbSelect Id="kept-days" Label="@Text["KeepDataFor"]" Value="@_chosen" ValueChanged="Choose" Options="Options" />
+            <VbButton Type="submit">@Text["ChangePlan"]</VbButton>
+            <span role="status">@(_isSaved ? Text["Saved"].Value : null)</span>
+        </form>
+        @if (_isAsking)
+        {
+            <div class="sure" role="alert">
+                <p>@Text["KeepingRemoves", Context.Format.Date(DateOnly.FromDateTime(Clock.GetUtcNow().UtcDateTime).AddDays(-Chosen!.Value))]</p>
+                <div class="acts">
+                    <VbButton Tone="ButtonTone.Strong" @onclick="SaveAsync">@Text["ChangeAndRemove"]</VbButton>
+                    <VbButton Tone="ButtonTone.Quiet" @onclick="() => _isAsking = false">@Text["Cancel"]</VbButton>
+                </div>
+            </div>
+        }
+        @if (_problem != SiteProblem.None)
+        {
+            <VbNotice IsProblem="true" Title="@Text["SiteChangeNotAllowed"]" />
+        }
+    }
+</div>
+
+@code {
+    private static readonly int[] _choices = [30, 90, 180, 365, 730, 1095];
+
+    private SiteKeeping? _keeping;
+    private SiteProblem _problem;
+    private string _chosen = "";
+    private bool _isAsking;
+    private bool _isSaved;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private int? Chosen => int.TryParse(_chosen, CultureInfo.InvariantCulture, out var days) ? days : null;
+
+    private IReadOnlyList<SelectOption> Options =>
+    [
+        new("", Text[_keeping?.PlanDays is null ? "KeepForever" : "KeepAsPlan"]),
+        .. _choices.Append(_keeping?.OwnDays ?? _choices[0]).Distinct().Order()
+            .Where(days => days < (_keeping?.PlanDays ?? int.MaxValue) || days == _keeping?.OwnDays)
+            .Select(days => new SelectOption(days.ToString(CultureInfo.InvariantCulture), Text["DaysKept", Context.Format.Number(days)])),
+    ];
+
+    protected override async Task OnInitializedAsync() => await ReloadAsync();
+
+    private async Task ReloadAsync()
+    {
+        _keeping = await Service.ReadAsync(Context.Access, Context.Site.Id, CancellationToken.None);
+        _chosen = _keeping?.OwnDays?.ToString(CultureInfo.InvariantCulture) ?? "";
+    }
+
+    private void Choose(string value) => (_chosen, _isAsking, _isSaved) = (value, false, false);
+
+    private Task AskAsync()
+    {
+        _isAsking = Chosen < (_keeping!.Days ?? int.MaxValue);
+        return _isAsking ? Task.CompletedTask : SaveAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = await Service.ChangeAsync(Context.Access, Context.Site.Id, Chosen, CancellationToken.None);
+        (_isAsking, _isSaved) = (false, _problem == SiteProblem.None);
+        await ReloadAsync();
+    }
+}

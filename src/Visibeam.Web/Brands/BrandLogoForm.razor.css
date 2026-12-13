@@ -1,0 +1,17 @@
+.wide { grid-column: 1 / -1; }
+
+.shown { display: flex; flex-wrap: wrap; gap: var(--s4); }
+
+.shown div { display: grid; place-items: center; min-width: 180px; padding: var(--s4); border: 1px solid var(--rule); border-radius: var(--corner-control); background: var(--raised); }
+
+.shown img { height: 30px; max-width: 140px; padding: 2px; object-fit: contain; border-radius: 6px; }
+
+.theme-dark img { background: var(--ink); }
+
+.file { display: grid; gap: var(--s1); }
+
+.file label { font-size: var(--size-2); font-weight: 500; }
+
+.file ::deep input::file-selector-button { min-height: 36px; margin-right: var(--s3); padding: 0 18px; border: 0; border-radius: var(--pill); background: var(--sunk); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+
+.file ::deep input { min-height: 44px; max-width: 100%; padding-top: var(--s2); font-size: var(--size-2); }

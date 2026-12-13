@@ -1,12 +1,30 @@
 @inherits LayoutComponentBase
 @inject BrandingOptions Branding
+@inject WorkspaceBrands Brands
+@inject IHttpContextAccessor Http
 @inject IStringLocalizer<Text> Text
 
+@if (_brand is { Accent: not null } accented)
+{
+    <link rel="stylesheet" href="@Paths.BrandStyle(accented.Version)" />
+}
 <a class="skip" href="#content">@Text["SkipToContent"]</a>
 <div class="entry">
     <header>
-        <a href="@Paths.Home" class="brand"><img src="@Branding.LogoPath" alt="" width="28" height="28" /> @Branding.ProductName</a>
+        <a href="@Paths.Home" class="brand"><img src="@(_brand is { HasLogo: true } ? Paths.BrandLogo(_brand.Version) : Branding.LogoPath)" alt="" class="@(_brand is { HasLogo: true } ? "logo" : null)" height="28" /> @(_brand?.Name ?? Branding.ProductName)</a>
         <LanguageSwitch />
     </header>
     <main id="content">@Body</main>
 </div>
+
+@code {
+    private Brand? _brand;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Http.HttpContext is { } context)
+        {
+            _brand = await Brands.ForHostAsync(context.Request.Host.Host, context.RequestAborted);
+        }
+    }
+}

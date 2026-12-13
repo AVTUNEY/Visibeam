@@ -1,0 +1,17 @@
+article { display: grid; align-content: start; gap: var(--s3); }
+
+h3 { overflow-wrap: anywhere; }
+
+h4 { margin: 0; padding-top: var(--s3); color: var(--ink-3); font-size: var(--size-1); font-weight: 400; }
+
+.state { display: flex; align-items: center; gap: var(--s2); color: var(--ink-2); font-size: var(--size-2); }
+
+.state[data-trouble] ::deep svg { color: var(--alarm); }
+
+dl div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); font-size: var(--size-2); }
+
+dl div:last-child { border-bottom: 0; }
+
+dt { color: var(--ink-2); }
+
+dd { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }

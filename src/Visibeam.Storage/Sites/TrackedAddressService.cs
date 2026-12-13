@@ -3,6 +3,7 @@ using Npgsql;
 using Visibeam.Domain.Sites;
 using Visibeam.Storage.Auditing;
 using Visibeam.Storage.Configuration;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Tenancy;
 
 namespace Visibeam.Storage.Sites;
@@ -42,6 +43,11 @@ public sealed class TrackedAddressService(TenantSessions sessions, TimeProvider 
             CreatedAt = now,
         };
         await using var session = await sessions.OpenAsync(access, cancellationToken);
+        if (await PlanLimits.CheckPaymentAsync(session, now, cancellationToken) != PlanProblem.None)
+        {
+            return new(null, TrackedAddressProblem.PaymentOverdue);
+        }
+
         session.Configuration.Add(site);
         session.Record(now, new(AuditAction.SiteCreated, site.Name));
         return await SaveAsync(session, site, cancellationToken);

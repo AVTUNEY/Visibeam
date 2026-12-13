@@ -3,6 +3,7 @@ using System.Net;
 using Visibeam.Analytics.Recording;
 using Visibeam.Domain.Recording;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Plans;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Web.Accounts;
 using Visibeam.Web.Hosting;
@@ -86,7 +87,10 @@ internal static class RecordingEndpoints
     }
 
     private static async Task<WorkspaceAccess?> FindAsync(HttpContext http, WorkspaceDirectory workspaces, string slug) =>
-        http.User.PersonId() is { } person ? await workspaces.FindAsync(person, slug, http.RequestAborted) : null;
+        http.User.PersonId() is { } person && await workspaces.FindAsync(person, slug, http.RequestAborted) is { } access
+            && !await http.RequestServices.GetRequiredService<PlanService>().IsClosedAsync(access, http.RequestAborted)
+            ? access
+            : null;
 
     private static void Describe(HttpResponse response)
     {

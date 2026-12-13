@@ -7,6 +7,7 @@
 @inject ShareVisit Visit
 @inject ShareSignal Signal
 @inject NavigationManager Navigation
+@inject IJSRuntime Browser
 
 @if (_view == ShareState.Password)
 {
@@ -118,7 +119,7 @@ else if (_page is { } page)
     {
         if (shareId == _share?.Id)
         {
-            _ = InvokeAsync(() => Navigation.Refresh(forceReload: true));
+            _ = InvokeAsync(Browser.ReloadAsync);
         }
     }
 
@@ -131,7 +132,7 @@ else if (_page is { } page)
                 await Task.Delay(_checkInterval, _closing.Token);
                 if (_share is { } share && await HasChangedAsync(share))
                 {
-                    Navigation.Refresh(forceReload: true);
+                    await Browser.ReloadAsync();
                     return;
                 }
             }

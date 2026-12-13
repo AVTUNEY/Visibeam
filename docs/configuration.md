@@ -60,6 +60,9 @@ Every setting of both hosts. In an environment variable, `:` becomes two undersc
 | `Mail:Folder` | none | Folder into which letters are written as `.eml` files. Without it no mail is sent |
 | `Mail:From` | `reports@localhost` | Sender of every letter |
 | `Mail:PublicUrl` | none | Address of the dashboard, which starts every link in a letter |
+| `Plans:Standard` | `unlimited` | Plan of a workspace that has not chosen one. It must be among those offered |
+| `Plans:Offered` | none | Plans by their code, each with limits, names and price (ADR-0017). Without any there is one plan without limits. The same on every web host |
+| `Billing:Provider` | none | `local` lets owners choose a plan on a practice page that moves no money. Without it administrators assign plans |
 | `Signals:Enabled` | `true` | Checks alerts and sends email reports in the background |
 | `Signals:IntervalSeconds` | `30` | Pause between two checks |
 | `Protection:Secret` | none | At least 32 characters. Encrypts the key ring in the database (ADR-0016). Production sets it, the same on every host. After a change second factors must be reset |
@@ -77,7 +80,7 @@ Every setting of both hosts. In an environment variable, `:` becomes two undersc
 |---|---|
 | `ASPNETCORE_HTTP_PORTS`, `ASPNETCORE_URLS` | Ports and addresses to listen on |
 | `ASPNETCORE_ENVIRONMENT` | `Production` unless set. `Development` adds `/design` and `/dev/console` and shows errors in full. Only outside of it the web host sends the transport security header, and only over HTTPS |
-| `AllowedHosts` | Host names that are answered, `*` for all |
+| `AllowedHosts` | Host names that are answered, `*` for all. A custom domain of a workspace must be among them |
 | `Logging:LogLevel:Default` | Detail of the log, such as `Information` or `Debug`. `Logging:LogLevel:<category>` sets it for one part |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | Sends metrics and traces there. Without it nothing leaves the installation |
 

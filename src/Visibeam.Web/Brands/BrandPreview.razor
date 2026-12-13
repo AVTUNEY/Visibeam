@@ -1,0 +1,32 @@
+@inject IStringLocalizer<Text> Text
+
+<figure class="@Theme" style="--beam: @Shade; --beam-wash: @Wash">
+    <figcaption>@Title</figcaption>
+    <div class="sample">
+        <p class="figure">1,284</p>
+        <VbSparkline Values="_values" />
+        <p class="row" style="--fraction: 0.62"><span>/pricing</span><span>62%</span></p>
+        <p class="row" style="--fraction: 0.38"><span>/docs</span><span>38%</span></p>
+        <p class="word">@Text["AccentSample"]</p>
+    </div>
+    <p class="note">@Text[IsAdjusted ? "AccentAdjusted" : "AccentAsChosen", Shade]</p>
+</figure>
+
+@code {
+    private static readonly long[] _values = [4, 6, 5, 9, 12, 10, 14, 13, 17];
+
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Theme { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Shade { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Wash { get; set; }
+
+    [Parameter, EditorRequired]
+    public bool IsAdjusted { get; set; }
+}

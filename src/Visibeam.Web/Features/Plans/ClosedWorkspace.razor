@@ -1,0 +1,15 @@
+@inject IStringLocalizer<Text> Text
+
+<PageHead Title="@Access.Name" />
+<VbNotice Title="@Text["WorkspaceClosed"]">
+    <p>@Text["WorkspaceClosedHelp"]</p>
+    @if (Access.Allows(WorkspaceRight.ManageMembers))
+    {
+        <p><VbButton Tone="ButtonTone.Strong" Href="@Paths.Plan(Access.Slug)">@Text["PlanAndUsage"]</VbButton></p>
+    }
+</VbNotice>
+
+@code {
+    [Parameter, EditorRequired]
+    public required WorkspaceAccess Access { get; set; }
+}

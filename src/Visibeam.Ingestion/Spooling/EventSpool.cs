@@ -31,6 +31,14 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
         return files;
     }
 
+    public (int Files, long Bytes) Pending()
+    {
+        var files = PendingFiles();
+        return (files.Length, files.Sum(Length));
+    }
+
+    public int CountSetAside() => Count(_rejected) + Count(_expired);
+
     public async Task<bool> TryAppendAsync(IReadOnlyList<CollectedEvent> events)
     {
         try
@@ -106,6 +114,8 @@ internal sealed partial class EventSpool(CollectionOptions options, TimeProvider
             return _pendingBytes.Value;
         }
     }
+
+    private static int Count(string directory) => Directory.Exists(directory) ? Directory.GetFiles(directory, FilePattern).Length : 0;
 
     private static long Length(string file)
     {

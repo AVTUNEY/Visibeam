@@ -57,7 +57,7 @@ public sealed partial class ConfigurationTests
 
     private static string Text(object? value) => value switch
     {
-        null or "" => None,
+        null or "" or System.Collections.IDictionary { Count: 0 } => None,
         bool isOn => isOn ? "true" : "false",
         IList<string> items => items.Count == 0 ? None : string.Join(", ", items),
         _ => Convert.ToString(value, CultureInfo.InvariantCulture)!,

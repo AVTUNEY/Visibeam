@@ -9,7 +9,7 @@
     }
     else
     {
-        @if (!IsDeletion && Context.Site.DataFrom is { } since)
+        @if (!IsDeletion && Context.Site.DataFrom is { } since && since != Context.Site.TrimmedUntil)
         {
             <p role="status" class="quiet small">@Text["ResetDone", Context.Format.Moment(since, BucketUnit.Hour)]</p>
         }

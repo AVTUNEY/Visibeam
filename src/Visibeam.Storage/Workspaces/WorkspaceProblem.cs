@@ -10,4 +10,6 @@ public enum WorkspaceProblem
     LastOwner,
     InvitationNotValid,
     AlreadyMember,
+    PlanLimitReached,
+    PaymentOverdue,
 }

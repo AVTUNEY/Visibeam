@@ -14,7 +14,7 @@ public sealed class SignalWatcherTests
         var database = new WebDataSource(new() { WebConnection = "Host=127.0.0.1" });
         await database.DisposeAsync();
         var clock = new FakeTimeProvider();
-        var run = new SignalRun(new SignalDirectory(database, new(database)), null!, null!, null!, new KeptMail(), clock, NullLogger<SignalRun>.Instance);
+        var run = new SignalRun(new SignalDirectory(database, new(database)), null!, null!, null!, null!, new KeptMail(), clock, NullLogger<SignalRun>.Instance);
         using var watcher = new SignalWatcher(run, new(), clock, NullLogger<SignalWatcher>.Instance);
 
         await watcher.StartAsync(CancellationToken.None);

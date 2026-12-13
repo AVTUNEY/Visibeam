@@ -8,7 +8,9 @@ public enum WorkspaceRight
     MoveSites,
     ManageMembers,
     ViewAuditLog,
+    ManageBranding,
     ManageOwners,
+    ManageBilling,
     RequireSecondFactor,
     DeleteWorkspace,
 }

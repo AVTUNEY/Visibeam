@@ -72,7 +72,7 @@ public sealed class ReportSender(
             {
                 var unsubscribe = await post.UnsubscribeAsync(new(SubscriptionKind.Report, access.WorkspaceId, schedule.Id, member.PersonId), cancellationToken);
                 var document = composer.Compose(access, site, schedule.Rhythm, data, unsubscribe);
-                return await post.SendAsync(member, id, document.Title, document, cancellationToken);
+                return await post.SendAsync(access, member, id, document.Title, document, cancellationToken);
             });
         }
 

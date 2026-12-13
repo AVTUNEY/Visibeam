@@ -1,0 +1,11 @@
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s5); }
+
+section { display: grid; align-content: start; gap: var(--s2); min-width: 0; padding: var(--s4); border-radius: var(--corner-control); }
+
+section[aria-current] { background: light-dark(var(--ground), var(--sunk)); }
+
+h3 { font-size: var(--size-4); }
+
+.price { min-height: 1.5em; color: var(--ink-2); }
+
+.current { display: flex; align-items: center; gap: var(--s2); min-height: 40px; font-size: var(--size-2); font-weight: 500; }

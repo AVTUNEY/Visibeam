@@ -1,4 +1,5 @@
 @inject ViewerMoments Moments
+@inject PlanWords Plans
 @inject IStringLocalizer<Text> Text
 
 <Question Id="log" Title="@Text["AuditLog"]">
@@ -98,5 +99,5 @@
 
     private IReadOnlyList<SelectOption> WorkspaceOptions => [new("", Text["AllWorkspaces"]), .. Workspaces];
 
-    protected override void OnInitialized() => _words = new(Text);
+    protected override void OnInitialized() => _words = new(Text, Plans);
 }

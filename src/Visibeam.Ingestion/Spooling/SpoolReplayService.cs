@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Visibeam.Ingestion.Events;
 using Visibeam.Ingestion.Queueing;
+using Visibeam.Ingestion.Reporting;
 
 namespace Visibeam.Ingestion.Spooling;
 
@@ -10,6 +11,7 @@ internal sealed partial class SpoolReplayService(
     EventSpool spool,
     IEventStore store,
     CollectorHealth health,
+    CollectorTotals totals,
     TimeProvider clock,
     ILogger<SpoolReplayService> logger) : BackgroundService
 {
@@ -35,9 +37,12 @@ internal sealed partial class SpoolReplayService(
                 await store.WriteAsync([], cancellationToken);
             }
 
-            foreach (var file in spool.PendingFiles())
+            var files = spool.PendingFiles();
+            var replayed = 0L;
+            foreach (var file in files)
             {
-                await ReplayFileAsync(file, cancellationToken);
+                replayed += await ReplayFileAsync(file, cancellationToken);
+                totals.MarkReplay(replayed);
             }
 
             if (health.MarkUp())
@@ -55,20 +60,23 @@ internal sealed partial class SpoolReplayService(
         }
     }
 
-    private async Task ReplayFileAsync(string file, CancellationToken cancellationToken)
+    private async Task<int> ReplayFileAsync(string file, CancellationToken cancellationToken)
     {
         if (clock.GetUtcNow() - File.GetCreationTimeUtc(file) > _maxAge)
         {
             spool.SetAsideExpired(file);
             FileExpired(Path.GetFileName(file));
-            return;
+            return 0;
         }
 
         if (await TryReadAsync(file, cancellationToken) is { } events
             && (await TryStoreAsync(events, cancellationToken) || await TryStoreEachAsync(events, cancellationToken)))
         {
             spool.Remove(file);
+            return events.Count;
         }
+
+        return 0;
     }
 
     private async Task<IReadOnlyList<CollectedEvent>?> TryReadAsync(string file, CancellationToken cancellationToken)

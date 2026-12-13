@@ -1,0 +1,30 @@
+@page "/w/{Slug}/plan/choose"
+@attribute [Authorize]
+@attribute [ExcludeFromInteractiveRouting]
+@inherits PlanChangePage
+
+<PageTitle>@Text["ChoosePlan"]</PageTitle>
+@if (Access is { } access)
+{
+    <Frame Access="access" IsWorkspaceSettings="true" IsPlan="true">
+        <PageHead Title="@Text["ChoosePlanNamed", Words.Name(Plan.Code)]" />
+        <div class="card stack">
+            <p>@Words.Price(Plan.Code)</p>
+            <PlanLimitList Plan="Plan" Format="Format" />
+            @if (RemovesData)
+            {
+                <VbNotice IsProblem="true" Title="@Text["PlanKeepsLess", Format.Number(Plan.KeptDays!.Value)]"><p>@Text["PlanKeepsLessHelp"]</p></VbNotice>
+            }
+            <PostForm Name="choose" Class="actions" OnSubmit="BeginAsync">
+                <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["ContinueToPayment"]</VbButton>
+                <VbButton Tone="ButtonTone.Quiet" Href="@Paths.Plan(Slug)">@Text["Cancel"]</VbButton>
+            </PostForm>
+        </div>
+    </Frame>
+}
+
+@code {
+    private bool RemovesData => Plan.KeptDays < (Standing.Plan.KeptDays ?? int.MaxValue);
+
+    private async Task BeginAsync() => Navigation.NavigateTo(await Billing.BeginAsync(Access!, Plan, Aborted));
+}

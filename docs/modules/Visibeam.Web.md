@@ -126,4 +126,11 @@ the key in `installation.signing_key`; opening one asks first, and only a POST c
 
 **Adding a language.** Add a column to the text files and to `build-texts.py`, add `names.<code>.json` and the code to `Languages`. `TextTests` checks the rest.
 
-**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports.
+**Plans and billing.** `PlanCatalogue` holds the configured plans, `Billing` the providers. `WorkspaceShell` loads what the frame shows of a workspace:
+brand, note about usage, and whether reports are closed. `SiteContexts` opens nothing in a closed workspace, so reports and exports need no check of their own.
+Other doors to the data, such as an API, must ask `PlanService.IsClosedAsync`.
+
+**Brands.** `Brands` has the page, the two public addresses and `BrandedMail`, which gives a letter logo, colour and address. `DnsDomainRecords` looks up
+TXT records; tests use their own `IDomainRecords`.
+
+**Log events.** 3001 to 3099 pages (3061 to 3064 protection and single sign-on), 3101 to 3199 alerts and email reports, 3201 to 3299 brands.
