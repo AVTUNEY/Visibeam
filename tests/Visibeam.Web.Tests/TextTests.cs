@@ -3,11 +3,17 @@ using System.Globalization;
 using System.Resources;
 using System.Text.RegularExpressions;
 using Visibeam.Analytics.Lists;
+using Visibeam.Domain.Accounts;
 using Visibeam.Domain.Audiences;
 using Visibeam.Domain.Events;
 using Visibeam.Domain.Reporting;
+using Visibeam.Domain.Workspaces;
 using Visibeam.Storage.Accounts;
+using Visibeam.Storage.Administration;
 using Visibeam.Storage.Audiences;
+using Visibeam.Storage.Auditing;
+using Visibeam.Storage.Moving;
+using Visibeam.Storage.Workspaces;
 using Visibeam.Web.Hosting;
 using Visibeam.Web.Resources;
 
@@ -42,6 +48,15 @@ public sealed partial class TextTests
             .. Enum.GetNames<FilterOperator>(),
             .. Enum.GetNames<HeadlineMetric>(),
             .. Enum.GetNames<ListKind>(),
+            .. Enum.GetNames<WorkspaceRole>().Select(static name => $"Role{name}"),
+            .. Enum.GetNames<WorkspaceRight>().Select(static name => $"Right{name}"),
+            .. Enum.GetNames<InstallationRole>().Select(static name => $"Installation{name}"),
+            .. Enum.GetNames<WorkspaceCreation>().Select(static name => $"Creation{name}"),
+            .. Enum.GetNames<InvitationLifetime>().Select(static name => $"Lifetime{name}"),
+            .. Enum.GetNames<AuditAction>().Select(static name => $"Audit{name}"),
+            .. Enum.GetNames<WorkspaceProblem>().Skip(1).Select(static name => $"Workspace{name}"),
+            .. Enum.GetNames<AdministrationProblem>().Skip(1).Select(static name => $"Administration{name}"),
+            .. Enum.GetNames<MoveProblem>().Skip(1).Select(static name => $"Move{name}"),
             .. Enum.GetNames<CohortActionKind>().SelectMany(static name => new[] { $"Action{name}", $"Action{name}Words", $"Action{name}Value" }),
             .. Enum.GetNames<AudienceKind>().SelectMany(static name => new[] { name, $"{name}s", $"{name}sHelp", $"No{name}s", $"New{name}", $"Edit{name}", $"{name}Filters" }),
             .. Enum.GetNames<AudienceProblem>().Where(static name => name != nameof(AudienceProblem.None)).Select(static name => $"Audience{name}"),
