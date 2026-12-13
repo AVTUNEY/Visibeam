@@ -90,6 +90,7 @@
   <data name="AllGoals" xml:space="preserve"><value>All goals</value></data>
   <data name="AllIssues" xml:space="preserve"><value>All issues</value></data>
   <data name="AllReleases" xml:space="preserve"><value>All releases</value></data>
+  <data name="AllReplays" xml:space="preserve"><value>All replays</value></data>
   <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
   <data name="AllValues" xml:space="preserve"><value>All values</value></data>
   <data name="AllWorkspaces" xml:space="preserve"><value>Everywhere</value></data>
@@ -138,6 +139,8 @@
   <data name="AuditPersonDeleted" xml:space="preserve"><value>Deleted a person</value></data>
   <data name="AuditPersonDisabled" xml:space="preserve"><value>Disabled a person</value></data>
   <data name="AuditPersonEnabled" xml:space="preserve"><value>Enabled a person</value></data>
+  <data name="AuditRecorderChanged" xml:space="preserve"><value>Changed the recorder of a site</value></data>
+  <data name="AuditRecorderState" xml:space="preserve"><value>replays {0}, heatmaps {1}, masking {2}, {3} s, {4} days</value></data>
   <data name="AuditSessionsEnded" xml:space="preserve"><value>Signed out other devices</value></data>
   <data name="AuditSignInFailed" xml:space="preserve"><value>Failed sign-in</value></data>
   <data name="AuditSignedIn" xml:space="preserve"><value>Signed in</value></data>
@@ -407,6 +410,30 @@
   <data name="GroupMonitoring" xml:space="preserve"><value>Monitoring</value></data>
   <data name="GroupSignals" xml:space="preserve"><value>Notifications</value></data>
   <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
+  <data name="HeatBand" xml:space="preserve"><value>{0} of visits</value></data>
+  <data name="HeatClick" xml:space="preserve"><value>Clicks</value></data>
+  <data name="HeatClicks" xml:space="preserve"><value>Clicks</value></data>
+  <data name="HeatDepth" xml:space="preserve"><value>Part of the page</value></data>
+  <data name="HeatElement" xml:space="preserve"><value>Element</value></data>
+  <data name="HeatFailed" xml:space="preserve"><value>The picture of the page could not be shown. The table below is complete.</value></data>
+  <data name="HeatFewer" xml:space="preserve"><value>Fewer clicks</value></data>
+  <data name="HeatFewerVisits" xml:space="preserve"><value>Fewer visits</value></data>
+  <data name="HeatFind" xml:space="preserve"><value>Find a page</value></data>
+  <data name="HeatFrame" xml:space="preserve"><value>Picture of {0} with its heatmap</value></data>
+  <data name="HeatLoading" xml:space="preserve"><value>Loading the picture of the page…</value></data>
+  <data name="HeatMore" xml:space="preserve"><value>More clicks</value></data>
+  <data name="HeatMoreVisits" xml:space="preserve"><value>More visits</value></data>
+  <data name="HeatPictureOf" xml:space="preserve"><value>The picture was taken {0}. Clicks on windows of another width are scaled to it.</value></data>
+  <data name="HeatReached" xml:space="preserve"><value>At least {0}</value></data>
+  <data name="HeatReady" xml:space="preserve"><value>The picture is ready</value></data>
+  <data name="HeatScroll" xml:space="preserve"><value>Scroll depth</value></data>
+  <data name="HeatShare" xml:space="preserve"><value>Share</value></data>
+  <data name="HeatTypicalDepth" xml:space="preserve"><value>Half of the visits saw at least {0} of the page.</value></data>
+  <data name="HeatWidth" xml:space="preserve"><value>Width of the window</value></data>
+  <data name="Heatmaps" xml:space="preserve"><value>Heatmaps</value></data>
+  <data name="HeatmapsKept" xml:space="preserve"><value>Clicks and scrolls of {0}% of visits are counted and deleted after {1} days.</value></data>
+  <data name="HeatmapsOff" xml:space="preserve"><value>Heatmaps are switched off</value></data>
+  <data name="HeatmapsStopped" xml:space="preserve"><value>Heatmaps are switched off. Earlier data stays until it expires.</value></data>
   <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Hostnames" xml:space="preserve"><value>Hostnames</value></data>
   <data name="IgnoreIssue" xml:space="preserve"><value>Ignore</value></data>
@@ -498,6 +525,10 @@
   <data name="MailIsOn" xml:space="preserve"><value>This installation can send links for forgotten passwords.</value></data>
   <data name="ManageAudiences" xml:space="preserve"><value>Manage segments and cohorts</value></data>
   <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
+  <data name="MaskingModerate" xml:space="preserve"><value>Moderate</value></data>
+  <data name="MaskingModerateHelp" xml:space="preserve"><value>The text of your pages is recorded. Everything visitors type is hidden. Leave out the parts that show personal data.</value></data>
+  <data name="MaskingStrict" xml:space="preserve"><value>Strict</value></data>
+  <data name="MaskingStrictHelp" xml:space="preserve"><value>All text and everything visitors type is replaced by stars before it leaves the browser.</value></data>
   <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
   <data name="MatchAny" xml:space="preserve"><value>Any of these</value></data>
   <data name="Matches" xml:space="preserve"><value>matches pattern</value></data>
@@ -547,14 +578,18 @@
   <data name="NoFunnelsHelp" xml:space="preserve"><value>Name the pages and events that lead to a purchase or a sign-up, in order.</value></data>
   <data name="NoGoals" xml:space="preserve"><value>No goals yet</value></data>
   <data name="NoGoalsHelp" xml:space="preserve"><value>Choose a page such as /thank-you or an event such as sign-up.</value></data>
+  <data name="NoHeat" xml:space="preserve"><value>Nothing was recorded in this period.</value></data>
   <data name="NoLinkFound" xml:space="preserve"><value>No link matches {0}.</value></data>
   <data name="NoLinks" xml:space="preserve"><value>No links yet</value></data>
   <data name="NoLinksHelp" xml:space="preserve"><value>A link has a short address that leads to any page and counts every click. Use it in posts, emails and on paper.</value></data>
   <data name="NoMatch" xml:space="preserve"><value>Nothing matches.</value></data>
+  <data name="NoPagePicture" xml:space="preserve"><value>There is no picture of this page at this width yet. One arrives with the next recorded visit. The table below is complete.</value></data>
   <data name="NoPixelFound" xml:space="preserve"><value>No pixel matches {0}.</value></data>
   <data name="NoPixels" xml:space="preserve"><value>No pixels yet</value></data>
   <data name="NoPixelsHelp" xml:space="preserve"><value>A pixel is an invisible image that counts every time it is shown. Use it where no script can run, such as a newsletter.</value></data>
   <data name="NoReferrer" xml:space="preserve"><value>No referrer</value></data>
+  <data name="NoReplays" xml:space="preserve"><value>No replays in this period. A new one appears a few seconds after a chosen visit begins.</value></data>
+  <data name="NoSavedReplays" xml:space="preserve"><value>No saved replays. Open a replay and give it a name to keep it.</value></data>
   <data name="NoSavedReportsHelp" xml:space="preserve"><value>Somebody with the right to change this site can add the first one.</value></data>
   <data name="NoSchedules" xml:space="preserve"><value>No email reports yet.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>No segments yet.</value></data>
@@ -579,7 +614,11 @@
   <data name="NothingFound" xml:space="preserve"><value>Nothing found.</value></data>
   <data name="NothingInPeriod" xml:space="preserve"><value>Nothing in this period.</value></data>
   <data name="NothingToCompare" xml:space="preserve"><value>Nothing to compare with</value></data>
+  <data name="NothingToRecord" xml:space="preserve"><value>There is nothing to record here</value></data>
+  <data name="NothingToRecordHelp" xml:space="preserve"><value>Links and pixels have no pages of their own, so they have no replays and no heatmaps.</value></data>
   <data name="NumbersFailed" xml:space="preserve"><value>The numbers did not load</value></data>
+  <data name="OccurrenceReplay" xml:space="preserve"><value>Replay</value></data>
+  <data name="OccurrenceWatch" xml:space="preserve"><value>Watch what happened</value></data>
   <data name="Occurrences" xml:space="preserve"><value>Times</value></data>
   <data name="Older" xml:space="preserve"><value>Older</value></data>
   <data name="OneTimeLink" xml:space="preserve"><value>One-time link</value></data>
@@ -668,8 +707,14 @@
   <data name="QuestionEventRows" xml:space="preserve"><value>What came with each event?</value></data>
   <data name="QuestionEvents" xml:space="preserve"><value>What do visitors do?</value></data>
   <data name="QuestionFeed" xml:space="preserve"><value>Latest activity</value></data>
+  <data name="QuestionHeatClicks" xml:space="preserve"><value>Where visitors click on {0}</value></data>
+  <data name="QuestionHeatDepths" xml:space="preserve"><value>How much of the page was seen</value></data>
+  <data name="QuestionHeatElements" xml:space="preserve"><value>Most clicked elements</value></data>
+  <data name="QuestionHeatPages" xml:space="preserve"><value>Pages</value></data>
+  <data name="QuestionHeatScroll" xml:space="preserve"><value>How far visitors see on {0}</value></data>
   <data name="QuestionIssues" xml:space="preserve"><value>What is broken</value></data>
   <data name="QuestionJourneys" xml:space="preserve"><value>Which ways do visitors take?</value></data>
+  <data name="QuestionKeepReplay" xml:space="preserve"><value>Keep this replay</value></data>
   <data name="QuestionLatest" xml:space="preserve"><value>The latest time</value></data>
   <data name="QuestionLog" xml:space="preserve"><value>What happened, one by one?</value></data>
   <data name="QuestionNow" xml:space="preserve"><value>What is happening now?</value></data>
@@ -677,13 +722,16 @@
   <data name="QuestionOccurrences" xml:space="preserve"><value>Every time it happened</value></data>
   <data name="QuestionPages" xml:space="preserve"><value>What do they look at?</value></data>
   <data name="QuestionPeople" xml:space="preserve"><value>Where are they?</value></data>
+  <data name="QuestionReplays" xml:space="preserve"><value>What visitors did</value></data>
   <data name="QuestionRetention" xml:space="preserve"><value>Do visitors come back?</value></data>
   <data name="QuestionRevenue" xml:space="preserve"><value>What earns the money?</value></data>
+  <data name="QuestionSavedReplays" xml:space="preserve"><value>Saved replays</value></data>
   <data name="QuestionSessionActivity" xml:space="preserve"><value>What did they do?</value></data>
   <data name="QuestionSessionFacts" xml:space="preserve"><value>What is known?</value></data>
   <data name="QuestionSessionLinked" xml:space="preserve"><value>Other sessions of this identity</value></data>
   <data name="QuestionSessionNames" xml:space="preserve"><value>What did your site tell us about visitors?</value></data>
   <data name="QuestionSessionProperties" xml:space="preserve"><value>What did your site tell us?</value></data>
+  <data name="QuestionSessionReplays" xml:space="preserve"><value>Replays of this session</value></data>
   <data name="QuestionSessionRows" xml:space="preserve"><value>Who has which?</value></data>
   <data name="QuestionSessions" xml:space="preserve"><value>Who came?</value></data>
   <data name="QuestionSlow" xml:space="preserve"><value>Where {0} is slow or fast</value></data>
@@ -721,6 +769,26 @@
   <data name="Recipients" xml:space="preserve"><value>Recipients</value></data>
   <data name="RecipientsHelp" xml:space="preserve"><value>Members of this workspace. Each gets it in their own language.</value></data>
   <data name="Reconnect" xml:space="preserve"><value>Reload</value></data>
+  <data name="RecorderAskMember" xml:space="preserve"><value>A member of the workspace can switch it on in the settings of the site.</value></data>
+  <data name="RecorderDays" xml:space="preserve"><value>{0} days</value></data>
+  <data name="RecorderHeatmap" xml:space="preserve"><value>Count clicks and scroll depth for heatmaps</value></data>
+  <data name="RecorderHeatmapRate" xml:space="preserve"><value>Visits for heatmaps, percent</value></data>
+  <data name="RecorderIntro" xml:space="preserve"><value>Everything here is off until you switch it on. Tell your visitors about it where the law asks for it.</value></data>
+  <data name="RecorderKeep" xml:space="preserve"><value>Keep recordings for</value></data>
+  <data name="RecorderLeftOut" xml:space="preserve"><value>Elements to leave out</value></data>
+  <data name="RecorderLeftOutHint" xml:space="preserve"><value>One simple CSS selector per line, such as .account-number or #balance. Passwords and payment fields are always left out.</value></data>
+  <data name="RecorderLeftOutInvalid" xml:space="preserve"><value>Use tags, classes, ids and attributes only, one per line.</value></data>
+  <data name="RecorderLongest" xml:space="preserve"><value>Longest recording</value></data>
+  <data name="RecorderMarks" xml:space="preserve"><value>An element in your page can also be left out with the attribute</value></data>
+  <data name="RecorderMasking" xml:space="preserve"><value>What is hidden</value></data>
+  <data name="RecorderOffHelp" xml:space="preserve"><value>The recorder is off until somebody switches it on for this site. It hides what visitors type, and all text unless you choose otherwise.</value></data>
+  <data name="RecorderOffWord" xml:space="preserve"><value>off</value></data>
+  <data name="RecorderOpenSettings" xml:space="preserve"><value>Open the recorder settings</value></data>
+  <data name="RecorderRateInvalid" xml:space="preserve"><value>Choose whole numbers from 1 to 100.</value></data>
+  <data name="RecorderReplay" xml:space="preserve"><value>Record replays</value></data>
+  <data name="RecorderReplayRate" xml:space="preserve"><value>Visits to record, percent</value></data>
+  <data name="RecorderSaved" xml:space="preserve"><value>Saved. It applies within 15 seconds.</value></data>
+  <data name="RecorderTitle" xml:space="preserve"><value>Replays and heatmaps</value></data>
   <data name="RecoveryHelp" xml:space="preserve"><value>Enter your email. If there is an account, we send a link that works once, for an hour.</value></data>
   <data name="RecoveryMailIgnore" xml:space="preserve"><value>If you did not ask for it, ignore this message. Your password stays as it is.</value></data>
   <data name="RecoveryMailIntro" xml:space="preserve"><value>Hello {0}, open this link to choose a new password. It works once, for an hour.</value></data>
@@ -735,6 +803,49 @@
   <data name="RemoveMember" xml:space="preserve"><value>Remove</value></data>
   <data name="RemoveMemberHelp" xml:space="preserve"><value>They lose access at once. Invitations they made stop working.</value></data>
   <data name="RemoveNamed" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Replay" xml:space="preserve"><value>Replay</value></data>
+  <data name="ReplayAnyLength" xml:space="preserve"><value>Any length</value></data>
+  <data name="ReplayAtLeast" xml:space="preserve"><value>At least {0}</value></data>
+  <data name="ReplayClicked" xml:space="preserve"><value>Clicked</value></data>
+  <data name="ReplayDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="ReplayDeleteNow" xml:space="preserve"><value>Delete for good</value></data>
+  <data name="ReplayExplained" xml:space="preserve"><value>The page is rebuilt from what the recorder sent. Pictures, embedded frames and everything that was left out appear as grey areas, hidden text as stars.</value></data>
+  <data name="ReplayFailed" xml:space="preserve"><value>This replay could not be loaded</value></data>
+  <data name="ReplayFind" xml:space="preserve"><value>Find a visitor, page or name</value></data>
+  <data name="ReplayFirstPage" xml:space="preserve"><value>First page</value></data>
+  <data name="ReplayFrame" xml:space="preserve"><value>Recorded page</value></data>
+  <data name="ReplayHappenings" xml:space="preserve"><value>What happened</value></data>
+  <data name="ReplayLeastLength" xml:space="preserve"><value>Least length</value></data>
+  <data name="ReplayLength" xml:space="preserve"><value>Length</value></data>
+  <data name="ReplayLoading" xml:space="preserve"><value>Loading the replay…</value></data>
+  <data name="ReplayMomentError" xml:space="preserve"><value>Error {0}</value></data>
+  <data name="ReplayMomentEvent" xml:space="preserve"><value>Event {0}</value></data>
+  <data name="ReplayMomentView" xml:space="preserve"><value>Opened {0}</value></data>
+  <data name="ReplayName" xml:space="preserve"><value>Name</value></data>
+  <data name="ReplayNameRequired" xml:space="preserve"><value>Give it a name of up to 100 characters.</value></data>
+  <data name="ReplayNotChanged" xml:space="preserve"><value>The replay could not be changed. Try again.</value></data>
+  <data name="ReplayNotPlayable" xml:space="preserve"><value>This replay cannot be played. Its beginning may not have arrived.</value></data>
+  <data name="ReplayPages" xml:space="preserve"><value>Pages</value></data>
+  <data name="ReplayPause" xml:space="preserve"><value>Pause</value></data>
+  <data name="ReplayPlay" xml:space="preserve"><value>Play</value></data>
+  <data name="ReplayPosition" xml:space="preserve"><value>Position in the replay</value></data>
+  <data name="ReplayReady" xml:space="preserve"><value>The replay is ready</value></data>
+  <data name="ReplayRelease" xml:space="preserve"><value>Stop keeping</value></data>
+  <data name="ReplayRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="ReplaySave" xml:space="preserve"><value>Save</value></data>
+  <data name="ReplaySaveHint" xml:space="preserve"><value>A saved replay stays when others expire. It goes when the site is reset or deleted.</value></data>
+  <data name="ReplaySavedHint" xml:space="preserve"><value>This replay is saved and does not expire.</value></data>
+  <data name="ReplaySession" xml:space="preserve"><value>Open the session</value></data>
+  <data name="ReplaySkipIdle" xml:space="preserve"><value>Skip idle time</value></data>
+  <data name="ReplaySpeed" xml:space="preserve"><value>Speed</value></data>
+  <data name="ReplayStarted" xml:space="preserve"><value>Started</value></data>
+  <data name="ReplayTyped" xml:space="preserve"><value>Typed into a field</value></data>
+  <data name="Replays" xml:space="preserve"><value>Replays</value></data>
+  <data name="ReplaysAll" xml:space="preserve"><value>In this period</value></data>
+  <data name="ReplaysKept" xml:space="preserve"><value>{0}% of visits are recorded. Replays are deleted after {1} days unless they are saved.</value></data>
+  <data name="ReplaysOff" xml:space="preserve"><value>Replays are switched off</value></data>
+  <data name="ReplaysSaved" xml:space="preserve"><value>Saved</value></data>
+  <data name="ReplaysStopped" xml:space="preserve"><value>Recording is switched off. Earlier replays stay until they expire.</value></data>
   <data name="Report" xml:space="preserve"><value>Report</value></data>
   <data name="Reports" xml:space="preserve"><value>Reports</value></data>
   <data name="ResetData" xml:space="preserve"><value>Reset data</value></data>
@@ -1055,6 +1166,9 @@
   <data name="WhyList" xml:space="preserve"><value>Largest movements</value></data>
   <data name="WhyMethod" xml:space="preserve"><value>Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.</value></data>
   <data name="WhyShare" xml:space="preserve"><value>Share</value></data>
+  <data name="WidthMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="WidthNarrow" xml:space="preserve"><value>Narrow</value></data>
+  <data name="WidthWide" xml:space="preserve"><value>Wide</value></data>
   <data name="Window" xml:space="preserve"><value>Time between two steps, at most</value></data>
   <data name="WindowDays" xml:space="preserve"><value>Days</value></data>
   <data name="WindowHours" xml:space="preserve"><value>Hours</value></data>

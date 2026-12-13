@@ -1,0 +1,32 @@
+@page "/w/{Slug}/{SiteId:guid}/replays/{VisitId:guid}"
+@attribute [Authorize]
+@inherits ReportPage<ReplayData>
+@inject ReplayLoader Loader
+
+<PageTitle>@Text["Replay"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address && !IsUnknown)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Replays" Activity="State?.Activity" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasPeriod="false" HasFilters="false">
+        <ReplayView @key="VisitId" Data="State!.Data!" Address="address" Context="context" OnChanged="RefreshAsync" />
+    </SiteFrame>
+}
+
+@code {
+    [Parameter]
+    public Guid VisitId { get; set; }
+
+    private bool IsUnknown => State is { IsWaiting: true } or { Data.IsMissing: true };
+
+    protected override bool IsOutOfDate(ReportState<ReplayData> state) => false;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await base.OnParametersSetAsync();
+        if (IsUnknown)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    protected override Task<ReplayData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, VisitId, cancellationToken);
+}

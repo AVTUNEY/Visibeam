@@ -1,0 +1,58 @@
+@using Visibeam.Components.Charts
+@implements IAsyncDisposable
+@inject IJSRuntime Script
+
+<figure class="heat" data-state="loading" @ref="_element">
+    <div class="screen">
+        <iframe data-source="@StageHref" title="@Title" sandbox="allow-scripts allow-same-origin"></iframe>
+        <p data-message role="status">@LoadingText</p>
+    </div>
+    <figcaption>
+        <span>@LowText</span>
+        <i data-kind="@(Model.Bands.Count > 0 ? "depth" : "clicks")" aria-hidden="true"></i>
+        <span>@HighText</span>
+    </figcaption>
+</figure>
+
+@code {
+    private ElementReference _element;
+    private ChartScript _page = null!;
+    private PageHeatModel? _drawn;
+
+    [Parameter, EditorRequired]
+    public required string StageHref { get; set; }
+
+    [Parameter, EditorRequired]
+    public required PageHeatModel Model { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string LoadingText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ReadyText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string FailedText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string LowText { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string HighText { get; set; }
+
+    public ValueTask DisposeAsync() => _page.DisposeAsync();
+
+    protected override void OnInitialized() => _page = new(Script, "openPage", ChartScript.Replay);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!ReferenceEquals(_drawn, Model))
+        {
+            _drawn = Model;
+            await _page.DrawAsync(_element, Model.ToScript(ReadyText, FailedText));
+        }
+    }
+}

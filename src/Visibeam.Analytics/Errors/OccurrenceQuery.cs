@@ -18,7 +18,7 @@ public static class OccurrenceQuery
             $"""
             select events.id, events.occurred_at, events.session_id, events.name, events.message, events.stack, events.frames, events.tags,
                 events.is_handled, events.release, events.environment, events.path, events.hostname, events.browser, events.operating_system,
-                events.device, events.screen, events.country, events.city
+                events.device, events.screen, events.country, events.city, events.visit_id
             from {ErrorSql.Source}
             where {ErrorSql.Matching(sql, filter)}{(occurrenceId is { } id ? $" and events.id = {sql.Add(id)}" : "")}
             order by events.occurred_at desc, events.id
@@ -49,6 +49,7 @@ public static class OccurrenceQuery
         Screen = Text(reader, 16),
         Country = Text(reader, 17),
         City = Text(reader, 18),
+        VisitId = reader.GetGuid(19),
     };
 
     private static IReadOnlyList<T> Json<T>(NpgsqlDataReader reader, int column) =>

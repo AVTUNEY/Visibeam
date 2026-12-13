@@ -1,0 +1,114 @@
+Replays|Replays|ჩანაწერები
+Replay|Replay|ჩანაწერი
+Heatmaps|Heatmaps|სითბური რუკები
+ReplaysOff|Replays are switched off|ჩანაწერები გამორთულია
+HeatmapsOff|Heatmaps are switched off|სითბური რუკები გამორთულია
+RecorderOffHelp|The recorder is off until somebody switches it on for this site. It hides what visitors type, and all text unless you choose otherwise.|ჩამწერი გამორთულია, სანამ ვინმე ამ საიტისთვის არ ჩართავს. ის მალავს ყველაფერს, რასაც ვიზიტორები წერენ, და მთელ ტექსტსაც, თუ სხვას არ აირჩევთ.
+RecorderOpenSettings|Open the recorder settings|ჩამწერის პარამეტრების გახსნა
+RecorderAskMember|A member of the workspace can switch it on in the settings of the site.|მისი ჩართვა სამუშაო სივრცის წევრს შეუძლია საიტის პარამეტრებში.
+NothingToRecord|There is nothing to record here|აქ ჩასაწერი არაფერია
+NothingToRecordHelp|Links and pixels have no pages of their own, so they have no replays and no heatmaps.|ბმულებსა და პიქსელებს საკუთარი გვერდები არ აქვს, ამიტომ არც ჩანაწერები აქვს და არც სითბური რუკები.
+ReplaysAll|In this period|ამ პერიოდში
+ReplaysSaved|Saved|შენახული
+QuestionReplays|What visitors did|რას აკეთებდნენ ვიზიტორები
+QuestionSavedReplays|Saved replays|შენახული ჩანაწერები
+ReplayFind|Find a visitor, page or name|ვიზიტორის, გვერდის ან სახელის ძებნა
+ReplayLeastLength|Least length|უმცირესი ხანგრძლივობა
+ReplayAnyLength|Any length|ნებისმიერი
+ReplayAtLeast|At least {0}|სულ მცირე {0}
+NoReplays|No replays in this period. A new one appears a few seconds after a chosen visit begins.|ამ პერიოდში ჩანაწერები არ არის. ახალი შერჩეული ვიზიტის დაწყებიდან რამდენიმე წამში ჩნდება.
+NoSavedReplays|No saved replays. Open a replay and give it a name to keep it.|შენახული ჩანაწერები არ არის. გახსენით ჩანაწერი და დაარქვით სახელი, რომ შეინახოთ.
+ReplaysKept|{0}% of visits are recorded. Replays are deleted after {1} days unless they are saved.|იწერება ვიზიტების {0}%. ჩანაწერები იშლება {1} დღის შემდეგ, თუ შენახული არ არის.
+ReplaysStopped|Recording is switched off. Earlier replays stay until they expire.|ჩაწერა გამორთულია. ძველი ჩანაწერები ვადის გასვლამდე რჩება.
+ReplayFirstPage|First page|პირველი გვერდი
+ReplayPages|Pages|გვერდები
+ReplayLength|Length|ხანგრძლივობა
+ReplayStarted|Started|დაიწყო
+AllReplays|All replays|ყველა ჩანაწერი
+ReplaySession|Open the session|სესიის გახსნა
+ReplayExplained|The page is rebuilt from what the recorder sent. Pictures, embedded frames and everything that was left out appear as grey areas, hidden text as stars.|გვერდი აწყობილია ჩამწერის გამოგზავნილი მონაცემებით. სურათები, ჩაშენებული ჩარჩოები და გამოტოვებული ნაწილები ნაცრისფრად ჩანს, დამალული ტექსტი კი ვარსკვლავებით.
+ReplayFailed|This replay could not be loaded|ეს ჩანაწერი ვერ ჩაიტვირთა
+ReplayFrame|Recorded page|ჩაწერილი გვერდი
+ReplayPlay|Play|დაკვრა
+ReplayPause|Pause|პაუზა
+ReplayPosition|Position in the replay|ადგილი ჩანაწერში
+ReplaySpeed|Speed|სიჩქარე
+ReplaySkipIdle|Skip idle time|უმოქმედობის გამოტოვება
+ReplayHappenings|What happened|რა მოხდა
+ReplayClicked|Clicked|დააწკაპუნა
+ReplayTyped|Typed into a field|ჩაწერა ველში
+ReplayMomentView|Opened {0}|გახსნა {0}
+ReplayMomentEvent|Event {0}|მოვლენა {0}
+ReplayMomentError|Error {0}|შეცდომა {0}
+ReplayLoading|Loading the replay…|ჩანაწერი იტვირთება…
+ReplayReady|The replay is ready|ჩანაწერი მზად არის
+ReplayNotPlayable|This replay cannot be played. Its beginning may not have arrived.|ამ ჩანაწერის დაკვრა შეუძლებელია. შესაძლოა, მისმა დასაწყისმა ვერ მოაღწია.
+QuestionKeepReplay|Keep this replay|ჩანაწერის შენახვა
+ReplayName|Name|სახელი
+ReplaySaveHint|A saved replay stays when others expire. It goes when the site is reset or deleted.|შენახული ჩანაწერი რჩება, როცა სხვებს ვადა გასდის. ის იშლება საიტის განულებისას ან წაშლისას.
+ReplaySavedHint|This replay is saved and does not expire.|ეს ჩანაწერი შენახულია და ვადა არ გასდის.
+ReplaySave|Save|შენახვა
+ReplayRename|Rename|გადარქმევა
+ReplayRelease|Stop keeping|შენახვის გაუქმება
+ReplayDelete|Delete|წაშლა
+ReplayDeleteNow|Delete for good|სამუდამოდ წაშლა
+ReplayNameRequired|Give it a name of up to 100 characters.|დაარქვით სახელი, არაუმეტეს 100 ნიშნისა.
+ReplayNotChanged|The replay could not be changed. Try again.|ჩანაწერი ვერ შეიცვალა. სცადეთ ხელახლა.
+QuestionSessionReplays|Replays of this session|ამ სესიის ჩანაწერები
+OccurrenceReplay|Replay|ჩანაწერი
+OccurrenceWatch|Watch what happened|ნახეთ, რა მოხდა
+HeatClick|Clicks|დაწკაპუნებები
+HeatScroll|Scroll depth|გადახვევის სიღრმე
+QuestionHeatPages|Pages|გვერდები
+HeatFind|Find a page|გვერდის ძებნა
+HeatClicks|Clicks|დაწკაპუნებები
+NoHeat|Nothing was recorded in this period.|ამ პერიოდში არაფერი ჩაწერილა.
+HeatmapsKept|Clicks and scrolls of {0}% of visits are counted and deleted after {1} days.|ითვლება ვიზიტების {0}%-ის დაწკაპუნებები და გადახვევა. ისინი {1} დღის შემდეგ იშლება.
+HeatmapsStopped|Heatmaps are switched off. Earlier data stays until it expires.|სითბური რუკები გამორთულია. ძველი მონაცემები ვადის გასვლამდე რჩება.
+QuestionHeatClicks|Where visitors click on {0}|სად აწკაპუნებენ გვერდზე {0}
+QuestionHeatScroll|How far visitors see on {0}|სადამდე ნახულობენ გვერდს {0}
+HeatWidth|Width of the window|ფანჯრის სიგანე
+WidthWide|Wide|ფართო
+WidthMedium|Medium|საშუალო
+WidthNarrow|Narrow|ვიწრო
+NoPagePicture|There is no picture of this page at this width yet. One arrives with the next recorded visit. The table below is complete.|ამ სიგანის გვერდის სურათი ჯერ არ არის. ის მომდევნო ჩაწერილ ვიზიტს მოჰყვება. ქვემოთ ცხრილი სრულია.
+HeatFrame|Picture of {0} with its heatmap|გვერდის {0} სურათი სითბური რუკით
+HeatLoading|Loading the picture of the page…|გვერდის სურათი იტვირთება…
+HeatReady|The picture is ready|სურათი მზად არის
+HeatFailed|The picture of the page could not be shown. The table below is complete.|გვერდის სურათი ვერ გამოჩნდა. ქვემოთ ცხრილი სრულია.
+HeatFewer|Fewer clicks|ნაკლები დაწკაპუნება
+HeatMore|More clicks|მეტი დაწკაპუნება
+HeatFewerVisits|Fewer visits|ნაკლები ვიზიტი
+HeatMoreVisits|More visits|მეტი ვიზიტი
+HeatPictureOf|The picture was taken {0}. Clicks on windows of another width are scaled to it.|სურათი გადაღებულია: {0}. სხვა სიგანის ფანჯრების დაწკაპუნებები მასზეა მორგებული.
+QuestionHeatElements|Most clicked elements|ყველაზე ხშირად დაწკაპუნებული ელემენტები
+HeatElement|Element|ელემენტი
+HeatShare|Share|წილი
+QuestionHeatDepths|How much of the page was seen|გვერდის რა ნაწილი ნახეს
+HeatDepth|Part of the page|გვერდის ნაწილი
+HeatReached|At least {0}|სულ მცირე {0}
+HeatTypicalDepth|Half of the visits saw at least {0} of the page.|ვიზიტების ნახევარმა გვერდის სულ მცირე {0} ნახა.
+HeatBand|{0} of visits|ვიზიტების {0}
+RecorderTitle|Replays and heatmaps|ჩანაწერები და სითბური რუკები
+RecorderIntro|Everything here is off until you switch it on. Tell your visitors about it where the law asks for it.|აქ ყველაფერი გამორთულია, სანამ არ ჩართავთ. აცნობეთ ვიზიტორებს იქ, სადაც ამას კანონი მოითხოვს.
+RecorderReplay|Record replays|ჩანაწერების გაკეთება
+RecorderHeatmap|Count clicks and scroll depth for heatmaps|დაწკაპუნებებისა და გადახვევის დათვლა სითბური რუკებისთვის
+RecorderReplayRate|Visits to record, percent|ჩასაწერი ვიზიტები, პროცენტი
+RecorderHeatmapRate|Visits for heatmaps, percent|ვიზიტები სითბური რუკებისთვის, პროცენტი
+RecorderRateInvalid|Choose whole numbers from 1 to 100.|აირჩიეთ მთელი რიცხვები 1-დან 100-მდე.
+RecorderMasking|What is hidden|რა იმალება
+MaskingStrict|Strict|მკაცრი
+MaskingModerate|Moderate|ზომიერი
+MaskingStrictHelp|All text and everything visitors type is replaced by stars before it leaves the browser.|მთელი ტექსტი და ყველაფერი, რასაც ვიზიტორები წერენ, ვარსკვლავებით იცვლება, სანამ ბრაუზერს დატოვებს.
+MaskingModerateHelp|The text of your pages is recorded. Everything visitors type is hidden. Leave out the parts that show personal data.|თქვენი გვერდების ტექსტი იწერება. იმალება ყველაფერი, რასაც ვიზიტორები წერენ. გამოტოვეთ ნაწილები, რომლებიც პირად მონაცემებს აჩვენებს.
+RecorderLongest|Longest recording|უგრძესი ჩანაწერი
+RecorderKeep|Keep recordings for|ჩანაწერების შენახვის ვადა
+RecorderDays|{0} days|{0} დღე
+RecorderLeftOut|Elements to leave out|გამოსატოვებელი ელემენტები
+RecorderLeftOutHint|One simple CSS selector per line, such as .account-number or #balance. Passwords and payment fields are always left out.|თითო სტრიქონზე ერთი მარტივი CSS სელექტორი, მაგალითად .account-number ან #balance. პაროლები და გადახდის ველები ყოველთვის გამოტოვებულია.
+RecorderLeftOutInvalid|Use tags, classes, ids and attributes only, one per line.|გამოიყენეთ მხოლოდ ტეგები, კლასები, იდენტიფიკატორები და ატრიბუტები, თითო სტრიქონზე ერთი.
+RecorderMarks|An element in your page can also be left out with the attribute|გვერდზე ელემენტის გამოტოვება ამ ატრიბუტითაც შეიძლება:
+RecorderSaved|Saved. It applies within 15 seconds.|შენახულია. ამოქმედდება 15 წამში.
+RecorderOffWord|off|გამორთული
+AuditRecorderChanged|Changed the recorder of a site|შეცვალა საიტის ჩამწერი
+AuditRecorderState|replays {0}, heatmaps {1}, masking {2}, {3} s, {4} days|ჩანაწერები {0}, სითბური რუკები {1}, დამალვა {2}, {3} წმ, {4} დღე

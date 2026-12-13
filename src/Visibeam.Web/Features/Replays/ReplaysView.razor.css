@@ -1,0 +1,9 @@
+.parts { padding-top: var(--s5); }
+
+.tools { display: grid; gap: var(--s3); align-items: end; }
+
+.none { padding: var(--s3) 0; color: var(--ink-3); font-size: var(--size-2); }
+
+@media (width >= 720px) {
+  .tools { grid-template-columns: minmax(0, 1fr) 220px; }
+}

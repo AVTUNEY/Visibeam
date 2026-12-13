@@ -1,0 +1,16 @@
+@page "/w/{Slug}/{SiteId:guid}/replays"
+@attribute [Authorize]
+@inherits ReportPage<ReplaysData>
+@inject ReplaysLoader Loader
+
+<PageTitle>@Text["Replays"], @Context?.Site.Name</PageTitle>
+@if (Context is { } context && Address is { } address)
+{
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Replays" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" HasComparison="false" HasPeriod="@(!new ReplayChoices(address).IsSaved)" OnAudiencesChanged="ReloadContextAsync">
+        <ReplaysView Data="State!.Data!" Address="address" Context="context" />
+    </SiteFrame>
+}
+
+@code {
+    protected override Task<ReplaysData> LoadAsync(ReportRequest request, CancellationToken cancellationToken) => Loader.LoadAsync(request, cancellationToken);
+}

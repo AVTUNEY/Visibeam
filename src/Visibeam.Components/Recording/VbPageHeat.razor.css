@@ -1,0 +1,17 @@
+.heat { display: grid; gap: var(--s3); margin: 0; }
+
+.screen { position: relative; overflow: hidden; height: min(76vh, 900px); border: 1px solid var(--rule); border-radius: var(--corner-control); background: var(--sunk); }
+
+iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: light; }
+
+[data-message] { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s4); color: var(--ink-2); font-size: var(--size-2); text-align: center; pointer-events: none; }
+
+.heat[data-state='ready'] [data-message] { clip-path: inset(50%); }
+
+figcaption { display: flex; align-items: center; gap: var(--s2); color: var(--ink-2); font-size: var(--size-1); }
+
+figcaption i { width: 120px; height: 8px; border-radius: var(--pill); }
+
+figcaption i[data-kind='clicks'] { background: var(--heat); }
+
+figcaption i[data-kind='depth'] { background: var(--depth); }

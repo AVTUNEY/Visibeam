@@ -1,4 +1,5 @@
 using Visibeam.Analytics.Querying;
+using Visibeam.Analytics.Recording;
 using Visibeam.Analytics.Sessions;
 using Visibeam.Web.Features.Reports;
 
@@ -8,6 +9,7 @@ public sealed class SessionProfileLoader(ReportRunner runner)
 {
     public const int EventsPerPage = 100;
     public const int MostLinked = 20;
+    public const int MostReplays = 20;
 
     public async Task<SessionProfileData> LoadAsync(ReportRequest request, Guid sessionId, CancellationToken cancellationToken)
     {
@@ -26,6 +28,8 @@ public sealed class SessionProfileLoader(ReportRunner runner)
             context, session => SessionPropertiesQuery.RunAsync(session, siteId, sessionId, cancellationToken), cancellationToken);
         var linked = runner.TryAsync(
             context, session => LinkedSessionsQuery.RunAsync(session, siteId, sessionId, MostLinked, cancellationToken), cancellationToken);
+        var replays = runner.TryAsync(
+            context, session => RecordingQuery.OfSessionAsync(session, siteId, sessionId, MostReplays, cancellationToken), cancellationToken);
         return new()
         {
             Profile = lookup?.Profile,
@@ -34,6 +38,7 @@ public sealed class SessionProfileLoader(ReportRunner runner)
             HasOlder = lookup?.Profile is { } profile && profile.Views + profile.Events > page * (long)EventsPerPage,
             Properties = await properties,
             Linked = await linked,
+            Replays = await replays,
         };
     }
 }

@@ -1,0 +1,3 @@
+.parts { padding-top: var(--s5); }
+
+.note { max-width: 80ch; padding-top: var(--s4); }

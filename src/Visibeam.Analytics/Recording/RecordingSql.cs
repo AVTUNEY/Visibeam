@@ -11,7 +11,7 @@ internal static class RecordingSql
     private static readonly string _visit =
         $"""
         events.site_id = recordings.site_id and events.visit_id = recordings.visit_id and events.kind <> {ReportSql.CustomEvent}
-                and events.occurred_at between recordings.started_at - interval '12 hours' and recordings.ended_at
+                and events.occurred_at between recordings.started_at - interval '2 minutes' and recordings.ended_at
         """;
 
     public static string Columns { get; } =

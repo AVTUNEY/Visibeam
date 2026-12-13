@@ -20,6 +20,13 @@
             <dt>@Text["SessionProfile"]</dt>
             <dd><a href="@SessionHref">@SessionNames.Code(Occurrence.SessionId)</a></dd>
         </div>
+        @if (ReplayHref is not null)
+        {
+            <div>
+                <dt>@Text["OccurrenceReplay"]</dt>
+                <dd><a href="@ReplayHref">@Text["OccurrenceWatch"]</a></dd>
+            </div>
+        }
     </dl>
     @if (Occurrence.Tags.Count > 0)
     {
@@ -63,6 +70,9 @@
 
     [Parameter, EditorRequired]
     public required string SessionHref { get; set; }
+
+    [Parameter]
+    public string? ReplayHref { get; set; }
 
     [Parameter, EditorRequired]
     public required ReportFormat Format { get; set; }

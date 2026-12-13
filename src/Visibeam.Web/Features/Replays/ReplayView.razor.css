@@ -1,0 +1,9 @@
+.back { padding-top: var(--s5); font-size: var(--size-2); }
+
+.back a { display: inline-flex; gap: var(--s1); align-items: center; min-height: 24px; }
+
+.head { display: grid; gap: var(--s2); padding: var(--s4) 0 var(--s5); overflow-wrap: anywhere; }
+
+.facts { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); color: var(--ink-2); font-size: var(--size-2); }
+
+.note { max-width: 80ch; padding-top: var(--s3); }

@@ -3,9 +3,11 @@ using Microsoft.JSInterop;
 
 namespace Visibeam.Components.Charts;
 
-internal sealed class ChartScript(IJSRuntime script, string factory) : IAsyncDisposable
+internal sealed class ChartScript(IJSRuntime script, string factory, string module = ChartScript.Charts) : IAsyncDisposable
 {
-    private const string ModulePath = "./_content/Visibeam.Components/js/charts.js";
+    public const string Replay = "./_content/Visibeam.Components/js/replay.js";
+
+    private const string Charts = "./_content/Visibeam.Components/js/charts.js";
 
     private IJSObjectReference? _module;
     private IJSObjectReference? _chart;
@@ -15,7 +17,7 @@ internal sealed class ChartScript(IJSRuntime script, string factory) : IAsyncDis
     {
         try
         {
-            _module ??= await script.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            _module ??= await script.InvokeAsync<IJSObjectReference>("import", module);
             if (_chart is null)
             {
                 _chart = await _module.InvokeAsync<IJSObjectReference>(factory, element, model);

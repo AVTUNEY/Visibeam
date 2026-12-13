@@ -5,7 +5,7 @@ public sealed record SectionGroup(string TextKey, IReadOnlyList<SiteSection> Sec
     public static IReadOnlyList<SectionGroup> All { get; } =
     [
         new("GroupTraffic", [SiteSection.Overview, SiteSection.Realtime, SiteSection.Breakdown, SiteSection.Compare]),
-        new("GroupBehaviour", [SiteSection.Events, SiteSection.Sessions, SiteSection.Goals, SiteSection.Funnels, SiteSection.Journeys, SiteSection.Retention]),
+        new("GroupBehaviour", [SiteSection.Events, SiteSection.Sessions, SiteSection.Goals, SiteSection.Funnels, SiteSection.Journeys, SiteSection.Retention, SiteSection.Replays, SiteSection.Heatmaps]),
         new("GroupGrowth", [SiteSection.Campaigns, SiteSection.Revenue, SiteSection.Attribution]),
         new("GroupMonitoring", [SiteSection.Vitals, SiteSection.Errors]),
         new("GroupSignals", [SiteSection.Alerts, SiteSection.Schedules]),

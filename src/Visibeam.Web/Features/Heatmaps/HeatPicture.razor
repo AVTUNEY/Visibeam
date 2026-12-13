@@ -1,0 +1,101 @@
+@using Visibeam.Analytics.Recording
+@using Visibeam.Domain.Recording
+@inject IStringLocalizer<Text> Text
+
+<Question Id="picture" Title="@Text[IsClicks ? "QuestionHeatClicks" : "QuestionHeatScroll", Path]" IsWide="true">
+    @if (Widths.Count > 0)
+    {
+        <div class="widths"><VbChoice Label="@Text["HeatWidth"]" Items="Widths" /></div>
+    }
+    @if (Data.Snapshot is null)
+    {
+        <p class="none">@Text["NoPagePicture"]</p>
+    }
+    else if (_model is { } model)
+    {
+        <VbPageHeat StageHref="@Paths.ReplayStage" Model="model" Title="@Text["HeatFrame", Path]" LoadingText="@Text["HeatLoading"]" ReadyText="@Text["HeatReady"]" FailedText="@Text["HeatFailed"]" LowText="@Text[IsClicks ? "HeatFewer" : "HeatFewerVisits"]" HighText="@Text[IsClicks ? "HeatMore" : "HeatMoreVisits"]" />
+        <p class="quiet small">@Text["HeatPictureOf", Context.Format.Moment(Data.Snapshot.TakenAt, BucketUnit.Minute)]</p>
+    }
+</Question>
+@if (Data.Clicks is { } clicks)
+{
+    <Question Id="elements" Title="@Text["QuestionHeatElements"]" IsWide="true">
+        <VbDataTable Columns="@ElementColumns" Rows="@clicks.Elements.Select(item => ElementRow(item, clicks.Clicks)).ToArray()" Caption="@Text["QuestionHeatElements"]" EmptyText="@Text["NothingInPeriod"]" />
+    </Question>
+}
+else if (Data.Scroll is { } scroll)
+{
+    <Question Id="depths" Title="@Text["QuestionHeatDepths"]" IsWide="true">
+        @if (scroll.TypicalDepth is { } typical)
+        {
+            <p class="quiet small">@Text["HeatTypicalDepth", Context.Format.Percent(typical / 100)]</p>
+        }
+        <VbDataTable Columns="@DepthColumns" Rows="@scroll.Steps.Select(step => DepthRow(step, scroll.Visits)).ToArray()" Caption="@Text["QuestionHeatDepths"]" EmptyText="@Text["NothingInPeriod"]" />
+    </Question>
+}
+else
+{
+    <PartFailed />
+}
+
+@code {
+    private PageHeatModel? _model;
+
+    [Parameter, EditorRequired]
+    public required HeatmapsData Data { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Path { get; set; }
+
+    [Parameter, EditorRequired]
+    public required HeatmapChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private bool IsClicks => Choices.Kind == InteractionKind.Click;
+
+    private IReadOnlyList<MenuItem> Widths =>
+    [
+        .. WidthClasses.All.Select(width => (Width: width, Count: Data.Widths?.FirstOrDefault(item => item.Width == width)?.Visits ?? 0)).Where(item => item.Count > 0 || item.Width == Data.Width)
+            .Select(item => new MenuItem($"{Text[$"Width{item.Width}"]} ({Context.Format.Number(item.Count)})", Choices.Of(Path, item.Width), item.Width == Data.Width)),
+    ];
+
+    private IReadOnlyList<TableColumn> ElementColumns => [new(Text["HeatElement"]), new(Text["HeatClicks"], true), new(Text["HeatShare"], true), new(Text["Visits"], true)];
+
+    private IReadOnlyList<TableColumn> DepthColumns => [new(Text["HeatDepth"]), new(Text["Visits"], true), new(Text["HeatShare"], true)];
+
+    protected override void OnParametersSet()
+    {
+        if (Data.Snapshot is not { } snapshot)
+        {
+            _model = null;
+            return;
+        }
+
+        var source = Paths.PageSnapshot(Context.Access.Slug, Context.Site.Id, Path, Data.Width, snapshot.TakenAt);
+        _model = new(
+            source,
+            snapshot.PageWidth,
+            snapshot.PageHeight,
+            ClickHeat.Columns,
+            ClickHeat.Rows,
+            [.. (Data.Clicks?.Spots ?? []).Select(static spot => new HeatSpotModel(spot.Column, spot.Row, spot.Clicks))],
+            [.. (Data.Scroll?.Steps ?? []).Select(step => new HeatBandModel(step.Depth, Share(step.Visits, Data.Scroll!.Visits), Text["HeatBand", Context.Format.Percent(Share(step.Visits, Data.Scroll.Visits))]))]);
+    }
+
+    private static double Share(long part, long all) => all == 0 ? 0 : (double)part / all;
+
+    private TableRow ElementRow(ClickedElement item, long all) => new(
+        [
+            item.Element.Length == 0 ? new(Text["NotSet"], IsQuiet: true) : new(item.Element),
+            new(Context.Format.Number(item.Clicks)),
+            new(Context.Format.Percent(Share(item.Clicks, all))),
+            new(Context.Format.Number(item.Visits)),
+        ],
+        Share(item.Clicks, all));
+
+    private TableRow DepthRow(ScrollStep step, long all) => new(
+        [new(Text["HeatReached", Context.Format.Percent(step.Depth / 100d)]), new(Context.Format.Number(step.Visits)), new(Context.Format.Percent(Share(step.Visits, all)))],
+        Share(step.Visits, all));
+}

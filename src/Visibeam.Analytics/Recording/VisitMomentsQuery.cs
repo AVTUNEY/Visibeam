@@ -27,7 +27,7 @@ public static class VisitMomentsQuery
         TenantSession session, Guid siteId, RecordingRow recording, CancellationToken cancellationToken)
     {
         await using var command = session.Command(_text);
-        foreach (var value in new object[] { siteId, recording.VisitId, recording.StartedAt.AddHours(-12).UtcDateTime, recording.EndedAt.UtcDateTime })
+        foreach (var value in new object[] { siteId, recording.VisitId, recording.StartedAt.AddMinutes(-2).UtcDateTime, recording.EndedAt.UtcDateTime })
         {
             command.Parameters.Add(new() { Value = value });
         }

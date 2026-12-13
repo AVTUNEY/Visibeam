@@ -27,6 +27,9 @@
   --shade: 0 0 0 0.5px rgb(0 0 0 / 10%), 0 12px 40px rgb(0 0 0 / 16%);
   --lift: 0 1px 2px rgb(0 0 0 / 6%), 0 3px 8px rgb(0 0 0 / 10%);
 
+  --heat: linear-gradient(90deg, #ffcc00, #ff9500, #ff3b30, #af002a);
+  --depth: linear-gradient(90deg, rgb(0 113 227 / 5%), rgb(0 113 227 / 60%));
+
   --words: -apple-system, BlinkMacSystemFont, 'Inter', 'FiraGO', system-ui, sans-serif;
   --size-1: 0.75rem;
   --size-2: 0.875rem;

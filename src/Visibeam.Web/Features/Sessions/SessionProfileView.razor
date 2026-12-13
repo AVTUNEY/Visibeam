@@ -1,3 +1,4 @@
+@using Visibeam.Web.Features.Replays
 @inject IStringLocalizer<Text> Text
 
 <p class="back"><a href="@Address.On(SiteSection.Sessions.Path(Context)).Url"><VbIcon Name="IconName.Left" Size="14" /> @Text["SessionsAll"]</a></p>
@@ -39,6 +40,19 @@ else
         <VbPager Label="@Text["SessionActivityPages"]" Summary="@Text["SessionPageNumber", Format.Number(Data.Page)]" PreviousText="@Text["SessionNewer"]" NextText="@Text["SessionOlder"]" PreviousHref="@(Data.Page > 1 ? _choices.UrlOf(Data.Page - 1) : null)" NextHref="@(Data.HasOlder ? _choices.UrlOf(Data.Page + 1) : null)" />
     }
 </Question>
+@if (Data.Replays is not { Count: 0 })
+{
+    <Question Id="replays" Title="@Text["QuestionSessionReplays"]" IsWide="true">
+        @if (Data.Replays is { } replays)
+        {
+            <RecordingTable Rows="replays" Address="Address" Context="Context" />
+        }
+        else
+        {
+            <PartFailed />
+        }
+    </Question>
+}
 <Question Id="properties" Title="@Text["QuestionSessionProperties"]" IsWide="true">
     @if (Data.Properties is not { } properties)
     {
