@@ -16,9 +16,10 @@ public sealed class ScenarioBuilder
     private const string Weekly = "weekly";
     private const string Realtime = "realtime";
     private const string EventReports = "events";
+    private const string Vitals = "vitals";
     private const string FullPrefix = "full.";
 
-    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports];
+    private static readonly string[] _sections = [Headline, Series, Activity, Lists, Trend, Sessions, Weekly, Realtime, EventReports, Vitals];
     private static readonly ListKind[] _allLists = [.. Enum.GetValues<ListKind>().Where(static kind => kind != ListKind.ReferrerBrands)];
     private static readonly string[] _fullLists = [.. Enum.GetValues<ListKind>().Select(FullName)];
 
@@ -69,6 +70,7 @@ public sealed class ScenarioBuilder
             Identity = item.Identity,
             IsIdentify = item.Identify,
             Properties = item.Properties,
+            Vitals = item.Vitals,
             StartsPage = item.NewPage,
             Sends = item.Sends,
         };
@@ -104,6 +106,7 @@ public sealed class ScenarioBuilder
             WantsSessions = report.Show.Contains(Sessions),
             WantsWeekly = report.Show.Contains(Weekly),
             WantsRealtime = report.Show.Contains(Realtime),
+            WantsVitals = report.Show.Contains(Vitals),
         };
     }
 

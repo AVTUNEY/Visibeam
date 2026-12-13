@@ -58,6 +58,8 @@ internal sealed class ReferenceReports(ApiRules api, NameRules names, BucketLabe
 
     public ReferenceEventReports Events(Func<string, Task<JsonElement>> get, string query, BucketUnit unit) => new(get, query, unit, labels);
 
+    public ReferenceVitals Vitals(Func<string, Task<JsonElement>> get, string query, BucketUnit unit) => new(get, query, unit, labels, names);
+
     public string Type(ListKind kind) => $"type={api.Lists[kind]}";
 
     public IReadOnlyList<ListRow> Rows(ListKind kind, JsonElement rows) =>

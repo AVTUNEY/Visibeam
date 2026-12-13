@@ -46,7 +46,7 @@ public sealed class FactSet
 
         AddNumbers($"{report}/breakdown", answer.Breakdown);
         AddSite(report, answer);
-        foreach (var (name, value) in answer.Events?.Values ?? new Dictionary<string, string>())
+        foreach (var (name, value) in new[] { answer.Events, answer.Vitals }.OfType<EventFacts>().SelectMany(static facts => facts.Values))
         {
             _facts.Add($"{report}/{name}", value);
         }

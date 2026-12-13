@@ -5,8 +5,8 @@ namespace Visibeam.Ingestion.Monitoring;
 
 internal static class VitalsReader
 {
-    private const double LongestMilliseconds = 600_000;
-    private const double LargestShift = 1_000;
+    private const double LongestMilliseconds = 60_000;
+    private const double LargestShift = 100;
     private const double OldestSeconds = 86_400;
     private const int MillisecondDigits = 1;
     private const int ShiftDigits = 4;

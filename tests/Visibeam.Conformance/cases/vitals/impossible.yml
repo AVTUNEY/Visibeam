@@ -1,0 +1,41 @@
+description: One impossible value does not cost the other measures of the same view.
+visitors:
+  ada: { ip: 81.2.69.142, agent: chrome-windows }
+events:
+  - { at: 2026-03-10T10:00:00Z, visitor: ada, url: / }
+  - { at: 2026-03-10T10:01:00Z, visitor: ada, url: /, vitals: { lcp: 1200, inp: 60001 } }
+  - { at: 2026-03-10T10:02:00Z, visitor: ada, url: /, vitals: { lcp: 60000, cls: 100 } }
+reports:
+  - { name: all, days: 2026-03-10..2026-03-10, show: [vitals] }
+deviations:
+  - id: D80
+    facts:
+      - "all/lcp.browser[Chrome].measured"
+      - "all/lcp.browser[Chrome].p50"
+      - "all/lcp.browser[Chrome].p75"
+      - "all/lcp.browser[Chrome].p95"
+      - "all/lcp.device[desktop].measured"
+      - "all/lcp.device[desktop].p50"
+      - "all/lcp.device[desktop].p75"
+      - "all/lcp.device[desktop].p95"
+      - "all/lcp.measured"
+      - "all/lcp.p50"
+      - "all/lcp.p75"
+      - "all/lcp.p95"
+      - "all/lcp.path[/].measured"
+      - "all/lcp.path[/].p50"
+      - "all/lcp.path[/].p75"
+      - "all/lcp.path[/].p95"
+      - "all/lcp.title[].measured"
+      - "all/lcp.title[].p50"
+      - "all/lcp.title[].p75"
+      - "all/lcp.title[].p95"
+      - "all/lcp[2026-03-10].p50"
+      - "all/lcp[2026-03-10].p75"
+      - "all/lcp[2026-03-10].p95"
+      - "event[1]"
+expected:
+  all/lcp.measured: "2"
+  all/lcp.p50: "30600"
+  event[1]: "<missing>"
+  all/inp.p50: "<missing>"

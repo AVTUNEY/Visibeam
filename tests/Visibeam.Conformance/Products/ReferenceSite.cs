@@ -75,6 +75,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             Events = request.Events is { } events
                 ? await reports.Events(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync(events)
                 : null,
+            Vitals = request.WantsVitals ? await reports.Vitals(path => GetAsync(path, cancellationToken), query, request.Unit).ReadAsync() : null,
         };
     }
 
@@ -124,7 +125,7 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
 
     private object Body(TrafficEvent item) => new
     {
-        type = item.IsIdentify ? "identify" : "event",
+        type = item.Vitals is not null ? "performance" : item.IsIdentify ? "identify" : "event",
         payload = new
         {
             website = id,
@@ -141,8 +142,15 @@ internal sealed class ReferenceSite(HttpClient http, string id, bool carriesToke
             tag = item.Tag,
             id = item.Identity,
             data = item.Properties,
+            lcp = Vital(item, "lcp"),
+            inp = Vital(item, "inp"),
+            cls = Vital(item, "cls"),
+            fcp = Vital(item, "fcp"),
+            ttfb = Vital(item, "ttfb"),
         },
     };
+
+    private static double? Vital(TrafficEvent item, string name) => item.Vitals?.TryGetValue(name, out var value) == true ? value : null;
 
     private static DateTimeOffset? Moment(JsonElement range, string name) =>
         range.GetProperty(name) is { ValueKind: JsonValueKind.String } value ? value.GetDateTimeOffset() : null;
