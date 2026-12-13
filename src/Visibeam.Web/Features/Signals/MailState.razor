@@ -1,0 +1,7 @@
+@inject IMailSender Mail
+@inject IStringLocalizer<Text> Text
+
+@if (!Mail.IsConfigured)
+{
+    <p class="off" role="note"><VbIcon Name="IconName.Warning" /> @Text["MailIsOff"]</p>
+}

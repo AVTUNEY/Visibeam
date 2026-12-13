@@ -1,0 +1,185 @@
+@inject IStringLocalizer<Text> Text
+@inject AlertService Service
+@inject AlertPreviewer Previewer
+@inject ValueSuggestions Suggestions
+@inject PersonPreferences Preferences
+@inject NavigationManager Navigation
+
+<Question Id="alert" Title="@Text[Rule is null ? "NewAlertRule" : "EditAlertRule"]">
+    <div>
+        @if (_problem is SignalProblem.NotAllowed or SignalProblem.NotFound or SignalProblem.TooMany)
+        {
+            <VbNotice IsProblem="true" Title="@Text[$"Signal{_problem}"]" />
+        }
+        <form @onsubmit="SaveAsync" class="stack">
+            <VbSelect Id="alert-metric" Label="@Text["AlertMetric"]" Value="@_form.Metric.ToString()" Options="Options<AlertMetric>(MetricName)" ValueChanged="@(value => ChangeAsync(() => _form.Metric = Enum.Parse<AlertMetric>(value)))" />
+            @if (_form.Metric == AlertMetric.Event)
+            {
+                <VbField Id="alert-event" Name="event" Label="@Text["AlertEventName"]" Value="@_form.EventName" Error="@Error(SignalProblem.EventRequired)" @oninput="TypeEventAsync" list="alert-events" maxlength="50" autocomplete="off" required />
+                <datalist id="alert-events">
+                    @foreach (var suggestion in _suggestions)
+                    {
+                        <option value="@suggestion.Value"></option>
+                    }
+                </datalist>
+            }
+            <VbSelect Id="alert-unit" Label="@Text["AlertUnit"]" Value="@_form.Unit.ToString()" Options="Options<WindowUnit>(UnitName)" ValueChanged="@(value => ChangeAsync(() => _form.Unit = Enum.Parse<WindowUnit>(value)))" />
+            <VbSelect Id="alert-test" Label="@Text["AlertTest"]" Value="@_form.Test.ToString()" Options="Options<AlertTest>(TestName)" ValueChanged="@(value => ChangeAsync(() => _form.Test = Enum.Parse<AlertTest>(value)))" />
+            @if (_form.Test == AlertTest.Unusual)
+            {
+                <p class="help">@Text[_form.Metric == AlertMetric.BounceRate ? "UnusualRateHelp" : "UnusualHelp"]</p>
+            }
+            else
+            {
+                <VbField Id="alert-threshold" Name="threshold" Label="@Text[_form.Metric == AlertMetric.BounceRate ? "AlertPercent" : "AlertNumber"]" Value="@_form.Threshold" Error="@Error(SignalProblem.ThresholdRequired)" @oninput="change => ChangeAsync(() => _form.Threshold = change.Value?.ToString() ?? string.Empty)" inputmode="decimal" autocomplete="off" required />
+            }
+            <RecipientPicker Members="Members" Chosen="_form.Recipients" Error="@Error(SignalProblem.RecipientRequired)" />
+            <p class="help">@Text["AlertTiming", Zone.Id]</p>
+            <div class="actions">
+                <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+                <VbButton Tone="ButtonTone.Quiet" Href="@ListUrl">@Text["Cancel"]</VbButton>
+                @if (Rule is not null)
+                {
+                    <VbButton Tone="ButtonTone.Quiet" data-opens="delete-rule">@Text["Delete"]</VbButton>
+                }
+            </div>
+        </form>
+        @if (Rule is not null)
+        {
+            <dialog id="delete-rule" aria-labelledby="delete-rule-title">
+                <div class="dialog">
+                    <h2 id="delete-rule-title">@Text["DeleteAlertRule"]</h2>
+                    <p class="quiet">@Text["DeleteAlertRuleHelp"]</p>
+                    <div class="actions">
+                        <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+                        <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                    </div>
+                </div>
+            </dialog>
+        }
+    </div>
+    <AlertPreviewPanel Preview="_preview" Condition="_previewed" IsLoading="_isPreviewing" HasFailed="_hasFailed" Words="_words" />
+</Question>
+
+@code {
+    private static readonly TimeSpan _typingPause = TimeSpan.FromMilliseconds(350);
+
+    private AlertForm _form = new();
+    private AlertWords _words = null!;
+    private SignalProblem _problem;
+    private IReadOnlyList<ValueSuggestion> _suggestions = [];
+    private AlertPreview? _preview;
+    private AlertCondition? _previewed;
+    private bool _isPreviewing;
+    private bool _hasFailed;
+    private int _change;
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? Authentication { get; set; }
+
+    [Parameter]
+    public Storage.Configuration.AlertRule? Rule { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<SignalMember> Members { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ListUrl { get; set; }
+
+    private TimeZoneInfo Zone => TimeZoneInfo.FindSystemTimeZoneById(Rule?.TimeZone ?? ZoneId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        _words = new(Text, ReportFormats.In(Zone, Text), Context.Site.Kind);
+        _form = Rule is { } rule ? AlertForm.From(rule) : new();
+        if (Rule is null && await PersonIdAsync() is { } personId)
+        {
+            _form.Recipients.Add(personId);
+        }
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => firstRender ? PreviewAsync() : Task.CompletedTask;
+
+    private IReadOnlyList<SelectOption> Options<T>(Func<T, string> name)
+        where T : struct, Enum => [.. Enum.GetValues<T>().Select(value => new SelectOption(value.ToString(), name(value)))];
+
+    private string MetricName(AlertMetric metric) => metric == AlertMetric.Event ? Text["AlertMetricEvent"] : _words.Metric(metric, null);
+
+    private string UnitName(WindowUnit unit) => Text[$"AlertUnit{unit}"];
+
+    private string TestName(AlertTest test) => Text[$"AlertTest{test}"];
+
+    private string? Error(SignalProblem problem) => _problem == problem ? Text[$"Signal{problem}"].Value : null;
+
+    private async Task ChangeAsync(Action change)
+    {
+        change();
+        var current = ++_change;
+        await Task.Delay(_typingPause);
+        if (current == _change)
+        {
+            await PreviewAsync();
+        }
+    }
+
+    private async Task TypeEventAsync(ChangeEventArgs change)
+    {
+        await ChangeAsync(() => _form.EventName = change.Value?.ToString() ?? "");
+        _suggestions = await Suggestions.FindAsync(Context, Address, FilterField.Event, _form.EventName, CancellationToken.None);
+    }
+
+    private async Task PreviewAsync()
+    {
+        var condition = _form.Condition.Cleaned();
+        if (!condition.HasEvent || !condition.HasThreshold)
+        {
+            (_preview, _previewed) = (null, null);
+            StateHasChanged();
+            return;
+        }
+
+        var current = _change;
+        _isPreviewing = true;
+        StateHasChanged();
+        var preview = await Previewer.RunAsync(Context, condition, Zone, CancellationToken.None);
+        if (current == _change)
+        {
+            (_preview, _previewed, _hasFailed, _isPreviewing) = (preview, condition, preview is null, false);
+            StateHasChanged();
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = await Service.SaveAsync(Context.Access, Context.Site.Id, Rule?.Id, _form.ToDraft(), Context.Zone, CancellationToken.None);
+        if (_problem == SignalProblem.None)
+        {
+            if (await PersonIdAsync() is { } personId)
+            {
+                await Preferences.RememberLanguageAsync(personId, CultureInfo.CurrentUICulture.Name, CancellationToken.None);
+            }
+
+            Navigation.NavigateTo(ListUrl);
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        _problem = await Service.DeleteAsync(Context.Access, Context.Site.Id, Rule!.Id, CancellationToken.None);
+        if (_problem == SignalProblem.None)
+        {
+            Navigation.NavigateTo(ListUrl);
+        }
+    }
+
+    private async Task<Guid?> PersonIdAsync() => Authentication is null ? null : (await Authentication).User.PersonId();
+}

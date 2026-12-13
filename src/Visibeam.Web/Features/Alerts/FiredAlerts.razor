@@ -1,0 +1,38 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="fired" Title="@Text["FiredAlerts"]" IsWide="true">
+    @if (Alerts is null)
+    {
+        <PartFailed />
+    }
+    else
+    {
+        <VbDataTable Columns="Columns" Rows="Rows(Alerts)" Caption="@Text["FiredAlerts"]" EmptyText="@Text["NoFiredAlerts"]" />
+    }
+</Question>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.Alert>? Alerts { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<TableColumn> Columns =>
+        [new(Text["AlertHeader"]), new(Text["AlertWindow"]), new(Text["AlertValue"], IsNumber: true), new(Text["AlertExpected"], IsNumber: true)];
+
+    private TableRow[] Rows(IReadOnlyList<Storage.Configuration.Alert> alerts) =>
+    [
+        .. alerts.Select(alert =>
+        {
+            var words = new AlertWords(Text, ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(alert.TimeZone), Text), Context.Site.Kind);
+            return new TableRow(
+            [
+                new(words.Rule(alert.Condition)),
+                new(words.Window(alert.Window(), alert.Unit)),
+                new(words.Value(alert.Metric, alert.Value)),
+                new(words.Expected(alert.Condition, alert.Normal()), IsQuiet: true),
+            ]);
+        }),
+    ];
+}

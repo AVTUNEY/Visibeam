@@ -17,6 +17,45 @@
   <data name="AddNote" xml:space="preserve"><value>Add note</value></data>
   <data name="AddPixel" xml:space="preserve"><value>Add a pixel</value></data>
   <data name="AddSite" xml:space="preserve"><value>Add a site</value></data>
+  <data name="AlertAbove" xml:space="preserve"><value>{0} above {1} in {2}</value></data>
+  <data name="AlertBelow" xml:space="preserve"><value>{0} below {1} in {2}</value></data>
+  <data name="AlertEventName" xml:space="preserve"><value>Name of the event</value></data>
+  <data name="AlertEventNamed" xml:space="preserve"><value>Event “{0}”</value></data>
+  <data name="AlertExpected" xml:space="preserve"><value>Compared with</value></data>
+  <data name="AlertHeader" xml:space="preserve"><value>Alert</value></data>
+  <data name="AlertInDay" xml:space="preserve"><value>a day</value></data>
+  <data name="AlertInHour" xml:space="preserve"><value>an hour</value></data>
+  <data name="AlertLimit" xml:space="preserve"><value>limit {0}</value></data>
+  <data name="AlertMailIntro" xml:space="preserve"><value>{0}. Times are in {1}.</value></data>
+  <data name="AlertMailReason" xml:space="preserve"><value>You get this because you were chosen as a recipient of this alert for {0}.</value></data>
+  <data name="AlertMetric" xml:space="preserve"><value>Watch</value></data>
+  <data name="AlertMetricEvent" xml:space="preserve"><value>A custom event</value></data>
+  <data name="AlertNormal" xml:space="preserve"><value>normal {0} to {1}</value></data>
+  <data name="AlertNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="AlertOnlyLatest" xml:space="preserve"><value>The latest {0} are shown.</value></data>
+  <data name="AlertPercent" xml:space="preserve"><value>Percent</value></data>
+  <data name="AlertPreview" xml:space="preserve"><value>In the last 30 days</value></data>
+  <data name="AlertPreviewWaiting" xml:space="preserve"><value>Complete the rule to see when it would have fired.</value></data>
+  <data name="AlertRuleDetailDay" xml:space="preserve"><value>Checked after every day, {0}. Recipients: {1}</value></data>
+  <data name="AlertRuleDetailHour" xml:space="preserve"><value>Checked after every hour, {0}. Recipients: {1}</value></data>
+  <data name="AlertRules" xml:space="preserve"><value>Alert rules</value></data>
+  <data name="AlertRulesHelp" xml:space="preserve"><value>A rule watches one number. When an hour or a day is over and the rule applies, it is listed here and sent by email.</value></data>
+  <data name="AlertTest" xml:space="preserve"><value>Alert when it is</value></data>
+  <data name="AlertTestAbove" xml:space="preserve"><value>Above a number</value></data>
+  <data name="AlertTestBelow" xml:space="preserve"><value>Below a number</value></data>
+  <data name="AlertTestUnusual" xml:space="preserve"><value>Unusual</value></data>
+  <data name="AlertTiming" xml:space="preserve"><value>Hours and days follow {0}. The check runs five minutes after they end.</value></data>
+  <data name="AlertTooLittleHistory" xml:space="preserve"><value>There is too little history yet: at least {0} earlier weeks are needed.</value></data>
+  <data name="AlertUnit" xml:space="preserve"><value>Counted over</value></data>
+  <data name="AlertUnitDay" xml:space="preserve"><value>One day</value></data>
+  <data name="AlertUnitHour" xml:space="preserve"><value>One hour</value></data>
+  <data name="AlertUnusualDay" xml:space="preserve"><value>{0}: unusual day</value></data>
+  <data name="AlertUnusualHour" xml:space="preserve"><value>{0}: unusual hour</value></data>
+  <data name="AlertValue" xml:space="preserve"><value>Value</value></data>
+  <data name="AlertWindow" xml:space="preserve"><value>When</value></data>
+  <data name="AlertWouldFireDay" xml:space="preserve"><value>This rule would have fired {0} times in {1} days.</value></data>
+  <data name="AlertWouldFireHour" xml:space="preserve"><value>This rule would have fired {0} times in {1} hours.</value></data>
+  <data name="Alerts" xml:space="preserve"><value>Alerts</value></data>
   <data name="AllEvents" xml:space="preserve"><value>All events</value></data>
   <data name="AllSites" xml:space="preserve"><value>All sites</value></data>
   <data name="AllValues" xml:space="preserve"><value>All values</value></data>
@@ -103,6 +142,8 @@
   <data name="DatesBetween" xml:space="preserve"><value>From {0} to {1}</value></data>
   <data name="DatesTooFarApart" xml:space="preserve"><value>The dates are too far apart for a chart.</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="DeleteAlertRule" xml:space="preserve"><value>Delete this rule?</value></data>
+  <data name="DeleteAlertRuleHelp" xml:space="preserve"><value>Its past alerts are deleted with it. Pause it to keep them.</value></data>
   <data name="DeleteAudienceHelp" xml:space="preserve"><value>Reports opened with it will show everyone.</value></data>
   <data name="DeleteLink" xml:space="preserve"><value>Delete link</value></data>
   <data name="DeleteLinkHelp" xml:space="preserve"><value>The address stops working within seconds, also where it is already shared, and its data is removed in the background.</value></data>
@@ -110,8 +151,16 @@
   <data name="DeleteNote" xml:space="preserve"><value>Delete note: {0}</value></data>
   <data name="DeletePixel" xml:space="preserve"><value>Delete pixel</value></data>
   <data name="DeletePixelHelp" xml:space="preserve"><value>The image stops loading within seconds, and its data is removed in the background.</value></data>
+  <data name="DeleteSchedule" xml:space="preserve"><value>Delete this email report?</value></data>
+  <data name="DeleteScheduleHelp" xml:space="preserve"><value>Nobody gets it any more, and its list of sent reports is deleted.</value></data>
   <data name="DeleteSite" xml:space="preserve"><value>Delete site</value></data>
   <data name="DeleteSiteHelp" xml:space="preserve"><value>The site disappears at once, and its data is removed in the background. Events from pages that still have the code are refused.</value></data>
+  <data name="Deliveries" xml:space="preserve"><value>Sent reports</value></data>
+  <data name="DeliveryByHand" xml:space="preserve"><value>By hand</value></data>
+  <data name="DeliveryPeriod" xml:space="preserve"><value>Period</value></data>
+  <data name="DeliveryReason" xml:space="preserve"><value>How</value></data>
+  <data name="DeliveryScheduled" xml:space="preserve"><value>On schedule</value></data>
+  <data name="DeliverySent" xml:space="preserve"><value>Sent</value></data>
   <data name="DeviceConsole" xml:space="preserve"><value>Console</value></data>
   <data name="DeviceDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="DeviceLaptop" xml:space="preserve"><value>Laptop</value></data>
@@ -126,9 +175,11 @@
   <data name="DraftVisitors" xml:space="preserve"><value>Visitors in the last 30 days with these filters: {0}</value></data>
   <data name="EarlierPeriod" xml:space="preserve"><value>Earlier period</value></data>
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="EditAlertRule" xml:space="preserve"><value>Edit rule</value></data>
   <data name="EditCohort" xml:space="preserve"><value>Edit cohort</value></data>
   <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
   <data name="EditNote" xml:space="preserve"><value>Edit note</value></data>
+  <data name="EditSchedule" xml:space="preserve"><value>Edit email report</value></data>
   <data name="EditSegment" xml:space="preserve"><value>Edit segment</value></data>
   <data name="Email" xml:space="preserve"><value>Email</value></data>
   <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
@@ -142,6 +193,14 @@
   <data name="Events" xml:space="preserve"><value>Events</value></data>
   <data name="EventsWithProperties" xml:space="preserve"><value>Events with their properties</value></data>
   <data name="ExitPages" xml:space="preserve"><value>Exit pages</value></data>
+  <data name="ExplainFell" xml:space="preserve"><value>{0} fell by {1} ({2}), from {3} to {4}.</value></data>
+  <data name="ExplainLargest" xml:space="preserve"><value>The largest movement is {0} “{1}”: {2}, or {3} of the difference.</value></data>
+  <data name="ExplainNothing" xml:space="preserve"><value>Nothing stands out.</value></data>
+  <data name="ExplainNothingBefore" xml:space="preserve"><value>{0}: {1}. The period before has no data to compare with.</value></data>
+  <data name="ExplainRose" xml:space="preserve"><value>{0} rose by {1} ({2}), from {3} to {4}.</value></data>
+  <data name="ExplainShifted" xml:space="preserve"><value>The total hardly moved, but these values did.</value></data>
+  <data name="ExplainSpread" xml:space="preserve"><value>No single value stands out: the movement is spread over all of them.</value></data>
+  <data name="ExplainSteady" xml:space="preserve"><value>{0} went from {1} to {2}. A difference of up to {3} is normal here.</value></data>
   <data name="FieldBrowser" xml:space="preserve"><value>Browser</value></data>
   <data name="FieldCampaignContent" xml:space="preserve"><value>Campaign content</value></data>
   <data name="FieldCampaignMedium" xml:space="preserve"><value>Campaign medium</value></data>
@@ -176,11 +235,13 @@
   <data name="FindPixel" xml:space="preserve"><value>Find a pixel</value></data>
   <data name="FindSite" xml:space="preserve"><value>Find a site</value></data>
   <data name="FinishSetup" xml:space="preserve"><value>Create owner account</value></data>
+  <data name="FiredAlerts" xml:space="preserve"><value>Past alerts</value></data>
   <data name="FirstDay" xml:space="preserve"><value>First day</value></data>
   <data name="GoTo" xml:space="preserve"><value>Go to</value></data>
   <data name="GoToHint" xml:space="preserve"><value>Site, report or period</value></data>
   <data name="GroupBehaviour" xml:space="preserve"><value>Behaviour</value></data>
   <data name="GroupGrowth" xml:space="preserve"><value>Growth</value></data>
+  <data name="GroupSignals" xml:space="preserve"><value>Notifications</value></data>
   <data name="GroupTraffic" xml:space="preserve"><value>Traffic</value></data>
   <data name="HideBounces" xml:space="preserve"><value>Leave out bounces</value></data>
   <data name="Hostnames" xml:space="preserve"><value>Hostnames</value></data>
@@ -207,6 +268,7 @@
   <data name="LogKindEvents" xml:space="preserve"><value>Events</value></data>
   <data name="LogKindEverything" xml:space="preserve"><value>Everything</value></data>
   <data name="LogKindViews" xml:space="preserve"><value>Page views</value></data>
+  <data name="MailIsOff" xml:space="preserve"><value>Email is not set up on this installation, so nothing is sent.</value></data>
   <data name="ManageAudiences" xml:space="preserve"><value>Manage segments and cohorts</value></data>
   <data name="MapOf" xml:space="preserve"><value>World map of {0}, {1}</value></data>
   <data name="MatchAll" xml:space="preserve"><value>All of these</value></data>
@@ -217,13 +279,18 @@
   <data name="MostFrequentOf" xml:space="preserve"><value>The {0} most frequent of {1} values.</value></data>
   <data name="NameAndDomain" xml:space="preserve"><value>Name and domain</value></data>
   <data name="NameDoesNotMatch" xml:space="preserve"><value>This is not the name of the site.</value></data>
+  <data name="NewAlertRule" xml:space="preserve"><value>New rule</value></data>
   <data name="NewCohort" xml:space="preserve"><value>New cohort</value></data>
+  <data name="NewSchedule" xml:space="preserve"><value>New email report</value></data>
   <data name="NewSegment" xml:space="preserve"><value>New segment</value></data>
   <data name="NextPage" xml:space="preserve"><value>Next</value></data>
+  <data name="NoAlertRules" xml:space="preserve"><value>No rules yet. Add one to hear about unusual days.</value></data>
   <data name="NoAudiences" xml:space="preserve"><value>Nothing saved yet.</value></data>
   <data name="NoCohorts" xml:space="preserve"><value>No cohorts yet.</value></data>
   <data name="NoComparison" xml:space="preserve"><value>no earlier data</value></data>
+  <data name="NoDeliveries" xml:space="preserve"><value>Nothing has been sent yet.</value></data>
   <data name="NoEventsHelp" xml:space="preserve"><value>No events in this period. Record one by adding an attribute to a button:</value></data>
+  <data name="NoFiredAlerts" xml:space="preserve"><value>No alert has fired yet.</value></data>
   <data name="NoLinkFound" xml:space="preserve"><value>No link matches {0}.</value></data>
   <data name="NoLinks" xml:space="preserve"><value>No links yet</value></data>
   <data name="NoLinksHelp" xml:space="preserve"><value>A link has a short address that leads to any page and counts every click. Use it in posts, emails and on paper.</value></data>
@@ -231,6 +298,7 @@
   <data name="NoPixelFound" xml:space="preserve"><value>No pixel matches {0}.</value></data>
   <data name="NoPixels" xml:space="preserve"><value>No pixels yet</value></data>
   <data name="NoPixelsHelp" xml:space="preserve"><value>A pixel is an invisible image that counts every time it is shown. Use it where no script can run, such as a newsletter.</value></data>
+  <data name="NoSchedules" xml:space="preserve"><value>No email reports yet.</value></data>
   <data name="NoSegments" xml:space="preserve"><value>No segments yet.</value></data>
   <data name="NoSiteFound" xml:space="preserve"><value>No site matches {0}.</value></data>
   <data name="NoSites" xml:space="preserve"><value>No sites yet</value></data>
@@ -251,6 +319,7 @@
   <data name="Occurrences" xml:space="preserve"><value>Times</value></data>
   <data name="OnlyBefore" xml:space="preserve"><value>only before</value></data>
   <data name="OnlyNow" xml:space="preserve"><value>only now</value></data>
+  <data name="OpenReport" xml:space="preserve"><value>Open the report</value></data>
   <data name="Openings" xml:space="preserve"><value>Views</value></data>
   <data name="OperatingSystems" xml:space="preserve"><value>Systems</value></data>
   <data name="OptionAuto" xml:space="preserve"><value>Counts nothing by itself. Your own code sends the events.</value></data>
@@ -267,11 +336,16 @@
   <data name="Paging" xml:space="preserve"><value>Pages of the table</value></data>
   <data name="Password" xml:space="preserve"><value>Password</value></data>
   <data name="PasswordHint" xml:space="preserve"><value>At least 12 characters.</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="PauseNamed" xml:space="preserve"><value>Pause {0}</value></data>
+  <data name="Paused" xml:space="preserve"><value>Paused</value></data>
   <data name="Period" xml:space="preserve"><value>Period</value></data>
   <data name="Pixel" xml:space="preserve"><value>Pixel</value></data>
   <data name="PixelAddress" xml:space="preserve"><value>Image to place</value></data>
   <data name="Pixels" xml:space="preserve"><value>Pixels</value></data>
   <data name="Place" xml:space="preserve"><value>Place</value></data>
+  <data name="Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="PreviewNamed" xml:space="preserve"><value>Preview {0}</value></data>
   <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
   <data name="PreviousPeriodShort" xml:space="preserve"><value>before</value></data>
   <data name="Properties" xml:space="preserve"><value>Properties</value></data>
@@ -311,6 +385,7 @@
   <data name="QuestionSources" xml:space="preserve"><value>Where do visitors come from?</value></data>
   <data name="QuestionValues" xml:space="preserve"><value>What are the values?</value></data>
   <data name="QuestionWeekly" xml:space="preserve"><value>When do they come?</value></data>
+  <data name="QuestionWhy" xml:space="preserve"><value>What changed?</value></data>
   <data name="RangeAllTime" xml:space="preserve"><value>All time</value></data>
   <data name="RangeLast12Months" xml:space="preserve"><value>Last 12 months</value></data>
   <data name="RangeLast24Hours" xml:space="preserve"><value>Last 24 hours</value></data>
@@ -331,6 +406,9 @@
   <data name="RealtimeQuiet" xml:space="preserve"><value>Nobody in the last 30 minutes. New activity appears here by itself.</value></data>
   <data name="RealtimeUpdated" xml:space="preserve"><value>Updated at {0}, every ten seconds</value></data>
   <data name="RealtimeWhat" xml:space="preserve"><value>What happened</value></data>
+  <data name="RecentAlerts" xml:space="preserve"><value>Alerts of the last 24 hours</value></data>
+  <data name="Recipients" xml:space="preserve"><value>Recipients</value></data>
+  <data name="RecipientsHelp" xml:space="preserve"><value>Members of this workspace. Each gets it in their own language.</value></data>
   <data name="Reconnect" xml:space="preserve"><value>Reload</value></data>
   <data name="ReferrerBrands" xml:space="preserve"><value>Referrer brands</value></data>
   <data name="Referrers" xml:space="preserve"><value>Referrers</value></data>
@@ -343,10 +421,23 @@
   <data name="ResetDone" xml:space="preserve"><value>Data was last reset on {0}.</value></data>
   <data name="ResetHelp" xml:space="preserve"><value>Removes all visits, events, properties and revenue collected so far. The site, its segments, cohorts and notes stay. What happens from this moment on is kept.</value></data>
   <data name="ResetRunning" xml:space="preserve"><value>Removing the data. This can take a few minutes, and numbers fall until it is done.</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="ResumeNamed" xml:space="preserve"><value>Resume {0}</value></data>
   <data name="RowsExplained" xml:space="preserve"><value>Each row shows the overview as it looks when filtered by that row.</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="SaveSegment" xml:space="preserve"><value>Save filters as a segment</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="ScheduleCoversMonthly" xml:space="preserve"><value>Sent on the first for the month before. Times are in {0}.</value></data>
+  <data name="ScheduleCoversWeekly" xml:space="preserve"><value>Sent on Monday for Monday to Sunday of the week before. Times are in {0}.</value></data>
+  <data name="ScheduleDetailMonthly" xml:space="preserve"><value>On the first of every month at {0}, {1}.</value></data>
+  <data name="ScheduleDetailWeekly" xml:space="preserve"><value>Every Monday at {0}, {1}.</value></data>
+  <data name="ScheduleHour" xml:space="preserve"><value>Send at</value></data>
+  <data name="ScheduleMonthly" xml:space="preserve"><value>Monthly summary</value></data>
+  <data name="ScheduleNext" xml:space="preserve"><value>Next: {0}</value></data>
+  <data name="ScheduleRhythm" xml:space="preserve"><value>How often</value></data>
+  <data name="ScheduleWeekly" xml:space="preserve"><value>Weekly summary</value></data>
+  <data name="Schedules" xml:space="preserve"><value>Email reports</value></data>
+  <data name="SchedulesHelp" xml:space="preserve"><value>A summary of the last week or month, sent to the people you choose, each in their language.</value></data>
   <data name="Screens" xml:space="preserve"><value>Screens</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
   <data name="SearchLog" xml:space="preserve"><value>Event or page</value></data>
@@ -356,6 +447,14 @@
   <data name="SegmentName" xml:space="preserve"><value>Segment name</value></data>
   <data name="Segments" xml:space="preserve"><value>Segments</value></data>
   <data name="SegmentsHelp" xml:space="preserve"><value>Filters saved under a name.</value></data>
+  <data name="SendFailed" xml:space="preserve"><value>The report could not be sent. Try again in a moment.</value></data>
+  <data name="SendMailIsOff" xml:space="preserve"><value>Email is not set up on this installation.</value></data>
+  <data name="SendNobodyToSendTo" xml:space="preserve"><value>None of the recipients is a member any more.</value></data>
+  <data name="SendNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot send reports.</value></data>
+  <data name="SendNotFound" xml:space="preserve"><value>This email report no longer exists.</value></data>
+  <data name="SendNow" xml:space="preserve"><value>Send now</value></data>
+  <data name="SendNowNamed" xml:space="preserve"><value>Send {0} now</value></data>
+  <data name="SendSent" xml:space="preserve"><value>Sent.</value></data>
   <data name="SessionActivityPages" xml:space="preserve"><value>Pages of activity</value></data>
   <data name="SessionAnonymous" xml:space="preserve"><value>Visitor {0}</value></data>
   <data name="SessionCameFrom" xml:space="preserve"><value>from {0}</value></data>
@@ -408,6 +507,7 @@
   <data name="SetupWorkspaceRequired" xml:space="preserve"><value>Give the workspace a name.</value></data>
   <data name="SetupWrongCode" xml:space="preserve"><value>This is not the code from the latest start of the server.</value></data>
   <data name="ShareHeader" xml:space="preserve"><value>Share</value></data>
+  <data name="ShowAlerts" xml:space="preserve"><value>Show alerts</value></data>
   <data name="ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
   <data name="ShowAllOf" xml:space="preserve"><value>Show all: {0}</value></data>
   <data name="ShowCode" xml:space="preserve"><value>Show tracking code</value></data>
@@ -419,6 +519,12 @@
   <data name="SignInLimited" xml:space="preserve"><value>Too many attempts</value></data>
   <data name="SignInLimitedHelp" xml:space="preserve"><value>Wait a few minutes, then try again.</value></data>
   <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SignalEventRequired" xml:space="preserve"><value>Enter the name of an event.</value></data>
+  <data name="SignalNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change this.</value></data>
+  <data name="SignalNotFound" xml:space="preserve"><value>This no longer exists. Open the list again.</value></data>
+  <data name="SignalRecipientRequired" xml:space="preserve"><value>Choose at least one person.</value></data>
+  <data name="SignalThresholdRequired" xml:space="preserve"><value>Enter a number from 0. A percentage goes up to 100.</value></data>
+  <data name="SignalTooMany" xml:space="preserve"><value>This site has reached the limit. Delete one first.</value></data>
   <data name="Site" xml:space="preserve"><value>Site</value></data>
   <data name="SiteChangeNotAllowed" xml:space="preserve"><value>Your role in this workspace cannot change sites.</value></data>
   <data name="SiteDomain" xml:space="preserve"><value>Domain</value></data>
@@ -443,6 +549,11 @@
   <data name="StatisticPercentile95" xml:space="preserve"><value>95th percentile</value></data>
   <data name="StatisticSum" xml:space="preserve"><value>Sum</value></data>
   <data name="StillRunning" xml:space="preserve"><value>Still running</value></data>
+  <data name="SummaryIntro" xml:space="preserve"><value>{0}, compared with the period before. Times are in {1}.</value></data>
+  <data name="SummaryReasonMonthly" xml:space="preserve"><value>You get this every month because you were chosen as a recipient for {0}.</value></data>
+  <data name="SummaryReasonWeekly" xml:space="preserve"><value>You get this every week because you were chosen as a recipient for {0}.</value></data>
+  <data name="SummaryTitleMonthly" xml:space="preserve"><value>{0}: your month</value></data>
+  <data name="SummaryTitleWeekly" xml:space="preserve"><value>{0}: your week</value></data>
   <data name="TableFailed" xml:space="preserve"><value>The table did not load</value></data>
   <data name="TableFailedHelp" xml:space="preserve"><value>A shorter period or fewer fields may help.</value></data>
   <data name="Tags" xml:space="preserve"><value>Tags</value></data>
@@ -479,6 +590,14 @@
   <data name="UnitPoints" xml:space="preserve"><value>pts</value></data>
   <data name="UnitSecond" xml:space="preserve"><value>s</value></data>
   <data name="UnitThousand" xml:space="preserve"><value>k</value></data>
+  <data name="Unsubscribe" xml:space="preserve"><value>Unsubscribe</value></data>
+  <data name="UnsubscribeAlertHelp" xml:space="preserve"><value>You will no longer get emails of this alert for {0}. Other recipients still do.</value></data>
+  <data name="UnsubscribeReportHelp" xml:space="preserve"><value>You will no longer get this email report for {0}. Other recipients still do.</value></data>
+  <data name="Unsubscribed" xml:space="preserve"><value>You are unsubscribed</value></data>
+  <data name="UnsubscribedAlertHelp" xml:space="preserve"><value>You no longer get emails of this alert for {0}. A member of the workspace can add you again.</value></data>
+  <data name="UnsubscribedReportHelp" xml:space="preserve"><value>You no longer get this email report for {0}. A member of the workspace can add you again.</value></data>
+  <data name="UnusualHelp" xml:space="preserve"><value>We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread, and never less than three times the square root of the middle value.</value></data>
+  <data name="UnusualRateHelp" xml:space="preserve"><value>We take the same weekday, and the same hour, in the last 8 weeks. Their middle value is normal. Unusual is further from it than three times their usual spread. With few visits chance is large, so the allowed distance grows.</value></data>
   <data name="ValueNo" xml:space="preserve"><value>No</value></data>
   <data name="ValueYes" xml:space="preserve"><value>Yes</value></data>
   <data name="Values" xml:space="preserve"><value>Values</value></data>
@@ -498,6 +617,9 @@
   <data name="WaitingHelp" xml:space="preserve"><value>Open {0} in another tab after placing the code. This page updates by itself.</value></data>
   <data name="WeeklyHour" xml:space="preserve"><value>Hour</value></data>
   <data name="WeeklyOf" xml:space="preserve"><value>Visitors by weekday and hour, {0}</value></data>
+  <data name="WhyList" xml:space="preserve"><value>Largest movements</value></data>
+  <data name="WhyMethod" xml:space="preserve"><value>Only movements that chance alone does not explain and that differ from the rest of the traffic. Rows can overlap.</value></data>
+  <data name="WhyShare" xml:space="preserve"><value>Of the difference</value></data>
   <data name="WithoutBounces" xml:space="preserve"><value>Without bounces</value></data>
   <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
   <data name="WorkspaceHint" xml:space="preserve"><value>Usually your company or team.</value></data>

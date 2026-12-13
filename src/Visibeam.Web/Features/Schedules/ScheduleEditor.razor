@@ -1,0 +1,109 @@
+@inject IStringLocalizer<Text> Text
+@inject ReportScheduleService Service
+@inject PersonPreferences Preferences
+@inject NavigationManager Navigation
+
+<Question Id="schedule" Title="@Text[Schedule is null ? "NewSchedule" : "EditSchedule"]" IsWide="true">
+    @if (_problem is SignalProblem.NotAllowed or SignalProblem.NotFound or SignalProblem.TooMany)
+    {
+        <VbNotice IsProblem="true" Title="@Text[$"Signal{_problem}"]" />
+    }
+    <form @onsubmit="SaveAsync" class="stack">
+        <VbSelect Id="schedule-rhythm" Label="@Text["ScheduleRhythm"]" Value="@_rhythm.ToString()" Options="Rhythms" ValueChanged="@(value => _rhythm = Enum.Parse<ReportRhythm>(value))" />
+        <VbSelect Id="schedule-hour" Label="@Text["ScheduleHour"]" Value="@_hour.ToString(CultureInfo.InvariantCulture)" Options="Hours" ValueChanged="@(value => _hour = int.Parse(value, CultureInfo.InvariantCulture))" />
+        <p class="help">@Text[$"ScheduleCovers{_rhythm}", Zone.Id]</p>
+        <RecipientPicker Members="Members" Chosen="_recipients" Error="@(_problem == SignalProblem.RecipientRequired ? Text["SignalRecipientRequired"].Value : null)" />
+        <div class="actions">
+            <VbButton Type="submit" Tone="ButtonTone.Strong">@Text["Save"]</VbButton>
+            <VbButton Tone="ButtonTone.Quiet" Href="@ListUrl">@Text["Cancel"]</VbButton>
+            @if (Schedule is not null)
+            {
+                <VbButton Tone="ButtonTone.Quiet" data-opens="delete-schedule">@Text["Delete"]</VbButton>
+            }
+        </div>
+    </form>
+    @if (Schedule is not null)
+    {
+        <dialog id="delete-schedule" aria-labelledby="delete-schedule-title">
+            <div class="dialog">
+                <h2 id="delete-schedule-title">@Text["DeleteSchedule"]</h2>
+                <p class="quiet">@Text["DeleteScheduleHelp"]</p>
+                <div class="actions">
+                    <VbButton Tone="ButtonTone.Strong" data-closes @onclick="DeleteAsync">@Text["Delete"]</VbButton>
+                    <VbButton Tone="ButtonTone.Quiet" data-closes>@Text["Cancel"]</VbButton>
+                </div>
+            </div>
+        </dialog>
+    }
+</Question>
+
+@code {
+    private const int HoursPerDay = 24;
+
+    private ReportRhythm _rhythm = ReportRhythm.Weekly;
+    private int _hour = 8;
+    private HashSet<Guid> _recipients = [];
+    private SignalProblem _problem;
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? Authentication { get; set; }
+
+    [Parameter]
+    public Storage.Configuration.ReportSchedule? Schedule { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<SignalMember> Members { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ZoneId { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string ListUrl { get; set; }
+
+    private TimeZoneInfo Zone => TimeZoneInfo.FindSystemTimeZoneById(Schedule?.TimeZone ?? ZoneId);
+
+    private IReadOnlyList<SelectOption> Rhythms => [.. Enum.GetValues<ReportRhythm>().Select(rhythm => new SelectOption(rhythm.ToString(), Text[$"Schedule{rhythm}"]))];
+
+    private IReadOnlyList<SelectOption> Hours =>
+        [.. Enumerable.Range(0, HoursPerDay).Select(hour => new SelectOption(hour.ToString(CultureInfo.InvariantCulture), Context.Format.Hour(hour)))];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Schedule is { } schedule)
+        {
+            (_rhythm, _hour, _recipients) = (schedule.Rhythm, schedule.Hour, [.. schedule.Recipients]);
+        }
+        else if (await PersonIdAsync() is { } personId)
+        {
+            _recipients.Add(personId);
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        _problem = await Service.SaveAsync(Context.Access, Context.Site.Id, Schedule?.Id, new(_rhythm, _hour, _recipients), Context.Zone, CancellationToken.None);
+        if (_problem == SignalProblem.None)
+        {
+            if (await PersonIdAsync() is { } personId)
+            {
+                await Preferences.RememberLanguageAsync(personId, CultureInfo.CurrentUICulture.Name, CancellationToken.None);
+            }
+
+            Navigation.NavigateTo(ListUrl);
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        _problem = await Service.DeleteAsync(Context.Access, Context.Site.Id, Schedule!.Id, CancellationToken.None);
+        if (_problem == SignalProblem.None)
+        {
+            Navigation.NavigateTo(ListUrl);
+        }
+    }
+
+    private async Task<Guid?> PersonIdAsync() => Authentication is null ? null : (await Authentication).User.PersonId();
+}

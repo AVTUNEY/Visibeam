@@ -1,0 +1,39 @@
+using Microsoft.Extensions.Localization;
+using Visibeam.Analytics.Explaining;
+using Visibeam.Components.Formatting;
+using Visibeam.Domain.Sites;
+using Visibeam.Web.Resources;
+
+namespace Visibeam.Web.Features.Reports;
+
+public sealed class ExplanationWords(IStringLocalizer<Text> text, ReportFormat format)
+{
+    public IReadOnlyList<string> Sentences(Explanation explanation, SiteKind site)
+    {
+        var metric = text[MetricNames.Of(explanation.Metric, site)].Value;
+        var (now, before) = (format.Number(explanation.Now), format.Number(explanation.Before));
+        if (explanation.Before == 0)
+        {
+            return [text["ExplainNothingBefore", metric, now]];
+        }
+
+        var normal = format.Number((long)Math.Ceiling(explanation.NormalVariation));
+        if (!explanation.HasMoved)
+        {
+            var steady = text["ExplainSteady", metric, before, now, normal].Value;
+            return [steady, explanation.Causes.Count == 0 ? text["ExplainNothing"] : text["ExplainShifted"]];
+        }
+
+        var size = format.Change((double)explanation.Difference / explanation.Before);
+        var moved = text[explanation.Difference > 0 ? "ExplainRose" : "ExplainFell", metric, format.Number(Math.Abs(explanation.Difference)), size, before, now].Value;
+        return [moved, explanation.Causes.Count == 0 ? text["ExplainSpread"] : Largest(explanation.Causes[0])];
+    }
+
+    private string Largest(Cause cause)
+    {
+        var name = new ValueNames(text).Of(cause.Field, cause.Value);
+        return text["ExplainLargest", text[$"Field{cause.Field}"], name, format.Difference(cause.Difference), Share(cause)];
+    }
+
+    public string Share(Cause cause) => cause.Share is { } share ? (share < 0 ? "−" : "") + format.Percent(Math.Abs(share)) : "–";
+}

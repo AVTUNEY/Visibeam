@@ -1,0 +1,97 @@
+@inject BrandingOptions Branding
+
+<!DOCTYPE html>
+<html lang="@Document.Language">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>@Document.Title</title>
+</head>
+<body style="margin: 0; padding: 0; background: #f5f5f7; color: #1d1d1f; @Font">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f5f5f7;">
+        <tr>
+            <td align="center" style="padding: 24px 12px;">
+                <main style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <p style="margin: 0 0 20px; font-size: 14px; font-weight: 600;">@Branding.ProductName</p>
+                    <h1 style="margin: 0 0 4px; font-size: 26px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere;">@Document.Title</h1>
+                    <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: #515154;">@Document.Intro</p>
+                    @if (Document.Figures.Count > 0)
+                    {
+                        <div style="@Card">
+                            <table width="100%" cellpadding="0" cellspacing="0" style="@Table">
+                                @foreach (var figure in Document.Figures)
+                                {
+                                    <tr>
+                                        <th scope="row" style="@Cell font-weight: 400; text-align: left; color: #515154;">@figure.Label</th>
+                                        <td style="@Cell text-align: right; font-size: 18px; font-weight: 600; white-space: nowrap;">@figure.Value</td>
+                                        <td style="@Cell text-align: right; color: #515154; width: 34%;">@figure.Change @if (figure.Before.Length > 0)
+                                        {
+                                            <span style="display: block; font-size: 12px; color: #6e6e73;">@figure.Before</span>
+                                        }</td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                    }
+                    @if (Document.Story.Count > 0)
+                    {
+                        <div style="@Card">
+                            @if (Document.StoryTitle is { } title)
+                            {
+                                <h2 style="@Heading">@title</h2>
+                            }
+                            @foreach (var sentence in Document.Story)
+                            {
+                                <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere;">@sentence</p>
+                            }
+                        </div>
+                    }
+                    @foreach (var list in Document.Lists)
+                    {
+                        <div style="@Card">
+                            <h2 style="@Heading">@list.Title</h2>
+                            @if (list.Rows.Count == 0)
+                            {
+                                <p style="margin: 8px 0 0; font-size: 14px; color: #6e6e73;">@list.EmptyText</p>
+                            }
+                            else
+                            {
+                                <table width="100%" cellpadding="0" cellspacing="0" style="@Table">
+                                    <tr>
+                                        <th scope="col" style="@Head text-align: left;">@list.Title</th>
+                                        <th scope="col" style="@Head text-align: right;">@list.ValueHeader</th>
+                                        <th scope="col" style="@Head text-align: right;">@list.ShareHeader</th>
+                                    </tr>
+                                    @foreach (var row in list.Rows)
+                                    {
+                                        <tr>
+                                            <td style="@Cell overflow-wrap: anywhere; word-break: break-word;">@row.Label</td>
+                                            <td style="@Cell text-align: right; white-space: nowrap;">@row.Value</td>
+                                            <td style="@Cell text-align: right; white-space: nowrap; color: #515154;">@row.Share</td>
+                                        </tr>
+                                    }
+                                </table>
+                            }
+                        </div>
+                    }
+                    <p style="margin: 24px 0;"><a href="@Document.Action.Url" style="display: inline-block; padding: 10px 20px; border-radius: 980px; background: #0071e3; color: #ffffff; font-size: 15px; text-decoration: none;">@Document.Action.Text</a></p>
+                    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6e6e73;">@Document.Reason <a href="@Document.Unsubscribe.Url" style="color: #0066cc;">@Document.Unsubscribe.Text</a></p>
+                </main>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+@code {
+    private const string Font = "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;";
+    private const string Card = "margin: 0 0 12px; padding: 16px 20px; border-radius: 18px; background: #ffffff;";
+    private const string Heading = "margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600;";
+    private const string Table = "border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums;";
+    private const string Cell = "padding: 8px 0 8px 8px; border-top: 1px solid #e3e3e8;";
+    private const string Head = "padding: 8px 0 8px 8px; font-size: 12px; font-weight: 400; color: #6e6e73;";
+
+    [Parameter, EditorRequired]
+    public required MailDocument Document { get; set; }
+}

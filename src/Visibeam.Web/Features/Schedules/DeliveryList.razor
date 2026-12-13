@@ -1,0 +1,42 @@
+@inject IStringLocalizer<Text> Text
+
+<Question Id="deliveries" Title="@Text["Deliveries"]" IsWide="true">
+    @if (Deliveries is null)
+    {
+        <PartFailed />
+    }
+    else
+    {
+        <VbDataTable Columns="Columns" Rows="Rows(Deliveries)" Caption="@Text["Deliveries"]" EmptyText="@Text["NoDeliveries"]" />
+    }
+</Question>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.ReportDelivery>? Deliveries { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.ReportSchedule>? Schedules { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    private IReadOnlyList<TableColumn> Columns =>
+        [new(Text["DeliveryPeriod"]), new(Text["DeliverySent"]), new(Text["DeliveryReason"]), new(Text["Recipients"], IsNumber: true)];
+
+    private TableRow[] Rows(IReadOnlyList<Storage.Configuration.ReportDelivery> deliveries) =>
+    [
+        .. deliveries.Select(delivery =>
+        {
+            var zone = Schedules?.FirstOrDefault(schedule => schedule.Id == delivery.ScheduleId)?.TimeZone;
+            var format = zone is null ? Context.Format : ReportFormats.In(TimeZoneInfo.FindSystemTimeZoneById(zone), Text);
+            return new TableRow(
+            [
+                new(format.Span(new(delivery.PeriodFrom, delivery.PeriodUntil))),
+                new(format.Timestamp(delivery.SentAt)),
+                new(Text[delivery.IsScheduled ? "DeliveryScheduled" : "DeliveryByHand"]),
+                new(format.Number(delivery.Recipients)),
+            ]);
+        }),
+    ];
+}

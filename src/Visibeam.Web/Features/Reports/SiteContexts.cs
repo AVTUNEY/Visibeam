@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.Extensions.Localization;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Sites;
@@ -25,9 +24,6 @@ public sealed class SiteContexts(CurrentWorkspace workspaces, SiteService sites,
         }
 
         var zone = TimeZoneInfo.FindSystemTimeZoneById(zoneId);
-        return new(access, site, all, await audiences.ListAsync(access, siteId, cancellationToken), zone, new(CultureInfo.CurrentCulture, zone, Units()));
+        return new(access, site, all, await audiences.ListAsync(access, siteId, cancellationToken), zone, ReportFormats.In(zone, text));
     }
-
-    private Components.Formatting.DurationUnits Units() => new(
-        text["UnitHour"], text["UnitMinute"], text["UnitSecond"], text["UnitThousand"], text["UnitMillion"], text["UnitBillion"], text["UnitPoints"]);
 }

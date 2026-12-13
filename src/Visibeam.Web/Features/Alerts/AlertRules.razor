@@ -1,0 +1,69 @@
+@inject IStringLocalizer<Text> Text
+@inject AlertService Service
+
+<Question Id="rules" Title="@Text["AlertRules"]" IsWide="true">
+    <div class="lead">
+        <p>@Text["AlertRulesHelp"]</p>
+        @if (Context.Access.CanManageSites)
+        {
+            <VbButton Tone="ButtonTone.Strong" Href="@Choices.NewUrl"><VbIcon Name="IconName.Plus" /> @Text["NewAlertRule"]</VbButton>
+        }
+    </div>
+    @if (Context.Access.CanManageSites)
+    {
+        <MailState />
+    }
+    @if (_problem != SignalProblem.None)
+    {
+        <VbNotice IsProblem="true" Title="@Text[$"Signal{_problem}"]" />
+    }
+    @if (Rules is null)
+    {
+        <PartFailed />
+    }
+    else if (Rules.Count == 0)
+    {
+        <p class="none">@Text["NoAlertRules"]</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var rule in Rules)
+            {
+                var title = _words.Rule(rule.Condition);
+                <SignalItem @key="rule.Id" Title="@title" IsPaused="rule.IsPaused" Detail="@Text[$"AlertRuleDetail{rule.Unit}", rule.TimeZone, Context.Format.Number(rule.Recipients.Length)]">
+                    @if (Context.Access.CanManageSites)
+                    {
+                        <a href="@Choices.EditUrl(rule.Id)" aria-label="@Text["EditNamed", title]">@Text["Edit"]</a>
+                        <button type="button" aria-label="@Text[rule.IsPaused ? "ResumeNamed" : "PauseNamed", title]" @onclick="() => PauseAsync(rule)">@Text[rule.IsPaused ? "Resume" : "Pause"]</button>
+                    }
+                </SignalItem>
+            }
+        </ul>
+    }
+</Question>
+
+@code {
+    private AlertWords _words = null!;
+    private SignalProblem _problem;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Storage.Configuration.AlertRule>? Rules { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required SignalChoices Choices { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback OnChanged { get; set; }
+
+    protected override void OnParametersSet() => _words = new(Text, Context.Format, Context.Site.Kind);
+
+    private async Task PauseAsync(Storage.Configuration.AlertRule rule)
+    {
+        _problem = await Service.PauseAsync(Context.Access, Context.Site.Id, rule.Id, !rule.IsPaused, CancellationToken.None);
+        await OnChanged.InvokeAsync();
+    }
+}

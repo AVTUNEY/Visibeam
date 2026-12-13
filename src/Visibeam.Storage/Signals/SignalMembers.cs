@@ -18,6 +18,12 @@ public sealed class SignalMembers(TenantSessions sessions)
         return await OfAsync(session, null, cancellationToken);
     }
 
+    public async Task<string> ZoneAsync(WorkspaceAccess access, TimeZoneInfo fallback, CancellationToken cancellationToken)
+    {
+        await using var session = await sessions.OpenAsync(access, cancellationToken);
+        return (await ZoneAsync(session, fallback, cancellationToken)).Id;
+    }
+
     public static async Task<IReadOnlyList<SignalMember>> OfAsync(TenantSession session, Guid[]? chosen, CancellationToken cancellationToken)
     {
         var members = session.Configuration.Memberships.Where(member => member.WorkspaceId == session.Access.WorkspaceId && (chosen == null || chosen.Contains(member.PersonId)));

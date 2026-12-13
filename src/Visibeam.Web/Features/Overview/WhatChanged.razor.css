@@ -1,0 +1,13 @@
+.why { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); transition: opacity var(--quick); }
+
+.why[aria-busy='true']:has(.story) { opacity: 0.6; }
+
+.story { display: grid; align-content: start; gap: var(--s2); font-size: var(--size-4); line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; }
+
+.story p + p { color: var(--ink-2); font-size: var(--size-3); }
+
+.method { padding-top: var(--s2); color: var(--ink-3); font-size: var(--size-2); }
+
+@media (width >= 960px) {
+  .why:has(.story + div) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s6); }
+}

@@ -1,0 +1,121 @@
+@implements IDisposable
+@inject IStringLocalizer<Text> Text
+@inject ReportRunner Runner
+@inject TimeProvider Clock
+
+@if (State.ComparedRange is not null)
+{
+    <Question Id="why" Title="@Text["QuestionWhy"]" IsWide="true">
+        <div class="why" aria-busy="@(_isLoading ? "true" : "false")">
+            @if (_hasFailed)
+            {
+                <PartFailed />
+            }
+            else if (_explanation is { } explanation)
+            {
+                <div class="story" role="status">
+                    @foreach (var sentence in _words.Sentences(explanation, Context.Site.Kind))
+                    {
+                        <p>@sentence</p>
+                    }
+                </div>
+                @if (explanation.Causes.Count > 0)
+                {
+                    <div>
+                        <VbRankList Items="Rows(explanation)" Caption="@Text["WhyList"]" ValueHeader="@Text["Difference"]" ShareHeader="@Text["WhyShare"]" EmptyText="">
+                            <Header>@Text["WhyList"]</Header>
+                        </VbRankList>
+                        <p class="method">@Text["WhyMethod"]</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <VbPlaceholder Rows="6" />
+            }
+        </div>
+    </Question>
+}
+
+@code {
+    private static readonly TimeSpan _lasting = TimeSpan.FromMinutes(10);
+
+    private readonly CancellationTokenSource _closing = new();
+
+    private ExplanationWords _words = null!;
+    private Explanation? _explanation;
+    private string? _shown;
+    private DateTimeOffset _loadedAt;
+    private bool _isLoading;
+    private bool _hasFailed;
+
+    [Parameter, EditorRequired]
+    public required SiteContext Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportAddress Address { get; set; }
+
+    [Parameter, EditorRequired]
+    public required ReportState<OverviewData> State { get; set; }
+
+    [Parameter, EditorRequired]
+    public HeadlineMetric Metric { get; set; }
+
+    public void Dispose()
+    {
+        _closing.Cancel();
+        _closing.Dispose();
+    }
+
+    protected override void OnParametersSet() => _words = new(Text, Context.Format);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var isCurrent = _shown == State.Url && Clock.GetUtcNow() - _loadedAt < _lasting;
+        if (State.ComparedRange is not null && !_isLoading && !isCurrent)
+        {
+            await LoadAsync(State.ComparedRange.Value);
+        }
+    }
+
+    private async Task LoadAsync(DateRange before)
+    {
+        _isLoading = true;
+        (_shown, _loadedAt) = (State.Url, Clock.GetUtcNow());
+        StateHasChanged();
+        try
+        {
+            var request = await Runner.PrepareAsync(Context, Address, _closing.Token);
+            var until = State.LoadedAt < State.Range.Until ? State.LoadedAt : State.Range.Until;
+            var scope = request.Scope with { Range = new(State.Range.From, until) };
+            var explanation = await Runner.TryAsync(
+                Context, session => ExplanationQuery.RunAsync(session, scope, before, Metric, Context.Site.Kind, _closing.Token), _closing.Token);
+            _hasFailed = explanation is null;
+            _explanation = explanation ?? _explanation;
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        _isLoading = false;
+        StateHasChanged();
+    }
+
+    private RankItem[] Rows(Explanation explanation)
+    {
+        var names = new ValueNames(Text);
+        var largest = (double)explanation.Causes.Max(static cause => Math.Abs(cause.Difference));
+        return
+        [
+            .. explanation.Causes.Select(cause => new RankItem(
+                names.Of(cause.Field, cause.Value),
+                Context.Format.Difference(cause.Difference),
+                _words.Share(cause),
+                Math.Abs(cause.Difference) / largest,
+                Text[$"Field{cause.Field}"],
+                Address.Narrow(cause.Field, cause.Value, null).Url,
+                ValueMarks.Of(cause.Field, cause.Value))),
+        ];
+    }
+}

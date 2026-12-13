@@ -11,7 +11,7 @@ internal static class AccountEndpoints
     {
         routes.MapPost(Paths.SignOut, SignOutAsync);
         routes.MapPost(Paths.Appearance, SetAppearance);
-        routes.MapPost(Paths.Language, SetLanguage);
+        routes.MapPost(Paths.Language, SetLanguageAsync);
     }
 
     private static async Task<IResult> SignOutAsync(HttpContext context, SignInService signIn, [FromForm] string? to)
@@ -35,12 +35,16 @@ internal static class AccountEndpoints
         return Results.LocalRedirect(Paths.Local(to));
     }
 
-    private static IResult SetLanguage(HttpContext context, [FromForm] string language, [FromForm] string? to)
+    private static async Task<IResult> SetLanguageAsync(HttpContext context, PersonPreferences preferences, [FromForm] string language, [FromForm] string? to)
     {
         if (Languages.All.Any(culture => culture.Name == language))
         {
             var value = CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(language));
             context.Response.Cookies.Append(CookieRequestCultureProvider.DefaultCookieName, value, Lasting(context));
+            if (context.User.PersonId() is { } personId)
+            {
+                await preferences.ChangeLanguageAsync(personId, language, context.RequestAborted);
+            }
         }
 
         return Results.LocalRedirect(Paths.Local(to));
