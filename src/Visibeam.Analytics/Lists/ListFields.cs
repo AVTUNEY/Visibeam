@@ -24,6 +24,7 @@ public static class ListFields
         ListKind.Hostnames => FilterField.Hostname,
         ListKind.Tags => FilterField.Tag,
         ListKind.Queries => FilterField.Query,
+        ListKind.FullPages => FilterField.FullPath,
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "The list has no field."),
     };
 }

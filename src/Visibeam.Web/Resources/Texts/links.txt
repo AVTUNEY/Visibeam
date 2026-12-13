@@ -21,7 +21,7 @@ TrackedDestination|Destination|სად გადადის
 TrackedDestinationHint|The full address of the page, for example https://shop.example/sale.|გვერდის სრული მისამართი, მაგალითად, https://shop.example/sale.
 TrackedSlug|Short name in the address|მოკლე სახელი მისამართში
 TrackedSlugNewHint|Letters, digits, hyphens and underscores. Leave it empty to get one that is hard to guess.|ლათინური ასოები, ციფრები, დეფისი და ქვედა ტირე. ცარიელი ველი მოგცემთ სახელს, რომლის გამოცნობაც ძნელია.
-TrackedSlugHint|After a change the old address stops working.|შეცვლის შემდეგ ძველი მისამართი აღარ იმუშავებს.
+TrackedSlugHint|After a change the old address stops working. It stays reserved for this workspace.|შეცვლის შემდეგ ძველი მისამართი აღარ იმუშავებს. ის ამ სივრცისთვის რჩება დაჯავშნილი.
 TrackedNotAllowed|Your role in this workspace cannot change links and pixels.|თქვენი როლი ამ სივრცეში ბმულებისა და პიქსელების შეცვლას არ ითვალისწინებს.
 TrackedNotFound|It no longer exists.|ის აღარ არსებობს.
 TrackedNameRequired|Enter a name of up to 100 characters.|შეიყვანეთ სახელი, მაქსიმუმ 100 სიმბოლო.

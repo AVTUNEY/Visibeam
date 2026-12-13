@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Npgsql;
 using Visibeam.Analytics.Querying;
 using Visibeam.Domain.Reporting;
@@ -13,8 +14,42 @@ public static class SessionListQuery
         TenantSession session, ReportScope scope, SessionSearch? search, PageRequest page, CancellationToken cancellationToken)
     {
         session.RefuseShares();
+        await using var command = Command(session, scope, search, page);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var rows = new List<SessionRow>();
+        var total = 0L;
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            total = reader.GetInt64(0);
+            if (!reader.IsDBNull(1))
+            {
+                rows.Add(Row(reader));
+            }
+        }
+
+        return new(rows, total);
+    }
+
+    public static async IAsyncEnumerable<SessionRow> StreamAsync(
+        TenantSession session, ReportScope scope, SessionSearch? search, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await using var command = Command(session, scope, search, page: null);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            if (!reader.IsDBNull(1))
+            {
+                yield return Row(reader);
+            }
+        }
+    }
+
+    private static NpgsqlCommand Command(TenantSession session, ReportScope scope, SessionSearch? search, PageRequest? page)
+    {
+        session.RefuseShares();
         var sql = ReportSql.For(scope);
-        await using var command = sql.Command(
+        var part = page is { } shown ? $"offset {sql.Add(shown.Skip)} limit {sql.Add(shown.Size)}" : "";
+        return sql.Command(
             session,
             $"""
             with found as (
@@ -30,24 +65,11 @@ public static class SessionListQuery
             select counted.total, page.session_id, page.visits, page.views, page.customs, page.first_at, page.last_at, {VisitorSql.Columns("sessions")}
             from (select count(*) as total from found) as counted
             left join (
-                select * from found order by last_at desc, session_id offset {sql.Add(page.Skip)} limit {sql.Add(page.Size)}
+                select * from found order by last_at desc, session_id {part}
             ) as page on true
             left join sessions on sessions.site_id = {sql.Site} and sessions.id = page.session_id
             order by page.last_at desc, page.session_id
             """);
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        var rows = new List<SessionRow>();
-        var total = 0L;
-        while (await reader.ReadAsync(cancellationToken))
-        {
-            total = reader.GetInt64(0);
-            if (!reader.IsDBNull(1))
-            {
-                rows.Add(Row(reader));
-            }
-        }
-
-        return new(rows, total);
     }
 
     private static SessionRow Row(NpgsqlDataReader reader) => new(

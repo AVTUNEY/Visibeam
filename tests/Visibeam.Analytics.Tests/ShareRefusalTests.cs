@@ -3,6 +3,7 @@ using Visibeam.Analytics.Events;
 using Visibeam.Analytics.Properties;
 using Visibeam.Analytics.Querying;
 using Visibeam.Analytics.Realtime;
+using Visibeam.Analytics.Revenue;
 using Visibeam.Analytics.Sessions;
 using Visibeam.Storage.Tenancy;
 using Visibeam.Testing;
@@ -15,7 +16,7 @@ public sealed class ShareRefusalTests(TestDatabase database)
     [
         "AttributionQuery", "BreakdownQuery", "ChangeQuery", "DateQuery", "ErrorSeriesQuery", "ErrorTotalsQuery", "ErrorValuesQuery", "EventNamesQuery",
         "EventSeriesQuery", "EventTotalsQuery", "ExplanationQuery", "FunnelQuery", "GoalQuery", "HeadlineQuery", "JourneyQuery", "ListQuery", "MovementQuery", "NumberQuery", "PropertyBreakdownQuery",
-        "PropertyNamesQuery", "PropertySeriesQuery", "PropertyTotalsQuery", "RetentionQuery", "RevenueBreakdownQuery", "RevenueCurrenciesQuery", "RevenueEventsQuery",
+        "PropertyNamesQuery", "PropertySeriesQuery", "PropertyTotalsQuery", "PropertyValueQuery", "RetentionQuery", "RevenueBreakdownQuery", "RevenueCurrenciesQuery", "RevenueEventsQuery",
         "RevenueSeriesQuery", "RevenueTotalsQuery", "SeriesQuery", "SessionTotalsQuery", "SiteActivityQuery", "SiteTrendQuery", "ValueQuery", "VitalsListQuery",
         "VitalsSeriesQuery", "VitalsSummaryQuery", "WeeklyQuery", "WindowQuery",
     ];
@@ -38,10 +39,25 @@ public sealed class ShareRefusalTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Streams_OfSingleVisitorsRefuseSharesToo()
+    {
+        var site = await TestSite.CreateAsync(database);
+        await using var session = await database.Sessions.OpenAsync(await new TestShares(database).OpenAsync(site.Tenant), Token);
+
+        await RefusesAsync(EventLogQuery.StreamAsync(session, site.Scope(), new(default), Token));
+        await RefusesAsync(SessionListQuery.StreamAsync(session, site.Scope(), null, Token));
+        await RefusesAsync(PropertyTableQuery.StreamAsync(session, site.Scope(), PropertySubject.Events(null), Token));
+        await RefusesAsync(RevenueBuyersQuery.StreamAsync(session, site.Scope(), new(new("EUR"), default), Token));
+    }
+
+    [Fact]
     public void Queries_OfSingleVisitorsAreCovered() =>
         Assert.Superset(
             new HashSet<string> { nameof(EventLogQuery), nameof(RecentEventsQuery), nameof(SessionListQuery), nameof(SessionProfileQuery), nameof(PropertyTableQuery) },
             QueriesOfSingleVisitors().Select(static row => row.Data).ToHashSet());
+
+    private static Task<NotSharedException> RefusesAsync<T>(IAsyncEnumerable<T> rows) =>
+        Assert.ThrowsAsync<NotSharedException>(async () => await rows.GetAsyncEnumerator(Token).MoveNextAsync());
 
     private static IEnumerable<Type> QueryTypes() => typeof(ReportSql).Assembly.GetTypes()
         .Where(static type => type.Name.EndsWith("Query", StringComparison.Ordinal)

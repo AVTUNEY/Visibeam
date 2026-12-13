@@ -20,4 +20,5 @@ public enum ListKind
     Tags,
     Queries,
     ReferrerBrands,
+    FullPages,
 }

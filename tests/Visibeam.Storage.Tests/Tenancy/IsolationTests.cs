@@ -8,6 +8,7 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Tenancy;
 
+[Collection("Recording usage")]
 public sealed class IsolationTests(TestDatabase database)
 {
     private const string RowLevelSecurityViolation = "42501";

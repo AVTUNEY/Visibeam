@@ -24,7 +24,7 @@ public static class PropertyText
         _ => value,
     };
 
-    private static string Items(string? json)
+    public static string Items(string? json)
     {
         if (json is null)
         {

@@ -11,6 +11,7 @@ using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Erasing;
 
+[Collection(ErasureRuns.Name)]
 public sealed class SiteErasureTests(TestDatabase database)
 {
     private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts", "vitals", "error_issues", "error_occurrences",

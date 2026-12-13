@@ -7,7 +7,7 @@ namespace Visibeam.Analytics.Revenue;
 public static class RevenueEventsQuery
 {
     public static async Task<IReadOnlyList<RevenueEvent>> RunAsync(
-        TenantSession session, ReportScope scope, string currency, int limit, CancellationToken cancellationToken)
+        TenantSession session, ReportScope scope, string currency, int? limit, CancellationToken cancellationToken)
     {
         var sql = ReportSql.For(scope);
         var revenue = new RevenueSql(sql, scope);
@@ -20,7 +20,7 @@ public static class RevenueEventsQuery
             from sales
             group by 1
             order by 2 desc, 1
-            limit {sql.Add(limit)}
+            {(limit is { } most ? $"limit {sql.Add(most)}" : "")}
             """);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var events = new List<RevenueEvent>();

@@ -7,10 +7,12 @@ using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Moving;
 using Visibeam.Storage.Sites;
 using Visibeam.Storage.Tenancy;
+using Visibeam.Storage.Tests.Erasing;
 using Visibeam.Testing;
 
 namespace Visibeam.Storage.Tests.Moving;
 
+[Collection(ErasureRuns.Name)]
 public sealed class SiteMoveTests(TestDatabase database)
 {
     private static readonly string[] _tables = ["events", "event_properties", "revenue", "visits", "sessions", "session_properties", "event_receipts",
@@ -53,6 +55,21 @@ public sealed class SiteMoveTests(TestDatabase database)
         _clock.Advance(TimeSpan.FromMinutes(2));
         await Move.RunAsync(_small, Token);
         Assert.Null((await database.Sites.FindAsync(destination, site.Tenant.SiteId, Token))!.MovedFrom);
+    }
+
+    [Fact]
+    public async Task AddressOfALink_GoesWithIt()
+    {
+        var (site, destination) = await FilledAsync();
+        var addresses = new TrackedAddressService(database.Sessions, _clock);
+        var link = new TrackedAddressDraft(Domain.Sites.SiteKind.Link, "Spring", $"moved-{site.Tenant.SiteId:N}", "https://shop.example/");
+        var moving = (await addresses.CreateAsync(site.Tenant.Access, link, Token)).Site!;
+
+        Assert.Equal(MoveProblem.None, await Move.RequestAsync(site.Tenant.Access, moving.Id, destination.WorkspaceId, Token));
+        await database.ExecuteAsync($"delete from sites where id = '{moving.Id}'");
+
+        Assert.Equal(TrackedAddressProblem.SlugTaken, (await addresses.CreateAsync(site.Tenant.Access, link, Token)).Problem);
+        Assert.Equal(TrackedAddressProblem.None, (await addresses.CreateAsync(destination, link, Token)).Problem);
     }
 
     [Fact]

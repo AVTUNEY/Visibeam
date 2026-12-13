@@ -6,8 +6,6 @@ public sealed class BrandingOptions
 
     public string ProductName { get; set; } = "Visibeam";
 
-    public string Domain { get; set; } = "visibeam.local";
-
     public string LogoPath { get; set; } = "/brand/mark.svg";
 
     public string TrackerGlobal { get; set; } = "visibeam";

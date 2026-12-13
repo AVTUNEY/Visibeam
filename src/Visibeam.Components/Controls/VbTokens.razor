@@ -1,0 +1,27 @@
+<ul aria-label="@Label">
+    @foreach (var item in Items)
+    {
+        <li @key="item.Value">
+            @if (item.Mark is { } mark)
+            {
+                <VbMark Value="mark" />
+            }
+            <span>@item.Text</span>
+            <button type="button" aria-label="@RemoveText(item.Text)" @onclick="() => OnRemove.InvokeAsync(item.Value)"><VbIcon Name="IconName.Close" Size="12" /></button>
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Label { get; set; }
+
+    [Parameter, EditorRequired]
+    public required IReadOnlyList<TokenItem> Items { get; set; }
+
+    [Parameter, EditorRequired]
+    public required Func<string, string> RemoveText { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnRemove { get; set; }
+}

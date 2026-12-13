@@ -15,7 +15,6 @@ using Visibeam.Storage;
 
 const string ReadyPath = "/health/ready";
 const string LivePath = "/health/live";
-const string DefaultCollectPath = "/api/collect";
 
 var builder = WebApplication.CreateSlimBuilder(args);
 var collection = builder.Configuration.GetSection(CollectionOptions.Section).Get<CollectionOptions>() ?? new();
@@ -30,8 +29,8 @@ builder.Services.AddSingleton<EventCollector>();
 builder.Services.AddSingleton<OpeningRecorder>();
 builder.Services.AddSingleton<RecorderInvitations>().AddSingleton<RecordingCollector>();
 builder.Services.AddHealthChecks().AddCheck<CollectorReadiness>("spool");
-builder.Services.AddCors(static options => options.AddDefaultPolicy(static policy =>
-    policy.AllowAnyOrigin().AllowAnyHeader().WithMethods(HttpMethods.Get, HttpMethods.Post).SetPreflightMaxAge(TimeSpan.FromDays(1))));
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    policy.AllowAnyOrigin().AllowAnyHeader().WithMethods(HttpMethods.Get, HttpMethods.Post).SetPreflightMaxAge(TimeSpan.FromSeconds(collection.PreflightMaxAge))));
 var telemetry = builder.Services.AddOpenTelemetry()
     .WithMetrics(static metrics => metrics.AddMeter(CollectorMetrics.MeterName).AddAspNetCoreInstrumentation())
     .WithTracing(static traces => traces.AddNpgsql());
@@ -42,11 +41,10 @@ if (!string.IsNullOrEmpty(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
 
 var app = builder.Build();
 app.UseCors();
-var collectPath = app.Configuration["Collection:Path"] ?? DefaultCollectPath;
-app.MapCollection(collectPath);
-app.MapRecording(collectPath, recording);
+app.MapCollection(collection.Path);
+app.MapRecording(collection.Path, recording);
 app.MapLinksAndPixels();
-app.MapTracker(app.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new(), collectPath);
+app.MapTracker(app.Configuration.GetSection(BrandingOptions.Section).Get<BrandingOptions>() ?? new(), collection.Path);
 app.MapHealthChecks(LivePath, new HealthCheckOptions { Predicate = static _ => false });
 app.MapHealthChecks(ReadyPath);
 await app.RunAsync();

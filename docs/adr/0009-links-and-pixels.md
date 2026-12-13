@@ -25,8 +25,13 @@ Everything that takes a site id therefore works for them without a change: row-l
 - Without a choice we draw 12 characters from 31 that cannot be confused, about 59 bits.
 - Unique per kind in the whole installation, by a unique index, which also holds across workspaces. A taken slug is refused with a message. That tells
   somebody that the address exists, and so does opening it.
-- A deleted slug becomes free when the removal of its data ends, at least a minute later; a changed one at once. Somebody else could then use an
-  address that is still printed somewhere. The pages say that the old address stops working.
+- A slug belongs to the workspace that used it first, for good. After a change or a deletion the old address stops working, but nobody else can take
+  over what is still printed somewhere. The workspace itself can use it again: a changed one at once, a deleted one when the removal of its data ends,
+  at least a minute later.
+- A trigger on `sites` keeps `reserved_slugs`, so no path around it exists. The hosts cannot read that table; a foreign slug is refused exactly like a
+  slug in use. It holds kind, slug, workspace and time, and nothing about visitors.
+- A moved link takes its current slug with it. Earlier slugs stay with the workspace that had them. When a workspace is removed, its slugs stay
+  reserved for nobody. Only the owner of the database can free one, by deleting its row.
 
 ## Answering
 

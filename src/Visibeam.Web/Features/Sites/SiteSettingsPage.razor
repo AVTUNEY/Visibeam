@@ -1,8 +1,11 @@
 @page "/w/{Slug}/{SiteId:guid}/settings"
 @attribute [Authorize]
 @implements IDisposable
+@using Visibeam.Analytics.Activity
 @inject SiteContexts Contexts
 @inject NavigationManager Navigation
+@inject ReportRunner Runner
+@inject TimeProvider Clock
 @inject IHttpContextAccessor Http
 @inject IStringLocalizer<Text> Text
 
@@ -31,6 +34,9 @@
                 <div class="stack wide"><TrackedPlacing Site="context.Site" /></div>
             </Question>
         }
+        <Question Id="recorded" Title="@Text["RecordedData"]" IsWide="true">
+            <SiteRecording Activity="_activity" Format="context.Format" />
+        </Question>
         @if (context.Access.Allows(WorkspaceRight.ShareReports))
         {
             <Question Id="shares" Title="@Text["Shares"]" IsWide="true">
@@ -70,6 +76,7 @@
     private readonly CancellationTokenSource _closing = new();
 
     private SiteContext? _context;
+    private SiteActivity? _activity;
     private bool _isWatching;
 
     [Parameter]
@@ -112,6 +119,8 @@
     {
         var context = await Contexts.OpenAsync(Slug, SiteId, ZoneId!, CancellationToken.None);
         _context = context is { Access.CanManageSites: true } ? context : null;
+        _activity = _context is null ? null : await Runner.TryAsync(
+            _context, session => SiteActivityQuery.RunAsync(session, SiteId, Clock.GetUtcNow(), CancellationToken.None), CancellationToken.None);
     }
 
     private async Task WatchAsync()

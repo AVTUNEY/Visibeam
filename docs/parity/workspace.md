@@ -21,6 +21,6 @@ Boards, sharing and the life of a site.
 | W15 | Shares never show other sites, and board shares never show individual visitors | `permissions/share.ts` | M4 | done |
 | W16 | Owner's logo on share pages, with colour and custom domain, also in the dashboard and in email | `share/[slug]/ShareBranding.tsx` | M6 | done |
 | W17 | CSV export in one archive, protected against spreadsheet formulas | `api/websites/[websiteId]/export` | M2 | done |
-| W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | partial |
+| W18 | Download a table or property data as CSV | `components/input/DownloadButton.tsx` | M2 | done |
 | W19 | Embedding share pages in allowed sites | `ALLOWED_FRAME_URLS` | M4 | done |
 | W20 | Switch between personal and team areas | `components/input/NavButton.tsx`, `LAST_TEAM_CONFIG` | M1 (switch), M6 (teams) | done |

@@ -6,7 +6,7 @@
 <PageTitle>@Text["Sessions"], @Context?.Site.Name</PageTitle>
 @if (Context is { } context && Address is { } address)
 {
-    <SiteFrame Context="context" Address="address" Section="SiteSection.Sessions" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" OnAudiencesChanged="ReloadContextAsync">
+    <SiteFrame Context="context" Address="address" Section="SiteSection.Sessions" Activity="State?.Activity" Range="State?.Range" IsLoading="IsLoading" IsReady="@(State?.Data is not null)" ExportHref="@((address with { Path = Paths.ExportSessions(Slug, SiteId) }).Url)" OnAudiencesChanged="ReloadContextAsync">
         <SessionsView Data="State!.Data!" State="State!" Address="address" Context="context" />
     </SiteFrame>
 }

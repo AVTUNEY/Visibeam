@@ -49,6 +49,7 @@ Scripts for browsers need Node 22 or newer.
 |---|---|
 | `CLAUDE.md`, `docs/CODING.md` | Engineering rules |
 | `docs/PLAN.md` | Milestones and what comes next |
+| `docs/configuration.md` | Every setting of both hosts |
 | `docs/metrics.md` | What every number means |
 | `docs/adr/` | Why it is built this way |
 | `docs/design/README.md` | The design system; live at `/design` in development |

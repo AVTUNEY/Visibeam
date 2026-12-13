@@ -114,7 +114,7 @@
     {
         _draft.Value = change.Value?.ToString() ?? "";
         var current = ++_typing;
-        await Task.Delay(150);
+        await Task.Delay(ValueSuggestions.Pause);
         if (current == _typing)
         {
             var field = _draft.Action == CohortActionKind.Event ? FilterField.Event : FilterField.Path;
