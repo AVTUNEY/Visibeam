@@ -1,0 +1,20 @@
+<VbArrange TValue="string" Items="_items" Label="Example" Words="_words" OnMoved="Move">
+    <Tools Context="item"><VbSelect Id="@($"width-{item.Id}")" Label="Width" IsCompact="true" Value="half" Options="_widths" /></Tools>
+    <Content Context="item"><h3>@item.Name</h3><p class="quiet small">@item.Value</p></Content>
+</VbArrange>
+
+@code {
+    private static readonly ArrangeWords _words = new(
+        "Move {0}", "Press space, then the arrow keys.", "{0} picked up, {1} of {2}.", "{0}, {1} of {2}.", "{0} put down, {1} of {2}.", "{0} put back, {1} of {2}.");
+
+    private static readonly SelectOption[] _widths = [new("half", "Half"), new("full", "Full")];
+
+    private IReadOnlyList<ArrangeItem<string>> _items =
+    [
+        new(new("00000000-0000-0000-0000-000000000001"), "First", 4, 1, "A third wide"),
+        new(new("00000000-0000-0000-0000-000000000002"), "Second", 8, 1, "Two thirds wide"),
+        new(new("00000000-0000-0000-0000-000000000003"), "Third", 12, 1, "The whole width"),
+    ];
+
+    private void Move(ArrangeMove move) => _items = ArrangeOrder.Move(_items, item => item.Id == move.Id, move.To);
+}

@@ -20,6 +20,8 @@
             {
                 <a role="option" aria-selected="false" tabindex="-1" href="@Paths.NewSite(Access.Slug)"><span>@Text["AddSite"]</span></a>
             }
+            <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Dashboard(Access.Slug)"><span>@Text["Dashboard"]</span></a>
+            <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Boards(Access.Slug)"><span>@Text["Boards"]</span></a>
             @foreach (var kind in new[] { SiteKind.Link, SiteKind.Pixel })
             {
                 <a role="option" aria-selected="false" tabindex="-1" href="@Paths.Places(Access.Slug, kind)"><span>@Text[$"{kind}s"]</span></a>

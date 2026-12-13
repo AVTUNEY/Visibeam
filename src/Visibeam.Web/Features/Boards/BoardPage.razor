@@ -1,0 +1,51 @@
+@page "/w/{Slug}/boards/{BoardId:guid}"
+@page "/w/{Slug}/boards/{BoardId:guid}/edit"
+@attribute [Authorize]
+@inherits BoardScreen
+
+<PageTitle>@(_board?.Name ?? Text["Boards"])</PageTitle>
+@if (Access is { } access && Address is { } address && _board is { } board)
+{
+    <Frame Access="access" Place="@Frame.BoardsPlace">
+        @if (IsEditing)
+        {
+            <BoardEditor @key="board.UpdatedAt" Access="access" Address="address" ZoneId="@Zone" Board="board" Title="@Text["EditNamed", board.Name]" Save="SaveAsync" ViewUrl="@ViewUrl" />
+        }
+        else
+        {
+            <BoardHead Name="@board.Name" Description="@board.Description" Address="address" ZoneId="@Zone" EditUrl="@(CanEdit(access) ? EditUrl : null)">
+                <a href="@Paths.Boards(Slug)" class="back"><VbIcon Name="IconName.Left" Size="14" /> @Text["AllBoards"]</a>
+            </BoardHead>
+            @if (board.Layout.Parts.Count == 0)
+            {
+                <VbNotice Title="@Text["BoardEmpty"]">
+                    <p>@Text["BoardEmptyHelp"]</p>
+                    @if (CanEdit(access))
+                    {
+                        <p><VbButton Tone="ButtonTone.Strong" Href="@EditUrl">@Text["BoardFill"]</VbButton></p>
+                    }
+                </VbNotice>
+            }
+            else
+            {
+                <BoardView Access="access" Layout="board.Layout" Address="address" ZoneId="@Zone" Renew="RenewAsync" />
+            }
+        }
+    </Frame>
+}
+
+@code {
+    private Storage.Configuration.Board? _board;
+
+    [Parameter]
+    public Guid BoardId { get; set; }
+
+    protected override string ViewPath => Paths.Board(Slug, BoardId);
+
+    protected override bool CanEdit(WorkspaceAccess access) => access.CanManageSites;
+
+    protected override async Task<bool> LoadAsync(WorkspaceAccess access) => (_board = await Boards.FindAsync(access, BoardId, Closing)) is not null;
+
+    private async Task<BoardProblem> SaveAsync(BoardDraft draft) =>
+        (await Boards.SaveAsync(Access!, BoardId, draft, _board!.UpdatedAt, Closing)).Problem;
+}

@@ -4,6 +4,7 @@ using Visibeam.Storage.Administration;
 using Visibeam.Storage.Annotations;
 using Visibeam.Storage.Audiences;
 using Visibeam.Storage.Auditing;
+using Visibeam.Storage.Boards;
 using Visibeam.Storage.Erasing;
 using Visibeam.Storage.Migrations;
 using Visibeam.Storage.Monitoring;
@@ -49,6 +50,7 @@ public static class WebStorageRegistration
         services.AddSingleton<SavedReportService>();
         services.AddSingleton<IssueService>();
         services.AddSingleton<ShareSignal>().AddSingleton<ShareService>().AddSingleton<ShareDirectory>();
+        services.AddSingleton<BoardService>();
         services.AddSingleton<PersonPreferences>();
         services.AddSingleton<SignalDirectory>();
         services.AddSingleton<SignalMembers>();

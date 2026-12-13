@@ -1,0 +1,114 @@
+@implements IDisposable
+@inject IStringLocalizer<Text> Text
+
+<section class="part" aria-labelledby="@(_title.Length > 0 ? TitleId : null)" aria-label="@(_title.Length > 0 ? null : Text["PartWords"].Value)" aria-busy="@(_isLoading ? "true" : "false")">
+    @if (_title.Length > 0)
+    {
+        <div class="head">
+            <h2 id="@TitleId">
+                @if (_reportUrl is { } url)
+                {
+                    <a href="@url">@_title</a>
+                }
+                else
+                {
+                    @_title
+                }
+            </h2>
+            @if (Part.SiteId is not null)
+            {
+                <p class="quiet small site">@_data?.Request?.Context.Site.Name</p>
+            }
+        </div>
+    }
+    @switch (_data?.Problem)
+    {
+        case null:
+            <div class="wait" aria-hidden="true"></div>
+            break;
+        case PartProblem.None:
+            <BoardPartContent Part="Part" Data="_data" BoardAddress="Reading.Address" LinksToReports="LinksToReports" />
+            break;
+        case PartProblem.Failed:
+            <p class="problem" role="alert"><VbIcon Name="IconName.Warning" /> @Text["PartFailed"]</p>
+            <div><button type="button" class="text-button" @onclick="LoadAsync">@Text["TryAgain"]</button></div>
+            break;
+        case PartProblem.Waiting:
+            <p class="quiet small">@Text["PartWaiting"]</p>
+            break;
+        default:
+            <p class="problem"><VbIcon Name="IconName.Warning" /> @Text[$"Part{_data.Problem}"]</p>
+            break;
+    }
+</section>
+
+@code {
+    private PartData? _data;
+    private BoardPart? _loaded;
+    private BoardReading? _read;
+    private string _title = "";
+    private string? _reportUrl;
+    private bool _isLoading;
+    private bool _isGone;
+
+    [Parameter, EditorRequired]
+    public required BoardPart Part { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BoardReading Reading { get; set; }
+
+    [Parameter]
+    public bool LinksToReports { get; set; } = true;
+
+    private string TitleId => $"part-{Part.Id}";
+
+    public void Dispose() => _isGone = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Describe();
+        if (!RendererInfo.IsInteractive)
+        {
+            _data = Part.Kind == BoardPartKind.Words ? PartData.Words : null;
+            return;
+        }
+
+        var isSame = _loaded?.ShowsSameAs(Part) == true;
+        var isSameAddress = _read is { } read && read.Address.Url == Reading.Address.Url && read.Access.WorkspaceId == Reading.Access.WorkspaceId;
+        if (isSame && (ReferenceEquals(_read, Reading) || (isSameAddress && _data is { IsOpen: false })))
+        {
+            _loaded = Part;
+            return;
+        }
+
+        _data = isSame ? _data : null;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        var (part, reading) = (Part, Reading);
+        (_loaded, _read, _isLoading) = (part, reading, true);
+        try
+        {
+            var data = await reading.LoadAsync(part);
+            if (!_isGone && ReferenceEquals(_read, reading) && _loaded.ShowsSameAs(part))
+            {
+                (_data, _isLoading) = (data, false);
+                Describe();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void Describe()
+    {
+        _title = new PartNames(Text).Title(Part, _data);
+        _reportUrl = LinksToReports && _data is { Request: { } request, Problem: PartProblem.None or PartProblem.Waiting }
+            ? PartNames.ReportUrl(Part, request.Address, request.Context)
+            : null;
+    }
+}

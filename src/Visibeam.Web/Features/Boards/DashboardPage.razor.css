@@ -1,0 +1,3 @@
+.buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.suggested { padding: var(--s6) 0 var(--s4); }

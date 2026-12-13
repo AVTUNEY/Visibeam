@@ -79,6 +79,13 @@ language and first day of the week of the person, `ReportAddress.StandardRange` 
 
 **Mail.** `IMailSender` writes messages into `Mail:Folder`. `Mail:PublicUrl` is the address used in links.
 
+**Boards.** `BoardView` shows a `BoardLayout` to anybody with a `WorkspaceAccess`, signed in or not; the caller passes `Renew`, which returns a fresh access
+or null when it has ended, and `LinksToReports`. `BoardScreen` is the base of the board page and the dashboard page. A `BoardReading` belongs to one address:
+it opens each site once and loads at most four parts at a time, after the circuit is ready, so the page stands before its numbers. `BoardPartLoader`
+asks the queries of the reports, `PartPresenter` turns the answer into the same readouts, charts and lists. `BoardEditor` works on an `EditedBoard`,
+which remembers every change for undo, and saves the whole layout. A new kind of part needs `BoardPartKind`, `BoardPartRules`, both classes and
+its texts `Part<Kind>` and `Part<Kind>Help`.
+
 **Segments and cohorts.** The editor keeps its filters in the address and uses the same filter bar as the reports.
 
 **Alerts and email reports.** `SignalWatcher` runs `SignalRun` every 30 seconds (`Signals:IntervalSeconds`; `Signals:Enabled=false` stops it). What is due

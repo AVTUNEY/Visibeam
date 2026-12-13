@@ -8,12 +8,12 @@ Boards, sharing and the life of a site.
 | W2 | Tracking code with copy button | `websites/[websiteId]/settings` | M1 | done |
 | W3 | Reset a site's data | `api/websites/[websiteId]/reset` | M2 | done |
 | W4 | Transfer a site between a person and a team | `api/websites/[websiteId]/transfer` | M6 | done |
-| W5 | Boards: create, describe, edit, delete | `queries/prisma/board.ts`, `(main)/boards` | M4 | planned |
-| W6 | Board editor: rows and columns, drag and drop, resize | `(main)/boards/[boardId]/BoardEdit*` | M4 | planned |
-| W7 | Board components: headline numbers, charts, tables, map, weekly traffic, realtime, goal, funnel, UTM, revenue, event properties, text | `(main)/boards/boardComponentRegistry.tsx` | M4 | planned |
-| W8 | Boards bound to a site, link or pixel, or mixing several | `lib/boardComponentCompatibility.ts` | M4 | planned |
-| W9 | Clone a board | `api/boards/[boardId]/clone` | M4 | planned |
-| W10 | Personal dashboard and its editor | `api/dashboard`, `(main)/dashboard` | M4 | planned |
+| W5 | Boards: create, describe, edit, delete | `queries/prisma/board.ts`, `(main)/boards` | M4 | done |
+| W6 | Board editor: rows and columns, drag and drop, resize | `(main)/boards/[boardId]/BoardEdit*` | M4 | done |
+| W7 | Board components: headline numbers, charts, tables, map, weekly traffic, realtime, goal, funnel, UTM, revenue, event properties, text | `(main)/boards/boardComponentRegistry.tsx` | M4 | done |
+| W8 | Boards bound to a site, link or pixel, or mixing several | `lib/boardComponentCompatibility.ts` | M4 | done |
+| W9 | Clone a board | `api/boards/[boardId]/clone` | M4 | done |
+| W10 | Personal dashboard and its editor | `api/dashboard`, `(main)/dashboard` | M4 | done |
 | W11 | Annotations on charts: all-day or timed, edit, delete | `queries/prisma/annotation.ts` | M2 | done |
 | W12 | Share links for sites, boards, links and pixels, several per item, with a name and slug | `queries/prisma/share.ts`, `api/share` | M4 | partial (boards are missing) |
 | W13 | Choose which sections a share shows | `permissions/share.ts` | M4 | done |
