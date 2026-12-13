@@ -76,6 +76,22 @@ public sealed class ReportRunTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task ReportOfALink_CountsClicksAndHasNoPages()
+    {
+        await using var signals = await SignalCase.CreateAsync(database, "2026-07-13 12:00");
+        var tenant = signals.Site.Tenant;
+        await database.ExecuteAsync($"update sites set kind = 1, slug = '{tenant.SiteId:N}', destination = 'https://shop.example' where id = '{tenant.SiteId}'");
+        await signals.Site.StoreAsync(signals.View("2026-07-08 12:00"));
+        var schedule = await signals.AddScheduleAsync(ReportRhythm.Weekly, 8, "UTC");
+
+        await signals.Host.Get<ReportSender>().SendNowAsync(tenant.Access, tenant.SiteId, schedule.Id, CancellationToken.None);
+
+        var text = Assert.Single(signals.Mail.To(signals.Address)).Text;
+        Assert.Contains("Clicks: 1", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("Pages", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task SendNow_NeedsARoleTheWorkspaceAndAMember()
     {
         await using var signals = await SignalCase.CreateAsync(database, "2026-08-03 12:00");

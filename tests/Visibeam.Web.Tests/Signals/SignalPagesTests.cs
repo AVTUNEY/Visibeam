@@ -71,6 +71,25 @@ public sealed class SignalPagesTests(TestDatabase database)
         Assert.DoesNotContain("alert-metric", await client.GetStringAsync(page + "?edit=new", Token), StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task ChosenLanguage_IsRememberedForTheMailOfThatPerson()
+    {
+        await using var host = new WebHost(database);
+        var tenant = await database.CreateTenantAsync();
+        var other = await database.CreateTenantAsync();
+        var session = await TestPeople.SignInAsync(database, tenant);
+        var (cookie, token) = await TestForms.OpenAsync(host.CreateVisitor(session), Paths.NewSite(tenant.Access.Slug));
+        using var request = new HttpRequestMessage(HttpMethod.Post, Paths.Language);
+        request.Headers.Add("Cookie", $"session={session}; {cookie}");
+        request.Content = new FormUrlEncodedContent(new Dictionary<string, string> { ["language"] = "ka", [TestForms.TokenField] = token });
+
+        using var response = await host.CreateVisitor().SendAsync(request, Token);
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Equal("ka", await database.ScalarAsync<string>($"select culture from people where id = '{tenant.PersonId}'"));
+        Assert.Equal("", await database.ScalarAsync<string>($"select coalesce(culture, '') from people where id = '{other.PersonId}'"));
+    }
+
     private static async Task<HttpStatusCode> StatusAsync(HttpClient client, string path)
     {
         using var response = await client.GetAsync(path, Token);
